@@ -1,0 +1,126 @@
+name: CI / Deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  verify:
+    name: Lint, typecheck, test, build, e2e
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: civic
+          POSTGRES_PASSWORD: civic
+          POSTGRES_DB: civic_ci
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U civic -d civic_ci"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      DATABASE_URL: postgres://civic:civic@localhost:5432/civic_ci
+      BETTER_AUTH_SECRET: ci-only-secret-0123456789abcdef0123456789abcdef
+      BETTER_AUTH_URL: http://localhost:3000
+      NEXT_PUBLIC_SITE_URL: http://localhost:3000
+      SEED_ADMIN_USERNAME: admin
+      SEED_ADMIN_PASSWORD: ci-admin-password-123
+      SEED_DEMO_USERS: "true"
+      SEED_DEMO_PASSWORD: demo-password-123
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Lint
+        run: npm run lint
+      - name: Typecheck
+        run: npx next typegen && npx tsc --noEmit
+      - name: Unit & DB tests
+        run: npm test
+      - name: Migrate & seed
+        run: npm run db:migrate && npm run db:seed
+      - name: Build
+        run: npm run build
+      - name: E2E
+        run: |
+          npx playwright install --with-deps chromium
+          npm start > server.log 2>&1 &
+          npx --yes wait-on@8 http://localhost:3000/api/health --timeout 120000
+          npx playwright test
+      - name: Upload Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: |
+            playwright-report
+            test-results
+            server.log
+          retention-days: 7
+
+  deploy:
+    name: Deploy to Azure Container Apps
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      id-token: write
+      contents: read
+    env:
+      ACR_NAME: ${{ vars.AZURE_ACR_NAME }}
+      RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+      APP_NAME: ${{ vars.AZURE_CONTAINER_APP }}
+      SITE_URL: ${{ vars.SITE_URL }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Azure login (OIDC)
+        uses: azure/login@v3
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - uses: docker/setup-buildx-action@v4
+      - name: Log in to ACR
+        run: az acr login --name "$ACR_NAME"
+      - name: Build and push image
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: true
+          tags: ${{ vars.AZURE_ACR_NAME }}.azurecr.io/civic-voices:${{ github.sha }}
+          build-args: |
+            NEXT_PUBLIC_SITE_URL=${{ vars.SITE_URL }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Deploy new revision
+        run: |
+          az config set extension.use_dynamic_install=yes_without_prompt
+          az containerapp ingress update -n "$APP_NAME" -g "$RESOURCE_GROUP" --target-port 3000 -o none
+          az containerapp update -n "$APP_NAME" -g "$RESOURCE_GROUP" \
+            --image "$ACR_NAME.azurecr.io/civic-voices:${{ github.sha }}" \
+            --set-env-vars PORT=3000 \
+            --query "properties.latestRevisionName" -o tsv
+      - name: Smoke test
+        run: |
+          for i in $(seq 1 40); do
+            if curl -fsS "$SITE_URL/api/health"; then echo; echo "healthy"; exit 0; fi
+            sleep 15
+          done
+          echo "Site did not become healthy" >&2
+          exit 1

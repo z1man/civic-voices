@@ -1,0 +1,253 @@
+{
+  "slug": "public-speaking-101",
+  "title": "Public Speaking 101",
+  "summary": "Turn nervous energy into clear, confident talks, from your very first sentence to your last.",
+  "description": "Speaking in front of people is a skill you can build, not a talent you're born with. In five short lessons you'll learn to calm your nerves, build a talk with a strong opening, body, and close, use your voice and body language, practice smart with a timer, and answer surprise questions with the PREP method. Every lesson ends with an activity you can try at a club meeting.",
+  "level": "beginner",
+  "emoji": "microphone",
+  "tone": "coral",
+  "pillar": "speak",
+  "lessons": [
+    {
+      "slug": "calm-the-nerves",
+      "title": "Calm the Nerves",
+      "summary": "Understand why speaking makes you nervous and use simple tools to turn that energy into confidence.",
+      "minutes": 10,
+      "file": "01-calm-the-nerves.md",
+      "checks": [
+        {
+          "id": "q1",
+          "prompt": "According to the lesson, what's the most helpful way to think about the butterflies you feel before speaking?",
+          "choices": [
+            "They're a sign you aren't ready to speak",
+            "They're energy your body makes to get you ready, and you can put it to use",
+            "They only happen to beginners and disappear forever with practice",
+            "They mean you should apologize to the audience before you start"
+          ],
+          "answerIndex": 1,
+          "explanation": "Nervous feelings come from your body preparing for action, so the goal is to give that energy a job instead of waiting for it to vanish."
+        },
+        {
+          "id": "q2",
+          "prompt": "Why does the lesson suggest knowing your first 30 seconds really well?",
+          "choices": [
+            "Nerves are usually strongest at the very start of a talk",
+            "Audiences stop listening after 30 seconds",
+            "You should memorize every word of every speech"
+          ],
+          "answerIndex": 0,
+          "explanation": "Nerves tend to peak at the beginning, so a solid opening carries you through the hardest moment."
+        },
+        {
+          "id": "q3",
+          "prompt": "You lose your place halfway through your talk. What does the lesson recommend?",
+          "choices": [
+            "Apologize and explain that you're nervous",
+            "Start the whole talk over from the beginning",
+            "Pause calmly, glance at your notes, and keep going",
+            "Speed up so nobody notices"
+          ],
+          "answerIndex": 2,
+          "explanation": "A calm pause looks confident, and listeners rarely notice small slips as much as the speaker does."
+        }
+      ]
+    },
+    {
+      "slug": "build-your-talk",
+      "title": "Build Your Talk: Opening, Body, Close",
+      "summary": "Give every talk a clear shape with a hook, a roadmap, two or three main points, and a strong close.",
+      "minutes": 12,
+      "file": "02-build-your-talk.md",
+      "checks": [
+        {
+          "id": "q1",
+          "prompt": "What is the main job of a roadmap in your opening?",
+          "choices": [
+            "To list every fact you'll mention",
+            "To tell listeners where the talk is going so they can follow it",
+            "To fill time while you calm down",
+            "To share your whole life story"
+          ],
+          "answerIndex": 1,
+          "explanation": "A roadmap previews your main points, which helps listeners relax and follow along."
+        },
+        {
+          "id": "q2",
+          "prompt": "How many main points does the lesson recommend for most short talks?",
+          "choices": [
+            "Seven to ten",
+            "Just one long point",
+            "Two or three"
+          ],
+          "answerIndex": 2,
+          "explanation": "Two or three main points are easy to remember; with more, listeners start to forget."
+        },
+        {
+          "id": "q3",
+          "prompt": "Which is the strongest way to end a talk?",
+          "choices": [
+            "'Um... so yeah, that's it.'",
+            "Apologize for running long and walk away",
+            "Start a brand-new main point",
+            "Sum up, give a call to action, and finish with a strong last line"
+          ],
+          "answerIndex": 3,
+          "explanation": "A quick summary, a clear call to action, and a confident final line give listeners something to remember and do."
+        }
+      ]
+    },
+    {
+      "slug": "voice-and-body-language",
+      "title": "Your Voice and Body Language",
+      "summary": "Use volume, pace, pitch, pauses, and body language to make your message clearer and more convincing.",
+      "minutes": 10,
+      "file": "03-voice-and-body-language.md",
+      "checks": [
+        {
+          "id": "q1",
+          "prompt": "What's a good replacement for a filler word like 'um'?",
+          "choices": [
+            "A short pause",
+            "Saying 'like' instead",
+            "Talking faster so there's no time for 'um'"
+          ],
+          "answerIndex": 0,
+          "explanation": "A brief silence sounds thoughtful to listeners and gives you a moment to find your next words."
+        },
+        {
+          "id": "q2",
+          "prompt": "What does the lesson suggest if direct eye contact feels uncomfortable?",
+          "choices": [
+            "Read your notes the whole time",
+            "Close your eyes while you speak",
+            "Look toward people's foreheads or scan different sections of the room",
+            "Stare at the ceiling"
+          ],
+          "answerIndex": 2,
+          "explanation": "Looking toward foreheads or different parts of the room keeps you connected with listeners while you stay comfortable."
+        },
+        {
+          "id": "q3",
+          "prompt": "A speaker says 'I'm thrilled about this!' in a flat voice while staring at the floor. What will listeners most likely believe?",
+          "choices": [
+            "The words, because words always matter most",
+            "The voice and body, which suggest the speaker isn't excited",
+            "Nothing, because listeners don't notice delivery"
+          ],
+          "answerIndex": 1,
+          "explanation": "When words and delivery don't match, listeners tend to trust the voice and body language."
+        }
+      ]
+    },
+    {
+      "slug": "practice-with-a-timer",
+      "title": "Practice Smart with a Timer",
+      "summary": "Rehearse out loud, time yourself, and trim your talk to fit any time limit.",
+      "minutes": 12,
+      "file": "04-practice-with-a-timer.md",
+      "checks": [
+        {
+          "id": "q1",
+          "prompt": "Why isn't reading your notes silently enough practice?",
+          "choices": [
+            "Silent reading takes too long",
+            "Only speaking out loud reveals stumbles, long sentences, and your real timing",
+            "Teachers don't allow silent reading",
+            "Silent reading makes you forget your topic"
+          ],
+          "answerIndex": 1,
+          "explanation": "Out-loud practice shows how your talk actually sounds and how long it really takes."
+        },
+        {
+          "id": "q2",
+          "prompt": "You're 30 seconds over your time limit. What's the best fix?",
+          "choices": [
+            "Talk faster",
+            "Skip your closing",
+            "Cut an extra example or shorten your introduction"
+          ],
+          "answerIndex": 2,
+          "explanation": "Cutting content keeps your delivery clear, while rushing makes you harder to understand."
+        },
+        {
+          "id": "q3",
+          "prompt": "If you speak at about 130 words per minute, roughly how long is a three-minute talk?",
+          "choices": [
+            "About 100 words",
+            "About 400 words",
+            "About 1,000 words",
+            "About 2,000 words"
+          ],
+          "answerIndex": 1,
+          "explanation": "Three minutes at about 130 words a minute is roughly 390 words, but your own timer is the real judge."
+        }
+      ]
+    },
+    {
+      "slug": "think-on-your-feet",
+      "title": "Think on Your Feet with PREP",
+      "summary": "Answer surprise questions with confidence using the PREP pattern: Point, Reason, Example, Point.",
+      "minutes": 12,
+      "file": "05-think-on-your-feet.md",
+      "checks": [
+        {
+          "id": "q1",
+          "prompt": "What does PREP stand for?",
+          "choices": [
+            "Prepare, Rehearse, Edit, Present",
+            "Point, Reason, Example, Point",
+            "Pause, Repeat, Explain, Pause",
+            "Problem, Research, Evidence, Proof"
+          ],
+          "answerIndex": 1,
+          "explanation": "PREP means Point, Reason, Example, Point: you state your answer, explain it, support it, and say it again."
+        },
+        {
+          "id": "q2",
+          "prompt": "You're asked a surprise question and your mind goes blank. What's a good first move?",
+          "choices": [
+            "Say 'I have no idea' and sit down",
+            "Start talking immediately so there's no silence",
+            "Pause for a breath and decide on your Point"
+          ],
+          "answerIndex": 2,
+          "explanation": "A two- or three-second pause looks thoughtful and gives you time to choose a clear Point."
+        },
+        {
+          "id": "q3",
+          "prompt": "Why does PREP end by repeating your Point?",
+          "choices": [
+            "To remind listeners of your main idea and give your answer a clear finish",
+            "To fill extra time",
+            "Because your first Point was probably wrong",
+            "To introduce a brand-new topic"
+          ],
+          "answerIndex": 0,
+          "explanation": "Restating your Point ties the answer together so listeners remember what you think."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "National Archives: FDR's First Inaugural Address (1933)",
+      "url": "https://www.archives.gov/education/lessons/fdr-inaugural"
+    },
+    {
+      "title": "Library of Congress: The Gettysburg Address exhibition (includes Edward Everett's note to Lincoln)",
+      "url": "https://www.loc.gov/exhibits/gettysburg-address/exhibition-items.html"
+    },
+    {
+      "title": "Library of Congress: Transcription of the Gettysburg Address (Nicolay copy)",
+      "url": "https://www.loc.gov/exhibits/gettysburg-address/ext/trans-nicolay-copy.html"
+    },
+    {
+      "title": "Toastmasters International: Table Topics Speaker",
+      "url": "https://www.toastmasters.org/membership/club-meeting-roles/table-topics-speaker"
+    },
+    {
+      "title": "City of Bellevue: Council Oral Communications (three-minute speaker limit)",
+      "url": "https://bellevuewa.gov/city-government/departments/city-clerks-office/public-meetings-speaker-registration/council-oral-communications"
+    }
+  ]
+}

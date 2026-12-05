@@ -7,9 +7,26 @@
 >    密钥参数文件在本机 `C:\Users\xiangz\.civic-voices\azure-params.json`（不进 Git）。
 > 4. 多 Agent 并行开发规则见 `AGENTS.md`；每个模块只改自己的目录，共享文件由集成者修改。
 > 5. 每完成一个阶段，更新本文件的状态表和「会话日志」。
+> 6. 按里程碑推进（M1→M5，见第 0 节）：每个里程碑完成并部署后**停下来**，把测试清单交给 owner 测试，确认后再做下一个。
 
 **Owner:** z1man (GitHub) · **Repo:** https://github.com/z1man/civic-voices · **Local:** `D:\Source\Test\civic-voices`
 **Last updated:** 2026-12-04
+
+---
+
+## 0. Milestones (work one at a time; stop after each for owner testing)
+
+Each milestone ends with: automated checks green → deployed to Azure → PROJECT_PLAN.md updated →
+**stop and hand the owner a test checklist** (URLs, accounts, what to try). The next milestone starts only
+after the owner has tested and given feedback.
+
+| # | Milestone | Scope | Status |
+| --- | --- | --- | --- |
+| **M1** | Foundation + public site + accounts + admin + hub core | Design system & shells; public pages (home, about, schedule, join, FAQ, guidelines, privacy); invite-code sign-up, sign-in, password change; admin console (members, invites with QR cards, moderation queue, reports, settings, audit); hub core (dashboard v1, settings with avatar, profile, notifications, achievements); first Azure deploy | 🔄 In progress |
+| **M2** | Learning | Courses (6 courses, 30 lessons) with progress; Practice quizzes + daily challenge + quiz builder; Speech Studio (timer, Table Topics, log, rubric feedback); Live Quiz (Kahoot-style) | ⏳ |
+| **M3** | Community & club | Meetings (21 dates, RSVP, code/QR check-in, agenda/minutes, .ics); Forum; Q&A; Blog (public + studio + review); Volunteer hub | ⏳ |
+| **M4** | Play | Farm (种菜), Kitchen (做菜), Arcade (10 games), opt-in leaderboards, club goals | ⏳ |
+| **M5** | More & polish | Writing Lab, Yearbook (校友录), hub widgets for every module, security/a11y/performance review, launch prep (domain, alerts) | ⏳ |
 
 ---
 
@@ -17,42 +34,42 @@
 
 | Phase | Status | Notes |
 | --- | --- | --- |
-| 0. Research (design, features, tech) | ✅ Done | Findings captured in PRODUCT_DESIGN.md / ARCHITECTURE.md |
-| 1. Scaffold & contracts | ✅ Done | Next 16.4.6, shadcn (radix-vega, all components), deps pinned, registry, stubs, emoji assets, Dockerfile, CI, Bicep |
-| 2. Foundation (F1 data/auth/services, F2 design system/shells) | 🔄 In progress | Parallel agents; content A (courses) + content B (quizzes/prompts/data) also running |
-| 3. Wave 1 modules | ⏳ Next | site, blog, forum, qa, learn, practice, meetings, speech, admin |
-| 4. Wave 2 modules | ⏳ Planned | hub, live, writing, volunteer, yearbook, farm, kitchen, arcade-puzzle, arcade-action |
-| 5. Integration & QA | ⏳ Planned | migrations, build, e2e, code/security review, a11y/perf pass |
-| 6. Deploy & launch | 🔄 Infra in progress | Bicep deployment to Central US; OIDC + Contributor role done; first app deploy after integration |
+| Research (design, features, tech) | ✅ Done | Findings captured in PRODUCT_DESIGN.md / ARCHITECTURE.md |
+| Scaffold & contracts | ✅ Done | Next 16.4.6, shadcn (radix-vega, all components), deps pinned, registry, stubs, emoji assets, Dockerfile, CI, Bicep |
+| Foundation (F1 data/auth/services, F2 design system/shells) | ✅ Done | 56+ tests; smoke e2e; DESIGN.md; ARCHITECTURE cookbook |
+| Content (courses; quizzes/prompts/data) | ✅ / 🔄 | content A done (6 courses, 30 lessons); content B in progress |
+| **M1** modules (site, admin, hub) | ✅ Done | 132 tests green, lint/typecheck/build clean, Docker image verified against a fresh DB |
+| M1 security review | 🔄 Fixing | 3 medium auth/moderation fixes (F1); DB TLS now `verify-full`; network isolation + least-privilege role → backlog P1 |
+| M1 deploy | 🔄 | Infra ready (Central US); first CI deploy after fixes |
 
 ### Module status board
 
 Status legend: ⏳ not started · 🔄 in progress · ✅ done · 🧪 needs QA · ⚠️ blocked
 
-| Module | Wave | Status | Owner (agent) | Key routes | Notes |
-| --- | --- | --- | --- | --- | --- |
-| foundation-data/auth (F1) | 0 | 🔄 | foundation-f1 | `/login`, `/signup`, `/change-password`, `/api/auth`, `/api/health` | DB, Better Auth, services, tests, seed/migrate |
-| foundation-design (F2) | 0 | 🔄 | foundation-f2 | shells, `/styleguide` (dev) | tokens, layouts, shared components, GameShell, docs/DESIGN.md |
-| content-courses | 0 | 🔄 | content-a | `content/courses/**` | 6 courses × 4–5 lessons |
-| content-practice-data | 0 | 🔄 | content-b | `content/{quizzes,speech,writing,arcade,volunteer}` | quizzes, prompts, words, passages, opportunities |
-| site | 1 | ⏳ | — | `/`, `/about`, `/schedule`, `/join`, `/faq`, `/guidelines`, `/privacy` | uses `listPublishedPosts` stub contract |
-| blog | 1 | ⏳ | — | `/blog/**`, `/studio/blog/**`, `/admin/blog` | must implement `src/modules/blog/queries.ts` contract |
-| forum | 1 | ⏳ | — | `/forum/**` | moderation sources, reactions |
-| qa | 1 | ⏳ | — | `/qa/**` | accepted answers, helpful votes |
-| learn | 1 | ⏳ | — | `/learn/**`, `/admin/courses` | seeds from `content/courses` |
-| practice | 1 | ⏳ | — | `/practice/**`, `/admin/quizzes` | seeds from `content/quizzes`; exports for live |
-| meetings | 1 | ⏳ | — | `/meetings/**`, `/admin/meetings`, `/calendar.ics` | 21 meetings from `src/config/club.ts` |
-| speech | 1 | ⏳ | — | `/speech/**` | uses `content/speech` |
-| admin | 1 | ⏳ | — | `/admin`, users, invites, moderation, reports, settings, audit | uses `src/lib/auth/admin.ts`, `moderation/queue.ts` |
-| hub | 2 | ⏳ | — | `/hub/**`, `/u/[username]` | aggregates wave-1 exports |
-| live | 2 | ⏳ | — | `/live/**`, `/api/live/**` | depends on practice |
-| writing | 2 | ⏳ | — | `/writing/**` | can create blog drafts |
-| volunteer | 2 | ⏳ | — | `/volunteer/**`, `/admin/volunteer` | uses `content/volunteer` |
-| yearbook | 2 | ⏳ | — | `/yearbook/**` | moderated signatures |
-| farm | 2 | ⏳ | — | `/farm/**` | owns `src/modules/farm/items.ts` |
-| kitchen | 2 | ⏳ | — | `/kitchen/**` | owns `src/modules/kitchen/items.ts` |
-| arcade (puzzle) | 2 | ⏳ | — | `/arcade`, `/arcade/[game]` | 2048, minesweeper, sudoku, memory, civicle |
-| arcade (action) | 2 | ⏳ | — | game components only | snake, blocks, breakout, typing, gomoku |
+| Module | Milestone | Status | Key routes | Notes |
+| --- | --- | --- | --- | --- |
+| foundation-data/auth (F1) | M1 | ✅ | `/login`, `/signup`, `/change-password`, `/api/auth`, `/api/health` | DB, Better Auth, services, tests, seed/migrate |
+| foundation-design (F2) | M1 | ✅ | shells, `/styleguide`, `/shell-preview` (dev only) | tokens, layouts, shared components, GameShell, docs/DESIGN.md |
+| site | M1 | ✅ | `/`, `/about`, `/schedule`, `/join`, `/faq`, `/guidelines`, `/privacy`, OG, sitemap, robots | + interim `/blog` (coming soon) and `/calendar.ics` (from config) |
+| admin | M1 | ✅ | `/admin`, users, invites (+printable QR cards), moderation, reports, settings, audit | leaders can't see reporter identity |
+| hub | M1 | ✅ | `/hub`, achievements, notifications, settings, `/u/[username]` | daily visit reward; `HUB_WIDGETS` registry for later modules |
+| content-courses | M2 | ✅ | `content/courses/**` | 6 courses × 5 lessons, sources for factual claims |
+| content-practice-data | M2–M4 | 🔄 | `content/{quizzes,speech,writing,arcade,volunteer}` | quizzes, prompts, words, passages, opportunities |
+| learn | M2 | ⏳ | `/learn/**`, `/admin/courses` | seeds from `content/courses` |
+| practice | M2 | ⏳ | `/practice/**`, `/admin/quizzes` | seeds from `content/quizzes`; exports for live |
+| speech | M2 | ⏳ | `/speech/**` | uses `content/speech` |
+| live | M2 | ⏳ | `/live/**`, `/api/live/**` | depends on practice |
+| meetings | M3 | ⏳ | `/meetings/**`, `/admin/meetings`, `/calendar.ics` | take over interim calendar feed |
+| forum | M3 | ⏳ | `/forum/**` | moderation sources, reactions |
+| qa | M3 | ⏳ | `/qa/**` | accepted answers, helpful votes |
+| blog | M3 | ⏳ | `/blog/**`, `/studio/blog/**`, `/admin/blog` | implement `src/modules/blog/queries.ts` contract; replace interim `/blog` |
+| volunteer | M3 | ⏳ | `/volunteer/**`, `/admin/volunteer` | uses `content/volunteer` |
+| farm | M4 | ⏳ | `/farm/**` | owns `src/modules/farm/items.ts` |
+| kitchen | M4 | ⏳ | `/kitchen/**` | owns `src/modules/kitchen/items.ts` |
+| arcade (puzzle) | M4 | ⏳ | `/arcade`, `/arcade/[game]` | 2048, minesweeper, sudoku, memory, civicle |
+| arcade (action) | M4 | ⏳ | game components only | snake, blocks, breakout, typing, gomoku |
+| writing | M5 | ⏳ | `/writing/**` | can create blog drafts |
+| yearbook | M5 | ⏳ | `/yearbook/**` | moderated signatures |
 
 ### Azure environment
 
@@ -62,13 +79,16 @@ Status legend: ⏳ not started · 🔄 in progress · ✅ done · 🧪 needs QA 
 | Resource group | `rg-civic-voices` | westus3 | ✅ |
 | Container Registry | `acrcivicpvf5jkqtocrkk` (Basic) | westus3 | ✅ |
 | Log Analytics | `log-civic-voices` | westus3 | ✅ |
-| Container Apps env | `cae-civic-voices-centralus` | centralus | 🔄 deploying |
-| Container App | `ca-civic-voices` | centralus | 🔄 deploying (placeholder image until first CI deploy) |
-| PostgreSQL Flexible | `psql-civic-voices-centralus-<suffix>` (B1ms, PG 17, db `civic_voices`) | centralus | 🔄 deploying |
-| GitHub OIDC app | `github-civic-voices-deploy` (clientId `69f0ff37-dbad-4222-9e2c-4aaaf8b54cd2`) | — | ✅ Contributor on RG; AcrPush pending |
+| Container Apps env | `cae-civic-voices-centralus` | centralus | ✅ |
+| Container App | `ca-civic-voices` — **https://ca-civic-voices.happypond-efb65f80.centralus.azurecontainerapps.io** | centralus | ✅ (pulls from ACR via user-assigned identity `id-civic-voices-acrpull`) |
+| PostgreSQL Flexible | `psql-civic-voices-centralus-pvf5jkqtocrkk` (B1ms, PG 17, db `civic_voices`, TLS `verify-full`) | centralus | ✅ |
+| GitHub OIDC app | `github-civic-voices-deploy` (clientId `69f0ff37-dbad-4222-9e2c-4aaaf8b54cd2`) | — | ✅ Contributor on RG + AcrPush on ACR |
 
-GitHub repo variables: `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`, `AZURE_RESOURCE_GROUP`,
-`AZURE_CONTAINER_APP` ✅ · `AZURE_ACR_NAME`, `SITE_URL` ⏳ (set from Bicep outputs).
+GitHub repo variables ✅: `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`, `AZURE_RESOURCE_GROUP`,
+`AZURE_CONTAINER_APP`, `AZURE_ACR_NAME`, `SITE_URL`.
+
+Region note: PostgreSQL B1ms is `SkuNotAvailable` for this subscription in westus2/westus3/westus, so the app,
+its environment and the database run in **Central US** (`appLocation=centralus`); ACR + logs stay in westus3.
 
 Estimated cost: PostgreSQL B1ms ≈ $16/mo · ACR Basic ≈ $5/mo · Container Apps (0.5 vCPU/1 GiB, min 1 replica)
 ≈ $5–20/mo · logs small. ⚠️ Visual Studio subscription credits are licensed for dev/test, not production —
@@ -76,17 +96,16 @@ move to a paid subscription for long-term production use.
 
 ---
 
-## 2. Next steps
+## 2. Next steps (M1)
 
-1. Finish foundation (F1, F2) → review their reports → run `npm run typecheck`, `npx vitest run`, smoke e2e.
-2. Commit foundation (run `node scripts/normalize-lockfile.mjs` first) and push to GitHub.
-3. Launch **wave 1** agents (≤7 at a time; RAM is limited) using the playbook in §5.
-4. Launch **wave 2** agents after wave-1 exports exist (hub/live depend on them).
-5. Integration: `npm run db:generate` (first migration), Dockerfile `COPY content`, add `esbuild` devDependency,
-   full build, e2e, code review + security review agents, fix-up agents.
-6. Finish Azure: AcrPush role for the OIDC SP, set `AZURE_ACR_NAME` + `SITE_URL`, re-deploy Bicep with
-   `image=<acr>/civic-voices:<sha> targetPort=3000 enableProbes=true` after the first image exists.
-7. Push to `main` → CI deploy → smoke test → share URL + admin sign-in with the owner (admin must change password).
+1. Finish foundation (F1 data/auth, F2 design system) → review reports → `npm run typecheck`, `npx vitest run`.
+2. Launch the M1 module agents: **site** (public pages), **admin** (console), **hub** (core dashboard, settings,
+   profile, notifications, achievements).
+3. Integrate: first migration (`npm run db:generate`), Dockerfile `COPY content`, `esbuild` devDependency,
+   `.gitattributes`, full build, Playwright smoke e2e, code review.
+4. Azure: finish Bicep deploy (user-assigned AcrPull identity), AcrPush role for the OIDC SP, set GitHub vars
+   `AZURE_ACR_NAME` + `SITE_URL`, push to `main` → CI deploy → health check.
+5. **Stop** and give the owner the M1 test checklist (site URL, admin sign-in, create invite, sign up as a student).
 
 ---
 
@@ -94,6 +113,8 @@ move to a paid subscription for long-term production use.
 
 | Priority | Item |
 | --- | --- |
+| P1 | **DB network isolation** (security review M1): VNet-integrated Container Apps env + private endpoint for PostgreSQL, remove the `AllowAzureServices` 0.0.0.0 rule (today: strong password + verified TLS only) |
+| P1 | **Least-privilege DB role** for the app (today the app uses the server admin login); keep admin for migrations only |
 | P1 | Custom domain + managed certificate on Container Apps |
 | P1 | School review: privacy notice, consent workflow, moderation plan |
 | P1 | Azure Monitor alert on health-check failures; budget alert on the subscription |
@@ -181,11 +202,13 @@ npm run db:migrate                     # apply migrations (production applies th
 ### Deploy
 
 - Normal: push/merge to `main` → GitHub Actions `CI / Deploy` → image in ACR → new Container Apps revision.
-- Infra changes:
+- Infra changes (⚠️ always pass the **currently running image**, or Bicep resets the app to the placeholder):
   ```powershell
-  az deployment group create --subscription efae4e59-e2a1-4f9c-8427-b8bde9dbdf6e -g rg-civic-voices `
-    -f infra/main.bicep -p "@C:\Users\xiangz\.civic-voices\azure-params.json" -p appLocation=centralus `
-    -p image=<acr>.azurecr.io/civic-voices:<sha> targetPort=3000 enableProbes=true
+  $sub = "efae4e59-e2a1-4f9c-8427-b8bde9dbdf6e"
+  $img = az containerapp show --subscription $sub -g rg-civic-voices -n ca-civic-voices --query "properties.template.containers[0].image" -o tsv
+  az deployment group create --subscription $sub -g rg-civic-voices -f infra/main.bicep `
+    -p "@C:\Users\xiangz\.civic-voices\azure-params.json" -p appLocation=centralus `
+    -p image=$img targetPort=3000 enableProbes=true
   ```
 - Never change the user's default `az` subscription; always pass `--subscription`.
 - `git push` from the Copilot CLI: use the `Start-Process` pattern (see the git-push skill) to avoid GCM capture issues.

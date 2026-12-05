@@ -1,0 +1,347 @@
+{
+  "slug": "how-local-government-works",
+  "title": "How Local Government Works (Bellevue & Washington)",
+  "summary": "Find out who decides what in Bellevue, King County, and Washington State, and how you can make your voice heard.",
+  "description": "Who fixes the streets, runs the buses, and writes state laws? In this course you'll map the levels of government, see how Bellevue's council–manager system works, follow a city decision from idea to action, zoom out to King County and the state Legislature, and learn real ways teens can take part. Facts were checked against official government websites in December 2026; rules and schedules can change, so confirm details using the sources listed with this course.",
+  "level": "beginner",
+  "emoji": "classical-building",
+  "tone": "teal",
+  "pillar": "engage",
+  "lessons": [
+    {
+      "slug": "levels-of-government",
+      "title": "Who Does What? Levels of Government",
+      "summary": "Map the city, county, state, and federal governments that serve Bellevue residents, and learn who to ask about what.",
+      "minutes": 12,
+      "file": "01-levels-of-government.md",
+      "checks": [
+        {
+          "id": "q1",
+          "prompt": "Which level of government runs Metro Transit bus service in the Bellevue area?",
+          "choices": [
+            "The City of Bellevue",
+            "King County",
+            "The federal government"
+          ],
+          "answerIndex": 1,
+          "explanation": "Metro Transit is a King County service, along with public health, courts, and elections."
+        },
+        {
+          "id": "q2",
+          "prompt": "Who leads Washington's state government?",
+          "choices": [
+            "The City Council and city manager",
+            "Congress and the President",
+            "The Legislature and the Governor",
+            "The County Council and County Executive"
+          ],
+          "answerIndex": 2,
+          "explanation": "The Legislature makes state laws, and the Governor leads the executive branch and decides whether to sign bills."
+        },
+        {
+          "id": "q3",
+          "prompt": "A swing is broken at a Bellevue city park. Who should you contact first?",
+          "choices": [
+            "The City of Bellevue",
+            "The U.S. Congress",
+            "The Washington State Legislature",
+            "King County Elections"
+          ],
+          "answerIndex": 0,
+          "explanation": "City parks are run by the City of Bellevue, so the city is the government that can fix the problem."
+        }
+      ]
+    },
+    {
+      "slug": "bellevue-city-government",
+      "title": "How Bellevue's City Government Is Organized",
+      "summary": "Explore Bellevue's council–manager system: the City Council, the mayor, the city manager, and boards and commissions.",
+      "minutes": 10,
+      "file": "02-bellevue-city-government.md",
+      "checks": [
+        {
+          "id": "q1",
+          "prompt": "How is Bellevue's mayor chosen?",
+          "choices": [
+            "Voters elect the mayor in a separate citywide election",
+            "The city manager appoints the mayor",
+            "Councilmembers choose the mayor from among themselves",
+            "The Governor of Washington picks the mayor"
+          ],
+          "answerIndex": 2,
+          "explanation": "In Bellevue's council–manager system, the council selects a mayor and deputy mayor from its own members."
+        },
+        {
+          "id": "q2",
+          "prompt": "What is the city manager's main job?",
+          "choices": [
+            "Running the city's daily operations and carrying out the council's policies",
+            "Voting on every council decision",
+            "Serving as a judge in city court"
+          ],
+          "answerIndex": 0,
+          "explanation": "The council hires the city manager to oversee departments and staff and to put council decisions into action."
+        },
+        {
+          "id": "q3",
+          "prompt": "What does it mean that Bellevue's councilmembers are elected 'at-large'?",
+          "choices": [
+            "Only people over 65 can vote for them",
+            "Voters from the whole city choose every seat, rather than each neighborhood electing its own member",
+            "They don't have to live in Bellevue",
+            "They never have to run for election again"
+          ],
+          "answerIndex": 1,
+          "explanation": "At-large means every voter in the city can vote for every council seat."
+        }
+      ]
+    },
+    {
+      "slug": "how-a-city-decision-gets-made",
+      "title": "From Idea to Decision: How the City Decides",
+      "summary": "Follow an idea through staff research, advice from boards, public input, a council vote, and the city budget.",
+      "minutes": 12,
+      "file": "03-how-a-city-decision-gets-made.md",
+      "checks": [
+        {
+          "id": "q1",
+          "prompt": "Which council action creates a city law?",
+          "choices": [
+            "A motion",
+            "A resolution",
+            "An ordinance",
+            "A proclamation"
+          ],
+          "answerIndex": 2,
+          "explanation": "An ordinance is a local law; resolutions express policy direction, and motions approve or deny specific actions."
+        },
+        {
+          "id": "q2",
+          "prompt": "How often does Bellevue create its budget?",
+          "choices": [
+            "Every two years",
+            "Every month",
+            "Every ten years"
+          ],
+          "answerIndex": 0,
+          "explanation": "Bellevue's budget is produced every two years, along with a six-year capital budget."
+        },
+        {
+          "id": "q3",
+          "prompt": "According to the lesson, when is the best time for residents to share their views on an issue?",
+          "choices": [
+            "Only after the council has voted",
+            "Early in the process, before a final vote",
+            "Never, because only city staff can comment",
+            "Only during election years"
+          ],
+          "answerIndex": 1,
+          "explanation": "Speaking up early gives staff, boards, and the council time to consider your input before they decide."
+        }
+      ]
+    },
+    {
+      "slug": "county-and-state",
+      "title": "Beyond City Hall: King County and Washington State",
+      "summary": "See how King County and the Washington State Legislature work, including how a bill becomes a law.",
+      "minutes": 12,
+      "file": "04-county-and-state.md",
+      "checks": [
+        {
+          "id": "q1",
+          "prompt": "How many legislative districts does Washington State have?",
+          "choices": [
+            "9",
+            "39",
+            "49",
+            "98"
+          ],
+          "answerIndex": 2,
+          "explanation": "Washington has 49 legislative districts, and each one elects one senator and two representatives."
+        },
+        {
+          "id": "q2",
+          "prompt": "After both the House and the Senate pass a bill, what happens next?",
+          "choices": [
+            "It automatically becomes law",
+            "The Governor decides whether to sign it into law",
+            "King County votes on it",
+            "The Bellevue City Council approves it"
+          ],
+          "answerIndex": 1,
+          "explanation": "Bills passed by both chambers go to the Governor, who decides whether to sign them into law."
+        },
+        {
+          "id": "q3",
+          "prompt": "Who can testify at a Washington State Legislature committee meeting?",
+          "choices": [
+            "Anyone; no special training is needed",
+            "Only lawyers and lobbyists",
+            "Only people over 21"
+          ],
+          "answerIndex": 0,
+          "explanation": "The Legislature says anyone can testify, whether in person, remotely, or in writing."
+        }
+      ]
+    },
+    {
+      "slug": "making-your-voice-heard",
+      "title": "Making Your Voice Heard (Yes, Even as a Teen)",
+      "summary": "Discover real, safe ways for teens to take part, from public comment to youth boards and state programs.",
+      "minutes": 12,
+      "file": "05-making-your-voice-heard.md",
+      "checks": [
+        {
+          "id": "q1",
+          "prompt": "How long can each speaker talk during oral communications at a Bellevue City Council meeting?",
+          "choices": [
+            "Up to one minute",
+            "Up to three minutes",
+            "Up to fifteen minutes",
+            "As long as they want"
+          ],
+          "answerIndex": 1,
+          "explanation": "The city's rules give each speaker a maximum of three minutes, shown on a timer."
+        },
+        {
+          "id": "q2",
+          "prompt": "Which of these is NOT allowed during public comment at a Bellevue City Council meeting?",
+          "choices": [
+            "Asking the city to repair a park path",
+            "Sharing a personal example about a city service",
+            "Thanking city staff for a program",
+            "Supporting or opposing a candidate in an election"
+          ],
+          "answerIndex": 3,
+          "explanation": "Under state campaign law, speakers can't support or oppose candidates or ballot measures during public comment."
+        },
+        {
+          "id": "q3",
+          "prompt": "What's the safest approach for a teen planning to give public comment?",
+          "choices": [
+            "Share your home address so officials can visit",
+            "Give your phone number so the council can call you",
+            "Talk with a parent or guardian first, and never share your address, phone number, or schedule",
+            "Post your school schedule online so people know when you're free"
+          ],
+          "answerIndex": 2,
+          "explanation": "Public comments are recorded, so involve a trusted adult and keep private details private."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "City of Bellevue: City Council (council–manager form, seven at-large members, mayor and deputy mayor)",
+      "url": "https://bellevuewa.gov/city-government/city-council"
+    },
+    {
+      "title": "City of Bellevue: Serving on the City Council (eligibility, terms, council role, meeting schedule)",
+      "url": "https://bellevuewa.gov/city-government/city-council/serving-city-council"
+    },
+    {
+      "title": "City of Bellevue: City Manager's Office",
+      "url": "https://bellevuewa.gov/city-government/departments/city-managers-office"
+    },
+    {
+      "title": "City of Bellevue: Council Meetings (schedule, Bellevue Television, agendas and minutes)",
+      "url": "https://bellevuewa.gov/city-government/city-council/council-meetings"
+    },
+    {
+      "title": "City of Bellevue: Council Meeting Procedures (ordinances, resolutions, motions, public hearings)",
+      "url": "https://bellevuewa.gov/city-government/city-council/council-meetings/council-meeting-procedures"
+    },
+    {
+      "title": "City of Bellevue: Council Oral Communications (registration, three-minute limit, rules)",
+      "url": "https://bellevuewa.gov/city-government/departments/city-clerks-office/public-meetings-speaker-registration/council-oral-communications"
+    },
+    {
+      "title": "City of Bellevue: Boards, Commissions and Committees",
+      "url": "https://bellevuewa.gov/city-government/boards-commissions-and-committees"
+    },
+    {
+      "title": "City of Bellevue: Parks & Community Services Board",
+      "url": "https://bellevuewa.gov/city-government/departments/city-clerks-office/boards-and-commissions/parks-and-community-services-board"
+    },
+    {
+      "title": "City of Bellevue: Youth Link Board",
+      "url": "https://bellevuewa.gov/city-government/departments/city-clerks-office/boards-and-commissions/youth-link-board"
+    },
+    {
+      "title": "City of Bellevue: Parks & Community Services volunteer opportunities (Youth Link program)",
+      "url": "https://bellevuewa.gov/city-government/departments/parks/programs/volunteer-opportunities"
+    },
+    {
+      "title": "City of Bellevue: Budget 101 (two-year budget, process, revenue sources, property tax)",
+      "url": "https://bellevuewa.gov/city-government/departments/finance/budget-and-performance/budgets/budget-101"
+    },
+    {
+      "title": "City of Bellevue: MyBellevue Customer Assistance",
+      "url": "https://bellevuewa.gov/city-government/departments/finance/mybellevue/customer-assistance"
+    },
+    {
+      "title": "King County: About the King County Council",
+      "url": "https://kingcounty.gov/en/dept/council/governance-leadership/county-council/about-king-county-council"
+    },
+    {
+      "title": "King County: Participate in the King County Council's legislative process",
+      "url": "https://kingcounty.gov/en/dept/council/governance-leadership/county-council/participate"
+    },
+    {
+      "title": "King County: Meet your elected officials",
+      "url": "https://kingcounty.gov/en/shared-topics/governance-leadership/elected-officials"
+    },
+    {
+      "title": "King County Executive: Cabinet and leadership",
+      "url": "https://kingcounty.gov/en/dept/executive/governance-leadership/king-county-executive/cabinet-leadership"
+    },
+    {
+      "title": "Washington State Legislature: House of Representatives",
+      "url": "https://leg.wa.gov/about-the-legislature/house-of-representatives/"
+    },
+    {
+      "title": "Washington State Legislature: Senate",
+      "url": "https://leg.wa.gov/about-the-legislature/senate/"
+    },
+    {
+      "title": "Washington State Legislature: How a bill becomes a law",
+      "url": "https://leg.wa.gov/learn-and-participate/how-a-bill-becomes-a-law/"
+    },
+    {
+      "title": "Washington State Legislature: How to testify at a committee meeting",
+      "url": "https://leg.wa.gov/bills-meetings-and-session/session/how-to-testify-at-a-committee-meeting/"
+    },
+    {
+      "title": "Washington State Legislature: Page Program",
+      "url": "https://leg.wa.gov/learn-and-participate/civic-education-programs/page-program/"
+    },
+    {
+      "title": "Washington State Constitution (Article IX, Education)",
+      "url": "https://leg.wa.gov/state-laws-and-rules/washington-state-constitution/"
+    },
+    {
+      "title": "RCW 35A.13.030: Mayor chosen by the council (council–manager plan)",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=35A.13.030"
+    },
+    {
+      "title": "RCW 35A.13.080: City manager powers and duties",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=35A.13.080"
+    },
+    {
+      "title": "RCW 29A.52.231: City offices are nonpartisan",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=29A.52.231"
+    },
+    {
+      "title": "RCW 28A.343.300: School board directors elected by voters",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=28A.343.300"
+    },
+    {
+      "title": "Washington Secretary of State: Future Voter Program",
+      "url": "https://www.sos.wa.gov/elections/voters/voter-eligibility-resources/future-voter-program"
+    },
+    {
+      "title": "USA.gov: Branches of the U.S. government",
+      "url": "https://www.usa.gov/branches-of-government"
+    }
+  ]
+}

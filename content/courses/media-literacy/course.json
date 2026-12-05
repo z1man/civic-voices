@@ -1,0 +1,250 @@
+{
+  "slug": "media-literacy",
+  "title": "Media Literacy: Thinking Clearly About Information",
+  "summary": "Use the habits of professional fact-checkers to judge sources, spot manipulation, and check what you see before you share it.",
+  "description": "Every day you scroll past news, ads, opinions, memes, and rumors. This course gives you practical tools to sort them out: identifying sources and their purposes, reading laterally like a professional fact-checker, spotting emotional manipulation, checking images and quotes, and disagreeing respectfully online. You'll leave with quick habits that often take less than a minute.",
+  "level": "beginner",
+  "emoji": "newspaper",
+  "tone": "ink",
+  "pillar": "engage",
+  "lessons": [
+    {
+      "slug": "where-did-this-come-from",
+      "title": "Where Did This Come From?",
+      "summary": "Identify who made a piece of information, why they made it, and what kind of source it is.",
+      "minutes": 10,
+      "file": "01-where-did-this-come-from.md",
+      "checks": [
+        {
+          "id": "q1",
+          "prompt": "Which of these is a primary source?",
+          "choices": [
+            "A recording of a city council meeting",
+            "A blog post summarizing what someone heard about the meeting",
+            "A meme about the meeting"
+          ],
+          "answerIndex": 0,
+          "explanation": "A recording of the meeting itself is a first-hand record of what happened."
+        },
+        {
+          "id": "q2",
+          "prompt": "A creator says a snack 'changed my life,' and the post is labeled 'Paid partnership.' What's the main purpose?",
+          "choices": [
+            "To inform",
+            "To entertain",
+            "To sell",
+            "To report news"
+          ],
+          "answerIndex": 2,
+          "explanation": "A paid partnership is advertising, so its main purpose is to sell a product."
+        },
+        {
+          "id": "q3",
+          "prompt": "Which is a sign of a trustworthy news source?",
+          "choices": [
+            "It never admits mistakes",
+            "It publishes corrections when it gets something wrong",
+            "It uses lots of capital letters and exclamation points",
+            "Its writers are always anonymous"
+          ],
+          "answerIndex": 1,
+          "explanation": "Correcting mistakes openly shows a commitment to accuracy."
+        }
+      ]
+    },
+    {
+      "slug": "read-laterally",
+      "title": "Read Laterally Like a Fact-Checker",
+      "summary": "Judge an unfamiliar source quickly by checking what other sources say about it, and remember the SIFT moves.",
+      "minutes": 12,
+      "file": "02-read-laterally.md",
+      "checks": [
+        {
+          "id": "q1",
+          "prompt": "What is lateral reading?",
+          "choices": [
+            "Reading a website slowly from top to bottom",
+            "Leaving a site to see what other sources say about it",
+            "Reading only the headlines",
+            "Carefully reading the site's About page"
+          ],
+          "answerIndex": 1,
+          "explanation": "Lateral reading means opening new tabs to check what independent sources say about a site or author."
+        },
+        {
+          "id": "q2",
+          "prompt": "In SIFT, what does the 'T' stand for?",
+          "choices": [
+            "Trust the source",
+            "Tell your friends",
+            "Trace claims, quotes, and media to the original context"
+          ],
+          "answerIndex": 2,
+          "explanation": "The last SIFT move is tracing information back to where it really started."
+        },
+        {
+          "id": "q3",
+          "prompt": "What does 'click restraint' mean?",
+          "choices": [
+            "Scanning the search results before choosing which link to open",
+            "Never clicking any links",
+            "Clicking the first result as fast as possible",
+            "Using only one website for everything"
+          ],
+          "answerIndex": 0,
+          "explanation": "Click restraint means looking over the results first so you choose the most reliable source, not just the first one."
+        }
+      ]
+    },
+    {
+      "slug": "spot-manipulation",
+      "title": "Spotting Manipulation",
+      "summary": "Recognize emotional bait, clickbait, misleading graphs, hidden ads, and your own confirmation bias.",
+      "minutes": 10,
+      "file": "03-spot-manipulation.md",
+      "checks": [
+        {
+          "id": "q1",
+          "prompt": "A post makes you instantly furious and says 'Share before it's deleted!' What's the best first step?",
+          "choices": [
+            "Share it right away",
+            "Pause and check the source before believing or sharing it",
+            "Post an angry comment",
+            "Screenshot it and send it to everyone you know"
+          ],
+          "answerIndex": 1,
+          "explanation": "Strong emotion plus fake urgency is a classic signal to slow down and verify."
+        },
+        {
+          "id": "q2",
+          "prompt": "A bar chart's scale starts at 95 instead of 0. What can that do?",
+          "choices": [
+            "Make a small difference look much bigger than it is",
+            "Make the chart more accurate",
+            "Hide all of the data"
+          ],
+          "answerIndex": 0,
+          "explanation": "Starting the scale close to the data values exaggerates small differences between the bars."
+        },
+        {
+          "id": "q3",
+          "prompt": "What is confirmation bias?",
+          "choices": [
+            "The habit of confirming facts with official sources",
+            "A rule that news must be confirmed by two sources",
+            "A kind of computer virus",
+            "The tendency to accept information that fits what we already believe"
+          ],
+          "answerIndex": 3,
+          "explanation": "Confirmation bias makes agreeable information feel true too easily, so it deserves an extra check."
+        }
+      ]
+    },
+    {
+      "slug": "check-images-and-quotes",
+      "title": "Checking Images, Videos, and Quotes",
+      "summary": "Trace pictures, quotes, and statistics back to their original source and context.",
+      "minutes": 12,
+      "file": "04-check-images-and-quotes.md",
+      "checks": [
+        {
+          "id": "q1",
+          "prompt": "A photo labeled 'happening now' shows up in a reverse image search from five years ago. What does that suggest?",
+          "choices": [
+            "The photo is being shared out of context",
+            "The photo must be AI-generated",
+            "The same event is happening again in exactly the same way",
+            "Reverse image searches are always wrong"
+          ],
+          "answerIndex": 0,
+          "explanation": "If the image existed years ago, it isn't from today's event, so it's being used out of context."
+        },
+        {
+          "id": "q2",
+          "prompt": "Why are clues like strange hands or garbled text no longer a reliable way to spot AI images?",
+          "choices": [
+            "AI images never show people",
+            "AI tools keep improving, so those clues often don't appear",
+            "Real photos always have strange hands"
+          ],
+          "answerIndex": 1,
+          "explanation": "As the tools improve, visual glitches disappear, so checking the source and finding confirmation is more dependable."
+        },
+        {
+          "id": "q3",
+          "prompt": "What does the Sojourner Truth example show about quotes?",
+          "choices": [
+            "Famous quotes are always word-for-word accurate",
+            "Historical speeches can't be studied",
+            "Different versions of a speech can exist, so it helps to trace quotes to early, original sources",
+            "Only modern quotes ever get changed"
+          ],
+          "answerIndex": 2,
+          "explanation": "The best-known version was published twelve years after the speech and differs from an earlier report, so historians compare sources."
+        }
+      ]
+    },
+    {
+      "slug": "disagree-respectfully-online",
+      "title": "Disagreeing Respectfully Online",
+      "summary": "Handle online disagreements with curiosity and respect, correct misinformation kindly, and stay safe.",
+      "minutes": 10,
+      "file": "05-disagree-respectfully-online.md",
+      "checks": [
+        {
+          "id": "q1",
+          "prompt": "Someone posts something you think is false. Which response best follows the lesson?",
+          "choices": [
+            "'That's fake. Do your research.'",
+            "'Where did you see that? I found something different on the city's website.'",
+            "Repost it to make fun of them",
+            "Reply with a mocking meme"
+          ],
+          "answerIndex": 1,
+          "explanation": "Asking about the source and offering a better one invites conversation instead of a fight."
+        },
+        {
+          "id": "q2",
+          "prompt": "You shared a post that turned out to be false. What should you do?",
+          "choices": [
+            "Post a correction saying it turned out to be false",
+            "Delete it quietly and hope nobody noticed",
+            "Argue that it could still be true"
+          ],
+          "answerIndex": 0,
+          "explanation": "Openly correcting your mistake builds trust and helps stop false information from spreading."
+        },
+        {
+          "id": "q3",
+          "prompt": "Someone online keeps insulting you after you've stepped away. What should you do?",
+          "choices": [
+            "Keep arguing until they stop",
+            "Share your address so you can settle it in person",
+            "Block, report, and tell a trusted adult",
+            "Post their personal information"
+          ],
+          "answerIndex": 2,
+          "explanation": "When someone isn't acting in good faith, the safest move is to disengage, use reporting tools, and get help from a trusted adult."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Digital Inquiry Group, Civic Online Reasoning: Teaching Lateral Reading",
+      "url": "https://cor.inquirygroup.org/curriculum/collections/teaching-lateral-reading/"
+    },
+    {
+      "title": "Digital Inquiry Group (builds on two decades as the Stanford History Education Group)",
+      "url": "https://www.inquirygroup.org/"
+    },
+    {
+      "title": "Mike Caulfield: SIFT (The Four Moves)",
+      "url": "https://hapgood.us/2019/06/19/sift-the-four-moves/"
+    },
+    {
+      "title": "National Park Service: Sojourner Truth, Ain't I A Woman? (including the different published versions)",
+      "url": "https://www.nps.gov/articles/sojourner-truth.htm"
+    }
+  ]
+}

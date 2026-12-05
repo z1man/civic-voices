@@ -1,0 +1,51 @@
+# site — public website
+
+The club's public face: an editorial landing page plus About, Schedule, Join, FAQ, Community guidelines,
+and Privacy pages, the Open Graph / Twitter brand card, `sitemap.xml`, and `robots.txt`.
+
+**Facts come only from `CLUB` (`src/config/club.ts`).** Never add people, partners, dates, or statistics
+that aren't in the config — change the config instead and every page follows.
+
+## Routes
+
+| Route | File | Notes |
+| --- | --- | --- |
+| `/` | `src/app/(site)/page.tsx` | Hero + next-meeting pass, mission, pillars, "What we do" bento, meeting facts + term calendar, members-hub preview (`APP_NAV`), latest blog posts (hidden when empty), safety promise, FAQ teaser, join band. Organization JSON-LD. |
+| `/about` | `src/app/(site)/about/` | Story (from `CLUB.description`), at-a-glance facts, pillars, leadership (advisor + student leader), connections, values, safety. |
+| `/schedule` | `src/app/(site)/schedule/` | Next meeting, term progress, every date grouped by month (done / now / next / upcoming), holiday note, add-to-calendar. |
+| `/join` | `src/app/(site)/join/` | Who can join, three steps, "Have a code?" GET form → `/signup?code=…`, families box, safety promise, joining FAQ. Shows a notice when `registrationOpen` is off. |
+| `/faq` | `src/app/(site)/faq/` | Grouped accordion with topic nav; FAQPage JSON-LD. |
+| `/guidelines` | `src/app/(site)/guidelines/` | Community guidelines (kindness, privacy, no personal info, reporting, moderation, consequences). |
+| `/privacy` | `src/app/(site)/privacy/` | Plain-language privacy notice for families ("Last updated December 2026"). |
+| `/opengraph-image`, `/twitter-image` | `src/app/{opengraph,twitter}-image.tsx` | 1200×630 brand card (`og-image.tsx`). |
+| `/sitemap.xml`, `/robots.txt` | `src/app/{sitemap,robots}.ts` | Sitemap = public pages + published blog posts (revalidates hourly). Robots disallows every members/admin prefix derived from the registry. |
+
+Every route folder has a `loading.tsx` (`SitePageSkeleton`). Public pages are dynamic because the shared
+header reads the session.
+
+## Files
+
+| File | What |
+| --- | --- |
+| `schedule.ts` | Pure, client-safe meeting views from `CLUB.schedule` in club time: `getMeetingSchedule(now)` (meetings with `past`/`live`/`next`/`upcoming` status, grouped by month), `getNextMeeting(now)` ("In 12 days", "Tomorrow", "Today", "Happening now"), `termRangeLabel()`, `termName()`, `excludedMeetingDates()`, `meetingMinutes()`, `formatMeetingDate()`. |
+| `content.ts` | Shared copy derived from `CLUB`: FAQ groups, safety promises, values, pillar art, `advisorMailto()`. |
+| `seo.ts` | `pageMetadata()` (canonical + Open Graph incl. the brand card), `PUBLIC_PAGES`, `membersOnlyPaths()`, JSON-LD builders. |
+| `og-image.tsx` | `renderBrandCard()` for the OG/Twitter images (server-only). Fonts are subset from Google Fonts at render time and fall back to the default font when offline; the 3D emoji are WebP, which the renderer can't decode, so the card is vector-only. |
+| `components/` | Section components (`home/*`), `NextMeetingTicket`, `TermCalendar`, `MonthCard`, `PillarRows`, `SafetyPromiseList`, `FaqAccordion`, `JoinBand`, `InviteCodeForm`, `PolicyLayout`/`PolicySection`, `SiteHeading`, `SitePageHeader`, `SitePageSkeleton`, `Reveal`, `JsonLd`. |
+
+## Decisions
+
+- **No tables, actions, or seeds.** The site is read-only; the only form is a GET to `/signup`.
+- **Reveal on scroll is progressive** (`Reveal`): content is server-rendered visible; after hydration only
+  blocks that start below the fold are hidden and revealed by motion's `inView`. Reduced motion (via
+  `MotionConfig`) and no-JS visitors always see everything.
+- **The advisor's email address is never printed** — only `mailto:` links labelled "Email Ms. Liu".
+- **"Add to calendar" links to `/calendar.ics`**, which the meetings module serves (plain `<a>`, not `Link`).
+- **Members-hub preview tiles are not links** — visitors get one clear CTA (sign in / open hub).
+- Blog posts come from `listPublishedPosts({ limit: 3 })` (`@/modules/blog/queries`); the section renders
+  nothing when empty, and blog errors never break the home page or the sitemap.
+
+## Tests
+
+`npx vitest run src/modules/site` — schedule (statuses, DST, exclusions, labels), sitemap/robots, content
+invariants (unique FAQ ids, no printed email addresses), and the `Reveal` component.

@@ -1,0 +1,236 @@
+{
+  "slug": "clear-technical-writing",
+  "title": "Clear Technical Writing",
+  "summary": "Write instructions and guides that people can actually follow, the first time they read them.",
+  "description": "Technical writing helps people do things: follow steps, find answers, and solve problems. In this course you'll practice widely used principles of the craft, including writing for a specific reader, using plain language, building step-by-step instructions, designing pages people can scan, and editing and testing your work. It's great preparation for workshops with visiting professional writers, and for any assignment that asks you to explain how something works.",
+  "level": "intermediate",
+  "emoji": "memo",
+  "tone": "sky",
+  "pillar": "write",
+  "lessons": [
+    {
+      "slug": "write-for-your-reader",
+      "title": "Write for Your Reader",
+      "summary": "Discover what technical writing is and how to put your reader's goal first.",
+      "minutes": 10,
+      "file": "01-write-for-your-reader.md",
+      "checks": [
+        {
+          "id": "q1",
+          "prompt": "What is the main goal of technical writing?",
+          "choices": [
+            "To entertain readers with surprising twists",
+            "To help readers do or understand something with as little effort as possible",
+            "To show off advanced vocabulary",
+            "To make documents as long as possible"
+          ],
+          "answerIndex": 1,
+          "explanation": "Technical writing serves the reader's task, so clarity and efficiency matter most."
+        },
+        {
+          "id": "q2",
+          "prompt": "What is the 'curse of knowledge'?",
+          "choices": [
+            "Forgetting what it's like not to know something, so you skip things a newcomer needs",
+            "Knowing too little about your topic to write about it",
+            "A rule that experts shouldn't write instructions"
+          ],
+          "answerIndex": 0,
+          "explanation": "Experts often leave out steps or terms that feel obvious to them but confuse new readers."
+        },
+        {
+          "id": "q3",
+          "prompt": "Which question best helps you decide how much background to include?",
+          "choices": [
+            "How many pages should this be?",
+            "Which fonts look most professional?",
+            "What does my reader already know?",
+            "How can I fit in more technical terms?"
+          ],
+          "answerIndex": 2,
+          "explanation": "Knowing what your reader already understands tells you what to explain and what to skip."
+        }
+      ]
+    },
+    {
+      "slug": "say-it-plainly",
+      "title": "Say It Plainly",
+      "summary": "Use common words, short sentences, and active voice so readers understand you the first time.",
+      "minutes": 12,
+      "file": "02-say-it-plainly.md",
+      "checks": [
+        {
+          "id": "q1",
+          "prompt": "Which sentence is written in plain language?",
+          "choices": [
+            "Utilization of the facility subsequent to 5 p.m. is prohibited.",
+            "Please leave the room by 5 p.m.",
+            "Participants are hereby advised regarding facility usage limitations."
+          ],
+          "answerIndex": 1,
+          "explanation": "It uses common words, speaks directly to the reader, and is understood instantly."
+        },
+        {
+          "id": "q2",
+          "prompt": "What's the plain-language replacement for 'prior to'?",
+          "choices": [
+            "before",
+            "previously to",
+            "antecedent to",
+            "in advance of the time of"
+          ],
+          "answerIndex": 0,
+          "explanation": "'Before' means the same thing and is easier for every reader."
+        },
+        {
+          "id": "q3",
+          "prompt": "Is plain language the same as 'dumbing down' your writing?",
+          "choices": [
+            "Yes, because it's only meant for young readers",
+            "Yes, because experts dislike it",
+            "No, it means writing so any reader, including experts, understands it the first time",
+            "No, it means using as many technical terms as possible"
+          ],
+          "answerIndex": 2,
+          "explanation": "Plain language respects every reader's time, and busy experts value clarity too."
+        }
+      ]
+    },
+    {
+      "slug": "step-by-step-instructions",
+      "title": "Step-by-Step Instructions That Work",
+      "summary": "Write numbered steps that readers can follow without guessing, then test them with a real person.",
+      "minutes": 12,
+      "file": "03-step-by-step-instructions.md",
+      "checks": [
+        {
+          "id": "q1",
+          "prompt": "Which step follows the 'one action per step' rule?",
+          "choices": [
+            "Open the closet, take out the chairs, and set them in rows.",
+            "Unfold the table.",
+            "Get everything ready and then start the meeting."
+          ],
+          "answerIndex": 1,
+          "explanation": "It contains a single clear action, and it starts with a verb."
+        },
+        {
+          "id": "q2",
+          "prompt": "Where should a safety warning go in a set of instructions?",
+          "choices": [
+            "At the very end of the document",
+            "Right after the risky step",
+            "Before the step it applies to",
+            "Nowhere, since warnings aren't needed"
+          ],
+          "answerIndex": 2,
+          "explanation": "Readers need to see a warning before they act; afterward is too late."
+        },
+        {
+          "id": "q3",
+          "prompt": "While testing your instructions, a friend hesitates at step 3. What does that tell you?",
+          "choices": [
+            "Step 3 probably needs to be clearer",
+            "Your friend isn't paying attention",
+            "You should add more steps before step 1",
+            "Testing instructions isn't useful"
+          ],
+          "answerIndex": 0,
+          "explanation": "When a tester hesitates, it usually points to a step that's unclear or missing information."
+        }
+      ]
+    },
+    {
+      "slug": "make-it-scannable",
+      "title": "Make It Scannable: Headings, Lists, and Tables",
+      "summary": "Help busy readers find what they need fast by putting key information first and organizing the page.",
+      "minutes": 12,
+      "file": "04-make-it-scannable.md",
+      "checks": [
+        {
+          "id": "q1",
+          "prompt": "When should you use a numbered list instead of bullets?",
+          "choices": [
+            "When you have more than three items",
+            "When the order of the items matters, such as steps",
+            "Whenever you want the page to look longer"
+          ],
+          "answerIndex": 1,
+          "explanation": "Numbers signal sequence, so they're best for steps that must happen in order."
+        },
+        {
+          "id": "q2",
+          "prompt": "Which heading is most helpful?",
+          "choices": [
+            "Information",
+            "Miscellaneous",
+            "Stuff to Know",
+            "How to sign up for volunteer day"
+          ],
+          "answerIndex": 3,
+          "explanation": "A specific, task-based heading tells readers exactly what they'll find in that section."
+        },
+        {
+          "id": "q3",
+          "prompt": "What does it mean to 'front-load' information?",
+          "choices": [
+            "Put the most important information first",
+            "Write the introduction last",
+            "Pack every detail into one long opening paragraph"
+          ],
+          "answerIndex": 0,
+          "explanation": "Front-loading puts what readers need most at the top, so even skimmers get the key message."
+        }
+      ]
+    },
+    {
+      "slug": "edit-and-test",
+      "title": "Edit Like a Pro: Check, Test, Improve",
+      "summary": "Catch problems before your readers do with focused editing passes, accessibility checks, and real-reader testing.",
+      "minutes": 12,
+      "file": "05-edit-and-test.md",
+      "checks": [
+        {
+          "id": "q1",
+          "prompt": "Why edit in separate passes?",
+          "choices": [
+            "Editors are paid by the pass",
+            "You should never read a document more than once",
+            "You catch more problems when you look for one kind at a time"
+          ],
+          "answerIndex": 2,
+          "explanation": "Focusing on one kind of problem per read helps you notice issues you'd miss if you checked everything at once."
+        },
+        {
+          "id": "q2",
+          "prompt": "Step 2 says 'sign-in sheet' and step 5 says 'attendance form' for the same paper. What's the problem?",
+          "choices": [
+            "It's a consistency problem that may make readers think there are two different papers",
+            "There's no problem, because variety makes writing interesting",
+            "It's a spelling mistake"
+          ],
+          "answerIndex": 0,
+          "explanation": "Using one name for one thing keeps readers from getting confused."
+        },
+        {
+          "id": "q3",
+          "prompt": "Which link text is the most accessible?",
+          "choices": [
+            "Click here",
+            "Read more",
+            "See the volunteer schedule",
+            "This link"
+          ],
+          "answerIndex": 2,
+          "explanation": "Descriptive link text tells every reader, including screen reader users, where the link goes."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Digital.gov (U.S. General Services Administration): Plain language guide series and the Plain Writing Act of 2010",
+      "url": "https://digital.gov/guides/plain-language/"
+    }
+  ]
+}

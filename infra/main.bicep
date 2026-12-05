@@ -131,12 +131,33 @@ resource env 'Microsoft.App/managedEnvironments@2024-03-01' = {
 }
 
 var siteUrl = 'https://${containerAppName}.${env.properties.defaultDomain}'
-var databaseUrl = 'postgres://${pgAdminLogin}:${uriComponent(pgAdminPassword)}@${pg.properties.fullyQualifiedDomainName}:5432/${dbName}?sslmode=require'
+var databaseUrl = 'postgres://${pgAdminLogin}:${uriComponent(pgAdminPassword)}@${pg.properties.fullyQualifiedDomainName}:5432/${dbName}?sslmode=verify-full'
+
+// User-assigned identity gets AcrPull BEFORE the app exists (a system identity can't, which makes the first revision fail).
+resource pullIdentity 'Microsoft.ManagedIdentity/userAssignedIdentities@2023-01-31' = {
+  name: 'id-${appName}-acrpull'
+  location: appLocation
+}
+
+var acrPullRoleId = subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '7f951dda-4ed3-4680-a7ca-43fe172d538d')
+resource pullIdentityAcrPull 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
+  name: guid(acr.id, pullIdentity.id, acrPullRoleId)
+  scope: acr
+  properties: {
+    roleDefinitionId: acrPullRoleId
+    principalId: pullIdentity.properties.principalId
+    principalType: 'ServicePrincipal'
+  }
+}
 
 resource app 'Microsoft.App/containerApps@2024-03-01' = {
   name: containerAppName
   location: appLocation
-  identity: { type: 'SystemAssigned' }
+  identity: {
+    type: 'UserAssigned'
+    userAssignedIdentities: { '${pullIdentity.id}': {} }
+  }
+  dependsOn: [pullIdentityAcrPull]
   properties: {
     managedEnvironmentId: env.id
     configuration: {
@@ -150,7 +171,7 @@ resource app 'Microsoft.App/containerApps@2024-03-01' = {
       registries: [
         {
           server: acr.properties.loginServer
-          identity: 'system'
+          identity: pullIdentity.id
         }
       ]
       secrets: [
@@ -218,18 +239,6 @@ resource app 'Microsoft.App/containerApps@2024-03-01' = {
         ]
       }
     }
-  }
-}
-
-// Let the Container App pull images from ACR with its managed identity.
-var acrPullRoleId = subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '7f951dda-4ed3-4680-a7ca-43fe172d538d')
-resource appAcrPull 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
-  name: guid(acr.id, app.id, acrPullRoleId)
-  scope: acr
-  properties: {
-    roleDefinitionId: acrPullRoleId
-    principalId: app.identity.principalId
-    principalType: 'ServicePrincipal'
   }
 }
 

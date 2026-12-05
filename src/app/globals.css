@@ -1,0 +1,833 @@
+/*
+ * Civic Voices design tokens — "editorial civic studio" (F2 design system).
+ * Docs: docs/DESIGN.md. Keep every shadcn variable name working; add new tokens below them.
+ */
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ------------------------------------------------------------------------------------------------
+ * Theme → Tailwind utilities. `inline` so utilities reference the runtime variables directly.
+ * Never reference another inline theme variable with var() — use the runtime variables instead.
+ * ---------------------------------------------------------------------------------------------- */
+@theme inline {
+  /* Type */
+  --font-sans: var(--font-public-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, Cambria, "Times New Roman", serif;
+  --font-heading: var(--font-fraunces), ui-serif, Georgia, Cambria, "Times New Roman", serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* shadcn semantic colors */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Brand + game palette. For each tone:
+     bg-{tone}         decorative fill (bars, dots, rings, emoji tiles)
+     bg-{tone}-soft    tinted surface
+     bg-{tone}-strong  solid surface for text, paired with text-on-{tone}
+     text-{tone}-ink   accessible text/icon color on background, card and soft surfaces */
+  --color-teal: var(--teal);
+  --color-teal-soft: var(--teal-soft);
+  --color-teal-strong: var(--teal-strong);
+  --color-on-teal: var(--on-teal);
+  --color-teal-ink: var(--teal-ink);
+  --color-coral: var(--coral);
+  --color-coral-soft: var(--coral-soft);
+  --color-coral-strong: var(--coral-strong);
+  --color-on-coral: var(--on-coral);
+  --color-coral-ink: var(--coral-ink);
+  --color-sun: var(--sun);
+  --color-sun-soft: var(--sun-soft);
+  --color-sun-strong: var(--sun-strong);
+  --color-on-sun: var(--on-sun);
+  --color-sun-ink: var(--sun-ink);
+  --color-leaf: var(--leaf);
+  --color-leaf-soft: var(--leaf-soft);
+  --color-leaf-strong: var(--leaf-strong);
+  --color-on-leaf: var(--on-leaf);
+  --color-leaf-ink: var(--leaf-ink);
+  --color-sky: var(--sky);
+  --color-sky-soft: var(--sky-soft);
+  --color-sky-strong: var(--sky-strong);
+  --color-on-sky: var(--on-sky);
+  --color-sky-ink: var(--sky-ink);
+  --color-grape: var(--grape);
+  --color-grape-soft: var(--grape-soft);
+  --color-grape-strong: var(--grape-strong);
+  --color-on-grape: var(--on-grape);
+  --color-grape-ink: var(--grape-ink);
+  --color-berry: var(--berry);
+  --color-berry-soft: var(--berry-soft);
+  --color-berry-strong: var(--berry-strong);
+  --color-on-berry: var(--on-berry);
+  --color-berry-ink: var(--berry-ink);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-strong: var(--ink-strong);
+  --color-on-ink: var(--on-ink);
+  /* Fixed paper/ink values that never flip with the theme (logos, print-like surfaces). */
+  --color-paper: #f7f5ef;
+  --color-midnight: #10283f;
+
+  /* Shape — 12px cards (rounded-xl), 8px controls (rounded-md). */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-3xl: 22px;
+  --radius-4xl: 28px;
+
+  /* Soft, layered, ink-tinted shadows (shadcn components use shadow-xs/sm/md/lg). */
+  --shadow-2xs: 0 1px 0 color-mix(in srgb, var(--shadow-tint) 4%, transparent);
+  --shadow-xs: 0 1px 2px color-mix(in srgb, var(--shadow-tint) 6%, transparent);
+  --shadow-sm:
+    0 1px 2px color-mix(in srgb, var(--shadow-tint) 5%, transparent),
+    0 2px 8px -2px color-mix(in srgb, var(--shadow-tint) 8%, transparent);
+  --shadow-md:
+    0 1px 2px color-mix(in srgb, var(--shadow-tint) 5%, transparent),
+    0 4px 12px -2px color-mix(in srgb, var(--shadow-tint) 8%, transparent),
+    0 12px 24px -12px color-mix(in srgb, var(--shadow-tint) 10%, transparent);
+  --shadow-lg:
+    0 2px 4px color-mix(in srgb, var(--shadow-tint) 4%, transparent),
+    0 10px 24px -6px color-mix(in srgb, var(--shadow-tint) 11%, transparent),
+    0 24px 48px -18px color-mix(in srgb, var(--shadow-tint) 14%, transparent);
+  --shadow-xl:
+    0 4px 8px color-mix(in srgb, var(--shadow-tint) 5%, transparent),
+    0 18px 36px -8px color-mix(in srgb, var(--shadow-tint) 14%, transparent),
+    0 40px 72px -24px color-mix(in srgb, var(--shadow-tint) 18%, transparent);
+}
+
+/* Motion tokens (emitted as real CSS variables, so they can be referenced from custom CSS). */
+@theme {
+  --ease-out-soft: cubic-bezier(0.22, 0.7, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+
+  --animate-float: cv-float 6s ease-in-out infinite;
+  --animate-float-slow: cv-float 9s ease-in-out infinite;
+  --animate-rise: cv-rise 0.5s cubic-bezier(0.22, 0.7, 0.2, 1) both;
+  --animate-pop: cv-pop 0.45s cubic-bezier(0.34, 1.4, 0.64, 1) both;
+  --animate-wiggle: cv-wiggle 0.6s ease-in-out;
+
+  @keyframes cv-float {
+    0%,
+    100% {
+      transform: translateY(0) rotate(var(--float-rotate, 0deg));
+    }
+    50% {
+      transform: translateY(-6px) rotate(var(--float-rotate, 0deg));
+    }
+  }
+  @keyframes cv-rise {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes cv-pop {
+    0% {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  @keyframes cv-wiggle {
+    0%,
+    100% {
+      transform: rotate(0);
+    }
+    25% {
+      transform: rotate(-8deg);
+    }
+    75% {
+      transform: rotate(8deg);
+    }
+  }
+}
+
+/* ------------------------------------------------------------------------------------------------
+ * Light theme (default)
+ * ---------------------------------------------------------------------------------------------- */
+:root {
+  --radius: 0.75rem;
+
+  --background: #f7f5ef; /* warm paper */
+  --foreground: #10283f; /* ink */
+  --card: #ffffff;
+  --card-foreground: #10283f;
+  --popover: #ffffff;
+  --popover-foreground: #10283f;
+  --primary: #146a6d; /* teal */
+  --primary-foreground: #ffffff;
+  --secondary: #e3efec;
+  --secondary-foreground: #0f4e50;
+  --muted: #efebe2;
+  --muted-foreground: #55657a;
+  --accent: #e86c55; /* coral (menus re-map this to a quiet highlight, see below) */
+  --accent-foreground: #10283f;
+  --destructive: #c8372d;
+  --destructive-foreground: #ffffff;
+  --border: #e3ddd0;
+  --input: #d3cbbb;
+  --ring: #146a6d;
+
+  --chart-1: #146a6d;
+  --chart-2: #e86c55;
+  --chart-3: #ffc759;
+  --chart-4: #5ba4e6;
+  --chart-5: #6e56cf;
+
+  --sidebar: #efebe1;
+  --sidebar-foreground: #10283f;
+  --sidebar-primary: #146a6d;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e6e0d3;
+  --sidebar-accent-foreground: #10283f;
+  --sidebar-border: #e0d9ca;
+  --sidebar-ring: #146a6d;
+
+  /* Tones (all text pairs ≥ 4.5:1 — see docs/DESIGN.md) */
+  --teal: #146a6d;
+  --teal-strong: #146a6d;
+  --on-teal: #ffffff;
+  --teal-ink: #146a6d;
+  --teal-soft: color-mix(in oklab, var(--teal) 11%, var(--card));
+
+  --coral: #e86c55;
+  --coral-strong: #c14a35;
+  --on-coral: #ffffff;
+  --coral-ink: #b4442e;
+  --coral-soft: color-mix(in oklab, var(--coral) 13%, var(--card));
+
+  --sun: #ffc759;
+  --sun-strong: #ffc759;
+  --on-sun: #10283f;
+  --sun-ink: #8a5a00;
+  --sun-soft: color-mix(in oklab, var(--sun) 24%, var(--card));
+
+  --leaf: #3e9b5b;
+  --leaf-strong: #2e7d46;
+  --on-leaf: #ffffff;
+  --leaf-ink: #2b7040;
+  --leaf-soft: color-mix(in oklab, var(--leaf) 12%, var(--card));
+
+  --sky: #5ba4e6;
+  --sky-strong: #2f6faf;
+  --on-sky: #ffffff;
+  --sky-ink: #2b649e;
+  --sky-soft: color-mix(in oklab, var(--sky) 14%, var(--card));
+
+  --grape: #6e56cf;
+  --grape-strong: #6e56cf;
+  --on-grape: #ffffff;
+  --grape-ink: #5b43bd;
+  --grape-soft: color-mix(in oklab, var(--grape) 11%, var(--card));
+
+  --berry: #b34a8c;
+  --berry-strong: #b34a8c;
+  --on-berry: #ffffff;
+  --berry-ink: #9c3a77;
+  --berry-soft: color-mix(in oklab, var(--berry) 11%, var(--card));
+
+  --ink: #10283f;
+  --ink-strong: #10283f;
+  --on-ink: #ffffff;
+  --ink-soft: color-mix(in oklab, var(--ink) 8%, var(--card));
+
+  --shadow-tint: #10283f;
+  --hl-strength: 52%;
+  --pattern-ink: color-mix(in oklab, var(--foreground) 15%, transparent);
+  --grain-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.06 0 0 0 0 0.16 0 0 0 0 0.25 0 0 0 0.11 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ------------------------------------------------------------------------------------------------
+ * Dark theme
+ * ---------------------------------------------------------------------------------------------- */
+.dark {
+  --background: #10202d;
+  --foreground: #eaf2f4;
+  --card: #1c303d;
+  --card-foreground: #eaf2f4;
+  --popover: #1f3443;
+  --popover-foreground: #eaf2f4;
+  --primary: #63c7c4;
+  --primary-foreground: #0b2a2e;
+  --secondary: #1d3a42;
+  --secondary-foreground: #cdebe8;
+  --muted: #182b38;
+  --muted-foreground: #9fb2bf;
+  --accent: #e86c55;
+  --accent-foreground: #10202d;
+  --destructive: #f2766b;
+  --destructive-foreground: #10202d;
+  --border: #2a4152;
+  --input: #35505f;
+  --ring: #63c7c4;
+
+  --chart-1: #63c7c4;
+  --chart-2: #e86c55;
+  --chart-3: #ffc759;
+  --chart-4: #5ba4e6;
+  --chart-5: #a897f0;
+
+  --sidebar: #0b1823;
+  --sidebar-foreground: #dce7ec;
+  --sidebar-primary: #63c7c4;
+  --sidebar-primary-foreground: #0b2a2e;
+  --sidebar-accent: #172b39;
+  --sidebar-accent-foreground: #eaf2f4;
+  --sidebar-border: #1c3141;
+  --sidebar-ring: #63c7c4;
+
+  --teal: #4fb8b4;
+  --teal-strong: #63c7c4;
+  --on-teal: #0b2a2e;
+  --teal-ink: #7fd6d2;
+  --teal-soft: color-mix(in oklab, var(--teal) 20%, var(--card));
+
+  --coral: #e86c55;
+  --coral-strong: #f08a75;
+  --on-coral: #2a0e08;
+  --coral-ink: #f59a86;
+  --coral-soft: color-mix(in oklab, var(--coral) 20%, var(--card));
+
+  --sun: #ffc759;
+  --sun-strong: #ffc759;
+  --on-sun: #10202d;
+  --sun-ink: #ffd27a;
+  --sun-soft: color-mix(in oklab, var(--sun) 16%, var(--card));
+
+  --leaf: #4dae6b;
+  --leaf-strong: #6cc488;
+  --on-leaf: #0b2414;
+  --leaf-ink: #86d9a0;
+  --leaf-soft: color-mix(in oklab, var(--leaf) 20%, var(--card));
+
+  --sky: #5ba4e6;
+  --sky-strong: #7db8ee;
+  --on-sky: #0b1f33;
+  --sky-ink: #94c8f4;
+  --sky-soft: color-mix(in oklab, var(--sky) 20%, var(--card));
+
+  --grape: #8b75e0;
+  --grape-strong: #a897f0;
+  --on-grape: #160e33;
+  --grape-ink: #bbaef7;
+  --grape-soft: color-mix(in oklab, var(--grape) 22%, var(--card));
+
+  --berry: #c95fa2;
+  --berry-strong: #e08cc0;
+  --on-berry: #2e0b21;
+  --berry-ink: #efa7d3;
+  --berry-soft: color-mix(in oklab, var(--berry) 22%, var(--card));
+
+  --ink: #c8d6df;
+  --ink-strong: #d8e4ea;
+  --on-ink: #10202d;
+  --ink-soft: color-mix(in oklab, var(--ink) 12%, var(--card));
+
+  --shadow-tint: #02070b;
+  --hl-strength: 34%;
+  --pattern-ink: color-mix(in oklab, var(--foreground) 12%, transparent);
+  --grain-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Menus use `bg-accent` for their highlighted item; keep that quiet (teal wash), coral stays for brand use. */
+:where(
+    [data-slot="dropdown-menu-content"],
+    [data-slot="dropdown-menu-sub-content"],
+    [data-slot="context-menu-content"],
+    [data-slot="context-menu-sub-content"],
+    [data-slot="menubar-content"],
+    [data-slot="menubar-sub-content"],
+    [data-slot="select-content"],
+    [data-slot="combobox-content"],
+    [data-slot="navigation-menu-content"]
+  ) {
+  --accent: color-mix(in oklab, var(--primary) 10%, var(--popover));
+  --accent-foreground: var(--popover-foreground);
+}
+
+/* Ink-dark sidebar used by the admin console (apply to the sidebar container + inner wrapper). */
+.sidebar-ink {
+  --sidebar: #10283f;
+  --sidebar-foreground: #d3e0e7;
+  --sidebar-primary: #63c7c4;
+  --sidebar-primary-foreground: #0b2a2e;
+  --sidebar-accent: rgb(255 255 255 / 0.07);
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgb(255 255 255 / 0.09);
+  --sidebar-ring: #63c7c4;
+  /* Tone text colors tuned for the dark surface. */
+  --teal-ink: #7fd6d2;
+  --coral-ink: #f59a86;
+  --sun-ink: #ffd27a;
+  --leaf-ink: #86d9a0;
+  --sky-ink: #94c8f4;
+  --grape-ink: #bbaef7;
+  --berry-ink: #efa7d3;
+  --muted-foreground: #a9bac6;
+  --foreground: #eaf2f4;
+  color-scheme: dark;
+}
+.dark .sidebar-ink {
+  --sidebar: #08131c;
+}
+
+/* Toasts (sonner): brand font + tone-based rich colors (beats sonner's injected (0,2,0) rules). */
+html [data-sonner-toaster] {
+  font-family: var(--font-public-sans), ui-sans-serif, system-ui, sans-serif;
+}
+html [data-sonner-toaster][data-sonner-theme] {
+  --success-bg: var(--leaf-soft);
+  --success-border: color-mix(in oklab, var(--leaf) 35%, var(--card));
+  --success-text: var(--leaf-ink);
+  --info-bg: var(--sky-soft);
+  --info-border: color-mix(in oklab, var(--sky) 35%, var(--card));
+  --info-text: var(--sky-ink);
+  --warning-bg: var(--sun-soft);
+  --warning-border: color-mix(in oklab, var(--sun) 55%, var(--card));
+  --warning-text: var(--sun-ink);
+  --error-bg: color-mix(in oklab, var(--destructive) 10%, var(--card));
+  --error-border: color-mix(in oklab, var(--destructive) 35%, var(--card));
+  --error-text: var(--destructive);
+}
+
+/* ------------------------------------------------------------------------------------------------
+ * Base
+ * ---------------------------------------------------------------------------------------------- */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "kern", "liga", "calt";
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-fraunces), ui-serif, Georgia, serif;
+    font-weight: 600;
+    letter-spacing: -0.022em;
+    line-height: 1.12;
+    text-wrap: balance;
+    font-variation-settings: "SOFT" 30;
+  }
+  h4,
+  h5,
+  h6 {
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--sun) 55%, transparent);
+    color: inherit;
+  }
+  .dark ::selection {
+    background: color-mix(in oklab, var(--sun) 35%, transparent);
+  }
+  /* Visible focus for anything that does not style its own. */
+  :where(a, button, [role="button"], [tabindex]:not([tabindex="-1"]), summary):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  [id] {
+    scroll-margin-top: 5rem;
+  }
+}
+
+/* Fraunces display styling everywhere the display/heading families are applied. */
+.font-display,
+.font-heading {
+  font-variation-settings: "SOFT" 30;
+  letter-spacing: -0.02em;
+}
+
+/* ------------------------------------------------------------------------------------------------
+ * Utilities (named `pattern-*` so cn()/tailwind-merge never drops them as a bg color)
+ * ---------------------------------------------------------------------------------------------- */
+@utility pattern-dots {
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    var(--pattern-color, var(--pattern-ink)) 1.1px,
+    transparent 0
+  );
+  background-size: var(--pattern-size, 22px) var(--pattern-size, 22px);
+}
+@utility pattern-grid {
+  background-image:
+    linear-gradient(var(--pattern-color, var(--pattern-ink)) 1px, transparent 1px),
+    linear-gradient(90deg, var(--pattern-color, var(--pattern-ink)) 1px, transparent 1px);
+  background-size: var(--pattern-size, 28px) var(--pattern-size, 28px);
+}
+@utility pattern-lines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(var(--pattern-size, 28px) - 1px),
+    var(--pattern-color, var(--pattern-ink)) calc(var(--pattern-size, 28px) - 1px),
+    var(--pattern-color, var(--pattern-ink)) var(--pattern-size, 28px)
+  );
+}
+@utility pattern-grain {
+  background-image: var(--grain-image);
+  background-size: 180px 180px;
+}
+/* Fade a decorative pattern layer toward its edges (apply on an absolutely positioned layer). */
+@utility pattern-fade {
+  mask-image: radial-gradient(ellipse 70% 65% at 50% 45%, #000 20%, transparent 75%);
+}
+@utility pattern-fade-b {
+  mask-image: linear-gradient(to bottom, #000 30%, transparent);
+}
+@utility surface-glass {
+  background-color: color-mix(in oklab, var(--background) 78%, transparent);
+  backdrop-filter: saturate(1.4) blur(14px);
+  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+}
+@utility text-shadow-paper {
+  text-shadow: 0 1px 0 color-mix(in oklab, var(--background) 70%, transparent);
+}
+
+/* ------------------------------------------------------------------------------------------------
+ * Components: highlighter, skip link, chapter rule, Markdown prose
+ * ---------------------------------------------------------------------------------------------- */
+@layer components {
+  /* Highlighter marker behind key words (multi-line safe). Tone via --hl-color. */
+  .highlight-marker {
+    --hl: color-mix(in oklab, var(--hl-color, var(--sun)) var(--hl-strength), transparent);
+    background-image: linear-gradient(
+      100deg,
+      transparent 0.2em,
+      var(--hl) 0.32em,
+      var(--hl) calc(100% - 0.32em),
+      transparent calc(100% - 0.18em)
+    );
+    background-repeat: no-repeat;
+    background-size: 100% 0.6em;
+    background-position: 0 88%;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    padding-inline: 0.14em;
+    margin-inline: -0.07em;
+    border-radius: 0.2em;
+  }
+  .highlight-underline {
+    --hl: var(--hl-color, var(--coral));
+    background-image: linear-gradient(var(--hl), var(--hl));
+    background-repeat: no-repeat;
+    background-size: 100% 0.12em;
+    background-position: 0 96%;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    padding-bottom: 0.04em;
+  }
+  .highlight-squiggle {
+    text-decoration-line: underline;
+    text-decoration-style: wavy;
+    text-decoration-color: var(--hl-color, var(--coral));
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.22em;
+    text-decoration-skip-ink: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .highlight-marker[data-animate] {
+      animation: cv-hl-draw 1s cubic-bezier(0.22, 0.7, 0.2, 1) 0.25s both;
+    }
+    .highlight-underline[data-animate] {
+      animation: cv-hl-draw-line 0.9s cubic-bezier(0.22, 0.7, 0.2, 1) 0.25s both;
+    }
+  }
+
+  .skip-link {
+    position: fixed;
+    left: 1rem;
+    top: 0.75rem;
+    z-index: 100;
+    transform: translateY(-160%);
+    border-radius: var(--radius-md, 8px);
+    background: var(--foreground);
+    color: var(--background);
+    padding: 0.625rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    box-shadow: 0 8px 24px -8px rgb(0 0 0 / 0.35);
+    transition: transform 0.15s ease-out;
+  }
+  .skip-link:focus,
+  .skip-link:focus-visible {
+    transform: translateY(0);
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  /* Markdown — rendered by <Markdown>. Low specificity so utilities can still override. */
+  .prose-civic {
+    --prose-gap: 1em;
+    color: var(--foreground);
+    font-size: 1rem;
+    line-height: 1.72;
+    overflow-wrap: anywhere;
+  }
+  .prose-civic.prose-sm {
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    --prose-gap: 0.8em;
+  }
+  .prose-civic.prose-lg {
+    font-size: 1.125rem;
+    line-height: 1.75;
+  }
+  .prose-civic :where(p, ul, ol, blockquote, pre, table, figure, hr, .md-image) {
+    margin-block: 0 var(--prose-gap);
+  }
+  .prose-civic > :where(:last-child) {
+    margin-bottom: 0;
+  }
+  .prose-civic :where(h2, h3, h4, h5, h6) {
+    margin-block: 1.6em 0.55em;
+    color: var(--foreground);
+  }
+  .prose-civic > :where(h2, h3, h4, h5, h6):first-child {
+    margin-top: 0;
+  }
+  .prose-civic :where(h2) {
+    font-size: 1.5em;
+  }
+  .prose-civic :where(h3) {
+    font-size: 1.25em;
+  }
+  .prose-civic :where(h4, h5, h6) {
+    font-size: 1.05em;
+    font-family: var(--font-public-sans), ui-sans-serif, system-ui, sans-serif;
+  }
+  .prose-civic :where(a) {
+    color: var(--teal-ink);
+    font-weight: 500;
+    text-decoration-line: underline;
+    text-decoration-color: color-mix(in oklab, var(--teal-ink) 40%, transparent);
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.18em;
+    transition: text-decoration-color 0.15s ease;
+  }
+  .prose-civic :where(a):hover {
+    text-decoration-color: currentColor;
+  }
+  .prose-civic :where(strong) {
+    font-weight: 650;
+  }
+  .prose-civic :where(ul, ol) {
+    padding-left: 1.4em;
+  }
+  .prose-civic :where(ul) {
+    list-style: none;
+  }
+  .prose-civic :where(ul > li) {
+    position: relative;
+  }
+  .prose-civic :where(ul > li)::before {
+    content: "";
+    position: absolute;
+    left: -1em;
+    top: 0.72em;
+    width: 0.4em;
+    height: 0.4em;
+    border-radius: 999px;
+    background: var(--coral);
+  }
+  .prose-civic :where(li.task-list-item)::before {
+    content: none;
+  }
+  .prose-civic :where(li.task-list-item > input[type="checkbox"]) {
+    margin-left: -1.35em;
+  }
+  .prose-civic :where(li input[type="checkbox"]) {
+    margin-right: 0.45em;
+    accent-color: var(--primary);
+    translate: 0 0.1em;
+  }
+  .prose-civic :where(ol) {
+    list-style: decimal;
+  }
+  .prose-civic :where(ol > li)::marker {
+    color: var(--muted-foreground);
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+  }
+  .prose-civic :where(li) {
+    margin-block: 0.3em;
+  }
+  .prose-civic :where(li > p) {
+    margin-block: 0.4em;
+  }
+  .prose-civic :where(blockquote) {
+    position: relative;
+    padding: 0.2em 0 0.2em 1.15em;
+    border-left: 3px solid var(--coral);
+    color: color-mix(in oklab, var(--foreground) 82%, var(--muted-foreground));
+    font-family: var(--font-fraunces), ui-serif, Georgia, serif;
+    font-size: 1.08em;
+    font-style: italic;
+    font-variation-settings: "SOFT" 50;
+  }
+  .prose-civic :where(code):not(:where(pre code)) {
+    font-family: var(--font-geist-mono), ui-monospace, monospace;
+    font-size: 0.86em;
+    background: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.1em 0.35em;
+  }
+  .prose-civic :where(pre) {
+    font-family: var(--font-geist-mono), ui-monospace, monospace;
+    font-size: 0.85em;
+    line-height: 1.6;
+    background: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md, 8px);
+    padding: 0.9em 1.1em;
+    overflow-x: auto;
+  }
+  .prose-civic :where(hr) {
+    border: 0;
+    height: 1px;
+    background: var(--border);
+    margin-block: 2em;
+  }
+  .prose-civic :where(table) {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92em;
+    display: block;
+    overflow-x: auto;
+  }
+  .prose-civic :where(th, td) {
+    border-bottom: 1px solid var(--border);
+    padding: 0.55em 0.75em;
+    text-align: left;
+    vertical-align: top;
+  }
+  .prose-civic :where(th) {
+    font-weight: 600;
+    background: var(--muted);
+  }
+  .prose-civic :where(img) {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius-xl, 12px);
+  }
+  .prose-civic :where(del) {
+    color: var(--muted-foreground);
+  }
+}
+
+@keyframes cv-hl-draw {
+  from {
+    background-size: 0% 0.6em;
+  }
+  to {
+    background-size: 100% 0.6em;
+  }
+}
+@keyframes cv-hl-draw-line {
+  from {
+    background-size: 0% 0.12em;
+  }
+  to {
+    background-size: 100% 0.12em;
+  }
+}
+@keyframes cv-ring-fill {
+  from {
+    stroke-dashoffset: var(--ring-circumference);
+  }
+}
+@keyframes cv-bar-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* Header elevation on scroll (progressive enhancement; no JS). */
+@supports (animation-timeline: scroll()) {
+  .elevate-on-scroll {
+    animation: cv-elevate linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0 72px;
+  }
+}
+@keyframes cv-elevate {
+  from {
+    border-color: transparent;
+    box-shadow: none;
+  }
+  to {
+    border-color: color-mix(in oklab, var(--border) 85%, transparent);
+    box-shadow: 0 10px 30px -18px color-mix(in srgb, var(--shadow-tint) 30%, transparent);
+  }
+}
+
+/* ------------------------------------------------------------------------------------------------
+ * Reduced motion: honor the OS setting everywhere (motion/react also reads it via MotionConfig).
+ * ---------------------------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

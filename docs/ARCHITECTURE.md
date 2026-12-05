@@ -41,7 +41,7 @@ src/
     seeds.ts           runs every module's seed()
     moderation-sources.ts  collects every module's moderation sources
     <module>/          one folder per feature module (see "Module contract")
-  test/                test helpers (createTestDb, factories)
+  test/                test helpers (setupTestDb, factories)
 content/               static content files (prompts, etc.) if a module prefers files over DB seeds
 drizzle/               generated SQL migrations (integration step only)
 scripts/               migrate, seed, db-sync, typecheck lock, asset scripts
@@ -101,25 +101,32 @@ learn and play, but `content.post` is denied until an admin marks consent as gra
 
 | Import | API (see source for exact types) |
 | --- | --- |
-| `@/db` | `db` (Drizzle, node-postgres), `type Database` |
-| `@/db/schema` | every table (`user`, `userStats`, `ledger`, `userBadges`, `inventory`, `notifications`, `reports`, `auditLog`, `siteSettings`, `invites`, module tables…) |
+| `@/db` | `db` (Drizzle, node-postgres), `type Database` (also matches PGlite test DBs and `tx`) |
+| `@/db/schema` | every table (`user`, `userStats`, `ledger`, `userBadges`, `inventory`, `notifications`, `reports`, `auditLog`, `siteSettings`, `invites`, `rateLimits`, module tables…) |
+| `@/db/errors` | `isUniqueViolation(err, constraint?)`, `pgErrorCode(err)` |
 | `@/lib/auth/session` | `getCurrentUser(): Promise<SessionUser \| null>`, `requireUser(opts?)`, `requireRole(...roles)` |
-| `@/lib/auth/permissions` | `can(user, permission)`, `hasRole(user, ...roles)` (client-safe) |
-| `@/lib/actions` | `type ActionResult<T>`, `ok(data)`, `fail(error, fieldErrors?)`, `parseForm(schema, formData)` (client-safe types) |
-| `@/lib/economy` | `award(userId, { xp, coins }, reason, opts?)`, `spendCoins(userId, amount, reason, opts?)`, `getStats(userId)`, `levelForXp(xp)` |
-| `@/lib/badges` | `awardBadge(userId, badgeId)`, `getUserBadges(userId)`; catalog in `@/lib/badges/catalog` |
-| `@/lib/items` | `addItems(userId, itemId, qty)`, `removeItems(userId, itemId, qty)`, `getInventory(userId)`; catalog `ITEMS` in `@/lib/items/catalog` |
-| `@/lib/notifications` | `notify(userId, n)`, `notifyRoles(roles, n)`, `listNotifications`, `getUnreadCount`, `markRead`, `markAllRead` |
-| `@/lib/moderation` | `checkText(text)`, `initialStatusFor(user, text)`, `assertCanPost(user)`, `createReport(...)`, `visibleStatuses(user, authorId)`; types in `@/lib/moderation/types` |
-| `@/lib/audit` | `audit(actorId, action, { targetType, targetId, meta })` |
-| `@/lib/settings` | `getSetting(key)`, `setSetting(key, value, actorId)` — keys: `announcement`, `premoderation`, `leaderboardsEnabled`, `registrationOpen` |
-| `@/lib/rate-limit` | `rateLimit(key, { limit, windowSec })` → `{ ok, retryAfterSec }` (DB-backed) |
-| `@/lib/time` | `CLUB_TZ`, `clubNow()`, `clubDayKey(date)`, `clubWeekKey(date)`, `formatClub(date, pattern)` (client-safe) |
-| `@/lib/codes` | `inviteCode()`, `shortCode(len)`, `numericPin(len)` |
+| `@/lib/auth/permissions` | `can(user, permission)`, `hasRole(user, ...roles)`, `rolesWith(permission)` (client-safe) |
+| `@/lib/auth/actions` | `signInAction`, `signUpWithInviteAction`, `signOutAction`, `changePasswordAction` (Server Actions) |
+| `@/lib/auth/admin` | admin console services: `listUsers`, `setUserRole`, `setConsentStatus`, `updateUserProfile`, `resetPasswordToTemporary`, `banUser`, `unbanUser`, `deleteUser`, `createInvite`, `revokeInvite`, `listInvites` |
+| `@/lib/auth/accounts` | `updateOwnProfile(user, { displayName?, avatar? })` (self-service profile edits) |
+| `@/lib/actions` | `type ActionResult<T>`, `ok(data)`, `fail(error, fieldErrors?)`, `parseForm(schema, formData)`, `UserFacingError` (client-safe) |
+| `@/lib/economy` | `award(userId, { xp, coins }, reason, opts?)`, `REWARDS`, `quizCompleteXp()`, `spendCoins(userId, amount, reason, opts?)`, `getStats(userId)`, `getLedger(userId)`, `setLeaderboardOptIn()`, `getXpLeaderboard()`, `levelForXp(xp)` (client-safe copy in `@/lib/levels`) |
+| `@/lib/badges` | `awardBadge(userId, badgeId)`, `getUserBadges(userId)`, `hasBadge()`; catalog `BADGES` in `@/lib/badges/catalog` (client-safe) |
+| `@/lib/items` | `addItems(userId, itemId, qty)`, `removeItems(userId, itemId, qty)`, `removeManyItems(userId, { id: qty })`, `getInventory(userId)`, `getItemQty()`; catalog `ITEMS` / `getItemDef` in `@/lib/items/catalog` (client-safe; farm/kitchen items live in `src/modules/{farm,kitchen}/items.ts`) |
+| `@/lib/notifications` | `notify(userId, n)`, `notifyMany(ids, n)`, `notifyRoles(roles, n)`, `listNotifications`, `getUnreadCount`, `markRead`, `markAllRead` |
+| `@/lib/moderation` | `checkText(text)`, `initialStatusFor(user, text)`, `screenContent(user, text)`, `assertCanPost(user)`, `createReport(...)`, `visibleStatuses(user, authorId)`, `visibilityWhere(user, cols)`, `canView()`; types in `@/lib/moderation/types`; admin queue/reports in `@/lib/moderation/queue` (student leaders never see or act on their own content or on reports about themselves/their content, and never see who reported — the advisor handles those) |
+| `@/lib/audit` | `audit(actorId, action, { targetType, targetId, meta })`, `listAuditLog(filters)` |
+| `@/lib/settings` | `getSettings()`, `getSetting(key)`, `setSetting(key, value, actorId)` — keys: `announcement`, `premoderation`, `leaderboardsEnabled`, `registrationOpen` |
+| `@/lib/rate-limit` | `rateLimit(key, { limit, windowSec })` → `{ ok, retryAfterSec, remaining }` (DB-backed, counts every call), `checkRateLimit(key, opts)` (read-only) + `recordRateLimitHit(key, opts)` to count only failures, `rateLimitIp(scope, opts)`, `clientIp()`; sign-in/sign-up abuse limits live in `@/lib/auth/throttle` |
+| `@/lib/time` | `CLUB_TZ`, `clubNow()`, `clubDayKey(date)`, `clubWeekKey(date)`, `clubDayStart(date)`, `clubDateTime(day, "16:20")`, `formatClub(date, pattern)`, `nextMeetingFrom(dates, now)`, `weeksBetween()` (client-safe) |
+| `@/lib/codes` | `inviteCode()`, `normalizeInviteCode()`, `shortCode(len)`, `numericPin(len)` (client-safe) |
 
-Arcade scores: `@/modules/arcade/scores` exposes `submitScore(gameId, score, meta)` (Server Action),
-`getPersonalBest(userId, gameId)`, `getLeaderboard(gameId, limit)` (opt-in users only), and the client
-`<GameShell>` component in `@/modules/arcade/components/game-shell`.
+Arcade scores: the Server Action is `submitScoreAction(gameId, result: GameResult)` in
+`@/modules/arcade/actions` (validates bounds, rate-limits, awards daily-capped XP, returns
+`{ isPersonalBest, best, xpAwarded }`); `@/modules/arcade/scores` (server-only) exposes
+`getPersonalBest(userId, gameId)`, `getPersonalBests(userId)`, `getLeaderboard(gameId, limit)` (opt-in users only)
+and `getRecentRuns(userId)`; `@/modules/arcade/score-rules` has the client-safe validation. The client
+`<GameShell>` component lives in `@/modules/arcade/components/game-shell`.
 
 ## Module contract
 
@@ -181,3 +188,200 @@ Confident, welcoming and student-led — not childish, not corporate.
 | `NEXT_PUBLIC_SITE_URL` | canonical site URL (OG/sitemap) |
 | `SEED_ADMIN_USERNAME`, `SEED_ADMIN_PASSWORD` | bootstrap admin (created only if no admin exists) |
 | `SEED_DEMO_USERS`, `SEED_DEMO_PASSWORD` | dev-only demo accounts (`member_demo`, `leader_demo`, `alumni_demo`) |
+| `SEED_ADMIN_DISPLAY_NAME`, `SEED_DEV_INVITE_CODE` | optional: admin display name (default "Club Advisor"); fixed dev invite code |
+| `BETTER_AUTH_TRUSTED_ORIGINS` | optional comma-separated extra origins (e.g. a staging host) |
+| `DATABASE_POOL_MAX`, `MIGRATIONS_DIR` | optional: pg pool size (default 10); migrations folder for `db:migrate` (default `./drizzle`) |
+
+## Foundation services cookbook
+
+Copy-paste starting points for module agents. Everything below matches the code in `src/lib/**`
+(read the TSDoc there for every option). Shared rules: authorize inside every action, convert
+`UserFacingError` to `fail(err.message)`, rate-limit writes, `revalidatePath` after mutations, and never
+call Better Auth (`getAuth().api.*`) directly (use `@/lib/auth/session`, `@/lib/auth/actions`, `@/lib/auth/admin`).
+
+### Auth in pages, layouts and actions
+
+```ts
+import { getCurrentUser, requireRole, requireUser } from "@/lib/auth/session";
+import { can } from "@/lib/auth/permissions";
+
+const viewer = await getCurrentUser();          // SessionUser | null — cached per request
+const user = await requireUser();               // redirects to /login?next=<current path> (+ /change-password when required)
+const staff = await requireRole("admin", "leader"); // others → /hub?denied=1
+if (!can(user, "meetings.manage")) notFound();  // prefer permissions over role lists
+```
+
+`src/proxy.ts` only does an optimistic cookie check for members-only prefixes and passes the current
+path in the `x-pathname` / `x-search` request headers — it is never the security boundary.
+`SessionUser` never contains an email; show `displayName` and `@username` only.
+
+### Creating UGC with moderation + rewards (Server Action)
+
+```ts
+// src/modules/forum/actions.ts
+"use server";
+import { revalidatePath } from "next/cache";
+import { z } from "zod";
+import { db } from "@/db";
+import { forumThreads } from "@/db/schema";
+import { fail, ok, parseForm, UserFacingError, type ActionResult } from "@/lib/actions";
+import { requireUser } from "@/lib/auth/session";
+import { awardBadge } from "@/lib/badges";
+import { award, REWARDS } from "@/lib/economy";
+import { screenContent } from "@/lib/moderation";
+import { rateLimit } from "@/lib/rate-limit";
+
+const threadSchema = z.object({
+  title: z.string().trim().min(3, { error: "Add a short title." }).max(120),
+  body: z.string().trim().min(1, { error: "Write something first." }).max(5000),
+});
+
+export async function createThreadAction(
+  _prev: ActionResult<{ id: string }> | null,
+  formData: FormData,
+): Promise<ActionResult<{ id: string }>> {
+  const user = await requireUser();
+  const parsed = parseForm(threadSchema, formData);
+  if (!parsed.success) return parsed.result;
+
+  const limit = await rateLimit(`forum:thread:${user.id}`, { limit: 5, windowSec: 10 * 60 });
+  if (!limit.ok) return fail(`You're posting fast — try again in ${limit.retryAfterSec}s.`);
+
+  try {
+    // Throws UserFacingError for guests / consent-pending / banned users. Flagged text → "pending".
+    const { status, flags } = await screenContent(user, `${parsed.data.title}\n${parsed.data.body}`);
+    const [thread] = await db
+      .insert(forumThreads)
+      .values({ authorId: user.id, title: parsed.data.title, body: parsed.data.body, status, flags })
+      .returning({ id: forumThreads.id });
+    await award(user.id, REWARDS.forum_post, "forum_post", { refType: "forum_thread", refId: thread.id, once: true });
+    await awardBadge(user.id, "first-forum-post"); // idempotent
+    revalidatePath("/forum");
+    return ok({ id: thread.id }, status === "pending" ? "Thanks! A moderator will review it soon." : "Posted!");
+  } catch (error) {
+    if (error instanceof UserFacingError) return fail(error.message);
+    throw error;
+  }
+}
+```
+
+Use `initialStatusFor(user, text)` when you only need the status. Reads filter by visibility:
+
+```ts
+// src/modules/forum/queries.ts
+import "server-only";
+import { and, desc, eq } from "drizzle-orm";
+import { visibilityWhere } from "@/lib/moderation";
+
+export async function listThreads(viewer: SessionUser, categoryId: string) {
+  return db
+    .select()
+    .from(forumThreads)
+    .where(and(eq(forumThreads.categoryId, categoryId), visibilityWhere(viewer, { status: forumThreads.status, authorId: forumThreads.authorId })))
+    .orderBy(desc(forumThreads.createdAt));
+}
+// Single item: if (!canView(viewer, thread)) notFound();  — authors see their own pending items.
+```
+
+Every UGC module also exports `moderationSources` (see `ModerationSource` in `@/lib/moderation/types`);
+`setStatus` only updates your table — `setContentStatus()` in `@/lib/moderation/queue` adds the audit entry
+and the author notification. Always return the real `authorId` from `listPending`/`getItem`: the queue uses it
+so student leaders can't moderate their own posts (any module-specific moderator tool should follow the same
+rule — only the advisor may act on a leader's own content). Render `<ReportButton targetType="forum_thread" targetId={id} />` on every item.
+
+### Awarding XP, coins, badges and items
+
+```ts
+import { db } from "@/db";
+import { award, quizCompleteXp, REWARDS, spendCoins } from "@/lib/economy";
+import { awardBadge } from "@/lib/badges";
+import { addItems, removeManyItems } from "@/lib/items";
+import { seedItemId, getCrop } from "@/modules/farm/items";
+
+// Recommended amounts + automatic daily caps (club timezone). once + ref = one reward per lesson.
+await award(user.id, REWARDS.lesson_complete, "lesson_complete", { refType: "lesson", refId: lesson.id, once: true });
+await award(user.id, { xp: quizCompleteXp(correct, total), coins: 5 }, "quiz_complete", { refType: "quiz", refId: quiz.id });
+if (correct === total) await awardBadge(user.id, "perfect-quiz");
+
+// Buying seeds: spend + add atomically (spendCoins throws UserFacingError "Not enough coins…").
+const crop = getCrop("carrot")!;
+await db.transaction(async (tx) => {
+  await spendCoins(user.id, crop.seedPrice * 3, "shop_purchase", { refType: "item", refId: seedItemId(crop.id), db: tx });
+  await addItems(user.id, seedItemId(crop.id), 3, { db: tx });
+});
+
+// Cooking: remove every ingredient or nothing (throws UserFacingError listing what's missing).
+await removeManyItems(user.id, recipe.ingredients);
+```
+
+`award` returns `{ xp, coins, levelUp, newLevel }` (amounts after caps; zeros for guests) and handles
+level-up notifications, level/streak badges and the weekly streak. Leaderboards are opt-in:
+`setLeaderboardOptIn(user.id, true)`, `getXpLeaderboard()`; `getStats(user.id)` is private to its owner.
+
+### Notifications, audit, settings, time
+
+```ts
+import { notify, notifyRoles } from "@/lib/notifications";
+import { audit } from "@/lib/audit";
+import { rolesWith } from "@/lib/auth/permissions";
+import { getSetting } from "@/lib/settings";
+import { clubDayKey, formatClub, nextMeetingFrom } from "@/lib/time";
+import { listMeetingDates } from "@/config/club";
+
+await notify(answer.authorId, { type: "qa_accepted", title: "Your answer was accepted!", href: `/qa/${q.id}`, emoji: "light-bulb" });
+await notifyRoles(rolesWith("content.moderate"), { type: "volunteer", title: "New hours to review", href: "/admin/volunteer" });
+await audit(user.id, "meeting.attendance_updated", { targetType: "meeting", targetId: meeting.id, meta: { count } });
+const premoderation = await getSetting("premoderation");
+const today = clubDayKey();                               // "2027-01-05" in America/Los_Angeles
+const label = formatClub(meeting.startsAt, "EEE, MMM d · h:mm a");
+const next = nextMeetingFrom(listMeetingDates());         // { date, start, end } | null
+```
+
+### A module seed
+
+```ts
+// src/modules/learn/seed.ts — runs on every `npm run db:seed`; must be idempotent.
+// Don't import Server Actions, next/headers or @/lib/auth/session here.
+import type { SeedContext } from "@/lib/seed/types";
+import { learnCourses } from "./schema";
+import { COURSES } from "./content";
+
+export async function seed({ db, env, adminId, demo, log }: SeedContext): Promise<void> {
+  for (const course of COURSES) {
+    await db
+      .insert(learnCourses)
+      .values({ slug: course.slug, title: course.title, createdBy: adminId })
+      .onConflictDoNothing({ target: learnCourses.slug }); // stable natural key → safe to re-run
+  }
+  if (env === "development" && demo.memberId) {
+    // optional demo activity — check before inserting so re-runs don't duplicate
+  }
+  log(`${COURSES.length} courses ready`);
+}
+```
+
+Services accept `{ db }` (e.g. `award(id, amounts, reason, { db })`) if a seed needs them. A failing module
+seed is reported and the others still run (`npm run db:seed` exits non-zero).
+
+### A database test
+
+```ts
+// src/modules/forum/__tests__/queries.test.ts
+import { expect, it } from "vitest";
+import { forumThreads } from "@/db/schema";
+import { setupTestDb } from "@/test/db";
+import { createTestUser } from "@/test/factories";
+import { listThreads } from "../queries";
+
+const t = setupTestDb(); // fresh in-memory PGlite (full schema) per test; `@/db` → t.db
+
+it("hides pending threads from other members", async () => {
+  const author = await createTestUser(t.db);
+  const other = await createTestUser(t.db);
+  await t.db.insert(forumThreads).values({ authorId: author.id, categoryId: "c1", title: "Hi", body: "…", status: "pending" });
+  expect(await listThreads(author, "c1")).toHaveLength(1);
+  expect(await listThreads(other, "c1")).toHaveLength(0);
+});
+```
+
+More patterns (shared databases, component tests, Playwright) in `src/test/README.md`.

@@ -1,0 +1,85 @@
+# Testing Civic Voices
+
+Vitest runs everything in `src/**/__tests__/**`:
+
+| File | Environment | Use for |
+| --- | --- | --- |
+| `*.test.ts` | node (project `node`) | services, pure logic, **database tests** |
+| `*.test.tsx` | jsdom (project `dom`) | React components (Testing Library) |
+
+```bash
+npx vitest run                      # everything
+npx vitest run src/modules/forum    # one module
+npx vitest run --project dom        # only component tests
+```
+
+What the config (`vitest.config.mts`) does for you:
+
+- `@/…` imports resolve like in the app (tsconfig paths).
+- `server-only` is stubbed, so server modules can be imported in tests.
+- **`@/db` is replaced by a swappable test database** (`src/test/db-module.ts`). Services that
+  `import { db } from "@/db"` run unchanged against an in-memory PGlite database — no mocks needed.
+- The full schema (auth + core + every module's `schema.ts`) is turned into SQL once per run
+  (`src/test/global-setup.ts`), so new tables appear in tests automatically.
+
+## Database tests
+
+```ts
+import { describe, expect, it } from "vitest";
+import { ledger } from "@/db/schema";
+import { award, getStats } from "@/lib/economy";
+import { setupTestDb } from "@/test/db";
+import { createTestUser } from "@/test/factories";
+
+const t = setupTestDb(); // a fresh, empty database for EVERY test; `@/db` points at it
+
+describe("forum rewards", () => {
+  it("rewards a new thread", async () => {
+    const user = await createTestUser(t.db, { role: "member" }); // returns a SessionUser
+    await award(user.id, { xp: 3 }, "forum_post");               // uses `db` from "@/db" → t.db
+    expect((await getStats(user.id)).xp).toBe(3);
+    expect(await t.db.select().from(ledger)).toHaveLength(1);   // or query directly with t.db
+  });
+});
+```
+
+- `setupTestDb()` registers `beforeEach`/`afterEach` hooks (call it once at the top of the file).
+  The first database in a file takes ~1–2 s (PGlite boot); each test after that ~0.2 s (clone).
+- Need one database shared by several tests? `const db = await createTestDb(); setTestDb(db);` in a
+  `beforeAll`, and `await db.$client.close()` in `afterAll`.
+- Code that is not wired to `@/db` can take the database explicitly: most services accept
+  `{ db }` in their options (e.g. `award(id, amounts, reason, { db: t.db })`).
+- Server Actions (`"use server"` files) call `headers()`/`cookies()`/`revalidatePath` and need a
+  Next.js request — test the service/query functions they call instead, and cover the action with
+  Playwright if needed.
+
+## Factories (`@/test/factories`)
+
+| Helper | Notes |
+| --- | --- |
+| `createTestUser(db, opts?)` | `{ role, username, displayName, grade, ageBand, consentStatus, banned, xp, coins, leaderboardOptIn, password? }` → `SessionUser`. Under-13 users get `consentStatus: "pending"`. Pass `password` only when you need a real credential account (slower). |
+| `createTestInvite(db, opts?)` | Defaults: member role, 1 use, expires in 30 days. |
+| `setTestSetting(db, key, value)` | e.g. `setTestSetting(t.db, "premoderation", false)`. |
+| `getTestStats(db, userId)` | Raw `user_stats` row. |
+
+## Component tests
+
+```tsx
+import { cleanup, render, screen } from "@testing-library/react";
+import { afterEach, expect, it } from "vitest";
+afterEach(cleanup);
+it("renders", () => {
+  render(<MyCard title="Hello" />);
+  expect(screen.getByRole("heading", { name: "Hello" })).toBeTruthy();
+});
+```
+
+Async Server Components can't be rendered by Vitest — test their data functions instead, and use
+Playwright (`npm run e2e`, see `e2e/`) for full pages.
+
+## End-to-end (Playwright)
+
+`npm run e2e` reuses the dev server on http://localhost:3000. Demo accounts come from
+`npm run db:seed` (`member_demo`, `leader_demo`, `alumni_demo`; password `SEED_DEMO_PASSWORD`). If
+Playwright's bundled Chromium isn't installed, run with `PLAYWRIGHT_CHANNEL=chrome` (or `msedge`).
+Never change the demo accounts' passwords — other agents sign in with them.

@@ -1,0 +1,65 @@
+import Link from "next/link";
+import { ArrowUpRight, Flag } from "lucide-react";
+import { RelativeTime } from "@/components/shared/relative-time";
+import { StatusBadge } from "@/components/shared/status-badge";
+import { TEXT_FLAG_LABELS, type TextFlag } from "@/lib/moderation/filter";
+import type { ModerationItem } from "@/lib/moderation/types";
+import { cn } from "@/lib/utils";
+import { humanizeType } from "../../service";
+
+export function flagLabel(flag: string): string {
+  return flag in TEXT_FLAG_LABELS ? TEXT_FLAG_LABELS[flag as TextFlag] : humanizeType(flag);
+}
+
+/** Read-only preview of a piece of member content (queue items and reported content). */
+export function ContentPreview({
+  item,
+  sourceLabel,
+  showStatus = false,
+  className,
+}: {
+  item: ModerationItem;
+  sourceLabel: string;
+  showStatus?: boolean;
+  className?: string;
+}) {
+  return (
+    <div className={cn("min-w-0", className)}>
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 text-xs text-muted-foreground">
+        <span className="rounded-full bg-teal-soft px-2 py-0.5 font-semibold text-teal-ink">{sourceLabel}</span>
+        {showStatus && <StatusBadge status={item.status} />}
+        <span>
+          by <span className="font-medium text-foreground">{item.authorName || "a member"}</span>
+        </span>
+        <span aria-hidden>·</span>
+        <RelativeTime date={item.createdAt} />
+      </div>
+      <p className="mt-2 text-base leading-snug font-semibold break-words text-foreground">{item.title || "Untitled"}</p>
+      {item.excerpt && <p className="mt-1 line-clamp-4 text-sm break-words whitespace-pre-line text-muted-foreground">{item.excerpt}</p>}
+      {item.flags && item.flags.length > 0 && (
+        <ul aria-label="Automatic flags" className="mt-2.5 flex flex-wrap gap-1.5">
+          {item.flags.map((flag) => (
+            <li
+              key={flag}
+              className="inline-flex items-center gap-1 rounded-full bg-coral-soft px-2 py-0.5 text-xs font-semibold text-coral-ink ring-1 ring-coral/30 ring-inset"
+            >
+              <Flag aria-hidden className="size-3" />
+              {flagLabel(flag)}
+            </li>
+          ))}
+        </ul>
+      )}
+      {item.href && (
+        <Link
+          href={item.href}
+          target="_blank"
+          className="mt-2.5 inline-flex items-center gap-1 text-sm font-medium text-primary underline-offset-4 hover:underline"
+        >
+          View in context
+          <ArrowUpRight aria-hidden className="size-3.5" />
+          <span className="sr-only">(opens in a new tab)</span>
+        </Link>
+      )}
+    </div>
+  );
+}

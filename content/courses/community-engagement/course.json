@@ -1,0 +1,247 @@
+{
+  "slug": "community-engagement",
+  "title": "Community Engagement & Service",
+  "summary": "Find a cause you care about, listen to what your community needs, and plan safe, meaningful service projects.",
+  "description": "Making a difference starts small and close to home. In this course you'll find a cause that fits you, learn to listen before you act, plan a project your group can actually finish, volunteer safely with trusted adults and organizations, and reflect on the impact you've made. It's a practical guide to helping out in Bellevue and beyond.",
+  "level": "beginner",
+  "emoji": "handshake",
+  "tone": "leaf",
+  "pillar": "engage",
+  "lessons": [
+    {
+      "slug": "find-your-cause",
+      "title": "Find Your Cause",
+      "summary": "Discover where what you care about, what you're good at, and what your community needs overlap.",
+      "minutes": 10,
+      "file": "01-find-your-cause.md",
+      "checks": [
+        {
+          "id": "q1",
+          "prompt": "According to the lesson, where is your best cause likely to be?",
+          "choices": [
+            "Wherever you can earn the most volunteer hours",
+            "Where what you care about, what you're good at, and what your community needs overlap",
+            "Whatever your friends are doing",
+            "Only in huge global problems"
+          ],
+          "answerIndex": 1,
+          "explanation": "The overlap of your interests, your skills, and real needs is where you'll stay motivated and be most helpful."
+        },
+        {
+          "id": "q2",
+          "prompt": "What does 'service is with, not for' mean?",
+          "choices": [
+            "You should only volunteer with your friends",
+            "Service should only happen at school",
+            "Treat the people you're helping as partners who know their own needs"
+          ],
+          "answerIndex": 2,
+          "explanation": "Partnership respects people's knowledge of their own lives and leads to help that actually fits."
+        },
+        {
+          "id": "q3",
+          "prompt": "Which is the best example of breaking a big cause into a small step?",
+          "choices": [
+            "Running a canned-food drive at school for a local food bank",
+            "Deciding to end world hunger by next month",
+            "Posting about hunger once and moving on",
+            "Waiting until you're an adult to help"
+          ],
+          "answerIndex": 0,
+          "explanation": "A specific, doable action connects a big cause to real progress."
+        }
+      ]
+    },
+    {
+      "slug": "listen-first",
+      "title": "Listen First: Understanding Community Needs",
+      "summary": "Learn what's really needed by asking good questions, building on strengths, and respecting privacy.",
+      "minutes": 10,
+      "file": "02-listen-first.md",
+      "checks": [
+        {
+          "id": "q1",
+          "prompt": "Which is an open-ended, non-leading question?",
+          "choices": [
+            "Don't you think we need more recycling bins?",
+            "Recycling is important, right?",
+            "What would make recycling easier here?",
+            "Do you recycle, yes or no?"
+          ],
+          "answerIndex": 2,
+          "explanation": "It invites honest, detailed answers without pushing people toward a particular response."
+        },
+        {
+          "id": "q2",
+          "prompt": "Why should you talk with organizations already working on an issue?",
+          "choices": [
+            "They can tell you what's actually needed and help you avoid repeating their work",
+            "They'll do your project for you",
+            "It's required by law"
+          ],
+          "answerIndex": 0,
+          "explanation": "Experienced organizations know the real needs and gaps, so your effort goes where it helps most."
+        },
+        {
+          "id": "q3",
+          "prompt": "What's the safest way for students to gather opinions for a project?",
+          "choices": [
+            "Stop strangers at a bus stop by yourself",
+            "Use an anonymous survey or interviews with people you know, planned with a trusted adult",
+            "Post a survey that asks for people's home addresses",
+            "Message strangers online"
+          ],
+          "answerIndex": 1,
+          "explanation": "Anonymous, supervised methods protect both you and the people you're asking."
+        }
+      ]
+    },
+    {
+      "slug": "plan-a-small-project",
+      "title": "Plan a Small Project That Actually Happens",
+      "summary": "Turn an idea into a SMART goal and a one-page plan with clear roles, permissions, and a backup plan.",
+      "minutes": 12,
+      "file": "03-plan-a-small-project.md",
+      "checks": [
+        {
+          "id": "q1",
+          "prompt": "Which goal is SMART?",
+          "choices": [
+            "Help the community.",
+            "Do something nice for people sometime.",
+            "Make 50 thank-you cards for community center staff and deliver them with our advisor by May 15.",
+            "Be better volunteers."
+          ],
+          "answerIndex": 2,
+          "explanation": "It's specific, measurable, achievable, relevant, and has a deadline."
+        },
+        {
+          "id": "q2",
+          "prompt": "Why does the project plan include a 'Partner' row?",
+          "choices": [
+            "To make sure the organization you want to help actually wants the project",
+            "So you can take credit for their work",
+            "Partners don't matter for small projects"
+          ],
+          "answerIndex": 0,
+          "explanation": "Confirming with a partner makes sure your project meets a real need and is welcome."
+        },
+        {
+          "id": "q3",
+          "prompt": "Halfway through, fewer people sign up than you expected. What does the lesson suggest?",
+          "choices": [
+            "Cancel the project immediately",
+            "Shrink it to a smaller version you can finish, and keep your partner informed",
+            "Pretend nothing changed",
+            "Blame the people who didn't sign up"
+          ],
+          "answerIndex": 1,
+          "explanation": "Adjusting the size of the project and communicating clearly keeps it alive and keeps your partner's trust."
+        }
+      ]
+    },
+    {
+      "slug": "volunteer-safely",
+      "title": "Volunteer Safely and Responsibly",
+      "summary": "Choose trusted organizations, involve a parent or guardian, protect your personal information, and stay safe on site.",
+      "minutes": 10,
+      "file": "04-volunteer-safely.md",
+      "checks": [
+        {
+          "id": "q1",
+          "prompt": "Before signing up for a volunteer role, what should you check?",
+          "choices": [
+            "Only whether your friends are going",
+            "The age requirements and whether a parent or guardian's permission is needed",
+            "Whether you can skip the training",
+            "How many photos you can post"
+          ],
+          "answerIndex": 1,
+          "explanation": "Many organizations have minimum ages and permission rules, so checking first keeps you safe and eligible."
+        },
+        {
+          "id": "q2",
+          "prompt": "Someone you met while volunteering asks for your phone number to 'stay in touch.' What should you do?",
+          "choices": [
+            "Give it to them right away",
+            "Give them your home address instead",
+            "Politely decline and keep communication through the organization or your club leader"
+          ],
+          "answerIndex": 2,
+          "explanation": "Official channels let you stay connected to the work while protecting your personal information."
+        },
+        {
+          "id": "q3",
+          "prompt": "Which of these is a red flag in a volunteer 'opportunity'?",
+          "choices": [
+            "Being asked to keep it secret from your parents",
+            "Being asked to wear closed-toe shoes",
+            "Being asked for a signed permission form",
+            "Having an adult supervisor on site"
+          ],
+          "answerIndex": 0,
+          "explanation": "Legitimate programs want parents and guardians involved; secrecy is a warning sign."
+        }
+      ]
+    },
+    {
+      "slug": "reflect-on-impact",
+      "title": "Reflect on Your Impact",
+      "summary": "Learn from your service with the 'What, so what, now what' questions, then measure outcomes and share your story responsibly.",
+      "minutes": 10,
+      "file": "05-reflect-on-impact.md",
+      "checks": [
+        {
+          "id": "q1",
+          "prompt": "In 'What? So what? Now what?', what does 'So what?' ask?",
+          "choices": [
+            "What happened, step by step",
+            "Why it matters and what you learned",
+            "What you'll do next",
+            "How many hours you spent"
+          ],
+          "answerIndex": 1,
+          "explanation": "'So what?' asks you to think about meaning: what you learned and why it matters."
+        },
+        {
+          "id": "q2",
+          "prompt": "Which of these is an outcome rather than an output?",
+          "choices": [
+            "We collected 60 books.",
+            "Twelve volunteers came.",
+            "Younger students started using the book swap shelf every week.",
+            "We worked for three hours."
+          ],
+          "answerIndex": 2,
+          "explanation": "An outcome describes the difference your work made, not just what you did."
+        },
+        {
+          "id": "q3",
+          "prompt": "What's the right way to share your project's story?",
+          "choices": [
+            "Post photos of the people you served without asking",
+            "Make yourself the hero of the story",
+            "Never tell anyone about it",
+            "Focus on what you learned and protect the privacy of the people you served"
+          ],
+          "answerIndex": 3,
+          "explanation": "Sharing lessons can inspire others, while respecting privacy protects the people you worked with."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "National Archives: President John F. Kennedy's Inaugural Address (1961)",
+      "url": "https://www.archives.gov/milestone-documents/president-john-f-kennedys-inaugural-address"
+    },
+    {
+      "title": "City of Bellevue: Volunteering",
+      "url": "https://bellevuewa.gov/volunteering"
+    },
+    {
+      "title": "City of Bellevue: Parks & Community Services volunteer opportunities (including the Youth Link program)",
+      "url": "https://bellevuewa.gov/city-government/departments/parks/programs/volunteer-opportunities"
+    }
+  ]
+}

@@ -47,7 +47,7 @@ contract. This file adds working rules for agents building modules in parallel.
 ## Verifying your work
 
 - Unit/DB tests: put tests in `src/modules/<id>/__tests__/`. Run `npx vitest run src/modules/<id>`.
-  For DB tests use `createTestDb()` from `@/test/db` (fresh in-memory PGlite with the full schema).
+  For DB tests call `setupTestDb()` from `@/test/db` (each test gets a fresh in-memory PGlite with the full schema; `@/db` points at it) — see `src/test/README.md`.
 - Types: `npm run typecheck` (serialized across agents; may wait for a lock). Fix errors in your files; ignore
   errors that are clearly in another agent's in-progress module.
 - Lint: `npx eslint src/modules/<id> "src/app/**/<your-route>"`.

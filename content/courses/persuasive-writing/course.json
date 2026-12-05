@@ -1,0 +1,241 @@
+{
+  "slug": "persuasive-writing",
+  "title": "Persuasive Writing",
+  "summary": "Make a clear claim, back it up with real evidence, and win readers over honestly.",
+  "description": "Whether you're writing to a principal, a community group, or a city board, persuasive writing helps your ideas get taken seriously. You'll practice making strong claims, supporting them with evidence and reasoning, answering the other side fairly, adapting to your audience, and revising until your writing is clear and confident. Throughout, the focus is on honest persuasion that builds trust.",
+  "level": "intermediate",
+  "emoji": "writing-hand",
+  "tone": "grape",
+  "pillar": "write",
+  "lessons": [
+    {
+      "slug": "make-a-clear-claim",
+      "title": "Make a Clear Claim",
+      "summary": "Learn what honest persuasion is and turn vague opinions into strong, arguable claims.",
+      "minutes": 10,
+      "file": "01-make-a-clear-claim.md",
+      "checks": [
+        {
+          "id": "q1",
+          "prompt": "Which of these is the strongest claim?",
+          "choices": [
+            "Recycling is good.",
+            "Our school should put a recycling bin next to every trash can in the cafeteria.",
+            "Some people recycle and some people don't.",
+            "I like recycling."
+          ],
+          "answerIndex": 1,
+          "explanation": "It's arguable, specific, and can be supported with reasons and evidence."
+        },
+        {
+          "id": "q2",
+          "prompt": "Why is 'Libraries have books' not a useful claim?",
+          "choices": [
+            "It's about libraries",
+            "It's too long",
+            "No reasonable person would disagree, so there's nothing to argue"
+          ],
+          "answerIndex": 2,
+          "explanation": "A claim must be arguable; a statement everyone already accepts doesn't need persuading."
+        },
+        {
+          "id": "q3",
+          "prompt": "What separates honest persuasion from tricks?",
+          "choices": [
+            "Honest persuasion uses real reasons and evidence and lets readers decide for themselves",
+            "Honest persuasion never shows any emotion",
+            "Tricks are fine as long as your cause is good",
+            "Honest persuasion always wins every argument"
+          ],
+          "answerIndex": 0,
+          "explanation": "Honest persuasion relies on real reasons and respects the reader, which builds lasting trust."
+        }
+      ]
+    },
+    {
+      "slug": "evidence-and-reasoning",
+      "title": "Evidence and Reasoning",
+      "summary": "Support your claim with solid evidence and explain the connection using Claim, Evidence, Reasoning.",
+      "minutes": 12,
+      "file": "02-evidence-and-reasoning.md",
+      "checks": [
+        {
+          "id": "q1",
+          "prompt": "In the CER model, what is 'reasoning'?",
+          "choices": [
+            "A list of your sources",
+            "The explanation of how your evidence supports your claim",
+            "A second claim",
+            "A summary of the other side"
+          ],
+          "answerIndex": 1,
+          "explanation": "Reasoning is the bridge that tells readers why the evidence matters for your claim."
+        },
+        {
+          "id": "q2",
+          "prompt": "A writer asks five friends, then writes, 'Everyone hates the new schedule.' What's the problem?",
+          "choices": [
+            "The writer is overstating the evidence",
+            "Five friends is too many people to ask",
+            "Surveys can never be used as evidence"
+          ],
+          "answerIndex": 0,
+          "explanation": "Five opinions can't support a claim about everyone, so the writer is overstating."
+        },
+        {
+          "id": "q3",
+          "prompt": "You can't find a statistic to support your point. What should you do?",
+          "choices": [
+            "Estimate a number that sounds about right",
+            "Use a number from an anonymous comment online",
+            "Use other honest evidence, like examples, observations, or your own survey",
+            "Drop your claim and pick a totally different topic"
+          ],
+          "answerIndex": 2,
+          "explanation": "Inventing or borrowing unreliable numbers destroys trust, but other honest evidence can still support your point."
+        }
+      ]
+    },
+    {
+      "slug": "answer-the-other-side",
+      "title": "Answer the Other Side",
+      "summary": "Build trust by stating the strongest objection to your idea fairly and then responding to it.",
+      "minutes": 12,
+      "file": "03-answer-the-other-side.md",
+      "checks": [
+        {
+          "id": "q1",
+          "prompt": "What is a 'steelman' version of an opposing argument?",
+          "choices": [
+            "A weak version that's easy to knock down",
+            "The strongest, fairest version of the other side",
+            "An argument that uses only statistics"
+          ],
+          "answerIndex": 1,
+          "explanation": "Steelmanning means presenting the other side at its best, which makes your response more convincing."
+        },
+        {
+          "id": "q2",
+          "prompt": "Why does addressing a counterargument usually make persuasive writing stronger?",
+          "choices": [
+            "It makes the piece longer",
+            "It confuses readers until they give up and agree",
+            "It shows fairness and answers doubts before readers can use them to say no",
+            "It proves the other side is foolish"
+          ],
+          "answerIndex": 2,
+          "explanation": "Addressing objections builds trust and removes reasons for the reader to reject your idea."
+        },
+        {
+          "id": "q3",
+          "prompt": "A writer says, 'That's a fair point, so let's start with a one-day trial instead.' Which strategy is this?",
+          "choices": [
+            "Concede and adjust",
+            "Rebut with evidence",
+            "Ignore the objection",
+            "Strawman the objection"
+          ],
+          "answerIndex": 0,
+          "explanation": "The writer agrees with part of the concern and changes the plan to address it."
+        }
+      ]
+    },
+    {
+      "slug": "audience-and-tone",
+      "title": "Know Your Audience, Choose Your Tone",
+      "summary": "Shape your words, evidence, and tone for the people who can actually say yes.",
+      "minutes": 12,
+      "file": "04-audience-and-tone.md",
+      "checks": [
+        {
+          "id": "q1",
+          "prompt": "Which question helps you decide who should receive your persuasive letter?",
+          "choices": [
+            "Who has the most followers online?",
+            "Who can actually make the decision?",
+            "Who already agrees with me?",
+            "Who is easiest to reach?"
+          ],
+          "answerIndex": 1,
+          "explanation": "Persuasion works best when it reaches the person or group with the power to say yes."
+        },
+        {
+          "id": "q2",
+          "prompt": "In Aristotle's three appeals, what does 'ethos' refer to?",
+          "choices": [
+            "Emotion",
+            "Logic and evidence",
+            "The writer's credibility and trustworthiness"
+          ],
+          "answerIndex": 2,
+          "explanation": "Ethos is about why readers should trust you, such as showing that you're fair and well-informed."
+        },
+        {
+          "id": "q3",
+          "prompt": "Which sentence has the most effective tone for a letter to a city board?",
+          "choices": [
+            "I respectfully recommend adding bike racks near the park entrance, for three reasons explained below.",
+            "You never listen to young people, so fix this now.",
+            "Obviously anyone with common sense would agree with me.",
+            "This is the worst park in the whole city."
+          ],
+          "answerIndex": 0,
+          "explanation": "It's respectful and confident, and it points to reasons instead of insults or absolute claims."
+        }
+      ]
+    },
+    {
+      "slug": "revise-for-clarity",
+      "title": "Revise for Clarity and Punch",
+      "summary": "Turn a messy first draft into a clear, confident argument with smart revision habits.",
+      "minutes": 12,
+      "file": "05-revise-for-clarity.md",
+      "checks": [
+        {
+          "id": "q1",
+          "prompt": "What's the difference between revising and editing?",
+          "choices": [
+            "Revising fixes spelling; editing changes ideas",
+            "Revising makes big changes to ideas, order, and evidence; editing fixes small errors",
+            "They're exactly the same thing"
+          ],
+          "answerIndex": 1,
+          "explanation": "Revision handles the big picture first; editing then polishes details like spelling and punctuation."
+        },
+        {
+          "id": "q2",
+          "prompt": "Which is the clearest replacement for 'due to the fact that'?",
+          "choices": [
+            "owing to the reality that",
+            "in light of the fact that",
+            "for the reason being that",
+            "because"
+          ],
+          "answerIndex": 3,
+          "explanation": "'Because' says the same thing in one word, which makes the sentence easier to read."
+        },
+        {
+          "id": "q3",
+          "prompt": "Which sentence uses active voice?",
+          "choices": [
+            "The council approved the plan.",
+            "The plan was approved.",
+            "Approval of the plan was given."
+          ],
+          "answerIndex": 0,
+          "explanation": "In active voice the subject does the action, so readers know exactly who did what."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "National Park Service, Frederick Douglass National Historic Site: What to the Slave is the 4th of July?",
+      "url": "https://www.nps.gov/frdo/what-to-the-slave-is-the-4th-of-july.htm"
+    },
+    {
+      "title": "Stanford Encyclopedia of Philosophy: Aristotle's Rhetoric (ethos, pathos, and logos)",
+      "url": "https://plato.stanford.edu/entries/aristotle-rhetoric/"
+    }
+  ]
+}
