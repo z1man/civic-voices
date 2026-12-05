@@ -37,7 +37,7 @@ after the owner has tested and given feedback.
 | Research (design, features, tech) | ✅ Done | Findings captured in PRODUCT_DESIGN.md / ARCHITECTURE.md |
 | Scaffold & contracts | ✅ Done | Next 16.4.6, shadcn (radix-vega, all components), deps pinned, registry, stubs, emoji assets, Dockerfile, CI, Bicep |
 | Foundation (F1 data/auth/services, F2 design system/shells) | ✅ Done | 56+ tests; smoke e2e; DESIGN.md; ARCHITECTURE cookbook |
-| Content (courses; quizzes/prompts/data) | ✅ / 🔄 | content A done (6 courses, 30 lessons); content B in progress |
+| Content (courses; quizzes/prompts/data) | ✅ Done | content A on main (6 courses, 30 lessons); content B on branch `content/m2-data` |
 | **M1** modules (site, admin, hub) | ✅ Done | 132 tests green, lint/typecheck/build clean, Docker image verified against a fresh DB |
 | M1 security review | ✅ Fixed | failure-only sign-in throttling, NAT-friendly sign-up limits, no self-moderation, DB TLS `verify-full`; network isolation + least-privilege role → backlog P1 |
 | M1 deploy | ✅ Live | commit `05eb819`, CI run 47488908108 green (verify + deploy + smoke), revision healthy with probes |
@@ -67,7 +67,7 @@ Status legend: ⏳ not started · 🔄 in progress · ✅ done · 🧪 needs QA 
 | admin | M1 | ✅ | `/admin`, users, invites (+printable QR cards), moderation, reports, settings, audit | leaders can't see reporter identity |
 | hub | M1 | ✅ | `/hub`, achievements, notifications, settings, `/u/[username]` | daily visit reward; `HUB_WIDGETS` registry for later modules |
 | content-courses | M2 | ✅ | `content/courses/**` | 6 courses × 5 lessons, sources for factual claims |
-| content-practice-data | M2–M4 | 🔄 | `content/{quizzes,speech,writing,arcade,volunteer}` | quizzes, prompts, words, passages, opportunities |
+| content-practice-data | M2–M4 | ✅ | `content/{quizzes,speech,writing,arcade,volunteer}` | on branch `content/m2-data` (543dbe9) — merge into main at M2 start; 10 quizzes×12, 150 topics, 50 prompts, 180+3,129 words, 24 passages, 18 opportunities |
 | learn | M2 | ⏳ | `/learn/**`, `/admin/courses` | seeds from `content/courses` |
 | practice | M2 | ⏳ | `/practice/**`, `/admin/quizzes` | seeds from `content/quizzes`; exports for live |
 | speech | M2 | ⏳ | `/speech/**` | uses `content/speech` |
@@ -113,7 +113,7 @@ move to a paid subscription for long-term production use.
 
 1. **Owner tests M1** (checklist above) → apply feedback fixes.
 2. **M2 — Learning**: launch agents for `learn`, `practice`, `speech`, `live` (briefs in `docs/AGENT_PROMPTS.md` §M2 —
-   expand them first), plus hub widgets for learning; commit content B (quizzes, speech, writing, arcade, volunteer data).
+   expand them first), plus hub widgets for learning; first `git merge content/m2-data` (content B data).
 3. Integrate (new migration via `npm run db:generate`), gates, review, push → CI deploy → M2 test checklist → stop.
 
 ---
