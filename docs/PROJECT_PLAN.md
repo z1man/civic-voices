@@ -22,7 +22,7 @@ after the owner has tested and given feedback.
 
 | # | Milestone | Scope | Status |
 | --- | --- | --- | --- |
-| **M1** | Foundation + public site + accounts + admin + hub core | Design system & shells; public pages (home, about, schedule, join, FAQ, guidelines, privacy); invite-code sign-up, sign-in, password change; admin console (members, invites with QR cards, moderation queue, reports, settings, audit); hub core (dashboard v1, settings with avatar, profile, notifications, achievements); first Azure deploy | 🔄 In progress |
+| **M1** | Foundation + public site + accounts + admin + hub core | Design system & shells; public pages (home, about, schedule, join, FAQ, guidelines, privacy); invite-code sign-up, sign-in, password change; admin console (members, invites with QR cards, moderation queue, reports, settings, audit); hub core (dashboard v1, settings with avatar, profile, notifications, achievements); first Azure deploy | ✅ Deployed 2026-12-04 — **awaiting owner testing** |
 | **M2** | Learning | Courses (6 courses, 30 lessons) with progress; Practice quizzes + daily challenge + quiz builder; Speech Studio (timer, Table Topics, log, rubric feedback); Live Quiz (Kahoot-style) | ⏳ |
 | **M3** | Community & club | Meetings (21 dates, RSVP, code/QR check-in, agenda/minutes, .ics); Forum; Q&A; Blog (public + studio + review); Volunteer hub | ⏳ |
 | **M4** | Play | Farm (种菜), Kitchen (做菜), Arcade (10 games), opt-in leaderboards, club goals | ⏳ |
@@ -39,8 +39,21 @@ after the owner has tested and given feedback.
 | Foundation (F1 data/auth/services, F2 design system/shells) | ✅ Done | 56+ tests; smoke e2e; DESIGN.md; ARCHITECTURE cookbook |
 | Content (courses; quizzes/prompts/data) | ✅ / 🔄 | content A done (6 courses, 30 lessons); content B in progress |
 | **M1** modules (site, admin, hub) | ✅ Done | 132 tests green, lint/typecheck/build clean, Docker image verified against a fresh DB |
-| M1 security review | 🔄 Fixing | 3 medium auth/moderation fixes (F1); DB TLS now `verify-full`; network isolation + least-privilege role → backlog P1 |
-| M1 deploy | 🔄 | Infra ready (Central US); first CI deploy after fixes |
+| M1 security review | ✅ Fixed | failure-only sign-in throttling, NAT-friendly sign-up limits, no self-moderation, DB TLS `verify-full`; network isolation + least-privilege role → backlog P1 |
+| M1 deploy | ✅ Live | commit `05eb819`, CI run 47488908108 green (verify + deploy + smoke), revision healthy with probes |
+
+### M1 test checklist (for the owner)
+
+1. Open the site: https://ca-civic-voices.happypond-efb65f80.centralus.azurecontainerapps.io — browse Home, About,
+   Schedule (21 dates, "Add to calendar"), Join, FAQ, Guidelines, Privacy; try phone size and dark mode.
+2. Sign in at `/login` as `admin`; password = `seedAdminPassword` in `C:\Users\xiangz\.civic-voices\azure-params.json`.
+   Then change it at `/change-password`.
+3. `/admin/invites` → create a member invite → copy the sign-up link → print the QR card.
+4. In a private window, open the link → sign up as a student (try "under 13" to see the consent banner) → land on
+   `/hub?welcome=1` → onboarding → `/hub/settings` (avatar, display name) → `/hub/achievements`.
+5. Back as admin: `/admin/users` → confirm parent consent, reset the student's password (temp password → forced
+   change), pause/unpause; `/admin/settings` → post an announcement banner and check it in the members area.
+6. Report anything that looks off (copy, layout, flow) — feedback goes into M1 fixes before M2 starts.
 
 ### Module status board
 
@@ -96,16 +109,12 @@ move to a paid subscription for long-term production use.
 
 ---
 
-## 2. Next steps (M1)
+## 2. Next steps
 
-1. Finish foundation (F1 data/auth, F2 design system) → review reports → `npm run typecheck`, `npx vitest run`.
-2. Launch the M1 module agents: **site** (public pages), **admin** (console), **hub** (core dashboard, settings,
-   profile, notifications, achievements).
-3. Integrate: first migration (`npm run db:generate`), Dockerfile `COPY content`, `esbuild` devDependency,
-   `.gitattributes`, full build, Playwright smoke e2e, code review.
-4. Azure: finish Bicep deploy (user-assigned AcrPull identity), AcrPush role for the OIDC SP, set GitHub vars
-   `AZURE_ACR_NAME` + `SITE_URL`, push to `main` → CI deploy → health check.
-5. **Stop** and give the owner the M1 test checklist (site URL, admin sign-in, create invite, sign up as a student).
+1. **Owner tests M1** (checklist above) → apply feedback fixes.
+2. **M2 — Learning**: launch agents for `learn`, `practice`, `speech`, `live` (briefs in `docs/AGENT_PROMPTS.md` §M2 —
+   expand them first), plus hub widgets for learning; commit content B (quizzes, speech, writing, arcade, volunteer data).
+3. Integrate (new migration via `npm run db:generate`), gates, review, push → CI deploy → M2 test checklist → stop.
 
 ---
 
@@ -226,3 +235,4 @@ npm run db:migrate                     # apply migrations (production applies th
 | Date | Summary |
 | --- | --- |
 | 2026-12-04 | Requirements gathered (club site → full platform with learning, community, club ops, games). Research (design/features/tech). Scaffolded Next 16 app, design tokens decided, contracts/registry/stubs, Fluent emoji assets (280), Dockerfile, CI/CD workflow, Bicep. Azure: RG, ACR, Log Analytics, OIDC app + Contributor; PostgreSQL blocked in westus2/3/westus → moved app+DB to Central US. Launched foundation agents F1/F2 and content agents A/B. Created this plan and PRODUCT_DESIGN.md. |
+| 2026-12-04 (later) | Owner asked for milestone-by-milestone delivery (stop after each for testing). **M1 shipped**: foundation (F1/F2), site, admin, hub agents; security review (4 medium → fixed/backlogged); container AcrPull via user-assigned identity; DB TLS verify-full; first migration; lint/typecheck/148 tests/build/e2e green locally and in CI; deployed via GitHub Actions OIDC to Container Apps (Central US). Content A (6 courses) committed; content B still running (its files intentionally not committed yet). **Next: owner tests M1 → then M2 (learn, practice, speech, live).** |
