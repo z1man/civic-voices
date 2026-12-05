@@ -1,0 +1,161 @@
+{
+  "slug": "us-government-basics",
+  "title": "U.S. Government Basics",
+  "description": "The three branches, checks and balances, and how federal officials are chosen.",
+  "category": "civics",
+  "difficulty": "easy",
+  "emoji": "classical-building",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Into how many branches does the U.S. Constitution divide the federal government?",
+      "choices": [
+        { "id": "a", "text": "Two" },
+        { "id": "b", "text": "Three" },
+        { "id": "c", "text": "Four" },
+        { "id": "d", "text": "Five" }
+      ],
+      "answer": "b",
+      "explanation": "The Constitution divides the federal government into three branches: legislative, executive and judicial.",
+      "source": "https://www.usa.gov/branches-of-government"
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Which branch of government is made up of the Senate and the House of Representatives?",
+      "choices": [
+        { "id": "a", "text": "Executive" },
+        { "id": "b", "text": "Judicial" },
+        { "id": "c", "text": "Legislative" },
+        { "id": "d", "text": "Administrative" }
+      ],
+      "answer": "c",
+      "explanation": "The legislative branch is Congress, which has two chambers: the Senate and the House of Representatives.",
+      "source": "https://www.usa.gov/branches-of-government"
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "How many U.S. senators represent each state?",
+      "choices": [
+        { "id": "a", "text": "One" },
+        { "id": "b", "text": "Two" },
+        { "id": "c", "text": "It depends on the state's population" },
+        { "id": "d", "text": "Four" }
+      ],
+      "answer": "b",
+      "explanation": "Every state has two senators, no matter its population. Since the 17th Amendment (1913), voters in each state elect their senators directly for six-year terms.",
+      "source": "https://www.archives.gov/founding-docs/amendments-11-27"
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "How long is one term for a member of the U.S. House of Representatives?",
+      "choices": [
+        { "id": "a", "text": "Two years" },
+        { "id": "b", "text": "Four years" },
+        { "id": "c", "text": "Six years" },
+        { "id": "d", "text": "Eight years" }
+      ],
+      "answer": "a",
+      "explanation": "Article I, Section 2 says House members are chosen 'every second Year,' so representatives serve two-year terms.",
+      "source": "https://www.archives.gov/founding-docs/constitution-transcript"
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "How many voting members are in the U.S. House of Representatives?",
+      "choices": [
+        { "id": "a", "text": "100" },
+        { "id": "b", "text": "270" },
+        { "id": "c", "text": "435" },
+        { "id": "d", "text": "538" }
+      ],
+      "answer": "c",
+      "explanation": "Federal law fixes the number of voting representatives at 435, divided among the states by population.",
+      "source": "https://www.house.gov/the-house-explained"
+    },
+    {
+      "id": "q6",
+      "type": "truefalse",
+      "prompt": "The President can veto a bill passed by Congress, and Congress can override that veto with a two-thirds vote in both the House and the Senate.",
+      "answer": true,
+      "explanation": "Article I, Section 7 lets the President return a bill with objections; if two-thirds of each chamber vote to pass it again, it becomes law.",
+      "source": "https://www.archives.gov/founding-docs/constitution-transcript"
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "What is the minimum age to serve as President of the United States?",
+      "choices": [
+        { "id": "a", "text": "25" },
+        { "id": "b", "text": "30" },
+        { "id": "c", "text": "35" },
+        { "id": "d", "text": "40" }
+      ],
+      "answer": "c",
+      "explanation": "Article II, Section 1 requires the President to be at least 35 years old, a natural born citizen and a U.S. resident for 14 years.",
+      "source": "https://www.archives.gov/founding-docs/constitution-transcript"
+    },
+    {
+      "id": "q8",
+      "type": "multi",
+      "prompt": "Which of these are examples of checks and balances? Select all that apply.",
+      "choices": [
+        { "id": "a", "text": "The President can veto legislation passed by Congress." },
+        { "id": "b", "text": "The Senate confirms or rejects the President's nominees for positions such as federal judges." },
+        { "id": "c", "text": "The Supreme Court can overturn laws that are unconstitutional." },
+        { "id": "d", "text": "Each state legislature chooses its own state bird." }
+      ],
+      "answer": ["a", "b", "c"],
+      "explanation": "Checks and balances let each branch respond to the others. Choosing a state bird is a state matter, not a check on another federal branch.",
+      "source": "https://www.usa.gov/branches-of-government"
+    },
+    {
+      "id": "q9",
+      "type": "single",
+      "prompt": "Who presides over the U.S. Senate and can cast a vote to break a tie?",
+      "choices": [
+        { "id": "a", "text": "The Speaker of the House" },
+        { "id": "b", "text": "The Vice President" },
+        { "id": "c", "text": "The Chief Justice" },
+        { "id": "d", "text": "The Secretary of State" }
+      ],
+      "answer": "b",
+      "explanation": "The Vice President is President of the Senate and votes only when the senators are evenly divided.",
+      "source": "https://www.usa.gov/branches-of-government"
+    },
+    {
+      "id": "q10",
+      "type": "short",
+      "prompt": "Type the first three words of the Preamble to the U.S. Constitution.",
+      "answer": "We the People",
+      "acceptable": ["we the people", "We the people", "We, the People", "we, the people"],
+      "explanation": "The Preamble begins, 'We the People of the United States, in Order to form a more perfect Union...'",
+      "source": "https://www.archives.gov/founding-docs/constitution-transcript"
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "How many justices serve on the U.S. Supreme Court under current federal law?",
+      "choices": [
+        { "id": "a", "text": "7" },
+        { "id": "b", "text": "9" },
+        { "id": "c", "text": "11" },
+        { "id": "d", "text": "12" }
+      ],
+      "answer": "b",
+      "explanation": "The Court has a Chief Justice and eight Associate Justices. Congress sets that number by law (28 U.S.C. section 1).",
+      "source": "https://www.supremecourt.gov/about/about.aspx"
+    },
+    {
+      "id": "q12",
+      "type": "truefalse",
+      "prompt": "A person can be elected President of the United States more than twice.",
+      "answer": false,
+      "explanation": "The 22nd Amendment, ratified in 1951, says no person shall be elected to the office of President more than twice.",
+      "source": "https://www.archives.gov/founding-docs/amendments-11-27"
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "slug": "persuasive-techniques",
+  "title": "Persuasive Techniques",
+  "description": "Ethos, pathos and logos, strong evidence, calls to action and the logical fallacies to avoid.",
+  "category": "writing",
+  "difficulty": "medium",
+  "emoji": "speech-balloon",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A speaker says, 'As a school nurse for fifteen years, I have seen how much hand-washing prevents illness.' Which appeal is the speaker mainly using?",
+      "choices": [
+        { "id": "a", "text": "Ethos" },
+        { "id": "b", "text": "Pathos" },
+        { "id": "c", "text": "Logos" },
+        { "id": "d", "text": "Kairos" }
+      ],
+      "answer": "a",
+      "explanation": "Ethos is an appeal to credibility and character. The speaker's experience gives listeners a reason to trust them."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "'Imagine our park at sunset, full of families laughing and kids racing across clean, green grass.' Which appeal does this sentence mainly use?",
+      "choices": [
+        { "id": "a", "text": "Ethos" },
+        { "id": "b", "text": "Pathos" },
+        { "id": "c", "text": "Logos" }
+      ],
+      "answer": "b",
+      "explanation": "Pathos appeals to emotions. Vivid imagery helps readers feel what the writer wants them to care about."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A writer argues, 'The library's study rooms are fully booked every weekday from 3 to 6 p.m., so adding rooms would serve more students.' Which appeal is strongest here?",
+      "choices": [
+        { "id": "a", "text": "Ethos" },
+        { "id": "b", "text": "Pathos" },
+        { "id": "c", "text": "Logos" }
+      ],
+      "answer": "c",
+      "explanation": "Logos appeals to logic and evidence. The writer uses a specific fact and draws a reasonable conclusion from it."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "What is a counterargument in a persuasive essay?",
+      "choices": [
+        { "id": "a", "text": "Another reason that supports your own claim" },
+        { "id": "b", "text": "An opposing view that you acknowledge and then respond to" },
+        { "id": "c", "text": "A summary of your conclusion" },
+        { "id": "d", "text": "A personal attack on people who disagree" }
+      ],
+      "answer": "b",
+      "explanation": "Addressing a counterargument shows you understand the issue and makes your position more convincing."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "'We should ignore Sam's fundraiser idea because he is always late to class.' Which logical fallacy is this?",
+      "choices": [
+        { "id": "a", "text": "Ad hominem" },
+        { "id": "b", "text": "Straw man" },
+        { "id": "c", "text": "Slippery slope" },
+        { "id": "d", "text": "False dilemma" }
+      ],
+      "answer": "a",
+      "explanation": "An ad hominem attacks the person instead of the idea. Being late to class says nothing about whether the idea is good."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "'Either we cancel the field trip, or the whole school year is ruined.' Which fallacy is this?",
+      "choices": [
+        { "id": "a", "text": "Bandwagon" },
+        { "id": "b", "text": "False dilemma" },
+        { "id": "c", "text": "Ad hominem" },
+        { "id": "d", "text": "Hasty generalization" }
+      ],
+      "answer": "b",
+      "explanation": "A false dilemma presents only two options when many others exist, such as rescheduling the trip."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "'If we let students choose one song for the assembly, soon they will want to run the entire school.' Which fallacy is this?",
+      "choices": [
+        { "id": "a", "text": "Slippery slope" },
+        { "id": "b", "text": "Straw man" },
+        { "id": "c", "text": "Appeal to expert" },
+        { "id": "d", "text": "Rhetorical question" }
+      ],
+      "answer": "a",
+      "explanation": "A slippery slope claims one small step will lead to an extreme result without showing evidence for each step."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "'Everyone at school is signing up for the new app, so you should too.' Which technique is this?",
+      "choices": [
+        { "id": "a", "text": "Bandwagon" },
+        { "id": "b", "text": "Expert testimony" },
+        { "id": "c", "text": "Statistical evidence" },
+        { "id": "d", "text": "Concession" }
+      ],
+      "answer": "a",
+      "explanation": "Bandwagon persuasion says you should do something because many others are doing it. Popularity alone does not prove something is a good idea."
+    },
+    {
+      "id": "q9",
+      "type": "truefalse",
+      "prompt": "A strong persuasive essay acknowledges reasonable objections instead of pretending they do not exist.",
+      "answer": true,
+      "explanation": "Fairly addressing objections builds trust with readers and shows your argument can stand up to questions."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "Which is the strongest call to action for an op-ed about a park cleanup?",
+      "choices": [
+        { "id": "a", "text": "Parks are nice places." },
+        { "id": "b", "text": "Join us at the park this Saturday at 9 a.m.; gloves and bags will be provided." },
+        { "id": "c", "text": "Some people like parks and some people do not." },
+        { "id": "d", "text": "Cleanups have happened before." }
+      ],
+      "answer": "b",
+      "explanation": "A strong call to action tells readers exactly what to do, when and how, and makes it easy to say yes."
+    },
+    {
+      "id": "q11",
+      "type": "multi",
+      "prompt": "Which of these are strong kinds of evidence for a persuasive essay? Select all that apply.",
+      "choices": [
+        { "id": "a", "text": "A statistic from a government report, with the source named" },
+        { "id": "b", "text": "A quotation from a relevant expert" },
+        { "id": "c", "text": "A specific example from a real event" },
+        { "id": "d", "text": "A rumor you heard from a friend" }
+      ],
+      "answer": ["a", "b", "c"],
+      "explanation": "Good evidence is relevant, accurate and checkable. Rumors cannot be verified, so they weaken an argument."
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "prompt": "'My opponent wants a longer lunch period, so he obviously thinks learning does not matter.' Which fallacy is this?",
+      "choices": [
+        { "id": "a", "text": "Straw man" },
+        { "id": "b", "text": "Bandwagon" },
+        { "id": "c", "text": "False dilemma" },
+        { "id": "d", "text": "Appeal to tradition" }
+      ],
+      "answer": "a",
+      "explanation": "A straw man twists the other side's position into a weaker, exaggerated version that is easier to attack."
+    }
+  ]
+}

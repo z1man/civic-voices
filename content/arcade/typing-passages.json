@@ -1,0 +1,194 @@
+[
+  {
+    "id": "tp-01",
+    "title": "Preamble to the U.S. Constitution",
+    "author": "Constitutional Convention",
+    "year": 1787,
+    "text": "We the People of the United States, in Order to form a more perfect Union, establish Justice, insure domestic Tranquility, provide for the common defence, promote the general Welfare, and secure the Blessings of Liberty to ourselves and our Posterity, do ordain and establish this Constitution for the United States of America.",
+    "license": "public-domain"
+  },
+  {
+    "id": "tp-02",
+    "title": "Declaration of Independence (excerpt)",
+    "author": "Thomas Jefferson and the Second Continental Congress",
+    "year": 1776,
+    "text": "We hold these truths to be self-evident, that all men are created equal, that they are endowed by their Creator with certain unalienable Rights, that among these are Life, Liberty and the pursuit of Happiness.",
+    "license": "public-domain"
+  },
+  {
+    "id": "tp-03",
+    "title": "The First Amendment",
+    "author": "First Congress of the United States",
+    "year": 1791,
+    "text": "Congress shall make no law respecting an establishment of religion, or prohibiting the free exercise thereof; or abridging the freedom of speech, or of the press; or the right of the people peaceably to assemble, and to petition the Government for a redress of grievances.",
+    "license": "public-domain"
+  },
+  {
+    "id": "tp-04",
+    "title": "The Gettysburg Address (opening)",
+    "author": "Abraham Lincoln",
+    "year": 1863,
+    "text": "Four score and seven years ago our fathers brought forth on this continent, a new nation, conceived in Liberty, and dedicated to the proposition that all men are created equal. Now we are engaged in a great civil war, testing whether that nation, or any nation so conceived and so dedicated, can long endure.",
+    "license": "public-domain"
+  },
+  {
+    "id": "tp-05",
+    "title": "Second Inaugural Address (excerpt)",
+    "author": "Abraham Lincoln",
+    "year": 1865,
+    "text": "With malice toward none; with charity for all; with firmness in the right, as God gives us to see the right, let us strive on to finish the work we are in; to bind up the nation's wounds...",
+    "license": "public-domain"
+  },
+  {
+    "id": "tp-06",
+    "title": "Farewell Address (excerpt)",
+    "author": "George Washington",
+    "year": 1796,
+    "text": "Promote then, as an object of primary importance, institutions for the general diffusion of knowledge. In proportion as the structure of a government gives force to public opinion, it is essential that public opinion should be enlightened.",
+    "license": "public-domain"
+  },
+  {
+    "id": "tp-07",
+    "title": "Letter to Richard Price (excerpt)",
+    "author": "Thomas Jefferson",
+    "year": 1789,
+    "text": "Wherever the people are well informed they can be trusted with their own government; that whenever things get so far wrong as to attract their notice, they may be relied on to set them to rights.",
+    "license": "public-domain"
+  },
+  {
+    "id": "tp-08",
+    "title": "A Plea for Free Speech in Boston (part 1)",
+    "author": "Frederick Douglass",
+    "year": 1860,
+    "text": "Liberty is meaningless where the right to utter one's thoughts and opinions has ceased to exist. That, of all rights, is the dread of tyrants. It is the right which they first of all strike down. They know its power.",
+    "license": "public-domain"
+  },
+  {
+    "id": "tp-09",
+    "title": "A Plea for Free Speech in Boston (part 2)",
+    "author": "Frederick Douglass",
+    "year": 1860,
+    "text": "Equally clear is the right to hear. To suppress free speech is a double wrong. It violates the rights of the hearer as well as those of the speaker. It is just as criminal to rob a man of his right to speak and hear, as it would be to rob him of his money.",
+    "license": "public-domain"
+  },
+  {
+    "id": "tp-10",
+    "title": "Is It a Crime for a Citizen of the United States to Vote? (excerpt)",
+    "author": "Susan B. Anthony",
+    "year": 1873,
+    "text": "It was we, the people; not we, the white male citizens; nor yet we, the male citizens; but we, the whole people, who formed the Union. And we formed it, not to give the blessings of liberty, but to secure them; not to the half of ourselves and the half of our posterity, but to the whole people--women as well as men.",
+    "license": "public-domain"
+  },
+  {
+    "id": "tp-11",
+    "title": "Remember the Ladies (letter excerpt)",
+    "author": "Abigail Adams",
+    "year": 1776,
+    "text": "In the new Code of Laws which I suppose it will be necessary for you to make I desire you would Remember the Ladies, and be more generous and favourable to them than your ancestors.",
+    "license": "public-domain"
+  },
+  {
+    "id": "tp-12",
+    "title": "The Nineteenth Amendment",
+    "author": "U.S. Constitution",
+    "year": 1920,
+    "text": "The right of citizens of the United States to vote shall not be denied or abridged by the United States or by any State on account of sex. Congress shall have power to enforce this article by appropriate legislation.",
+    "license": "public-domain"
+  },
+  {
+    "id": "tp-13",
+    "title": "The Twenty-Sixth Amendment",
+    "author": "U.S. Constitution",
+    "year": 1971,
+    "text": "The right of citizens of the United States, who are eighteen years of age or older, to vote shall not be denied or abridged by the United States or by any State on account of age.",
+    "license": "public-domain"
+  },
+  {
+    "id": "tp-14",
+    "title": "Washington State Constitution, Article I, Section 1",
+    "author": "Washington State Constitutional Convention",
+    "year": 1889,
+    "text": "All political power is inherent in the people, and governments derive their just powers from the consent of the governed, and are established to protect and maintain individual rights.",
+    "license": "public-domain"
+  },
+  {
+    "id": "tp-15",
+    "title": "Washington State Constitution, Article I, Sections 4 and 5",
+    "author": "Washington State Constitutional Convention",
+    "year": 1889,
+    "text": "The right of petition and of the people peaceably to assemble for the common good shall never be abridged. Every person may freely speak, write and publish on all subjects, being responsible for the abuse of that right.",
+    "license": "public-domain"
+  },
+  {
+    "id": "tp-16",
+    "title": "First Inaugural Address (excerpt)",
+    "author": "Franklin D. Roosevelt",
+    "year": 1933,
+    "text": "So, first of all, let me assert my firm belief that the only thing we have to fear is fear itself--nameless, unreasoning, unjustified terror which paralyzes needed efforts to convert retreat into advance.",
+    "license": "public-domain"
+  },
+  {
+    "id": "tp-17",
+    "title": "Inaugural Address (excerpt)",
+    "author": "John F. Kennedy",
+    "year": 1961,
+    "text": "And so, my fellow Americans: ask not what your country can do for you--ask what you can do for your country. My fellow citizens of the world: ask not what America will do for you, but what together we can do for the freedom of man.",
+    "license": "public-domain"
+  },
+  {
+    "id": "tp-18",
+    "title": "The New Colossus (closing lines)",
+    "author": "Emma Lazarus",
+    "year": 1883,
+    "text": "Give me your tired, your poor, Your huddled masses yearning to breathe free, The wretched refuse of your teeming shore. Send these, the homeless, tempest-tost to me, I lift my lamp beside the golden door!",
+    "license": "public-domain"
+  },
+  {
+    "id": "tp-19",
+    "title": "The Listening Habit",
+    "author": "Civic Voices",
+    "year": 2026,
+    "text": "Good speakers are usually good listeners first. When you listen closely, you notice what your audience cares about, which questions they keep asking and which words make them lean in. Listening turns a speech from a performance into a conversation, even when only one person is talking.",
+    "license": "original"
+  },
+  {
+    "id": "tp-20",
+    "title": "Practice Out Loud",
+    "author": "Civic Voices",
+    "year": 2026,
+    "text": "Reading your speech silently is not the same as practicing it. Stand up, set a timer and say every word out loud. You will hear the sentences that are too long, find the places where you need a pause and discover which stories make you smile.",
+    "license": "original"
+  },
+  {
+    "id": "tp-21",
+    "title": "The Library Card",
+    "author": "Civic Voices",
+    "year": 2026,
+    "text": "A library card might be the most powerful thing in your backpack. It opens the door to books, music, homework help, quiet study spaces and free events. Best of all, it belongs to everyone, because a public library is something a whole community builds and shares together.",
+    "license": "original"
+  },
+  {
+    "id": "tp-22",
+    "title": "Write It Clearly",
+    "author": "Civic Voices",
+    "year": 2026,
+    "text": "Clear writing is a kindness to your reader. Put the most important idea first, choose plain words over fancy ones and cut any sentence that does not earn its place. When readers do not have to guess what you mean, they can spend their energy thinking about your ideas.",
+    "license": "original"
+  },
+  {
+    "id": "tp-23",
+    "title": "Saturday at the Creek",
+    "author": "Civic Voices",
+    "year": 2026,
+    "text": "On Saturday morning, twenty neighbors met at the creek with gloves, buckets and a box of muffins. By noon they had pulled weeds, planted native shrubs and filled six bags with litter. Nobody was paid, but everyone left a little muddier, a little prouder and a lot more connected.",
+    "license": "original"
+  },
+  {
+    "id": "tp-24",
+    "title": "Every Voice Counts",
+    "author": "Civic Voices",
+    "year": 2026,
+    "text": "Democracy does not only happen on Election Day. It happens when students run a fair club election, when neighbors speak at a council meeting and when someone writes a respectful letter about an issue they care about. Every voice counts, and every voice grows stronger with practice.",
+    "license": "original"
+  }
+]

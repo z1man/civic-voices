@@ -1,0 +1,155 @@
+{
+  "slug": "technical-writing-clarity",
+  "title": "Technical Writing Clarity",
+  "description": "Write instructions and guides that anyone can follow: clear steps, active voice, plain words and smart formatting.",
+  "category": "writing",
+  "difficulty": "medium",
+  "emoji": "keyboard",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Which instruction is the clearest?",
+      "choices": [
+        { "id": "a", "text": "The button should be pressed by you." },
+        { "id": "b", "text": "Press the green Start button." },
+        { "id": "c", "text": "It might be a good idea to press a button at some point." },
+        { "id": "d", "text": "Buttons are for pressing." }
+      ],
+      "answer": "b",
+      "explanation": "Clear instructions start with a command verb and name exactly what to act on."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "When should you use a numbered list instead of bullet points?",
+      "choices": [
+        { "id": "a", "text": "When the order of the steps matters" },
+        { "id": "b", "text": "When the items can be done in any order" },
+        { "id": "c", "text": "Never; bullets are always better" },
+        { "id": "d", "text": "Only for titles" }
+      ],
+      "answer": "a",
+      "explanation": "Numbers signal sequence. Bullets work for items, like a supply list, that do not need a particular order."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Which sentence is written in the active voice?",
+      "choices": [
+        { "id": "a", "text": "The form was completed by the volunteer." },
+        { "id": "b", "text": "The volunteer completed the form." },
+        { "id": "c", "text": "The form has been completed." },
+        { "id": "d", "text": "Completion of the form was done." }
+      ],
+      "answer": "b",
+      "explanation": "In the active voice, the subject performs the action. It is usually shorter and makes clear who does what."
+    },
+    {
+      "id": "q4",
+      "type": "truefalse",
+      "prompt": "In step-by-step instructions, each step should usually contain just one action.",
+      "answer": true,
+      "explanation": "One action per step makes it easy for readers to follow along and keep their place."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "You are writing for readers who are new to a topic. What should you do with technical terms?",
+      "choices": [
+        { "id": "a", "text": "Use as many as possible to sound expert" },
+        { "id": "b", "text": "Define each term the first time you use it, or replace it with plain words" },
+        { "id": "c", "text": "Write them in all capital letters" },
+        { "id": "d", "text": "Use a different word for the same thing each time" }
+      ],
+      "answer": "b",
+      "explanation": "Plain language and quick definitions help beginners. Using the same term consistently also prevents confusion."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "Original: 'Connect the cable to the speaker and turn it on.' Which revision removes the unclear pronoun?",
+      "choices": [
+        { "id": "a", "text": "Connect the cable to the speaker, and then turn on the speaker." },
+        { "id": "b", "text": "Connect it to it and turn it on." },
+        { "id": "c", "text": "Connect the cable and turn it." },
+        { "id": "d", "text": "Turn it on, then connect it." }
+      ],
+      "answer": "a",
+      "explanation": "In the original, 'it' could mean the cable or the speaker. Repeating the noun removes the guesswork."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "Which version of this instruction is easiest to follow safely?",
+      "choices": [
+        { "id": "a", "text": "If the screen freezes, restart the tablet." },
+        { "id": "b", "text": "Restart the tablet, if the screen freezes, maybe." },
+        { "id": "c", "text": "Restart the tablet." },
+        { "id": "d", "text": "The tablet is restarted when frozen screens happen." }
+      ],
+      "answer": "a",
+      "explanation": "Put the condition first. Readers act on the first words they see, so 'If the screen freezes' prevents unnecessary restarts."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "Which list uses parallel structure?",
+      "choices": [
+        { "id": "a", "text": "Wash the brushes, drying the cups and to stack the paper." },
+        { "id": "b", "text": "Wash the brushes, dry the cups and stack the paper." },
+        { "id": "c", "text": "Washing brushes, the cups dry, paper stacked." },
+        { "id": "d", "text": "To wash, drying, stack." }
+      ],
+      "answer": "b",
+      "explanation": "Parallel structure uses the same grammatical form for each item, here three command verbs."
+    },
+    {
+      "id": "q9",
+      "type": "multi",
+      "prompt": "Which features make a how-to guide easier to scan? Select all that apply.",
+      "choices": [
+        { "id": "a", "text": "Descriptive headings" },
+        { "id": "b", "text": "Numbered steps" },
+        { "id": "c", "text": "Bold text for button names and warnings" },
+        { "id": "d", "text": "One very long paragraph" }
+      ],
+      "answer": ["a", "b", "c"],
+      "explanation": "Headings, numbered steps and consistent highlighting help readers find what they need quickly."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "Which is the most concise way to write: 'In order to make a reservation, it is necessary for you to call the front desk'?",
+      "choices": [
+        { "id": "a", "text": "To make a reservation, call the front desk." },
+        { "id": "b", "text": "In order to make reservations, calling is necessary." },
+        { "id": "c", "text": "Reservations: necessary calling of the front desk." },
+        { "id": "d", "text": "It is necessary that you, in order to reserve, call." }
+      ],
+      "answer": "a",
+      "explanation": "Cut filler phrases such as 'in order to' and 'it is necessary for you to' and go straight to the action."
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "Before you write instructions, what is the most important question to ask?",
+      "choices": [
+        { "id": "a", "text": "Who will read this, and what do they need to do?" },
+        { "id": "b", "text": "How many big words can I include?" },
+        { "id": "c", "text": "Which font looks coolest?" },
+        { "id": "d", "text": "How long can I make it?" }
+      ],
+      "answer": "a",
+      "explanation": "Knowing your audience and their goal shapes every choice, from vocabulary to the level of detail."
+    },
+    {
+      "id": "q12",
+      "type": "short",
+      "prompt": "What is the name for checking a document or product by watching real people try to use it? Type the two-word term that ends in 'testing.'",
+      "answer": "usability testing",
+      "acceptable": ["Usability testing", "Usability Testing", "user testing", "usability test", "usability tests"],
+      "explanation": "Watching someone follow your instructions exactly as written reveals confusing steps you might never notice yourself."
+    }
+  ]
+}

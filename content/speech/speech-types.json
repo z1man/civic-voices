@@ -1,0 +1,92 @@
+[
+  {
+    "id": "table-topics",
+    "name": "Table Topics (impromptu)",
+    "description": "A short, unrehearsed answer to a surprise prompt. Aim for a clear point, one example and a strong closing line in one to two minutes.",
+    "greenSec": 60,
+    "yellowSec": 90,
+    "redSec": 120,
+    "graceSec": 30
+  },
+  {
+    "id": "ice-breaker",
+    "name": "Ice Breaker",
+    "description": "A first prepared speech that introduces the speaker to the club. Share a few stories or interests that help the audience get to know you.",
+    "greenSec": 240,
+    "yellowSec": 300,
+    "redSec": 360,
+    "graceSec": 30
+  },
+  {
+    "id": "prepared-speech",
+    "name": "Prepared Speech",
+    "description": "A planned and practiced speech with an opening, a body with two or three main points, and a memorable conclusion.",
+    "greenSec": 300,
+    "yellowSec": 360,
+    "redSec": 420,
+    "graceSec": 30
+  },
+  {
+    "id": "evaluation",
+    "name": "Speech Evaluation",
+    "description": "Kind, specific feedback on another member's speech: what worked well, one or two ideas to grow, and an encouraging close.",
+    "greenSec": 120,
+    "yellowSec": 150,
+    "redSec": 180,
+    "graceSec": 30
+  },
+  {
+    "id": "elevator-pitch",
+    "name": "Elevator Pitch",
+    "description": "A very short pitch for an idea, project or cause. State who you are, what you want and why it matters before the 'elevator' arrives.",
+    "greenSec": 30,
+    "yellowSec": 45,
+    "redSec": 60,
+    "graceSec": 30
+  },
+  {
+    "id": "toast",
+    "name": "Toast or Tribute",
+    "description": "A brief, warm speech that honors a person, team or milestone. Keep it positive and end with a clear moment of celebration.",
+    "greenSec": 60,
+    "yellowSec": 90,
+    "redSec": 120,
+    "graceSec": 30
+  },
+  {
+    "id": "project-presentation",
+    "name": "Project Presentation",
+    "description": "A short informative talk about a project or research topic, often with a visual aid. Explain the problem, what you did and what you learned.",
+    "greenSec": 180,
+    "yellowSec": 240,
+    "redSec": 300,
+    "graceSec": 30
+  },
+  {
+    "id": "debate-constructive",
+    "name": "Debate Constructive",
+    "description": "The opening case in a club debate. Define the resolution, present your main arguments and support each one with evidence.",
+    "greenSec": 180,
+    "yellowSec": 210,
+    "redSec": 240,
+    "graceSec": 30
+  },
+  {
+    "id": "debate-rebuttal",
+    "name": "Debate Rebuttal",
+    "description": "A focused response to the other side in a club debate. Answer their strongest points, defend your case and summarize why your side wins.",
+    "greenSec": 120,
+    "yellowSec": 150,
+    "redSec": 180,
+    "graceSec": 30
+  },
+  {
+    "id": "custom",
+    "name": "Custom Timing",
+    "description": "Set your own green, yellow and red times for any speech. The numbers here are only starting defaults. A common pattern is green at the minimum time, yellow about halfway between the minimum and maximum, and red at the maximum.",
+    "greenSec": 120,
+    "yellowSec": 180,
+    "redSec": 240,
+    "graceSec": 30
+  }
+]
