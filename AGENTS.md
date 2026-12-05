@@ -1,0 +1,63 @@
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+# Civic Voices — rules for coding agents
+
+**Start here:** [`docs/PROJECT_PLAN.md`](docs/PROJECT_PLAN.md) (current status, next steps, runbook) and
+[`docs/PRODUCT_DESIGN.md`](docs/PRODUCT_DESIGN.md) (product & system design, decision log). Update the status
+board and session log in PROJECT_PLAN.md when you finish a milestone.
+
+Read `docs/ARCHITECTURE.md` first. It defines the stack, roles, safety rules, shared services and the module
+contract. This file adds working rules for agents building modules in parallel.
+
+## Ground rules
+
+1. **Stay in your lane.** Only create or edit files your task assigns: `src/modules/<id>/**`, your route
+   folders under `src/app/**`, and your own tests/content files. Treat everything else as read-only, including
+   `package.json`, the lockfile, `next.config.ts`, `src/app/globals.css`, `src/app/layout.tsx`,
+   `src/components/ui/**`, `src/lib/**`, `src/db/**`, `src/modules/registry.ts`, `src/modules/seeds.ts`,
+   `src/modules/moderation-sources.ts`. If you need a shared change, describe it in your final report.
+2. **No installs.** Never run `npm install`/`npx shadcn add`. Everything needed is installed (see `package.json`).
+3. **No builds, no commits.** Do not run `next build`, `next dev`, `git commit`, or `git push`. The integrator does.
+4. **Next.js 16 is newer than your training data.** Before using an API, read the guide in
+   `node_modules/next/dist/docs/`. Key facts: `params`/`searchParams` are Promises; `cookies()`/`headers()` are
+   async; `middleware` is now `proxy.ts`; `revalidateTag(tag, profile)` needs a profile (prefer `revalidatePath`);
+   `cacheComponents` is disabled here, so do not use `"use cache"`; never export `runtime`.
+   Type page props with the global helpers, e.g. `PageProps<"/forum/t/[threadId]">`.
+5. **Server-only code** imports `"server-only"`. Server Actions live in `"use server"` files, validate input with
+   zod, authorize with `requireUser`/`requireRole`/`can`, rate-limit writes with `rateLimit`, and return
+   `ActionResult` from `@/lib/actions`. Call `revalidatePath` after mutations.
+6. **Safety rules are non-negotiable** (docs/ARCHITECTURE.md § Safety): moderation status on UGC, ReportButton,
+   no DMs, no student uploads, no emails shown, private progress, opt-in leaderboards, consent gating.
+7. **Design quality matters.** Use shadcn components from `@/components/ui`, shared pieces from
+   `@/components/shared`, design tokens (`bg-background`, `bg-card`, `text-muted-foreground`, `text-primary`,
+   `bg-accent`, game colors `bg-sun`/`bg-leaf`/…), `font-display` for headings. Every page needs: a
+   `PageHeader`, thoughtful empty states, loading states (`loading.tsx` or skeletons), mobile layout, dark mode,
+   keyboard access, and `prefers-reduced-motion` handling. Aim for polished, premium, delightful UI.
+8. **Content** is original, age-appropriate, accurate, English. No copyrighted text (song lyrics, book passages,
+   proprietary quiz banks). Public-domain historical quotes are fine when attributed.
+
+## Verifying your work
+
+- Unit/DB tests: put tests in `src/modules/<id>/__tests__/`. Run `npx vitest run src/modules/<id>`.
+  For DB tests use `createTestDb()` from `@/test/db` (fresh in-memory PGlite with the full schema).
+- Types: `npm run typecheck` (serialized across agents; may wait for a lock). Fix errors in your files; ignore
+  errors that are clearly in another agent's in-progress module.
+- Lint: `npx eslint src/modules/<id> "src/app/**/<your-route>"`.
+- Live check: a shared dev server runs at http://localhost:3000 — do **not** start another one. After changing
+  your `schema.ts`, run `npm run db:sync` (serialized `drizzle-kit push` to the dev DB), then `npm run db:seed`.
+  Sign in as `admin` (password `SEED_ADMIN_PASSWORD` in `.env.local`) or `member_demo` / `leader_demo` /
+  `alumni_demo` (password `SEED_DEMO_PASSWORD`). Use the browser tools to screenshot your pages at desktop
+  (1280px) and mobile (390px) widths and fix what looks off.
+
+## Final report (required)
+
+End with: routes added, tables added, actions, seed content, tests (and results), screenshots taken,
+known gaps, and any shared-file changes you need the integrator to make.
