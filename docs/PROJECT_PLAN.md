@@ -29,7 +29,7 @@ after the owner has tested and given feedback.
 | **M1** | Foundation + public site + accounts + admin + hub core | Design system & shells; public pages (home, about, schedule, join, FAQ, guidelines, privacy); invite-code sign-up, sign-in, password change; admin console (members, invites with QR cards, moderation queue, reports, settings, audit); hub core (dashboard v1, settings with avatar, profile, notifications, achievements); first Azure deploy | ✅ Deployed 2026-12-04; owner approved proceeding to M2 on 2026-12-05 |
 | **M2** | Learning | Courses (6 courses, 30 lessons) with progress; Practice quizzes + daily challenge + quiz builder; Speech Studio (timer, Table Topics, log, rubric feedback); Live Quiz (Kahoot-style) | ✅ Deployed 2026-12-05 (commit `8274aeb`); owner accepted 2026-12-06 |
 | **M2.5** | Feedback & AI dev loop | Topbar feedback (bug/idea/content/other + page/device details, on by default and easy to switch off); private threads; advisor inbox (blog-style), internal notes, statuses, hide replies; "You said, we did" updates; AI dev assistant API + `npm run feedback` CLI | ✅ Deployed 2026-12-06 (commit `69a52c7`, CI run 47685716107); production agent token set (revision `0000006`) |
-| **M3** | Community & club | Meetings (21 dates, RSVP, code/QR check-in, agenda/minutes, .ics); Forum; Q&A; Blog (public + studio + review); Volunteer hub | 🔄 In progress since 2026-12-06 — five module agents building in parallel from the expanded briefs in `docs/AGENT_PROMPTS.md` |
+| **M3** | Community & club | Meetings (21 dates, RSVP, code/QR check-in, agenda/minutes, .ics); Forum; Q&A; Blog (public + studio + review); Volunteer hub | ✅ Deployed 2026-12-06 (commit `2b25b56`, CI run 47700739931, revision `0000007`); waiting for owner acceptance |
 | **M4** | Play | Farm (种菜), Kitchen (做菜), Arcade (10 games), opt-in leaderboards, club goals | ⏳ |
 | **M5** | More & polish | Writing Lab, Yearbook (校友录), hub widgets for every module, security/a11y/performance review, launch prep (domain, alerts) | ⏳ |
 
@@ -59,6 +59,7 @@ after the owner has tested and given feedback.
 | M3 code review | ✅ Fixed | nothing high/critical. Publishing a blog post and approving volunteer hours now carry the version the reviewer saw, so a writer's/member's edit in between is refused. The same race on forum/Q&A moderation → backlog P2. E2E found `/qa` 438px wide at 390px (`.sr-only` labels escaping an unpositioned scroller) → fixed there and in the blog topic filter |
 | M3 automated checks | ✅ Passed | full lint, typecheck, 437 unit/DB tests (51 files). `e2e/m3.spec.ts` adds 7 browser journeys: special-meeting RSVP + code check-in + private roster/CSV, moderated forum thread (reply, reaction, pin, lock, search), Q&A helpful + accept, blog review → publish → unpublish (signed-out pages and RSS show the display name only), volunteer hours approval, hub widgets, `/qa` phone layout |
 | M3 release rehearsal | ✅ Passed | fresh `civic_ci`: bundled migrate (4 recorded) + production seed ×2 (21 meetings, 7 forum categories, 18 volunteer listings; the second run adds nothing); schema identical to dev (`pg_dump`); production build on `next start -p 3100`: 23/23 Playwright (4 smoke + 5 M2 + 7 feedback + 7 M3) with 2 workers |
+| M3 deploy | ✅ Live | commit `2b25b56`, CI run 47700739931 (verify 5m28s incl. e2e 23/23, deploy 3m01s). Revision `0000007` Running/Healthy, 100% traffic; logs: 4 migrations recorded, 21 meetings + 7 forum categories + 18 volunteer listings seeded, all module seeds OK. Smoke: `/calendar.ics` 21 events from the DB, `/blog` + RSS + sitemap 200, signed-out M3 routes → `/login`, attendance CSV 401 |
 
 ### M1 test checklist (for the owner)
 
@@ -132,12 +133,42 @@ move to a paid subscription for long-term production use.
 
 ## 2. Next steps
 
-1. **M3 (current step, approved)**: meetings, forum, Q&A, blog, volunteer. First bring
-   `content/volunteer/opportunities.json` from `content/m2-data`, re-verify the Bellevue opportunities, and expand the
-   M3 briefs in `docs/AGENT_PROMPTS.md`.
+1. **Owner acceptance of M3 (current step)**: test with the M3 checklist below and send feedback (the Feedback button
+   works too). M4 (Play: farm, kitchen, arcade, opt-in leaderboards, club goals) starts after the owner approves.
 2. Every session (integrator): check member feedback first — AGENTS.md → "Member feedback loop".
-3. The owner can try feedback any time with the optional checklist below; M3 doesn't wait for it (owner decision
-   2026-12-06).
+3. Small items between milestones (integrator): backlog P1 probe hardening; P2 moderation approvals by version.
+
+### M3 test checklist (for the owner)
+
+Site: https://civicvoices.azurewebsites.net (short link) or the Container App URL above. Production has no demo
+accounts: as `admin`, create one **leader** and two **member** invites in `/admin/invites` (sign one member up as
+"under 13" to see the parent-consent gate), sign up in private windows, and delete the test accounts in `/admin/users`
+afterward.
+
+1. **Meetings**: `/meetings` lists the term's 21 dates. As a member, RSVP to the next meeting; the hub card shows the
+   same. As admin, open that meeting in `/admin/meetings` and try **Cancel meeting…** (the member gets a notification)
+   and **Restore meeting**. Then **Add a special meeting** for today (or use today's meeting) → **Open check-in** →
+   **Projector view**: the member scans the QR with a phone or types the 6-character code at `/meetings/check-in`, and
+   the roster shows them present (a meeting with attendance can't be cancelled). Download **Attendance CSV**, then
+   **Delete special meeting**. Subscribe to `/calendar.ics` in a calendar app.
+2. **Forum**: a member starts a discussion in `/forum` (with pre-moderation on, approve it in `/admin/moderation`);
+   the other member replies and reacts; as leader, **Pin to top** and **Lock replies**; report a post and find it in
+   `/admin/reports`; try search.
+3. **Q&A**: member A asks at `/qa/ask` (try "Ask the advisor"); member B answers (the hub suggests questions to help
+   with); A marks it **Helpful** and **Accept answer**.
+4. **Blog**: a member writes in Blog Studio (`/studio/blog`) and submits; as leader in `/admin/blog`, **Request
+   changes**; the member resubmits; as admin, **Publish** → the public `/blog` and RSS `/blog/feed.xml` show the display
+   name only. The member then uses **Ask to take it down** → the admin overview lists it → **Unpublish**, and the member
+   deletes the post.
+5. **Volunteer**: browse `/volunteer` (category and age filters), open a listing → **Log hours here**; as admin,
+   approve it in `/admin/volunteer` (the toast shows the XP; 5 and 20 hours earn badges); the member prints
+   `/volunteer/summary`. Optionally **Add opportunity** or archive one in `/admin/volunteer/opportunities`.
+6. **Admin overview** (`/admin`): "Needs your attention" lists blog posts to review, takedown requests and volunteer
+   hours to approve; "Recent activity" describes module actions in plain words (e.g. "Approved volunteer hours").
+7. Check phone size and dark mode. Report anything that looks off with the **Feedback** button — the integrator
+   session reads it at the start of each session.
+
+`e2e/m3.spec.ts` (run by CI on every push) automates flows 1–5 against a fresh database.
 
 ### M2.5 feedback checklist (optional, for the owner)
 
@@ -367,3 +398,4 @@ Container App URL, not the short link (its 302 turns POSTs into GETs). Local dev
 | 2026-12-05 (M2 deployed) | Pushed `0186f85` (short link source) and `8274aeb` (M2). CI run 47597461826 passed: verify in 3m02s with e2e 9/9, deploy in 2m40s. Verified revision `ca-civic-voices--0000004` is Running/Healthy with 100% traffic. Its logs show migration 0001 applied (2 recorded), 6 courses + 10 quizzes seeded and all module seeds ✓. `/api/health` reports the DB up; M2 routes redirect signed-out visitors to `/login`; the short link redirects. **Next: owner acceptance testing of M2; do not start M3 before sign-off.** |
 | 2026-12-06 | Status review: production healthy (revision 0000004, no app errors since deploy; 4 isolated 1 s probe timeouts → backlog P1). Owner accepted M2, approved M3, and asked for a feedback feature first (private + curated updates, AI replies publish labeled, ship before M3). Built module `feedback` (M2.5): topbar dialog, member list/thread/updates, blog-style admin inbox + detail + updates editor, agent API with hashed token and pseudonymous authors, `npm run feedback` CLI, admin overview attention item, privacy notice, AGENTS.md feedback loop, Bicep param + `APP_VERSION` build arg + CI e2e token. Migration `0002_feedback.sql` (4 new tables only). 269 unit/DB tests, lint, typecheck green; `e2e/feedback.spec.ts` 7/7 locally. |
 | 2026-12-06 (M2.5 deployed) | A code-review agent found two path issues, both fixed with tests: `/u/<username>` paths are redacted before storage and in agent JSON, and dot-segment tricks (`/.//host`) can no longer produce an off-site link. Rehearsal on a fresh `civic_ci` passed (migrate 3 recorded, seed ×2, 16/16 e2e on `next start`). Pushed `69a52c7`; CI run 47685716107 green (e2e 16/16). Revision `0000005` applied migration 0002; then set the agent token hash with `az containerapp secret set` + `update --set-env-vars` (a full Bicep what-if also touched PostgreSQL/ACR, so it was skipped) → revision `0000006` Healthy at 100%. Production smoke passed, including `npm run feedback -- list`. Production token lives in `%USERPROFILE%\.civic-voices\agent-api.json`; its hash is in `azure-params.json`. **Next: M3.** |
+| 2026-12-06 (M3 deployed) | Imported the volunteer content from `content/m2-data`, expanded the M3 briefs and ran 5 module agents (meetings, forum, qa, blog, volunteer) in parallel. Integrated hub widgets, `BUILT_MODULES`, the XP guide, a DB-backed hub greeting (cancelled days and special meetings read right), admin overview to-dos and readable audit entries; generated `0003_m3_community.sql` (13 new tables). Code review: nothing high/critical; fixed two medium races (blog publish and volunteer approval now check the version the reviewer saw); the forum/Q&A variant went to backlog P2. `e2e/m3.spec.ts` (7 journeys) found a `/qa` overflow at 390px (fixed there and in the blog topic filter); two of its own optimistic-UI waits were tightened after the production-build run. Rehearsal on a fresh `civic_ci`: migrate 4 recorded, seed ×2 idempotent, schema identical to dev, 23/23 e2e on `next start`. Pushed `c6a3f4d` + `2b25b56`; CI run 47700739931 green; revision `0000007` healthy; production smoke passed; no member feedback waiting. **Next: owner acceptance of M3 (checklist in §2), then M4.** |
