@@ -25,7 +25,7 @@ after the owner has tested and given feedback.
 | # | Milestone | Scope | Status |
 | --- | --- | --- | --- |
 | **M1** | Foundation + public site + accounts + admin + hub core | Design system & shells; public pages (home, about, schedule, join, FAQ, guidelines, privacy); invite-code sign-up, sign-in, password change; admin console (members, invites with QR cards, moderation queue, reports, settings, audit); hub core (dashboard v1, settings with avatar, profile, notifications, achievements); first Azure deploy | ✅ Deployed 2026-12-04; owner approved proceeding to M2 on 2026-12-05 |
-| **M2** | Learning | Courses (6 courses, 30 lessons) with progress; Practice quizzes + daily challenge + quiz builder; Speech Studio (timer, Table Topics, log, rubric feedback); Live Quiz (Kahoot-style) | 🚀 Release verified locally 2026-12-05 (all gates + migration rehearsal); pushed to `main` for CI deploy (see §1) |
+| **M2** | Learning | Courses (6 courses, 30 lessons) with progress; Practice quizzes + daily challenge + quiz builder; Speech Studio (timer, Table Topics, log, rubric feedback); Live Quiz (Kahoot-style) | ✅ Deployed 2026-12-05 (commit `8274aeb`, CI run 47597461826); owner acceptance testing next |
 | **M3** | Community & club | Meetings (21 dates, RSVP, code/QR check-in, agenda/minutes, .ics); Forum; Q&A; Blog (public + studio + review); Volunteer hub | ⏳ |
 | **M4** | Play | Farm (种菜), Kitchen (做菜), Arcade (10 games), opt-in leaderboards, club goals | ⏳ |
 | **M5** | More & polish | Writing Lab, Yearbook (校友录), hub widgets for every module, security/a11y/performance review, launch prep (domain, alerts) | ⏳ |
@@ -47,7 +47,7 @@ after the owner has tested and given feedback.
 | M2 automated checks | ✅ Passed | full lint, typecheck, 250 unit/DB tests (36 files), production build. `e2e/m2.spec.ts` adds 5 browser journeys: staff publishing, all four answer types, daily/history, moderated speech feedback, host/player live rounds. A 15-page desktop and 390px dark-mode inspection found no overflow |
 | M2 release migration | ✅ Rehearsed | `drizzle/0001_m2_learning.sql` only creates the 15 M2 tables with their FKs/indexes; M1 tables are untouched. On a fresh `civic_ci` DB, the bundled container scripts ran migrate + production seed twice (restart-safe): 6 courses, 30 lessons, 10 quizzes, 120 questions. The migrated schema matches the dev schema (`pg_dump`) |
 | M2 CI-parity e2e | ✅ Passed | production build (`next start -p 3100`) on that fresh migrated DB with demo accounts: 9/9 Playwright tests (4 smoke + 5 M2) with 2 workers |
-| M2 deploy | 🚀 In progress | release commit pushed to `main` → CI verify → image → new Container Apps revision, which applies migration 0001 and seeds at start |
+| M2 deploy | ✅ Live | commit `8274aeb`, CI run 47597461826 green (verify 3m02s incl. e2e 9/9, deploy 2m40s). Revision `ca-civic-voices--0000004` is Running/Healthy with 100% traffic; its logs show `2 migrations recorded`, 6 courses + 10 quizzes seeded and all module seeds ✓. Existing M1 accounts/invites kept |
 | M2 owner acceptance | ⏳ Next | checklist below. Live Quiz edge cases (timer expiry, stale tabs, offline recovery, projector, fullscreen) are manual |
 
 ### M1 test checklist (for the owner)
@@ -121,10 +121,8 @@ move to a paid subscription for long-term production use.
 
 ## 2. Next steps
 
-1. **Watch the M2 CI/deploy run and verify the new revision**: active and healthy, with logs showing `2 migrations recorded`
-   and `[seed] Modules: ✓ learn ✓ practice ✓ live …`. Then mark M2 deployed here.
-2. **Owner acceptance**: hand over the M2 checklist below and stop. Fix feedback before M3.
-3. Only after owner sign-off: M3 (meetings, forum, Q&A, blog, volunteer).
+1. **Owner acceptance (current step)**: the owner tests M2 with the checklist below. Fix feedback before M3.
+2. Only after owner sign-off: M3 (meetings, forum, Q&A, blog, volunteer).
 
 ### M2 test checklist (for the owner)
 
@@ -281,7 +279,7 @@ Also compare `pg_dump -s` of the module tables in `civic_dev` and `civic_ci`; th
   $sub = "efae4e59-e2a1-4f9c-8427-b8bde9dbdf6e"
   az containerapp revision list --subscription $sub -g rg-civic-voices -n ca-civic-voices -o table `
     --query "[].{name:name, active:properties.active, health:properties.healthState, traffic:properties.trafficWeight, created:properties.createdTime}"
-  az containerapp logs show --subscription $sub -g rg-civic-voices -n ca-civic-voices --type console --tail 200
+  az containerapp logs show --subscription $sub -g rg-civic-voices -n ca-civic-voices --revision <new revision> --type console --tail 200
   ```
 - Infra changes (⚠️ always pass the **currently running image**, or Bicep resets the app to the placeholder):
   ```powershell
@@ -312,3 +310,4 @@ Also compare `pg_dump -s` of the module tables in `civic_dev` and `civic_ci`; th
 | 2026-12-05 | Owner confirmed M1 was usable and requested M2. Implemented learn/practice/speech/live plus private hub integration in the working tree; restored only the M2 quiz/speech data from the content branch. Added 15 module tables and synchronized/seeded local `civic_dev` after a no-removal preflight. Integrated regression run: 158 passed; final practice run including the editor-answer regression: 20 passed; types/lint clean and real PostgreSQL query smoke passed. No production changes, build, release migration, commit or push. Browser QA/screenshots remain blocked by the absent shared dev server; M2 is not yet shipped. |
 | 2026-12-05 (browser QA) | Confirmed the existing development server was already running and reused it. Completed the 15-page desktop/mobile inspection and added `e2e/m2.spec.ts`: all 5 core journeys passed, including real staff publication, fresh lesson completion, four-type quiz grading and partial resume, daily/history, non-repeating topics, timing controls, moderated peer feedback/revocation and host/player live rounds. Added 10 result screenshots at 1280px and 390px dark mode; no overflow; keyboard radio selection verified. Typecheck, scoped ESLint and diff whitespace checks passed. Tests account for Next.js streamed not-found responses by checking the denial UI and absence of private response content, not HTTP status alone. No production migration, build, commit, push or deployment. Remaining release and manual live-room resilience checks are listed above. |
 | 2026-12-05 (M2 release) | Integrator release prep. Generated `drizzle/0001_m2_learning.sql` (15 new tables only) and rehearsed the container start on a fresh `civic_ci` DB: bundled migrate + production seed ×2 produced 6 courses/30 lessons/10 quizzes/120 questions, with schema identical to dev. Full lint, typecheck, 250 unit/DB tests and production build passed. CI-parity e2e on `next start` + fresh DB passed 9/9. Moved the free short-link source into `infra/short-link/` (3 `node:test` tests) and documented it. Recorded the integrator role (main session runs servers, builds, migrations, commits, pushes). Pushed M2 to `main` for CI deploy. |
+| 2026-12-05 (M2 deployed) | Pushed `0186f85` (short link source) and `8274aeb` (M2). CI run 47597461826 passed: verify in 3m02s with e2e 9/9, deploy in 2m40s. Verified revision `ca-civic-voices--0000004` is Running/Healthy with 100% traffic. Its logs show migration 0001 applied (2 recorded), 6 courses + 10 quizzes seeded and all module seeds ✓. `/api/health` reports the DB up; M2 routes redirect signed-out visitors to `/login`; the short link redirects. **Next: owner acceptance testing of M2; do not start M3 before sign-off.** |
