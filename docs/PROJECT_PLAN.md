@@ -13,6 +13,8 @@
 >    不用等 owner。模块子 Agent 仍遵守 `AGENTS.md`（不启动服务、不构建、不提交）。
 > 8. 每次会话开始先查看会员反馈：`npm run feedback -- list --status needs-reply`，然后用 `show`/`reply` 回复（AI 回复会标注为 AI）。
 >    流程和回复规范见 `AGENTS.md`「Member feedback loop」，token 配置见第 6 节「AI agent API token」。
+> 9. 给 owner/管理员的中文使用说明（网址、管理员登录、角色权限、每个页面怎么操作）在 `docs/USER_GUIDE.md`。
+>    功能或界面有变化时同步更新它；仓库是公开的，里面不能写密码。
 
 **Owner:** z1man (GitHub) · **Repo:** https://github.com/z1man/civic-voices · **Local:** `D:\Source\Test\civic-voices`
 **Last updated:** 2026-12-06
