@@ -8,6 +8,7 @@
 > 4. 多 Agent 并行开发规则见 `AGENTS.md`；每个模块只改自己的目录，共享文件由集成者修改。
 > 5. 每完成一个阶段，更新本文件的状态表和「会话日志」。
 > 6. 按里程碑推进（M1→M5，见第 0 节）：每个里程碑完成并部署后**停下来**，把测试清单交给 owner 测试，确认后再做下一个。
+>    **M4（农场、厨房、小游戏）自 2026-12-06 起暂停**：owner 没有明确要求之前不要开始。
 > 7. 集成者就是 owner 的主 Copilot 会话（2026-12-05 owner 确认）：自己启动/重启本地服务、构建、生成并演练迁移、提交、推送并验证部署，
 >    不用等 owner。模块子 Agent 仍遵守 `AGENTS.md`（不启动服务、不构建、不提交）。
 > 8. 每次会话开始先查看会员反馈：`npm run feedback -- list --status needs-reply`，然后用 `show`/`reply` 回复（AI 回复会标注为 AI）。
@@ -30,7 +31,7 @@ after the owner has tested and given feedback.
 | **M2** | Learning | Courses (6 courses, 30 lessons) with progress; Practice quizzes + daily challenge + quiz builder; Speech Studio (timer, Table Topics, log, rubric feedback); Live Quiz (Kahoot-style) | ✅ Deployed 2026-12-05 (commit `8274aeb`); owner accepted 2026-12-06 |
 | **M2.5** | Feedback & AI dev loop | Topbar feedback (bug/idea/content/other + page/device details, on by default and easy to switch off); private threads; advisor inbox (blog-style), internal notes, statuses, hide replies; "You said, we did" updates; AI dev assistant API + `npm run feedback` CLI | ✅ Deployed 2026-12-06 (commit `69a52c7`, CI run 47685716107); production agent token set (revision `0000006`) |
 | **M3** | Community & club | Meetings (21 dates, RSVP, code/QR check-in, agenda/minutes, .ics); Forum; Q&A; Blog (public + studio + review); Volunteer hub | ✅ Deployed 2026-12-06 (commit `2b25b56`, CI run 47700739931, revision `0000007`); waiting for owner acceptance |
-| **M4** | Play | Farm (种菜), Kitchen (做菜), Arcade (10 games), opt-in leaderboards, club goals | ⏳ |
+| **M4** | Play | Farm (种菜), Kitchen (做菜), Arcade (10 games), opt-in leaderboards, club goals | ⏸️ On hold — owner decision 2026-12-06: don't start farm, kitchen or games until the owner asks |
 | **M5** | More & polish | Writing Lab, Yearbook (校友录), hub widgets for every module, security/a11y/performance review, launch prep (domain, alerts) | ⏳ |
 
 ---
@@ -134,7 +135,8 @@ move to a paid subscription for long-term production use.
 ## 2. Next steps
 
 1. **Owner acceptance of M3 (current step)**: test with the M3 checklist below and send feedback (the Feedback button
-   works too). M4 (Play: farm, kitchen, arcade, opt-in leaderboards, club goals) starts after the owner approves.
+   works too). **M4 (farm, kitchen, arcade) is on hold** (owner, 2026-12-06): don't start it until the owner asks —
+   ask the owner what comes next after M3 is accepted.
 2. Every session (integrator): check member feedback first — AGENTS.md → "Member feedback loop".
 3. Small items between milestones (integrator): backlog P1 probe hardening; P2 moderation approvals by version.
 
@@ -399,3 +401,4 @@ Container App URL, not the short link (its 302 turns POSTs into GETs). Local dev
 | 2026-12-06 | Status review: production healthy (revision 0000004, no app errors since deploy; 4 isolated 1 s probe timeouts → backlog P1). Owner accepted M2, approved M3, and asked for a feedback feature first (private + curated updates, AI replies publish labeled, ship before M3). Built module `feedback` (M2.5): topbar dialog, member list/thread/updates, blog-style admin inbox + detail + updates editor, agent API with hashed token and pseudonymous authors, `npm run feedback` CLI, admin overview attention item, privacy notice, AGENTS.md feedback loop, Bicep param + `APP_VERSION` build arg + CI e2e token. Migration `0002_feedback.sql` (4 new tables only). 269 unit/DB tests, lint, typecheck green; `e2e/feedback.spec.ts` 7/7 locally. |
 | 2026-12-06 (M2.5 deployed) | A code-review agent found two path issues, both fixed with tests: `/u/<username>` paths are redacted before storage and in agent JSON, and dot-segment tricks (`/.//host`) can no longer produce an off-site link. Rehearsal on a fresh `civic_ci` passed (migrate 3 recorded, seed ×2, 16/16 e2e on `next start`). Pushed `69a52c7`; CI run 47685716107 green (e2e 16/16). Revision `0000005` applied migration 0002; then set the agent token hash with `az containerapp secret set` + `update --set-env-vars` (a full Bicep what-if also touched PostgreSQL/ACR, so it was skipped) → revision `0000006` Healthy at 100%. Production smoke passed, including `npm run feedback -- list`. Production token lives in `%USERPROFILE%\.civic-voices\agent-api.json`; its hash is in `azure-params.json`. **Next: M3.** |
 | 2026-12-06 (M3 deployed) | Imported the volunteer content from `content/m2-data`, expanded the M3 briefs and ran 5 module agents (meetings, forum, qa, blog, volunteer) in parallel. Integrated hub widgets, `BUILT_MODULES`, the XP guide, a DB-backed hub greeting (cancelled days and special meetings read right), admin overview to-dos and readable audit entries; generated `0003_m3_community.sql` (13 new tables). Code review: nothing high/critical; fixed two medium races (blog publish and volunteer approval now check the version the reviewer saw); the forum/Q&A variant went to backlog P2. `e2e/m3.spec.ts` (7 journeys) found a `/qa` overflow at 390px (fixed there and in the blog topic filter); two of its own optimistic-UI waits were tightened after the production-build run. Rehearsal on a fresh `civic_ci`: migrate 4 recorded, seed ×2 idempotent, schema identical to dev, 23/23 e2e on `next start`. Pushed `c6a3f4d` + `2b25b56`; CI run 47700739931 green; revision `0000007` healthy; production smoke passed; no member feedback waiting. **Next: owner acceptance of M3 (checklist in §2), then M4.** |
+| 2026-12-06 (later) | Owner asked to push to GitHub (already in sync at `3f1dc25`) and put M4 (farm, kitchen, games) on hold. Recorded in §0/§2 and PRODUCT_DESIGN decision 26. **Next: owner acceptance of M3; ask the owner before starting anything new.** |

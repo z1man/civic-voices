@@ -226,6 +226,7 @@ Club facts (schedule, advisor, leader) live only in [`src/config/club.ts`](../sr
 | 23 | Meetings live in the DB (seeded from `CLUB.schedule`, staff edits never overwritten); check-in by a 6-character code + QR during a 15–60 min window on the meeting day; RSVPs/attendance private (members see anonymous counts) | Real cancellations/special meetings without code changes; no location tracking or photos; attendance rewards can't be farmed | 2026-12-06 |
 | 24 | Blog posts need editorial review (`/admin/blog`) before going public, show the display name only, have no comments, and writers can ask for a takedown; student leaders never review their own posts | The blog is the only public student writing; minors' names stay minimal and they keep control of what's online | 2026-12-06 |
 | 25 | Volunteer hours are self-logged, private to the member and the advisor (leaders don't see them), approved by an admin who isn't the logger; the only shared number is the anonymous club total | Service records matter for school/awards, so a trusted adult verifies them; no comparison between students | 2026-12-06 |
+| 26 | M4 "Play" (farm, kitchen, arcade games, leaderboards, club goals) is on hold; nothing starts until the owner asks | Owner choice after M3 shipped | 2026-12-06 |
 
 ---
 
