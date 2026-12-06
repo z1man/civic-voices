@@ -2,6 +2,11 @@
 
 Milestone **M1**. Owns `src/app/(app)/hub/**`, `src/app/(app)/u/[username]/**` and `src/modules/hub/**`.
 
+M2 adds private dashboard widgets for course continuation, the daily practice challenge and personal
+quiz totals, and speech practice/feedback requests. These queries receive the signed-in viewer's ID,
+never a profile URL's user ID. Incoming speech feedback requests link to `/speech/feedback`; private
+speech history links to `/speech/log`. No learning scores or progress were added to public profiles.
+
 ## Routes
 
 | Route | What it is |

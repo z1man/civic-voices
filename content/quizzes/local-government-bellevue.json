@@ -1,0 +1,172 @@
+{
+  "slug": "local-government-bellevue",
+  "title": "Local Government: Bellevue and King County",
+  "description": "How Bellevue's city government and King County work, and how residents can make their voices heard.",
+  "category": "civics",
+  "difficulty": "medium",
+  "emoji": "classical-building",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "What form of government does the City of Bellevue use?",
+      "choices": [
+        { "id": "a", "text": "Strong mayor and council" },
+        { "id": "b", "text": "Council-manager" },
+        { "id": "c", "text": "Commission" },
+        { "id": "d", "text": "Town meeting" }
+      ],
+      "answer": "b",
+      "explanation": "Under Bellevue's council-manager system, the City Council sets policy and hires a city manager to oversee city operations.",
+      "source": "https://bellevuewa.gov/city-news/council-roundup-1-6-26"
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "How many councilmembers serve on the Bellevue City Council?",
+      "choices": [
+        { "id": "a", "text": "5" },
+        { "id": "b", "text": "7" },
+        { "id": "c", "text": "9" },
+        { "id": "d", "text": "11" }
+      ],
+      "answer": "b",
+      "explanation": "Seven councilmembers, elected at large, serve staggered four-year terms.",
+      "source": "https://bellevuewa.gov/city-government/city-council/councilmembers"
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "How is Bellevue's mayor chosen?",
+      "choices": [
+        { "id": "a", "text": "Voters elect the mayor directly to a four-year term." },
+        { "id": "b", "text": "The governor appoints the mayor." },
+        { "id": "c", "text": "Councilmembers select a mayor from among themselves for a two-year term." },
+        { "id": "d", "text": "The city manager hires the mayor." }
+      ],
+      "answer": "c",
+      "explanation": "The council selects both a mayor and a deputy mayor from among its own members, and each serves a two-year term in that role.",
+      "source": "https://bellevuewa.gov/city-government/city-council/councilmembers"
+    },
+    {
+      "id": "q4",
+      "type": "truefalse",
+      "prompt": "Bellevue councilmembers are elected at large, which means voters across the whole city can vote for every council seat.",
+      "answer": true,
+      "explanation": "At-large seats represent the entire city rather than separate districts. Bellevue's councilmembers serve staggered four-year terms.",
+      "source": "https://bellevuewa.gov/city-government/city-council/councilmembers"
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "Who carries out the general policies set by the Bellevue City Council?",
+      "choices": [
+        { "id": "a", "text": "The city manager and city staff" },
+        { "id": "b", "text": "The King County Executive" },
+        { "id": "c", "text": "The Washington State Legislature" },
+        { "id": "d", "text": "The school board" }
+      ],
+      "answer": "a",
+      "explanation": "The council sets the city's general policies, and the city manager and staff put them into action.",
+      "source": "https://bellevuewa.gov/city-government/city-council/councilmembers"
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "During oral communications at a Bellevue City Council meeting, how long may each registered speaker talk?",
+      "choices": [
+        { "id": "a", "text": "Up to one minute" },
+        { "id": "b", "text": "Up to three minutes" },
+        { "id": "c", "text": "Up to ten minutes" },
+        { "id": "d", "text": "As long as they like" }
+      ],
+      "answer": "b",
+      "explanation": "Each speaker has up to three minutes, and oral communications last 30 minutes in total. Topics must relate to City of Bellevue government.",
+      "source": "https://bellevuewa.gov/city-government/departments/city-clerks-office/public-meetings-speaker-registration/council-oral-communications"
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "In what year did Bellevue incorporate as a city?",
+      "choices": [
+        { "id": "a", "text": "1889" },
+        { "id": "b", "text": "1925" },
+        { "id": "c", "text": "1953" },
+        { "id": "d", "text": "1975" }
+      ],
+      "answer": "c",
+      "explanation": "Bellevue incorporated in 1953 and later grew by annexing neighboring areas. Today it spans more than 33 square miles between Lake Washington and Lake Sammamish.",
+      "source": "https://bellevuewa.gov/discover-bellevue/about-us"
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "Which City of Bellevue board includes high school members and advises the city manager on issues that affect young people?",
+      "choices": [
+        { "id": "a", "text": "Youth Link Board" },
+        { "id": "b", "text": "Planning Commission" },
+        { "id": "c", "text": "Civil Service Commission" },
+        { "id": "d", "text": "Salary Commission" }
+      ],
+      "answer": "a",
+      "explanation": "The Youth Link Board has up to 12 high school members and up to six adults, all appointed by the city manager, who advise on youth issues.",
+      "source": "https://bellevuewa.gov/city-government/departments/city-clerks-office/boards-and-commissions/youth-link-board"
+    },
+    {
+      "id": "q9",
+      "type": "single",
+      "prompt": "Bellevue is in King County. How many councilmembers serve on the Metropolitan King County Council?",
+      "choices": [
+        { "id": "a", "text": "5" },
+        { "id": "b", "text": "7" },
+        { "id": "c", "text": "9" },
+        { "id": "d", "text": "13" }
+      ],
+      "answer": "c",
+      "explanation": "The county council's nine members are elected on a nonpartisan basis to four-year terms, and each represents a geographic district.",
+      "source": "https://kingcounty.gov/en/dept/council"
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "King County is officially named in honor of whom?",
+      "choices": [
+        { "id": "a", "text": "A British king" },
+        { "id": "b", "text": "Dr. Martin Luther King Jr." },
+        { "id": "c", "text": "The county's first sheriff" },
+        { "id": "d", "text": "A Seattle pioneer named King" }
+      ],
+      "answer": "b",
+      "explanation": "The county was first named in 1852 for Vice President-elect William Rufus King. A 2005 state law officially renamed it in honor of Dr. Martin Luther King Jr.",
+      "source": "https://kingcounty.gov/en/dept/executive/governance-leadership/equity-social-justice/martin-luther-king"
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "Which City of Bellevue customer assistance portal and mobile app lets residents report issues, request services and ask questions?",
+      "choices": [
+        { "id": "a", "text": "MyBellevue" },
+        { "id": "b", "text": "VoteWA" },
+        { "id": "c", "text": "The Legislative Hotline" },
+        { "id": "d", "text": "The King County Council website" }
+      ],
+      "answer": "a",
+      "explanation": "MyBellevue is available on the city website and as a mobile app. VoteWA is for voter registration, and the Legislative Hotline takes questions and comments about the state Legislature. For emergencies, always call 911.",
+      "source": "https://bellevuewa.gov/city-government/departments/finance/mybellevue"
+    },
+    {
+      "id": "q12",
+      "type": "multi",
+      "prompt": "Which of these are real ways to share your views with the Bellevue City Council? Select all that apply.",
+      "choices": [
+        { "id": "a", "text": "Register to speak during oral communications at a council meeting, in person or by video" },
+        { "id": "b", "text": "Send written comments to the council by email" },
+        { "id": "c", "text": "Send a text message that counts as an official vote on a council decision" },
+        { "id": "d", "text": "Skip registration and speak whenever you like during the meeting" }
+      ],
+      "answer": ["a", "b"],
+      "explanation": "Speakers register for oral communications and can appear in person at City Hall or join by Zoom, and anyone can email comments to the council at any time. Speakers are called from the registration list, and text messages are not votes.",
+      "source": "https://bellevuewa.gov/city-government/departments/city-clerks-office/public-meetings-speaker-registration/council-oral-communications"
+    }
+  ]
+}

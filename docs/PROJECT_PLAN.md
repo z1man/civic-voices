@@ -8,9 +8,11 @@
 > 4. 多 Agent 并行开发规则见 `AGENTS.md`；每个模块只改自己的目录，共享文件由集成者修改。
 > 5. 每完成一个阶段，更新本文件的状态表和「会话日志」。
 > 6. 按里程碑推进（M1→M5，见第 0 节）：每个里程碑完成并部署后**停下来**，把测试清单交给 owner 测试，确认后再做下一个。
+> 7. 集成者就是 owner 的主 Copilot 会话（2026-12-05 owner 确认）：自己启动/重启本地服务、构建、生成并演练迁移、提交、推送并验证部署，
+>    不用等 owner。模块子 Agent 仍遵守 `AGENTS.md`（不启动服务、不构建、不提交）。
 
 **Owner:** z1man (GitHub) · **Repo:** https://github.com/z1man/civic-voices · **Local:** `D:\Source\Test\civic-voices`
-**Last updated:** 2026-12-04
+**Last updated:** 2026-12-05
 
 ---
 
@@ -22,8 +24,8 @@ after the owner has tested and given feedback.
 
 | # | Milestone | Scope | Status |
 | --- | --- | --- | --- |
-| **M1** | Foundation + public site + accounts + admin + hub core | Design system & shells; public pages (home, about, schedule, join, FAQ, guidelines, privacy); invite-code sign-up, sign-in, password change; admin console (members, invites with QR cards, moderation queue, reports, settings, audit); hub core (dashboard v1, settings with avatar, profile, notifications, achievements); first Azure deploy | ✅ Deployed 2026-12-04 — **awaiting owner testing** |
-| **M2** | Learning | Courses (6 courses, 30 lessons) with progress; Practice quizzes + daily challenge + quiz builder; Speech Studio (timer, Table Topics, log, rubric feedback); Live Quiz (Kahoot-style) | ⏳ |
+| **M1** | Foundation + public site + accounts + admin + hub core | Design system & shells; public pages (home, about, schedule, join, FAQ, guidelines, privacy); invite-code sign-up, sign-in, password change; admin console (members, invites with QR cards, moderation queue, reports, settings, audit); hub core (dashboard v1, settings with avatar, profile, notifications, achievements); first Azure deploy | ✅ Deployed 2026-12-04; owner approved proceeding to M2 on 2026-12-05 |
+| **M2** | Learning | Courses (6 courses, 30 lessons) with progress; Practice quizzes + daily challenge + quiz builder; Speech Studio (timer, Table Topics, log, rubric feedback); Live Quiz (Kahoot-style) | 🚀 Release verified locally 2026-12-05 (all gates + migration rehearsal); pushed to `main` for CI deploy (see §1) |
 | **M3** | Community & club | Meetings (21 dates, RSVP, code/QR check-in, agenda/minutes, .ics); Forum; Q&A; Blog (public + studio + review); Volunteer hub | ⏳ |
 | **M4** | Play | Farm (种菜), Kitchen (做菜), Arcade (10 games), opt-in leaderboards, club goals | ⏳ |
 | **M5** | More & polish | Writing Lab, Yearbook (校友录), hub widgets for every module, security/a11y/performance review, launch prep (domain, alerts) | ⏳ |
@@ -41,6 +43,12 @@ after the owner has tested and given feedback.
 | **M1** modules (site, admin, hub) | ✅ Done | 132 tests green, lint/typecheck/build clean, Docker image verified against a fresh DB |
 | M1 security review | ✅ Fixed | failure-only sign-in throttling, NAT-friendly sign-up limits, no self-moderation, DB TLS `verify-full`; network isolation + least-privilege role → backlog P1 |
 | M1 deploy | ✅ Live | commit `05eb819`, CI run 47488908108 green (verify + deploy + smoke), revision healthy with probes |
+| M2 implementation | ✅ Done | learn, practice, speech, live and private hub widgets; 15 new module tables |
+| M2 automated checks | ✅ Passed | full lint, typecheck, 250 unit/DB tests (36 files), production build. `e2e/m2.spec.ts` adds 5 browser journeys: staff publishing, all four answer types, daily/history, moderated speech feedback, host/player live rounds. A 15-page desktop and 390px dark-mode inspection found no overflow |
+| M2 release migration | ✅ Rehearsed | `drizzle/0001_m2_learning.sql` only creates the 15 M2 tables with their FKs/indexes; M1 tables are untouched. On a fresh `civic_ci` DB, the bundled container scripts ran migrate + production seed twice (restart-safe): 6 courses, 30 lessons, 10 quizzes, 120 questions. The migrated schema matches the dev schema (`pg_dump`) |
+| M2 CI-parity e2e | ✅ Passed | production build (`next start -p 3100`) on that fresh migrated DB with demo accounts: 9/9 Playwright tests (4 smoke + 5 M2) with 2 workers |
+| M2 deploy | 🚀 In progress | release commit pushed to `main` → CI verify → image → new Container Apps revision, which applies migration 0001 and seeds at start |
+| M2 owner acceptance | ⏳ Next | checklist below. Live Quiz edge cases (timer expiry, stale tabs, offline recovery, projector, fullscreen) are manual |
 
 ### M1 test checklist (for the owner)
 
@@ -67,11 +75,11 @@ Status legend: ⏳ not started · 🔄 in progress · ✅ done · 🧪 needs QA 
 | admin | M1 | ✅ | `/admin`, users, invites (+printable QR cards), moderation, reports, settings, audit | leaders can't see reporter identity |
 | hub | M1 | ✅ | `/hub`, achievements, notifications, settings, `/u/[username]` | daily visit reward; `HUB_WIDGETS` registry for later modules |
 | content-courses | M2 | ✅ | `content/courses/**` | 6 courses × 5 lessons, sources for factual claims |
-| content-practice-data | M2–M4 | ✅ | `content/{quizzes,speech,writing,arcade,volunteer}` | on branch `content/m2-data` (543dbe9) — merge into main at M2 start; 10 quizzes×12, 150 topics, 50 prompts, 180+3,129 words, 24 passages, 18 opportunities |
-| learn | M2 | ⏳ | `/learn/**`, `/admin/courses` | seeds from `content/courses` |
-| practice | M2 | ⏳ | `/practice/**`, `/admin/quizzes` | seeds from `content/quizzes`; exports for live |
-| speech | M2 | ⏳ | `/speech/**` | uses `content/speech` |
-| live | M2 | ⏳ | `/live/**`, `/api/live/**` | depends on practice |
+| content-practice-data | M2–M4 | ✅ | `content/{quizzes,speech,writing,arcade,volunteer}` | quizzes/speech copied from `content/m2-data` (543dbe9) into `main` with M2 (no merge commit); writing/arcade/volunteer data stays on that branch until M3–M5 |
+| learn | M2 | ✅ | `/learn/**`, `/admin/courses/**` | 6 seeded courses, 30 lessons, 90 checks; private progress; staff course/lesson studio; hub "continue learning" widget |
+| practice | M2 | ✅ | `/practice/**`, `/admin/quizzes/**` | 10 seeded quizzes, 120 questions; four question types; frozen attempts; daily challenge; private history; quiz builder |
+| speech | M2 | ✅ | `/speech/**` | timing lights, 150 Table Topics, private logs, invitation-scoped moderated rubric feedback, hub summary |
+| live | M2 | ✅ | `/live/**`, `/api/live/**` | DB-backed rooms, 6-digit PIN, host controls, polling, server-timed scoring, role-specific payloads, opt-in podium |
 | meetings | M3 | ⏳ | `/meetings/**`, `/admin/meetings`, `/calendar.ics` | take over interim calendar feed |
 | forum | M3 | ⏳ | `/forum/**` | moderation sources, reactions |
 | qa | M3 | ⏳ | `/qa/**` | accepted answers, helpful votes |
@@ -96,6 +104,8 @@ Status legend: ⏳ not started · 🔄 in progress · ✅ done · 🧪 needs QA 
 | Container App | `ca-civic-voices` — **https://ca-civic-voices.happypond-efb65f80.centralus.azurecontainerapps.io** | centralus | ✅ (pulls from ACR via user-assigned identity `id-civic-voices-acrpull`) |
 | PostgreSQL Flexible | `psql-civic-voices-centralus-pvf5jkqtocrkk` (B1ms, PG 17, db `civic_voices`, TLS `verify-full`) | centralus | ✅ |
 | GitHub OIDC app | `github-civic-voices-deploy` (clientId `69f0ff37-dbad-4222-9e2c-4aaaf8b54cd2`) | — | ✅ Contributor on RG + AcrPush on ACR |
+| App Service plan | `asp-civic-voices-shorturl` (Linux, **F1 Free**) | westus3 | ✅ (Central US has no F1 quota) |
+| Web App (short link) | `civicvoices` — **https://civicvoices.azurewebsites.net** → 302 to the Container App, keeping path + query (source `infra/short-link/`) | westus3 | ✅ Node 24, HTTPS only; about 10 s cold start after idle |
 
 GitHub repo variables ✅: `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`, `AZURE_RESOURCE_GROUP`,
 `AZURE_CONTAINER_APP`, `AZURE_ACR_NAME`, `SITE_URL`.
@@ -104,17 +114,43 @@ Region note: PostgreSQL B1ms is `SkuNotAvailable` for this subscription in westu
 its environment and the database run in **Central US** (`appLocation=centralus`); ACR + logs stay in westus3.
 
 Estimated cost: PostgreSQL B1ms ≈ $16/mo · ACR Basic ≈ $5/mo · Container Apps (0.5 vCPU/1 GiB, min 1 replica)
-≈ $5–20/mo · logs small. ⚠️ Visual Studio subscription credits are licensed for dev/test, not production —
+≈ $5–20/mo · logs small · short link (F1) free. ⚠️ Visual Studio subscription credits are licensed for dev/test, not production —
 move to a paid subscription for long-term production use.
 
 ---
 
 ## 2. Next steps
 
-1. **Owner tests M1** (checklist above) → apply feedback fixes.
-2. **M2 — Learning**: launch agents for `learn`, `practice`, `speech`, `live` (briefs in `docs/AGENT_PROMPTS.md` §M2 —
-   expand them first), plus hub widgets for learning; first `git merge content/m2-data` (content B data).
-3. Integrate (new migration via `npm run db:generate`), gates, review, push → CI deploy → M2 test checklist → stop.
+1. **Watch the M2 CI/deploy run and verify the new revision**: active and healthy, with logs showing `2 migrations recorded`
+   and `[seed] Modules: ✓ learn ✓ practice ✓ live …`. Then mark M2 deployed here.
+2. **Owner acceptance**: hand over the M2 checklist below and stop. Fix feedback before M3.
+3. Only after owner sign-off: M3 (meetings, forum, Q&A, blog, volunteer).
+
+### M2 test checklist (for the owner)
+
+Site: https://civicvoices.azurewebsites.net (short link) or the Container App URL above. Production has no demo
+accounts. Sign in as `admin`, create one **leader** and two **member** invites in `/admin/invites`, and sign up in
+private windows. Delete those test accounts in `/admin/users` afterward. The seeded content (6 courses, 10 quizzes) is
+already published, so builder tests can stay as unpublished drafts.
+
+1. **Courses**: as a member, open a course in `/learn`, answer a lesson's three checks, then revisit it. Saved
+   feedback stays and the hub shows "continue learning". As admin, create a draft course and lesson in
+   `/admin/courses`, preview them, and optionally publish then move them back to draft.
+2. **Practice**: as a member, take a `/practice` quiz, reload midway (it resumes), finish, and find it in
+   `/practice/history`. Complete `/practice/daily`. Another member can't open your attempt link. As admin, build a
+   quiz with all four question types in `/admin/quizzes/new` and keep it unpublished.
+3. **Speech Studio**: draw prompts in `/speech/topics`; try `/speech/timer` (green/yellow/red, fullscreen). Member A
+   logs a speech in `/speech/log`, admin approves it in `/admin/moderation`, A invites member B, B leaves feedback,
+   admin approves it, A reads it, then A revokes the invitation.
+4. **Live Quiz**: admin or leader opens `/live/host` and picks a quiz. Members join at `/live` with the PIN (phones
+   are fine), answer, reveal and finish. Also try a timer running out, closing the room early, refreshing a player's
+   tab mid-question, turning Wi-Fi off/on, and projector view.
+5. Check phone size and dark mode, and report anything that looks off (copy, layout, flow).
+
+`e2e/m2.spec.ts` (run by CI on every push) automates flows 1–4 against a fresh database. It refuses to run unless
+`DATABASE_URL` is a local `civic_dev`/`civic_ci` database, turns traces off because it types passwords, and saves
+desktop/mobile-dark screenshots to `test-results/`. It leaves its staff fixtures unpublished, closes unfinished rooms
+and deletes its test speech log.
 
 ---
 
@@ -124,7 +160,7 @@ move to a paid subscription for long-term production use.
 | --- | --- |
 | P1 | **DB network isolation** (security review M1): VNet-integrated Container Apps env + private endpoint for PostgreSQL, remove the `AllowAzureServices` 0.0.0.0 rule (today: strong password + verified TLS only) |
 | P1 | **Least-privilege DB role** for the app (today the app uses the server admin login); keep admin for migrations only |
-| P1 | Custom domain + managed certificate on Container Apps |
+| P1 | Custom domain + managed certificate on Container Apps (interim: free short link https://civicvoices.azurewebsites.net, `infra/short-link/`) |
 | P1 | School review: privacy notice, consent workflow, moderation plan |
 | P1 | Azure Monitor alert on health-check failures; budget alert on the subscription |
 | P1 | Database backups policy review (7-day PITR now); export script for advisor |
@@ -154,6 +190,10 @@ move to a paid subscription for long-term production use.
 
 ## 5. Agent playbook (how work is parallelized)
 
+- **Integrator = the owner's main Copilot CLI session.** On 2026-12-05 the owner asked not to wait for them to start
+  anything. The integrator keeps the local stack running (Docker Postgres; reuse the dev server on :3000 or start
+  `npm run dev` when it is down), runs `db:sync`/`db:seed`, builds, generates and rehearses migrations, commits,
+  pushes and verifies deploys. Module sub-agents still follow AGENTS.md: no server start, builds, commits or pushes.
 - Rules for every coding agent: [`AGENTS.md`](../AGENTS.md). Contracts: [`ARCHITECTURE.md`](./ARCHITECTURE.md).
   Visual system: [`DESIGN.md`](./DESIGN.md).
 - One agent per module; it may only edit `src/modules/<id>/**`, its route folders, its tests/content.
@@ -208,9 +248,41 @@ npm run db:generate                    # create a migration in drizzle/ after sc
 npm run db:migrate                     # apply migrations (production applies them at container start)
 ```
 
+### Release rehearsal (milestones with schema changes)
+
+The container runs the bundled `migrate.mjs` + `seed.mjs` at every start, so a broken migration or seed blocks the
+new revision. Before pushing, rehearse on a throwaway `civic_ci` database on the same local server. Use that name:
+`e2e/m2.spec.ts` only accepts `civic_dev`/`civic_ci`. The dev server keeps :3000.
+
+```powershell
+docker exec civic-voices-pg psql -U civic -d civic_dev -c "CREATE DATABASE civic_ci"
+$env:DATABASE_URL = "<DATABASE_URL from .env.local, with /civic_dev replaced by /civic_ci>"   # never print it
+node scripts/build-scripts.mjs                                   # → dist-scripts/ (what the image runs)
+$env:NODE_ENV = "production"
+node dist-scripts/migrate.mjs; node dist-scripts/seed.mjs; node dist-scripts/seed.mjs   # 2nd seed = restart
+Remove-Item Env:NODE_ENV
+npm run db:seed                                                  # CI-style demo accounts
+npm run build
+# second terminal, same DATABASE_URL:  $env:BETTER_AUTH_URL = "http://localhost:3100"; npx next start -p 3100
+$env:E2E_BASE_URL = "http://localhost:3100"; $env:PLAYWRIGHT_CHANNEL = "msedge"; npx playwright test
+docker exec civic-voices-pg psql -U civic -d civic_dev -c "DROP DATABASE civic_ci WITH (FORCE)"
+Remove-Item -Recurse dist-scripts
+```
+
+Also compare `pg_dump -s` of the module tables in `civic_dev` and `civic_ci`; they should match.
+
 ### Deploy
 
 - Normal: push/merge to `main` → GitHub Actions `CI / Deploy` → image in ACR → new Container Apps revision.
+  Docs-only pushes (`docs/**`, `*.md`) skip CI/deploy (`paths-ignore`).
+- After a deploy, confirm that the **new** revision is the active, healthy one. Its logs should show the migration
+  count and `[seed] Modules: ✓ …`. The CI health smoke test alone can still be answered by the previous revision:
+  ```powershell
+  $sub = "efae4e59-e2a1-4f9c-8427-b8bde9dbdf6e"
+  az containerapp revision list --subscription $sub -g rg-civic-voices -n ca-civic-voices -o table `
+    --query "[].{name:name, active:properties.active, health:properties.healthState, traffic:properties.trafficWeight, created:properties.createdTime}"
+  az containerapp logs show --subscription $sub -g rg-civic-voices -n ca-civic-voices --type console --tail 200
+  ```
 - Infra changes (⚠️ always pass the **currently running image**, or Bicep resets the app to the placeholder):
   ```powershell
   $sub = "efae4e59-e2a1-4f9c-8427-b8bde9dbdf6e"
@@ -221,6 +293,7 @@ npm run db:migrate                     # apply migrations (production applies th
   ```
 - Never change the user's default `az` subscription; always pass `--subscription`.
 - `git push` from the Copilot CLI: use the `Start-Process` pattern (see the git-push skill) to avoid GCM capture issues.
+- Short link (`civicvoices.azurewebsites.net`): source, settings and update steps in `infra/short-link/README.md`.
 
 ### Operations
 
@@ -236,3 +309,6 @@ npm run db:migrate                     # apply migrations (production applies th
 | --- | --- |
 | 2026-12-04 | Requirements gathered (club site → full platform with learning, community, club ops, games). Research (design/features/tech). Scaffolded Next 16 app, design tokens decided, contracts/registry/stubs, Fluent emoji assets (280), Dockerfile, CI/CD workflow, Bicep. Azure: RG, ACR, Log Analytics, OIDC app + Contributor; PostgreSQL blocked in westus2/3/westus → moved app+DB to Central US. Launched foundation agents F1/F2 and content agents A/B. Created this plan and PRODUCT_DESIGN.md. |
 | 2026-12-04 (later) | Owner asked for milestone-by-milestone delivery (stop after each for testing). **M1 shipped**: foundation (F1/F2), site, admin, hub agents; security review (4 medium → fixed/backlogged); container AcrPull via user-assigned identity; DB TLS verify-full; first migration; lint/typecheck/148 tests/build/e2e green locally and in CI; deployed via GitHub Actions OIDC to Container Apps (Central US). Content A (6 courses) committed; content B still running (its files intentionally not committed yet). **Next: owner tests M1 → then M2 (learn, practice, speech, live).** |
+| 2026-12-05 | Owner confirmed M1 was usable and requested M2. Implemented learn/practice/speech/live plus private hub integration in the working tree; restored only the M2 quiz/speech data from the content branch. Added 15 module tables and synchronized/seeded local `civic_dev` after a no-removal preflight. Integrated regression run: 158 passed; final practice run including the editor-answer regression: 20 passed; types/lint clean and real PostgreSQL query smoke passed. No production changes, build, release migration, commit or push. Browser QA/screenshots remain blocked by the absent shared dev server; M2 is not yet shipped. |
+| 2026-12-05 (browser QA) | Confirmed the existing development server was already running and reused it. Completed the 15-page desktop/mobile inspection and added `e2e/m2.spec.ts`: all 5 core journeys passed, including real staff publication, fresh lesson completion, four-type quiz grading and partial resume, daily/history, non-repeating topics, timing controls, moderated peer feedback/revocation and host/player live rounds. Added 10 result screenshots at 1280px and 390px dark mode; no overflow; keyboard radio selection verified. Typecheck, scoped ESLint and diff whitespace checks passed. Tests account for Next.js streamed not-found responses by checking the denial UI and absence of private response content, not HTTP status alone. No production migration, build, commit, push or deployment. Remaining release and manual live-room resilience checks are listed above. |
+| 2026-12-05 (M2 release) | Integrator release prep. Generated `drizzle/0001_m2_learning.sql` (15 new tables only) and rehearsed the container start on a fresh `civic_ci` DB: bundled migrate + production seed ×2 produced 6 courses/30 lessons/10 quizzes/120 questions, with schema identical to dev. Full lint, typecheck, 250 unit/DB tests and production build passed. CI-parity e2e on `next start` + fresh DB passed 9/9. Moved the free short-link source into `infra/short-link/` (3 `node:test` tests) and documented it. Recorded the integrator role (main session runs servers, builds, migrations, commits, pushes). Pushed M2 to `main` for CI deploy. |

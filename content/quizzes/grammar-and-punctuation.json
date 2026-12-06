@@ -1,0 +1,151 @@
+{
+  "slug": "grammar-and-punctuation",
+  "title": "Grammar and Punctuation",
+  "description": "Apostrophes, commas, semicolons, tricky word pairs and other everyday writing rules.",
+  "category": "writing",
+  "difficulty": "easy",
+  "emoji": "memo",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Which sentence uses 'its' or 'it's' correctly?",
+      "choices": [
+        { "id": "a", "text": "The club held it's first meeting in the library." },
+        { "id": "b", "text": "Its going to rain during the cleanup." },
+        { "id": "c", "text": "The library extended its weekend hours." },
+        { "id": "d", "text": "It's hours are longer on Saturdays." }
+      ],
+      "answer": "c",
+      "explanation": "'Its' shows possession, like 'his' or 'her.' 'It's' always means 'it is' or 'it has.'"
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Choose the word that correctly completes the sentence: '___ bringing their posters to the meeting.'",
+      "choices": [
+        { "id": "a", "text": "There" },
+        { "id": "b", "text": "Their" },
+        { "id": "c", "text": "They're" }
+      ],
+      "answer": "c",
+      "explanation": "'They're' is short for 'they are.' 'Their' shows possession, and 'there' refers to a place."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Which sentence is a comma splice?",
+      "choices": [
+        { "id": "a", "text": "The meeting started late, everyone waited patiently." },
+        { "id": "b", "text": "The meeting started late, but everyone waited patiently." },
+        { "id": "c", "text": "Because the meeting started late, everyone waited patiently." },
+        { "id": "d", "text": "The meeting started late; everyone waited patiently." }
+      ],
+      "answer": "a",
+      "explanation": "A comma splice joins two complete sentences with only a comma. Fix it with a conjunction such as 'but,' a semicolon or a period."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Which sentence correctly shows that the backpacks belong to several students?",
+      "choices": [
+        { "id": "a", "text": "The student's backpacks were by the door." },
+        { "id": "b", "text": "The students' backpacks were by the door." },
+        { "id": "c", "text": "The students backpack's were by the door." },
+        { "id": "d", "text": "The students's backpacks were by the door." }
+      ],
+      "answer": "b",
+      "explanation": "For a plural noun that already ends in s, add just an apostrophe after the s: students'."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "Which sentence uses a semicolon correctly?",
+      "choices": [
+        { "id": "a", "text": "I enjoy debate; because it is fun." },
+        { "id": "b", "text": "I enjoy debate; it helps me think quickly." },
+        { "id": "c", "text": "I enjoy; debate and speech." },
+        { "id": "d", "text": "I enjoy debate; and speech." }
+      ],
+      "answer": "b",
+      "explanation": "A semicolon joins two closely related independent clauses, each of which could stand alone as a sentence."
+    },
+    {
+      "id": "q6",
+      "type": "truefalse",
+      "prompt": "In American English, periods and commas go inside closing quotation marks, as in: She said, \"We're ready.\"",
+      "answer": true,
+      "explanation": "American style places periods and commas inside closing quotation marks. Question marks and exclamation points go inside only when they belong to the quotation."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "Which sentence has correct subject-verb agreement?",
+      "choices": [
+        { "id": "a", "text": "The list of volunteers are posted on the wall." },
+        { "id": "b", "text": "The list of volunteers is posted on the wall." },
+        { "id": "c", "text": "The lists of volunteers is posted on the wall." },
+        { "id": "d", "text": "The list of volunteers be posted on the wall." }
+      ],
+      "answer": "b",
+      "explanation": "The subject is 'list,' which is singular, so the verb is 'is.' The phrase 'of volunteers' does not change the subject."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "Which word completes the sentence? 'The new schedule had a big ___ on attendance.'",
+      "choices": [
+        { "id": "a", "text": "affect" },
+        { "id": "b", "text": "effect" }
+      ],
+      "answer": "b",
+      "explanation": "'Effect' is usually a noun meaning a result. 'Affect' is usually a verb meaning to influence."
+    },
+    {
+      "id": "q9",
+      "type": "multi",
+      "prompt": "Which words in this sentence need capital letters? 'on monday, our club walked to lake sammamish.' Select all that apply.",
+      "choices": [
+        { "id": "a", "text": "on" },
+        { "id": "b", "text": "monday" },
+        { "id": "c", "text": "club" },
+        { "id": "d", "text": "walked" },
+        { "id": "e", "text": "lake sammamish" }
+      ],
+      "answer": ["a", "b", "e"],
+      "explanation": "Capitalize the first word of a sentence, days of the week and proper names of places: 'On Monday, our club walked to Lake Sammamish.'"
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "Which sentence is correct?",
+      "choices": [
+        { "id": "a", "text": "Fewer people came to the fair than last year." },
+        { "id": "b", "text": "Less people came to the fair than last year." }
+      ],
+      "answer": "a",
+      "explanation": "Use 'fewer' for things you can count, like people, and 'less' for amounts you do not count one by one, like water or time."
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "Which sentence uses a colon correctly?",
+      "choices": [
+        { "id": "a", "text": "Bring three things: a pencil, a notebook and a water bottle." },
+        { "id": "b", "text": "Bring: a pencil, a notebook and a water bottle." },
+        { "id": "c", "text": "We need: to leave now." },
+        { "id": "d", "text": "The reason is: simple." }
+      ],
+      "answer": "a",
+      "explanation": "A colon usually follows a complete sentence and introduces a list, an example or an explanation."
+    },
+    {
+      "id": "q12",
+      "type": "short",
+      "prompt": "Type the correct word to complete the sentence: 'To ___ should I give this permission form?' (who or whom)",
+      "answer": "whom",
+      "acceptable": ["Whom"],
+      "explanation": "'Whom' is the object of the preposition 'to.' A quick test: if you could answer with 'him' or 'her,' use 'whom.'"
+    }
+  ]
+}

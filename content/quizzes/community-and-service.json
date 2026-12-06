@@ -1,0 +1,160 @@
+{
+  "slug": "community-and-service",
+  "title": "Community and Service",
+  "description": "Volunteering wisely, service learning, advocacy and the civic tools every community member can use.",
+  "category": "community",
+  "difficulty": "easy",
+  "emoji": "handshake",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Before starting a service project, what is the most important first step?",
+      "choices": [
+        { "id": "a", "text": "Ask the organization or community what is actually needed" },
+        { "id": "b", "text": "Buy supplies right away" },
+        { "id": "c", "text": "Announce the project online" },
+        { "id": "d", "text": "Pick whatever project will look best in photos" }
+      ],
+      "answer": "a",
+      "explanation": "Listening first makes sure your help meets a real need and respects the people who know the community best."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "What is service learning?",
+      "choices": [
+        { "id": "a", "text": "Combining community service with learning goals and reflection" },
+        { "id": "b", "text": "Studying alone in a library" },
+        { "id": "c", "text": "Working at a paid job" },
+        { "id": "d", "text": "Completing chores at home" }
+      ],
+      "answer": "a",
+      "explanation": "Service learning connects what you do in the community to what you are learning, and asks you to reflect on both."
+    },
+    {
+      "id": "q3",
+      "type": "truefalse",
+      "prompt": "Reflecting after volunteering, by talking or writing about what you did and learned, is an important part of service.",
+      "answer": true,
+      "explanation": "Reflection helps you understand the need more deeply and plan how to help even better next time."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Which choice shows respect for the people a service project serves?",
+      "choices": [
+        { "id": "a", "text": "Posting photos of people without asking them" },
+        { "id": "b", "text": "Protecting people's privacy and treating them as partners" },
+        { "id": "c", "text": "Talking about people as if they are not there" },
+        { "id": "d", "text": "Assuming you already know what everyone needs" }
+      ],
+      "answer": "b",
+      "explanation": "Dignity and privacy matter. Always ask before taking photos and never share personal details about the people you serve."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "Which action is an example of advocacy rather than direct service?",
+      "choices": [
+        { "id": "a", "text": "Serving meals at a shelter" },
+        { "id": "b", "text": "Writing to the city council to ask for more covered bus stops" },
+        { "id": "c", "text": "Sorting donated clothing" },
+        { "id": "d", "text": "Planting trees in a park" }
+      ],
+      "answer": "b",
+      "explanation": "Direct service meets a need right now. Advocacy asks decision-makers to change policies or systems so the need is met over time."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "Which amendment to the U.S. Constitution says the right to vote cannot be denied on account of age to citizens who are 18 or older?",
+      "choices": [
+        { "id": "a", "text": "The 19th Amendment" },
+        { "id": "b", "text": "The 22nd Amendment" },
+        { "id": "c", "text": "The 26th Amendment" },
+        { "id": "d", "text": "The 27th Amendment" }
+      ],
+      "answer": "c",
+      "explanation": "The 26th Amendment was ratified in 1971. The 19th Amendment, ratified in 1920, protects the right to vote regardless of sex.",
+      "source": "https://www.archives.gov/founding-docs/amendments-11-27"
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "How often does the U.S. Constitution require a census, an official count of the population?",
+      "choices": [
+        { "id": "a", "text": "Every year" },
+        { "id": "b", "text": "Every five years" },
+        { "id": "c", "text": "Every ten years" },
+        { "id": "d", "text": "Only when Congress requests one" }
+      ],
+      "answer": "c",
+      "explanation": "Article I, Section 2 calls for an 'actual Enumeration' every ten years. Census counts are used to divide House seats among the states.",
+      "source": "https://www.archives.gov/founding-docs/constitution-transcript"
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "The First Amendment protects the right to 'petition the Government for a redress of grievances.' What does that mean?",
+      "choices": [
+        { "id": "a", "text": "People can ask the government to fix problems." },
+        { "id": "b", "text": "People can skip paying taxes." },
+        { "id": "c", "text": "People can vote twice in an election." },
+        { "id": "d", "text": "People can run for any office at any age." }
+      ],
+      "answer": "a",
+      "explanation": "The National Archives explains the right to petition as the right to ask the government to fix problems.",
+      "source": "https://www.archives.gov/founding-docs/bill-of-rights/what-does-it-say"
+    },
+    {
+      "id": "q9",
+      "type": "multi",
+      "prompt": "Which are good safety habits for young volunteers? Select all that apply.",
+      "choices": [
+        { "id": "a", "text": "Check the organization's age requirements before signing up" },
+        { "id": "b", "text": "Get a parent's or guardian's permission when it is required" },
+        { "id": "c", "text": "Volunteer with a trusted adult or an organized group" },
+        { "id": "d", "text": "Share your home address with people you just met" }
+      ],
+      "answer": ["a", "b", "c"],
+      "explanation": "Many organizations set minimum ages or require permission forms. Keep personal information private."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "In Washington, 16- and 17-year-olds can sign up for which program so they are automatically registered to vote once they are eligible?",
+      "choices": [
+        { "id": "a", "text": "The Future Voter Program" },
+        { "id": "b", "text": "The Junior Ballot Club" },
+        { "id": "c", "text": "The Teen Voting Pass" },
+        { "id": "d", "text": "The Early Citizen Card" }
+      ],
+      "answer": "a",
+      "explanation": "Washington residents who are U.S. citizens can sign up as Future Voters at 16, online at VoteWA.gov or in person.",
+      "source": "https://www.sos.wa.gov/elections/voters/voter-eligibility-resources/future-voter-program"
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "Under federal tax law, which statement is true of a 501(c)(3) charitable nonprofit organization?",
+      "choices": [
+        { "id": "a", "text": "Its earnings may not be used to benefit private shareholders or individuals." },
+        { "id": "b", "text": "It must never accept donations." },
+        { "id": "c", "text": "It is a branch of the federal government." },
+        { "id": "d", "text": "It must campaign for political candidates." }
+      ],
+      "answer": "a",
+      "explanation": "A 501(c)(3) organization must be operated for exempt purposes, its earnings may not benefit private shareholders and it may not campaign for or against candidates.",
+      "source": "https://www.irs.gov/charities-non-profits/charitable-organizations/exemption-requirements-501c3-organizations"
+    },
+    {
+      "id": "q12",
+      "type": "short",
+      "prompt": "What word describes freely giving your time to help others or your community without being paid?",
+      "answer": "volunteering",
+      "acceptable": ["Volunteering", "volunteer", "volunteerism", "volunteer work", "volunteer service"],
+      "explanation": "Volunteering builds skills and connections while meeting real community needs."
+    }
+  ]
+}

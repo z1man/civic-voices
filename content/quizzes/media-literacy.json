@@ -1,0 +1,156 @@
+{
+  "slug": "media-literacy",
+  "title": "Media Literacy",
+  "description": "Check sources, spot misleading headlines, tell news from opinion and think critically about what you read online.",
+  "category": "media",
+  "difficulty": "medium",
+  "emoji": "newspaper",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "What is 'lateral reading'?",
+      "choices": [
+        { "id": "a", "text": "Reading a web page from left to right" },
+        { "id": "b", "text": "Opening new tabs to see what other trusted sources say about a website and its claims" },
+        { "id": "c", "text": "Reading only the headline" },
+        { "id": "d", "text": "Reading the comments section first" }
+      ],
+      "answer": "b",
+      "explanation": "Fact-checkers often leave a site to learn who is behind it and whether other reliable sources back up its claims."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "You are researching a decision made by your city council. Which is a primary source?",
+      "choices": [
+        { "id": "a", "text": "The official meeting minutes or the video recording of the meeting" },
+        { "id": "b", "text": "A blog post summarizing someone else's article" },
+        { "id": "c", "text": "A meme about the meeting" },
+        { "id": "d", "text": "A general encyclopedia entry about city councils" }
+      ],
+      "answer": "a",
+      "explanation": "A primary source is a firsthand record of an event. Summaries and commentary are secondary sources."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "An article on a news website is labeled 'Opinion.' What does that tell you?",
+      "choices": [
+        { "id": "a", "text": "It presents the author's viewpoint and argument." },
+        { "id": "b", "text": "It contains only facts with no viewpoint." },
+        { "id": "c", "text": "It was written by a computer." },
+        { "id": "d", "text": "It is a paid advertisement." }
+      ],
+      "answer": "a",
+      "explanation": "Opinion pieces argue for a position. They can include facts, but readers should weigh them differently from straight news reporting."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A post shows a photo of a flooded street and claims it happened in your town yesterday. What is a smart first step?",
+      "choices": [
+        { "id": "a", "text": "Share it right away so others can check it" },
+        { "id": "b", "text": "Run a reverse image search to see where and when the photo first appeared" },
+        { "id": "c", "text": "Count how many likes it has" },
+        { "id": "d", "text": "Trust it if it has many comments" }
+      ],
+      "answer": "b",
+      "explanation": "Old or unrelated photos are often reused with new claims. A reverse image search can reveal the photo's original source and date."
+    },
+    {
+      "id": "q5",
+      "type": "truefalse",
+      "prompt": "If two things happen at the same time, one must have caused the other.",
+      "answer": false,
+      "explanation": "Correlation is not causation. Two things can happen together by coincidence or because a third factor affects both."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "What does it mean when a post is labeled 'sponsored' or 'paid partnership'?",
+      "choices": [
+        { "id": "a", "text": "Someone paid for the content to appear, so it may be promoting a product or idea." },
+        { "id": "b", "text": "A news editor independently reported it." },
+        { "id": "c", "text": "It is an official government notice." },
+        { "id": "d", "text": "It has been fact-checked by experts." }
+      ],
+      "answer": "a",
+      "explanation": "Sponsored content is a form of advertising. Knowing who paid helps you think about the creator's purpose."
+    },
+    {
+      "id": "q7",
+      "type": "multi",
+      "prompt": "Which questions help you evaluate a source? Select all that apply.",
+      "choices": [
+        { "id": "a", "text": "Who created this, and what is their expertise?" },
+        { "id": "b", "text": "What is the purpose: to inform, persuade, entertain or sell?" },
+        { "id": "c", "text": "What evidence is offered, and can I check it?" },
+        { "id": "d", "text": "How many emojis does it use?" }
+      ],
+      "answer": ["a", "b", "c"],
+      "explanation": "Asking about the creator, the purpose and the evidence helps you decide how much to trust a source."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "What is confirmation bias?",
+      "choices": [
+        { "id": "a", "text": "The tendency to favor information that matches what we already believe" },
+        { "id": "b", "text": "A rule that every news story must be confirmed twice" },
+        { "id": "c", "text": "A type of computer virus" },
+        { "id": "d", "text": "When a website confirms your email address" }
+      ],
+      "answer": "a",
+      "explanation": "Everyone has confirmation bias. Seeking out reliable sources that challenge your views helps balance it."
+    },
+    {
+      "id": "q9",
+      "type": "single",
+      "prompt": "A headline says 'Scientists Prove Chocolate Cures Colds!' but the article describes one small study that found a possible link. What is the problem?",
+      "choices": [
+        { "id": "a", "text": "The headline exaggerates what the study actually found." },
+        { "id": "b", "text": "The article is too long." },
+        { "id": "c", "text": "There is no problem; headlines always match the article." },
+        { "id": "d", "text": "The study should have been about colds." }
+      ],
+      "answer": "a",
+      "explanation": "Headlines are written to grab attention. Always read past the headline to see what the evidence really shows."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "Where is the most reliable place to confirm voting information for a Washington election, such as ballot drop box locations?",
+      "choices": [
+        { "id": "a", "text": "The Washington Secretary of State's VoteWA site or your county elections office" },
+        { "id": "b", "text": "A video from an account you do not know" },
+        { "id": "c", "text": "A comment on an online forum" },
+        { "id": "d", "text": "A screenshot shared in a group chat" }
+      ],
+      "answer": "a",
+      "explanation": "Election officials publish the official information. The Secretary of State directs voters to VoteWA.gov and their county elections office.",
+      "source": "https://www.sos.wa.gov/elections/voters/helpful-information/frequently-asked-questions-voting-mail"
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "What is satire?",
+      "choices": [
+        { "id": "a", "text": "Humor or exaggeration used to comment on something, which can be mistaken for real news" },
+        { "id": "b", "text": "A breaking news alert" },
+        { "id": "c", "text": "A peer-reviewed scientific study" },
+        { "id": "d", "text": "An official press release" }
+      ],
+      "answer": "a",
+      "explanation": "Satire can be clever and fun, but if it is shared without context people may believe it is true."
+    },
+    {
+      "id": "q12",
+      "type": "truefalse",
+      "prompt": "The First Amendment says Congress shall make no law abridging the freedom of the press.",
+      "answer": true,
+      "explanation": "The First Amendment protects freedom of the press, along with freedom of religion, speech, peaceful assembly and petition.",
+      "source": "https://www.archives.gov/founding-docs/bill-of-rights-transcript"
+    }
+  ]
+}

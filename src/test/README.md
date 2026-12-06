@@ -83,3 +83,10 @@ Playwright (`npm run e2e`, see `e2e/`) for full pages.
 `npm run db:seed` (`member_demo`, `leader_demo`, `alumni_demo`; password `SEED_DEMO_PASSWORD`). If
 Playwright's bundled Chromium isn't installed, run with `PLAYWRIGHT_CHANNEL=chrome` (or `msedge`).
 Never change the demo accounts' passwords — other agents sign in with them.
+
+`e2e/m2.spec.ts` (M2 learning journeys, also run by CI) signs in as all three demo accounts and creates staff
+fixtures: a course and lesson, a quiz, a live room and a speech log. Afterward, it unpublishes the course and quiz,
+closes the room and deletes the log. Learning history and rewards earned by demo accounts remain. It refuses to run
+unless the site is on localhost and `DATABASE_URL` points at a local `civic_dev` or `civic_ci` database. Traces are
+off in that file because it types passwords. Desktop and mobile-dark screenshots go to `test-results/`. To test a
+production build without stopping the dev server, follow "Release rehearsal" in `docs/PROJECT_PLAN.md`.

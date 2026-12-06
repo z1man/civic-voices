@@ -1,0 +1,198 @@
+{
+  "criteria": [
+    {
+      "id": "structure",
+      "label": "Structure",
+      "description": "How clearly the speech is organized, from the opening hook through the main points to the closing.",
+      "levels": [
+        {
+          "score": 1,
+          "label": "Getting started",
+          "description": "The speech shares some good ideas, but the beginning, middle and end are not easy to tell apart yet. Try planning one opening line, two or three points and one closing line."
+        },
+        {
+          "score": 2,
+          "label": "Developing",
+          "description": "There is a clear topic and some order. One part, such as the opening or conclusion, could be stronger, or the points could connect more smoothly."
+        },
+        {
+          "score": 3,
+          "label": "Strong",
+          "description": "The speech has a clear opening, organized main points and a conclusion that ties back to the message. Transitions help listeners follow along."
+        },
+        {
+          "score": 4,
+          "label": "Shining",
+          "description": "The structure feels effortless. A memorable hook, well-ordered points and a powerful close work together so the audience always knows where the speech is going."
+        }
+      ]
+    },
+    {
+      "id": "delivery-voice",
+      "label": "Delivery and Voice",
+      "description": "Use of volume, pace, pauses, clarity and vocal variety to carry the message.",
+      "levels": [
+        {
+          "score": 1,
+          "label": "Getting started",
+          "description": "The speaker is brave to share. The voice is sometimes hard to hear or very fast. Try slowing down, speaking to the back of the room and taking a breath between ideas."
+        },
+        {
+          "score": 2,
+          "label": "Developing",
+          "description": "Most words are easy to hear. Pace or volume stays the same for long stretches, or filler words like 'um' and 'like' sometimes distract."
+        },
+        {
+          "score": 3,
+          "label": "Strong",
+          "description": "Clear, confident voice with a comfortable pace. The speaker uses pauses and changes in tone to highlight important ideas."
+        },
+        {
+          "score": 4,
+          "label": "Shining",
+          "description": "The voice brings the speech to life. Volume, speed, pitch and well-timed pauses are used on purpose to build emotion and emphasis."
+        }
+      ]
+    },
+    {
+      "id": "body-language",
+      "label": "Body Language",
+      "description": "Posture, eye contact, gestures, facial expression and use of the speaking space.",
+      "levels": [
+        {
+          "score": 1,
+          "label": "Getting started",
+          "description": "The speaker shows courage by standing up to speak. Eyes may stay on notes or the floor. Try planting both feet and looking up at a few friendly faces."
+        },
+        {
+          "score": 2,
+          "label": "Developing",
+          "description": "The speaker makes some eye contact and has steady posture. Gestures are limited, or nervous movements like swaying sometimes pull attention away."
+        },
+        {
+          "score": 3,
+          "label": "Strong",
+          "description": "Steady posture, regular eye contact with different parts of the room and natural gestures that match the words."
+        },
+        {
+          "score": 4,
+          "label": "Shining",
+          "description": "Body language and message are perfectly in sync. Purposeful gestures, expressive face and confident movement make the speech more vivid."
+        }
+      ]
+    },
+    {
+      "id": "content-evidence",
+      "label": "Content and Evidence",
+      "description": "The strength of the message and the examples, stories, facts or reasons that support it.",
+      "levels": [
+        {
+          "score": 1,
+          "label": "Getting started",
+          "description": "The topic is interesting, but the main message is not clear yet. Try stating your big idea in one sentence and adding one example for each point."
+        },
+        {
+          "score": 2,
+          "label": "Developing",
+          "description": "The main message is clear. Support is general or uneven, so some points would be more convincing with a specific story, fact or example."
+        },
+        {
+          "score": 3,
+          "label": "Strong",
+          "description": "A clear message backed by relevant examples, stories or facts. When facts are used, the speaker mentions where they came from."
+        },
+        {
+          "score": 4,
+          "label": "Shining",
+          "description": "Rich, well-chosen support makes the message memorable and convincing. Evidence is accurate, fairly presented and clearly connected to each point."
+        }
+      ]
+    },
+    {
+      "id": "audience-connection",
+      "label": "Audience Connection",
+      "description": "How well the speech is designed for, and engages, the people listening.",
+      "levels": [
+        {
+          "score": 1,
+          "label": "Getting started",
+          "description": "The speaker focused on getting through the speech, which is a great first step. Next, think about why this topic matters to these listeners."
+        },
+        {
+          "score": 2,
+          "label": "Developing",
+          "description": "The topic suits the audience, and there are moments of connection. Adding a question, a relatable example or a bit of humor could invite listeners in."
+        },
+        {
+          "score": 3,
+          "label": "Strong",
+          "description": "The speaker speaks to the audience, not at them, using relatable examples, questions or stories that keep listeners engaged."
+        },
+        {
+          "score": 4,
+          "label": "Shining",
+          "description": "The audience feels part of the speech. Listeners are clearly engaged, and the speaker adapts to their reactions in the moment."
+        }
+      ]
+    },
+    {
+      "id": "language",
+      "label": "Language and Word Choice",
+      "description": "Clear, vivid and respectful words that suit the topic and the audience.",
+      "levels": [
+        {
+          "score": 1,
+          "label": "Getting started",
+          "description": "The ideas come through in places. Some sentences are long or unclear. Try short sentences and swap vague words for specific ones."
+        },
+        {
+          "score": 2,
+          "label": "Developing",
+          "description": "Language is mostly clear and appropriate. A few vivid words, comparisons or a repeated key phrase would make ideas easier to remember."
+        },
+        {
+          "score": 3,
+          "label": "Strong",
+          "description": "Clear, specific and respectful language. The speaker uses descriptive words or rhetorical devices, such as the rule of three, to add impact."
+        },
+        {
+          "score": 4,
+          "label": "Shining",
+          "description": "Every word earns its place. Vivid images, strong verbs and memorable phrasing make the speech a pleasure to hear."
+        }
+      ]
+    },
+    {
+      "id": "time-management",
+      "label": "Time Management",
+      "description": "Staying within the time limits for the speech type and pacing the content to fit.",
+      "levels": [
+        {
+          "score": 1,
+          "label": "Getting started",
+          "description": "The speech ran well under or over the time window. Practicing out loud with a timer and trimming or adding one example can help a lot."
+        },
+        {
+          "score": 2,
+          "label": "Developing",
+          "description": "The speech ended close to the time window but felt rushed at the end or stretched in the middle."
+        },
+        {
+          "score": 3,
+          "label": "Strong",
+          "description": "The speech finished within the time window, with each part getting a fair share of time."
+        },
+        {
+          "score": 4,
+          "label": "Shining",
+          "description": "Expert pacing. The speaker finished comfortably within the window and adjusted smoothly when watching the timing lights."
+        }
+      ]
+    }
+  ],
+  "prompts": {
+    "glow": "Start with a strength: \"One thing that really worked was ___ because it helped me ___.\" Be specific so the speaker knows exactly what to keep doing.",
+    "grow": "Offer one or two ideas to try next time: \"Next time, you might try ___ so that ___.\" Focus on the speech, not the person, and keep it doable.",
+    "example": "Point to a real moment: \"When you ___ near the beginning, I noticed ___.\" Quoting a line or describing a gesture makes feedback useful and kind."
+  }
+}

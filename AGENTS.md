@@ -26,6 +26,8 @@ contract. This file adds working rules for agents building modules in parallel.
    `src/modules/moderation-sources.ts`. If you need a shared change, describe it in your final report.
 2. **No installs.** Never run `npm install`/`npx shadcn add`. Everything needed is installed (see `package.json`).
 3. **No builds, no commits.** Do not run `next build`, `next dev`, `git commit`, or `git push`. The integrator does.
+   The integrator is the owner's main Copilot session. It manages the shared dev server, builds, migrations,
+   commits, pushes and deploy checks itself, without waiting for the owner.
 4. **Next.js 16 is newer than your training data.** Before using an API, read the guide in
    `node_modules/next/dist/docs/`. Key facts: `params`/`searchParams` are Promises; `cookies()`/`headers()` are
    async; `middleware` is now `proxy.ts`; `revalidateTag(tag, profile)` needs a profile (prefer `revalidatePath`);

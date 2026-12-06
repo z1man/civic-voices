@@ -174,6 +174,8 @@ flowchart LR
 - **Delivery**: GitHub Actions (lint, typecheck, unit/DB tests, migrate+seed, build, Playwright e2e) → Docker
   image → ACR → Container Apps revision → health smoke test.
 - **Infra as code**: [`infra/main.bicep`](../infra/main.bicep).
+- **Short link**: `https://civicvoices.azurewebsites.net` (App Service F1, West US 3) answers every request with a
+  302 to the Container App and keeps the path and query. Source and update steps: [`infra/short-link/`](../infra/short-link/README.md).
 
 Details and service APIs: [`ARCHITECTURE.md`](./ARCHITECTURE.md).
 
@@ -205,6 +207,13 @@ Club facts (schedule, advisor, leader) live only in [`src/config/club.ts`](../sr
 | 10 | Pin exact package versions; normalize lockfile URLs | Local npm proxy's `latest` tags can be prereleases; CI must use registry.npmjs.org | 2026-12-04 |
 | 11 | Fluent Emoji 3D (MIT) for art; no stock photos | Consistent premium look, license-clean, no student photos | 2026-12-04 |
 | 12 | English UI | U.S. school club audience | 2026-12-04 |
+| 13 | Practice attempts freeze a question snapshot; grading is server-side; answers and explanations are returned only after each answer | Later quiz edits never change saved results; answer keys never reach the client early | 2026-12-05 |
+| 14 | Daily challenge keyed to the Pacific club day | One shared pick per club day; finishing an earlier day's challenge late never back-fills today's bonus | 2026-12-05 |
+| 15 | Speech feedback is invitation-scoped (up to 5 revocable reviewers per log) and moderated | Peer feedback without a public feed or direct messages; reviewers see only their own review | 2026-12-05 |
+| 16 | Live Quiz uses DB-backed short polling, server-timed rounds and role-specific payloads | Multi-replica safe without websockets; players never receive answers before the reveal or the host's roster | 2026-12-05 |
+| 17 | Free short link: App Service F1 redirect (`civicvoices.azurewebsites.net`, West US 3) | Shorter URL at no cost while a custom domain is undecided; Central US has no F1 quota | 2026-12-05 |
+| 18 | The owner's main Copilot session is the integrator: it runs the dev server, builds, migrations, commits, pushes and deploy checks | Owner asked not to wait for manual steps; module sub-agents keep the AGENTS.md limits | 2026-12-05 |
+| 19 | Rehearse each schema release on a fresh `civic_ci` DB with the bundled container scripts before pushing | The container applies migrations and seeds at start; a bad migration or seed would block the new revision | 2026-12-05 |
 
 ---
 
@@ -213,5 +222,6 @@ Club facts (schedule, advisor, leader) live only in [`src/config/club.ts`](../sr
 1. School-calendar **excluded meeting dates** (spring break, holidays) — add to `CLUB.schedule.excludedDates`.
 2. School review of privacy notice / parental-consent process; who confirms consent (advisor).
 3. Custom domain (e.g. `civicvoices.org`) and whether to move to a paid (non-dev/test) Azure subscription.
+   Interim: the free short link `https://civicvoices.azurewebsites.net` (decision 17).
 4. Additional student leaders and their roles; guest speaker profiles (only with permission).
 5. Whether to enable Azure AI Content Safety (F0, 5k records/month) in addition to the word filter.

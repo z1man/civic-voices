@@ -1,0 +1,168 @@
+{
+  "slug": "bill-of-rights",
+  "title": "The Bill of Rights",
+  "description": "Explore the first ten amendments to the U.S. Constitution and the freedoms they protect.",
+  "category": "civics",
+  "difficulty": "medium",
+  "emoji": "scroll",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "What is the Bill of Rights?",
+      "choices": [
+        { "id": "a", "text": "The first ten amendments to the U.S. Constitution" },
+        { "id": "b", "text": "Another name for the Declaration of Independence" },
+        { "id": "c", "text": "Article I of the Constitution" },
+        { "id": "d", "text": "A list of laws passed by Congress in 1800" }
+      ],
+      "answer": "a",
+      "explanation": "The Bill of Rights is the first ten amendments to the Constitution. It spells out rights people hold in relation to their government.",
+      "source": "https://www.archives.gov/founding-docs/bill-of-rights/what-does-it-say"
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "When were the ten amendments of the Bill of Rights ratified?",
+      "choices": [
+        { "id": "a", "text": "July 4, 1776" },
+        { "id": "b", "text": "September 17, 1787" },
+        { "id": "c", "text": "December 15, 1791" },
+        { "id": "d", "text": "March 4, 1801" }
+      ],
+      "answer": "c",
+      "explanation": "Three-fourths of the state legislatures had ratified ten of the proposed amendments by December 15, 1791.",
+      "source": "https://www.archives.gov/founding-docs/bill-of-rights-transcript"
+    },
+    {
+      "id": "q3",
+      "type": "multi",
+      "prompt": "Which of these does the First Amendment protect? Select all that apply.",
+      "choices": [
+        { "id": "a", "text": "Freedom of speech" },
+        { "id": "b", "text": "Freedom of the press" },
+        { "id": "c", "text": "The right of the people to peaceably assemble" },
+        { "id": "d", "text": "The right to petition the government" },
+        { "id": "e", "text": "The right to a jury trial in civil cases" }
+      ],
+      "answer": ["a", "b", "c", "d"],
+      "explanation": "The First Amendment protects religious freedom, speech, the press, peaceful assembly and petition. Jury trials in civil cases come from the Seventh Amendment.",
+      "source": "https://www.archives.gov/founding-docs/bill-of-rights-transcript"
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "According to the National Archives' summary, what does the Second Amendment protect?",
+      "choices": [
+        { "id": "a", "text": "The right to keep and bear arms" },
+        { "id": "b", "text": "The right to vote" },
+        { "id": "c", "text": "Freedom of religion" },
+        { "id": "d", "text": "The right to a lawyer" }
+      ],
+      "answer": "a",
+      "explanation": "The National Archives summarizes the Second Amendment as protecting the right to keep and bear arms.",
+      "source": "https://www.archives.gov/founding-docs/bill-of-rights/what-does-it-say"
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "Which amendment says soldiers may not be housed in a private home in peacetime without the owner's consent?",
+      "choices": [
+        { "id": "a", "text": "Second Amendment" },
+        { "id": "b", "text": "Third Amendment" },
+        { "id": "c", "text": "Ninth Amendment" },
+        { "id": "d", "text": "Tenth Amendment" }
+      ],
+      "answer": "b",
+      "explanation": "The Third Amendment responds to colonial-era laws that let British soldiers take over private homes.",
+      "source": "https://www.archives.gov/founding-docs/bill-of-rights/what-does-it-say"
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "Which amendment protects people against unreasonable searches and seizures?",
+      "choices": [
+        { "id": "a", "text": "First Amendment" },
+        { "id": "b", "text": "Third Amendment" },
+        { "id": "c", "text": "Fourth Amendment" },
+        { "id": "d", "text": "Eighth Amendment" }
+      ],
+      "answer": "c",
+      "explanation": "The Fourth Amendment bars unreasonable searches and seizures and says warrants require probable cause.",
+      "source": "https://www.archives.gov/founding-docs/bill-of-rights-transcript"
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "A person cannot be tried twice for the same offense, a protection called 'double jeopardy.' Which amendment contains it?",
+      "choices": [
+        { "id": "a", "text": "Fourth Amendment" },
+        { "id": "b", "text": "Fifth Amendment" },
+        { "id": "c", "text": "Sixth Amendment" },
+        { "id": "d", "text": "Seventh Amendment" }
+      ],
+      "answer": "b",
+      "explanation": "The Fifth Amendment also protects against self-incrimination and guarantees due process of law.",
+      "source": "https://www.archives.gov/founding-docs/bill-of-rights/what-does-it-say"
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "Which amendment guarantees a speedy and public trial by an impartial jury, and the assistance of a lawyer, in criminal cases?",
+      "choices": [
+        { "id": "a", "text": "Fifth Amendment" },
+        { "id": "b", "text": "Sixth Amendment" },
+        { "id": "c", "text": "Eighth Amendment" },
+        { "id": "d", "text": "Tenth Amendment" }
+      ],
+      "answer": "b",
+      "explanation": "The Sixth Amendment lists several rights of people accused of crimes, including the right to counsel.",
+      "source": "https://www.archives.gov/founding-docs/bill-of-rights-transcript"
+    },
+    {
+      "id": "q9",
+      "type": "short",
+      "prompt": "The Seventh Amendment preserves the right to a jury trial in common-law suits when the value in controversy exceeds how many dollars? Type a number.",
+      "answer": "20",
+      "acceptable": ["twenty", "$20", "20 dollars", "twenty dollars", "$20.00"],
+      "explanation": "The amendment applies 'where the value in controversy shall exceed twenty dollars.'",
+      "source": "https://www.archives.gov/founding-docs/bill-of-rights-transcript"
+    },
+    {
+      "id": "q10",
+      "type": "truefalse",
+      "prompt": "The Eighth Amendment bars excessive bail, excessive fines and cruel and unusual punishments.",
+      "answer": true,
+      "explanation": "These three protections make up the full text of the Eighth Amendment.",
+      "source": "https://www.archives.gov/founding-docs/bill-of-rights-transcript"
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "Under the Tenth Amendment, powers that the Constitution does not delegate to the federal government, and does not prohibit to the states, are reserved to whom?",
+      "choices": [
+        { "id": "a", "text": "The President" },
+        { "id": "b", "text": "The Supreme Court" },
+        { "id": "c", "text": "The states or the people" },
+        { "id": "d", "text": "Congress" }
+      ],
+      "answer": "c",
+      "explanation": "The Tenth Amendment reserves those powers 'to the States respectively, or to the people.' The Ninth adds that listing some rights does not deny others held by the people.",
+      "source": "https://www.archives.gov/founding-docs/bill-of-rights-transcript"
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "prompt": "On September 25, 1789, the First Congress proposed how many amendments to the states?",
+      "choices": [
+        { "id": "a", "text": "10" },
+        { "id": "b", "text": "12" },
+        { "id": "c", "text": "15" },
+        { "id": "d", "text": "27" }
+      ],
+      "answer": "b",
+      "explanation": "Ten were ratified in 1791 as the Bill of Rights. One more was finally ratified in 1992 as the 27th Amendment, and one was never ratified.",
+      "source": "https://www.archives.gov/founding-docs/bill-of-rights-transcript"
+    }
+  ]
+}

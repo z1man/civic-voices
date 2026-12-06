@@ -1,0 +1,155 @@
+{
+  "slug": "public-speaking-skills",
+  "title": "Public Speaking Skills",
+  "description": "Openings, timing lights, vocal variety, handling nerves and other tools for confident speaking.",
+  "category": "speaking",
+  "difficulty": "easy",
+  "emoji": "microphone",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Which is the strongest way to open a speech?",
+      "choices": [
+        { "id": "a", "text": "Apologize for being nervous" },
+        { "id": "b", "text": "Start with a question, a short story or a surprising fact" },
+        { "id": "c", "text": "Read your title slide word for word" },
+        { "id": "d", "text": "Say, 'Um, so, I guess I'll start'" }
+      ],
+      "answer": "b",
+      "explanation": "A hook grabs attention in the first few seconds and gives listeners a reason to keep listening."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Many speech clubs use green, yellow and red timing lights. What does the green light usually mean?",
+      "choices": [
+        { "id": "a", "text": "You have reached the minimum time." },
+        { "id": "b", "text": "Stop speaking immediately." },
+        { "id": "c", "text": "You are over the time limit." },
+        { "id": "d", "text": "You may begin speaking." }
+      ],
+      "answer": "a",
+      "explanation": "Green means you have reached the minimum time, yellow means you are close to the maximum and red means you have reached the maximum, so wrap up."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "What can you do instead of saying filler words like 'um' and 'uh'?",
+      "choices": [
+        { "id": "a", "text": "Talk faster" },
+        { "id": "b", "text": "Pause silently for a moment" },
+        { "id": "c", "text": "Repeat your last word" },
+        { "id": "d", "text": "Laugh" }
+      ],
+      "answer": "b",
+      "explanation": "A short, silent pause gives you time to think and sounds confident to listeners."
+    },
+    {
+      "id": "q4",
+      "type": "truefalse",
+      "prompt": "Making eye contact with people in different parts of the room helps the whole audience feel included.",
+      "answer": true,
+      "explanation": "Looking at different sections of the audience, for a few seconds each, helps everyone feel spoken to."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "What does 'vocal variety' mean?",
+      "choices": [
+        { "id": "a", "text": "Speaking in several languages" },
+        { "id": "b", "text": "Changing your pitch, pace and volume to keep listeners engaged" },
+        { "id": "c", "text": "Always using a microphone" },
+        { "id": "d", "text": "Speaking as loudly as possible the whole time" }
+      ],
+      "answer": "b",
+      "explanation": "Varying your voice highlights important ideas and keeps a speech from sounding flat."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "The PREP method is a simple way to organize an impromptu answer. What does PREP stand for?",
+      "choices": [
+        { "id": "a", "text": "Point, Reason, Example, Point" },
+        { "id": "b", "text": "Pause, Repeat, Explain, Praise" },
+        { "id": "c", "text": "Plan, Rehearse, Edit, Present" },
+        { "id": "d", "text": "Problem, Research, Evidence, Proof" }
+      ],
+      "answer": "a",
+      "explanation": "State your point, give a reason, share an example and restate your point. It works well for Table Topics."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "What is the 'rule of three' in speaking and writing?",
+      "choices": [
+        { "id": "a", "text": "Never speak for more than three minutes" },
+        { "id": "b", "text": "Grouping ideas or examples in threes because they are satisfying and easy to remember" },
+        { "id": "c", "text": "Practicing exactly three times" },
+        { "id": "d", "text": "Using exactly three slides" }
+      ],
+      "answer": "b",
+      "explanation": "Lists of three create rhythm and stick in listeners' memories, which is why many famous phrases use them."
+    },
+    {
+      "id": "q8",
+      "type": "multi",
+      "prompt": "Which are helpful ways to manage nervousness before a speech? Select all that apply.",
+      "choices": [
+        { "id": "a", "text": "Practice out loud several times" },
+        { "id": "b", "text": "Take slow, deep breaths" },
+        { "id": "c", "text": "Picture yourself finishing successfully" },
+        { "id": "d", "text": "Skip practice so the speech feels more natural" }
+      ],
+      "answer": ["a", "b", "c"],
+      "explanation": "Preparation, steady breathing and positive visualization all help. Skipping practice usually makes nerves worse."
+    },
+    {
+      "id": "q9",
+      "type": "single",
+      "prompt": "In a speech evaluation, what is the purpose of a 'glow'?",
+      "choices": [
+        { "id": "a", "text": "To point out a specific strength the speaker should keep" },
+        { "id": "b", "text": "To list every mistake the speaker made" },
+        { "id": "c", "text": "To compare the speaker with other members" },
+        { "id": "d", "text": "To announce the speaker's time" }
+      ],
+      "answer": "a",
+      "explanation": "A glow names a specific strength, and a grow suggests one or two things to try next time."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "What are Table Topics?",
+      "choices": [
+        { "id": "a", "text": "Short impromptu speeches on prompts the speaker has not seen in advance" },
+        { "id": "b", "text": "Speeches read word for word from a script" },
+        { "id": "c", "text": "Team debates with assigned sides" },
+        { "id": "d", "text": "Slideshow presentations about furniture" }
+      ],
+      "answer": "a",
+      "explanation": "Table Topics build the skill of thinking on your feet, usually in one to two minutes."
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "Why should you rehearse your speech with a timer?",
+      "choices": [
+        { "id": "a", "text": "To make sure you finish within the time limit and pace your main points" },
+        { "id": "b", "text": "To learn to talk as fast as possible" },
+        { "id": "c", "text": "Because timers make speeches longer" },
+        { "id": "d", "text": "It does not help at all" }
+      ],
+      "answer": "a",
+      "explanation": "Timed practice shows you where to trim or expand so each part of the speech gets the right amount of time."
+    },
+    {
+      "id": "q12",
+      "type": "short",
+      "prompt": "What two-word term describes a short, persuasive summary of an idea that you could deliver during a quick elevator ride?",
+      "answer": "elevator pitch",
+      "acceptable": ["Elevator pitch", "Elevator Pitch", "elevator speech", "an elevator pitch"],
+      "explanation": "An elevator pitch explains who you are, what you want and why it matters in about 30 to 60 seconds."
+    }
+  ]
+}

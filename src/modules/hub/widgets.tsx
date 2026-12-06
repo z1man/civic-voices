@@ -3,7 +3,12 @@ import { Suspense } from "react";
 import { can } from "@/lib/auth/permissions";
 import type { Permission, SessionUser } from "@/lib/auth/types";
 import type { ModuleId } from "@/modules/registry";
-import { HubSectionSkeleton } from "./components/hub-section";
+import { ContinueLearningWidget } from "@/modules/learn/components/hub-widget";
+import { getContinueLearning } from "@/modules/learn/queries";
+import { PracticeHubWidget } from "@/modules/practice/components/hub-widget";
+import { getDailyChallengeStatus, getPracticeSummary } from "@/modules/practice/queries";
+import { getSpeechSummary } from "@/modules/speech/queries";
+import { HubCard, HubSection, HubSectionSkeleton } from "./components/hub-section";
 import { BUILT_MODULES, isModuleBuilt } from "./config";
 import type { PublicProfile } from "./queries";
 
@@ -49,10 +54,55 @@ export type ProfileWidget = {
   render: (props: ProfileWidgetProps) => React.ReactNode | Promise<React.ReactNode>;
 };
 
-// M2+ modules add entries here, e.g.
-// { id: "learn.continue", module: "learn", area: "main", order: 20,
-//   render: async ({ user }) => <ContinueLearning data={await getContinueLearning(user.id)} /> },
-export const HUB_WIDGETS: readonly HubWidget[] = [];
+export const HUB_WIDGETS: readonly HubWidget[] = [
+  {
+    id: "learn.continue",
+    module: "learn",
+    area: "main",
+    order: 20,
+    permission: "learn.use",
+    render: async ({ user }) => {
+      const data = await getContinueLearning(user.id);
+      return data ? <ContinueLearningWidget data={data} /> : null;
+    },
+  },
+  {
+    id: "practice.daily",
+    module: "practice",
+    area: "main",
+    order: 30,
+    permission: "learn.use",
+    render: async ({ user, now }) => {
+      const [daily, summary] = await Promise.all([
+        getDailyChallengeStatus(user.id, now),
+        getPracticeSummary(user.id),
+      ]);
+      return <PracticeHubWidget daily={daily} summary={summary} />;
+    },
+  },
+  {
+    id: "speech.summary",
+    module: "speech",
+    area: "rail",
+    order: 40,
+    permission: "learn.use",
+    render: async ({ user }) => {
+      const data = await getSpeechSummary(user.id);
+      if (data.totalSpeeches === 0 && data.openFeedbackRequests === 0) return null;
+      return (
+        <HubSection id="speech-progress" title="Your voice is growing" eyebrow="Speech studio" emoji="microphone"
+          tone="coral" href={data.openFeedbackRequests > 0 ? "/speech/feedback" : "/speech/log"}
+          linkLabel={data.openFeedbackRequests > 0 ? "View feedback requests" : "My speech log"}>
+          <HubCard>
+            <p className="font-display text-2xl">{data.totalSpeeches} {data.totalSpeeches === 1 ? "speech" : "speeches"} practiced</p>
+            <p className="mt-2 text-sm text-muted-foreground">{data.publishedFeedbackReceived} pieces of feedback received</p>
+            {data.openFeedbackRequests > 0 && <p className="mt-3 text-sm font-medium text-coral-ink">{data.openFeedbackRequests} {data.openFeedbackRequests === 1 ? "request" : "requests"} awaiting your feedback</p>}
+          </HubCard>
+        </HubSection>
+      );
+    },
+  },
+];
 
 // e.g. { id: "forum.recent-posts", module: "forum", order: 10, render: async (p) => … }
 export const PROFILE_WIDGETS: readonly ProfileWidget[] = [];

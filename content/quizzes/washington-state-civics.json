@@ -1,0 +1,167 @@
+{
+  "slug": "washington-state-civics",
+  "title": "Washington State Civics",
+  "description": "How Washington's state government works, from the Legislature in Olympia to the ballot in your mailbox.",
+  "category": "civics",
+  "difficulty": "medium",
+  "emoji": "ballot-box",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "short",
+      "prompt": "In which city is Washington's State Capitol, the seat of state government?",
+      "answer": "Olympia",
+      "acceptable": ["olympia", "Olympia, WA", "Olympia, Washington", "Olympia WA"],
+      "explanation": "The Legislature meets in the Legislative Building on the Washington State Capitol Campus in Olympia.",
+      "source": "https://capitol.wa.gov/"
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "On what date did the President of the United States proclaim Washington's admission into the Union?",
+      "choices": [
+        { "id": "a", "text": "July 4, 1876" },
+        { "id": "b", "text": "October 1, 1889" },
+        { "id": "c", "text": "November 11, 1889" },
+        { "id": "d", "text": "January 1, 1900" }
+      ],
+      "answer": "c",
+      "explanation": "Voters ratified the state constitution on October 1, 1889, and the President proclaimed Washington's admission on November 11, 1889.",
+      "source": "https://leg.wa.gov/state-laws-and-rules/washington-state-constitution/"
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Washington became which numbered state of the United States?",
+      "choices": [
+        { "id": "a", "text": "38th" },
+        { "id": "b", "text": "42nd" },
+        { "id": "c", "text": "45th" },
+        { "id": "d", "text": "50th" }
+      ],
+      "answer": "b",
+      "explanation": "Washington became the forty-second state on November 11, 1889, after Congress passed an act allowing the territories of Washington, North Dakota, South Dakota and Montana to seek statehood.",
+      "source": "https://app.leg.wa.gov/oralhistory/timeline_event.aspx?e=8"
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "How many legislative districts does Washington have?",
+      "choices": [
+        { "id": "a", "text": "39" },
+        { "id": "b", "text": "49" },
+        { "id": "c", "text": "98" },
+        { "id": "d", "text": "147" }
+      ],
+      "answer": "b",
+      "explanation": "Washington has 49 legislative districts. Two representatives from each district make up the 98-member House.",
+      "source": "https://leg.wa.gov/about-the-legislature/house-of-representatives/"
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "Each Washington legislative district elects how many state legislators?",
+      "choices": [
+        { "id": "a", "text": "One representative and one senator" },
+        { "id": "b", "text": "Two representatives and one senator" },
+        { "id": "c", "text": "Two representatives and two senators" },
+        { "id": "d", "text": "Three representatives and one senator" }
+      ],
+      "answer": "b",
+      "explanation": "Each of the 49 districts has one senator and two representatives, for 49 senators and 98 representatives in all.",
+      "source": "https://leg.wa.gov/media/djzaycm4/overview-of-legislature.pdf"
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "How long is a term for a Washington state senator?",
+      "choices": [
+        { "id": "a", "text": "2 years" },
+        { "id": "b", "text": "4 years" },
+        { "id": "c", "text": "6 years" },
+        { "id": "d", "text": "8 years" }
+      ],
+      "answer": "b",
+      "explanation": "State senators serve staggered four-year terms, while state representatives serve two-year terms.",
+      "source": "https://leg.wa.gov/about-the-legislature/senate/"
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "Who serves as President of the Washington State Senate and presides over its floor sessions?",
+      "choices": [
+        { "id": "a", "text": "The Governor" },
+        { "id": "b", "text": "The Lieutenant Governor" },
+        { "id": "c", "text": "The Secretary of State" },
+        { "id": "d", "text": "The Chief Justice of the state Supreme Court" }
+      ],
+      "answer": "b",
+      "explanation": "Washington's Lieutenant Governor is the President of the Senate.",
+      "source": "https://leg.wa.gov/about-the-legislature/senate/"
+    },
+    {
+      "id": "q8",
+      "type": "truefalse",
+      "prompt": "Under the Washington State Constitution, a regular legislative session may last up to 105 days in odd-numbered years and up to 60 days in even-numbered years.",
+      "answer": true,
+      "explanation": "Article II, Section 12 sets these limits. Special sessions can also be called for up to 30 days.",
+      "source": "https://leg.wa.gov/state-laws-and-rules/washington-state-constitution/"
+    },
+    {
+      "id": "q9",
+      "type": "single",
+      "prompt": "To qualify an initiative for the statewide ballot, sponsors must gather valid voter signatures equal to at least what share of the votes cast for governor in the last gubernatorial election?",
+      "choices": [
+        { "id": "a", "text": "2 percent" },
+        { "id": "b", "text": "4 percent" },
+        { "id": "c", "text": "8 percent" },
+        { "id": "d", "text": "15 percent" }
+      ],
+      "answer": "c",
+      "explanation": "Initiatives need 8 percent and referenda need 4 percent. The state constitution calls the initiative 'the first power reserved by the people.'",
+      "source": "https://www.sos.wa.gov/elections/initiatives-instructions"
+    },
+    {
+      "id": "q10",
+      "type": "multi",
+      "prompt": "Which statements about voting in Washington are true? Select all that apply.",
+      "choices": [
+        { "id": "a", "text": "Registered voters are mailed a ballot at least 18 days before each election." },
+        { "id": "b", "text": "Ballot return envelopes include prepaid postage." },
+        { "id": "c", "text": "A ballot placed in an official drop box by 8 p.m. on Election Day is on time." },
+        { "id": "d", "text": "Every voter must vote in person at an assigned polling place." }
+      ],
+      "answer": ["a", "b", "c"],
+      "explanation": "Washington votes by mail. Voters who need help can also use accessible voting centers that open 18 days before Election Day.",
+      "source": "https://www.sos.wa.gov/elections/voters/helpful-information/frequently-asked-questions-voting-mail"
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "At what age can Washington residents who are U.S. citizens sign up as Future Voters, so they are automatically registered once they become eligible?",
+      "choices": [
+        { "id": "a", "text": "14" },
+        { "id": "b", "text": "16" },
+        { "id": "c", "text": "18" },
+        { "id": "d", "text": "21" }
+      ],
+      "answer": "b",
+      "explanation": "16- and 17-year-olds can sign up. A 17-year-old who will turn 18 by the November general election can vote in that year's primary.",
+      "source": "https://www.sos.wa.gov/elections/voters/voter-eligibility-resources/future-voter-program"
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "prompt": "What is Washington's official state nickname?",
+      "choices": [
+        { "id": "a", "text": "The Golden State" },
+        { "id": "b", "text": "The Evergreen State" },
+        { "id": "c", "text": "The Cascade State" },
+        { "id": "d", "text": "The Salmon State" }
+      ],
+      "answer": "b",
+      "explanation": "The Legislature adopts state symbols by passing bills. Other symbols include the willow goldfinch (bird) and western hemlock (tree).",
+      "source": "https://leg.wa.gov/learn-and-participate/educational-resources/state-symbols/"
+    }
+  ]
+}
