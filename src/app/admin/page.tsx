@@ -14,20 +14,24 @@ import { NextMeetingCard } from "@/modules/admin/components/overview/next-meetin
 import { MemberSearch, QuickActions, RoleBreakdown, type QuickAction } from "@/modules/admin/components/overview/overview-widgets";
 import { getAdminOverview, recentAuditEntries } from "@/modules/admin/queries";
 import { greetingFor, plural } from "@/modules/admin/service";
+import { countReviewPosts } from "@/modules/blog/queries";
 import { getFeedbackAttention } from "@/modules/feedback/queries";
+import { getVolunteerAttention } from "@/modules/volunteer/queries";
 
 export const metadata: Metadata = { title: "Overview" };
 
 export default async function AdminOverviewPage() {
   const viewer = await requireUser();
   const isAdvisor = can(viewer, "users.manage");
-  const [overview, recent, feedback] = await Promise.all([
+  const [overview, recent, feedback, blog, volunteer] = await Promise.all([
     getAdminOverview(viewer),
     can(viewer, "audit.view") ? recentAuditEntries(viewer, 6) : Promise.resolve(null),
     getFeedbackAttention(viewer),
+    countReviewPosts(viewer),
+    getVolunteerAttention(viewer),
   ]);
   const now = new Date();
-  const items = [...feedbackAttentionItems(feedback), ...attentionItems(overview)];
+  const items = [...feedbackAttentionItems(feedback), ...attentionItems(overview, { blog, volunteer })];
   const { moderation, members, activeInvites } = overview;
 
   const actions: QuickAction[] = isAdvisor

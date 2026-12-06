@@ -29,7 +29,7 @@ after the owner has tested and given feedback.
 | **M1** | Foundation + public site + accounts + admin + hub core | Design system & shells; public pages (home, about, schedule, join, FAQ, guidelines, privacy); invite-code sign-up, sign-in, password change; admin console (members, invites with QR cards, moderation queue, reports, settings, audit); hub core (dashboard v1, settings with avatar, profile, notifications, achievements); first Azure deploy | ✅ Deployed 2026-12-04; owner approved proceeding to M2 on 2026-12-05 |
 | **M2** | Learning | Courses (6 courses, 30 lessons) with progress; Practice quizzes + daily challenge + quiz builder; Speech Studio (timer, Table Topics, log, rubric feedback); Live Quiz (Kahoot-style) | ✅ Deployed 2026-12-05 (commit `8274aeb`); owner accepted 2026-12-06 |
 | **M2.5** | Feedback & AI dev loop | Topbar feedback (bug/idea/content/other + page/device details, on by default and easy to switch off); private threads; advisor inbox (blog-style), internal notes, statuses, hide replies; "You said, we did" updates; AI dev assistant API + `npm run feedback` CLI | ✅ Deployed 2026-12-06 (commit `69a52c7`, CI run 47685716107); production agent token set (revision `0000006`) |
-| **M3** | Community & club | Meetings (21 dates, RSVP, code/QR check-in, agenda/minutes, .ics); Forum; Q&A; Blog (public + studio + review); Volunteer hub | ⏳ Next — approved 2026-12-06 (no wait for M2.5 testing) |
+| **M3** | Community & club | Meetings (21 dates, RSVP, code/QR check-in, agenda/minutes, .ics); Forum; Q&A; Blog (public + studio + review); Volunteer hub | 🔄 In progress since 2026-12-06 — five module agents building in parallel from the expanded briefs in `docs/AGENT_PROMPTS.md` |
 | **M4** | Play | Farm (种菜), Kitchen (做菜), Arcade (10 games), opt-in leaderboards, club goals | ⏳ |
 | **M5** | More & polish | Writing Lab, Yearbook (校友录), hub widgets for every module, security/a11y/performance review, launch prep (domain, alerts) | ⏳ |
 
@@ -55,6 +55,10 @@ after the owner has tested and given feedback.
 | M2.5 feedback | ✅ Built | module `feedback` (4 tables, migration `0002_feedback.sql`), agent API + CLI, privacy notice update. Code review fixed two path issues (usernames in `/u/<name>` paths are redacted; `/.//host` can't become an off-site link). 272 unit/DB tests (39 files), lint/typecheck clean |
 | M2.5 release rehearsal | ✅ Passed | fresh `civic_ci`: bundled migrate (3 recorded) + production seed ×2; feedback schema identical to dev; production build on `next start -p 3100`: 16/16 Playwright (4 smoke + 5 M2 + 7 feedback) |
 | M2.5 deploy | ✅ Live | commit `69a52c7`, CI run 47685716107 (verify 4m48s incl. e2e 16/16, deploy 4m02s). Revision `0000005` logs: 3 migrations recorded, all module seeds OK (feedback seeds nothing in production). Then `AGENT_API_TOKEN_SHA256` added as secret `agent-api-token-sha256` → revision `0000006` Healthy, 100% traffic. Smoke: health OK; agent API 401 without/with a wrong token; `npm run feedback -- list` (prod) OK; signed-out `/feedback` → login; privacy notice updated |
+| M3 implementation | ✅ Done | meetings, forum, Q&A, blog, volunteer (5 parallel module agents from `docs/AGENT_PROMPTS.md`) + hub widgets, DB-backed next-meeting card and greeting, admin overview to-dos (blog reviews/takedowns, volunteer hours), readable audit entries; 13 new tables in `drizzle/0003_m3_community.sql` (no changes to existing tables) |
+| M3 code review | ✅ Fixed | nothing high/critical. Publishing a blog post and approving volunteer hours now carry the version the reviewer saw, so a writer's/member's edit in between is refused. The same race on forum/Q&A moderation → backlog P2. E2E found `/qa` 438px wide at 390px (`.sr-only` labels escaping an unpositioned scroller) → fixed there and in the blog topic filter |
+| M3 automated checks | ✅ Passed | full lint, typecheck, 437 unit/DB tests (51 files). `e2e/m3.spec.ts` adds 7 browser journeys: special-meeting RSVP + code check-in + private roster/CSV, moderated forum thread (reply, reaction, pin, lock, search), Q&A helpful + accept, blog review → publish → unpublish (signed-out pages and RSS show the display name only), volunteer hours approval, hub widgets, `/qa` phone layout |
+| M3 release rehearsal | ✅ Passed | fresh `civic_ci`: bundled migrate (4 recorded) + production seed ×2 (21 meetings, 7 forum categories, 18 volunteer listings; the second run adds nothing); schema identical to dev (`pg_dump`); production build on `next start -p 3100`: 23/23 Playwright (4 smoke + 5 M2 + 7 feedback + 7 M3) with 2 workers |
 
 ### M1 test checklist (for the owner)
 
@@ -77,21 +81,21 @@ Status legend: ⏳ not started · 🔄 in progress · ✅ done · 🧪 needs QA 
 | --- | --- | --- | --- | --- |
 | foundation-data/auth (F1) | M1 | ✅ | `/login`, `/signup`, `/change-password`, `/api/auth`, `/api/health` | DB, Better Auth, services, tests, seed/migrate |
 | foundation-design (F2) | M1 | ✅ | shells, `/styleguide`, `/shell-preview` (dev only) | tokens, layouts, shared components, GameShell, docs/DESIGN.md |
-| site | M1 | ✅ | `/`, `/about`, `/schedule`, `/join`, `/faq`, `/guidelines`, `/privacy`, OG, sitemap, robots | + interim `/blog` (coming soon) and `/calendar.ics` (from config) |
+| site | M1 | ✅ | `/`, `/about`, `/schedule`, `/join`, `/faq`, `/guidelines`, `/privacy`, OG, sitemap, robots | the interim `/blog` and config-based `/calendar.ics` were replaced by the blog and meetings modules in M3 |
 | admin | M1 | ✅ | `/admin`, users, invites (+printable QR cards), moderation, reports, settings, audit | leaders can't see reporter identity |
 | hub | M1 | ✅ | `/hub`, achievements, notifications, settings, `/u/[username]` | daily visit reward; `HUB_WIDGETS` registry for later modules |
 | content-courses | M2 | ✅ | `content/courses/**` | 6 courses × 5 lessons, sources for factual claims |
-| content-practice-data | M2–M4 | ✅ | `content/{quizzes,speech,writing,arcade,volunteer}` | quizzes/speech copied from `content/m2-data` (543dbe9) into `main` with M2 (no merge commit); writing/arcade/volunteer data stays on that branch until M3–M5 |
+| content-practice-data | M2–M4 | ✅ | `content/{quizzes,speech,writing,arcade,volunteer}` | quizzes/speech copied from `content/m2-data` (543dbe9) into `main` with M2, volunteer with M3 (no merge commits); writing/arcade data stays on that branch until M4–M5 |
 | learn | M2 | ✅ | `/learn/**`, `/admin/courses/**` | 6 seeded courses, 30 lessons, 90 checks; private progress; staff course/lesson studio; hub "continue learning" widget |
 | practice | M2 | ✅ | `/practice/**`, `/admin/quizzes/**` | 10 seeded quizzes, 120 questions; four question types; frozen attempts; daily challenge; private history; quiz builder |
 | speech | M2 | ✅ | `/speech/**` | timing lights, 150 Table Topics, private logs, invitation-scoped moderated rubric feedback, hub summary |
 | live | M2 | ✅ | `/live/**`, `/api/live/**` | DB-backed rooms, 6-digit PIN, host controls, polling, server-timed scoring, role-specific payloads, opt-in podium |
 | feedback | M2.5 | ✅ | `/feedback/**`, `/admin/feedback/**`, `/api/agent/**` | private threads, AI dev assistant API (token hash, pseudonymous authors, redacted paths), updates feed; see `src/modules/feedback/README.md` |
-| meetings | M3 | ⏳ | `/meetings/**`, `/admin/meetings`, `/calendar.ics` | take over interim calendar feed |
-| forum | M3 | ⏳ | `/forum/**` | moderation sources, reactions |
-| qa | M3 | ⏳ | `/qa/**` | accepted answers, helpful votes |
-| blog | M3 | ⏳ | `/blog/**`, `/studio/blog/**`, `/admin/blog` | implement `src/modules/blog/queries.ts` contract; replace interim `/blog` |
-| volunteer | M3 | ⏳ | `/volunteer/**`, `/admin/volunteer` | uses `content/volunteer` |
+| meetings | M3 | ✅ | `/meetings/**`, `/admin/meetings/**`, `/calendar.ics` | 21 seeded dates (staff edits kept), RSVP with anonymous counts, 6-character code + QR projector check-in, staff roster/CSV, agenda/minutes, cancel/restore, reminders, hub next-meeting card + greeting; see `src/modules/meetings/README.md` |
+| forum | M3 | ✅ | `/forum/**` | 7 seeded categories (Announcements staff-only), moderated threads/replies, 4 reactions, pin/lock/hide, literal search, hub "recent discussions" |
+| qa | M3 | ✅ | `/qa/**` | moderated questions/answers, helpful marks, accepted answers, "Ask the advisor", hub "questions you could help with" |
+| blog | M3 | ✅ | `/blog/**`, `/blog/feed.xml`, `/studio/blog/**`, `/admin/blog/**` | editorial review (leaders never review their own), display name only, no comments, takedown requests, RSS + sitemap |
+| volunteer | M3 | ✅ | `/volunteer/**`, `/admin/volunteer/**` | 18 verified Bellevue/Eastside listings from `content/volunteer`, private hour logs, advisor approval (XP × hours, 5/20-hour badges), printable service record |
 | farm | M4 | ⏳ | `/farm/**` | owns `src/modules/farm/items.ts` |
 | kitchen | M4 | ⏳ | `/kitchen/**` | owns `src/modules/kitchen/items.ts` |
 | arcade (puzzle) | M4 | ⏳ | `/arcade`, `/arcade/[game]` | 2048, minesweeper, sudoku, memory, civicle |
@@ -185,6 +189,7 @@ and deletes its test speech log.
 | P1 | Probe hardening: Container Apps probes use the default 1 s timeout while `/api/health` waits up to 3 s for the DB, and liveness depends on the DB (4 isolated timeouts on 12/5–12/6, no restarts). Set `timeoutSeconds` ≥ 5 and give liveness a DB-free check so a DB blip can't restart the app |
 | P1 | Database backups policy review (7-day PITR now); export script for advisor |
 | P2 | Azure AI Content Safety (F0) as a second moderation signal |
+| P2 | **Moderation approvals by version** (M3 code review): the shared queue and inline Approve buttons approve pending UGC by id, so if an author edits a pending forum/Q&A post between the moderator loading it and clicking Approve, the unseen edit goes live (members-only; still screened by the word/PII filter). Pass the rendered `updatedAt`/`editedAt` through `setContentStatus` and each moderation source's `getItem`. The public blog and volunteer approvals already check the version |
 | P2 | Microsoft/Google sign-in for adults (advisor, guests) |
 | P2 | Global search (Postgres full-text across forum, Q&A, blog, lessons) |
 | P2 | PWA/offline support for the speech timer and games |

@@ -1,12 +1,36 @@
 import Link from "next/link";
-import { ArrowRight, CirclePause, Flag, Hourglass, MessageSquareHeart, ShieldCheck, Sparkles, Ticket, type LucideIcon } from "lucide-react";
+import {
+  ArrowRight,
+  CirclePause,
+  EyeOff,
+  Flag,
+  HandHeart,
+  Hourglass,
+  MessageSquareHeart,
+  Newspaper,
+  ShieldCheck,
+  Sparkles,
+  Ticket,
+  type LucideIcon,
+} from "lucide-react";
 import type { Tone } from "@/lib/tones";
 import { tone } from "@/lib/tones";
 import { cn } from "@/lib/utils";
+import { hoursLabel } from "@/modules/volunteer/service";
 import type { AdminOverview } from "../../queries";
 import { plural } from "../../service";
 
 export type AttentionItem = { key: string; icon: LucideIcon; tone: Tone; title: string; description: string; href: string; cta: string };
+
+/** To-dos from community modules (zeros / null when the viewer can't act on them). */
+export type ModuleAttention = {
+  /** From the blog's `countReviewPosts`. */
+  blog: { actionable: number; takedownRequests: number };
+  /** From `getVolunteerAttention`. */
+  volunteer: { pending: number; pendingHours: number } | null;
+};
+
+const NO_MODULE_ATTENTION: ModuleAttention = { blog: { actionable: 0, takedownRequests: 0 }, volunteer: null };
 
 /** Feedback waiting for the advisor (null when the viewer can't manage feedback). */
 export function feedbackAttentionItems(feedback: { new: number; needsReply: number } | null): AttentionItem[] {
@@ -24,10 +48,11 @@ export function feedbackAttentionItems(feedback: { new: number; needsReply: numb
   ];
 }
 
-/** Action-oriented to-dos computed from the overview counts (only what the viewer can act on). */
-export function attentionItems(overview: AdminOverview): AttentionItem[] {
+/** Action-oriented to-dos computed from the overview counts (only what the viewer can act on), most urgent first. */
+export function attentionItems(overview: AdminOverview, modules: ModuleAttention = NO_MODULE_ATTENTION): AttentionItem[] {
   const items: AttentionItem[] = [];
   const { moderation, members, activeInvites, settings } = overview;
+  const { blog, volunteer } = modules;
   if (moderation && moderation.queue.total > 0) {
     items.push({
       key: "queue",
@@ -50,6 +75,18 @@ export function attentionItems(overview: AdminOverview): AttentionItem[] {
       cta: "Look",
     });
   }
+  if (blog.takedownRequests > 0) {
+    const one = blog.takedownRequests === 1;
+    items.push({
+      key: "blog-takedown",
+      icon: EyeOff,
+      tone: "coral",
+      title: `${plural(blog.takedownRequests, "blog takedown request")}`,
+      description: one ? "A writer asked to take their published post down. Please unpublish it." : "Writers asked to take their published posts down. Please unpublish them.",
+      href: "/admin/blog?status=published",
+      cta: "Unpublish",
+    });
+  }
   if (members && members.consentPending > 0) {
     items.push({
       key: "consent",
@@ -59,6 +96,28 @@ export function attentionItems(overview: AdminOverview): AttentionItem[] {
       description: "They can't post until you confirm a parent or guardian said yes.",
       href: "/admin/users?consent=pending",
       cta: "Confirm",
+    });
+  }
+  if (blog.actionable > 0) {
+    items.push({
+      key: "blog",
+      icon: Newspaper,
+      tone: "ink",
+      title: `${plural(blog.actionable, "blog post")} waiting for review`,
+      description: "Writers are waiting for you to publish their post or send a kind note.",
+      href: "/admin/blog",
+      cta: "Review",
+    });
+  }
+  if (volunteer && volunteer.pending > 0) {
+    items.push({
+      key: "volunteer",
+      icon: HandHeart,
+      tone: "leaf",
+      title: `${plural(volunteer.pending, "volunteer log")} to approve`,
+      description: `${hoursLabel(volunteer.pendingHours)} of service waiting for your OK.`,
+      href: "/admin/volunteer",
+      cta: "Approve",
     });
   }
   if (settings && !settings.registrationOpen) {

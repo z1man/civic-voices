@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { EmptyState } from "@/components/shared/empty-state";
 import { Highlight } from "@/components/shared/highlight";
 import { PageHeader } from "@/components/shared/page-header";
@@ -19,7 +20,7 @@ import { ConsentExplainer } from "./consent-explainer";
 import { ExploreGrid } from "./explore-grid";
 import { DailyCheckIn, HubArrival } from "./hub-arrival";
 import { HubSection } from "./hub-section";
-import { NextMeetingCard } from "./next-meeting-card";
+import { NextMeetingCard, NextMeetingCardSkeleton } from "./next-meeting-card";
 import { NotificationFeed } from "./notification-list";
 import { GuestNote, ProfileSummaryCard, RecentBadges } from "./rail-cards";
 import { StatsRow } from "./stats-row";
@@ -52,7 +53,7 @@ export function HubDashboardView({ user, data, now, arrival }: HubDashboardViewP
             {greeting.salutation}, <Highlight animate>{greeting.name}</Highlight>
           </>
         }
-        description={hubTagline(now, meeting)}
+        description={hubTagline(now, data.taglineMeeting)}
         emoji={greeting.emoji}
         tone="sun"
       />
@@ -68,7 +69,9 @@ export function HubDashboardView({ user, data, now, arrival }: HubDashboardViewP
       <div className="mt-12 grid gap-x-8 gap-y-12 lg:grid-cols-12">
         <div className="min-w-0 space-y-12 lg:col-span-7">
           <HubSection id="next-meeting" eyebrow="Up next" emoji="calendar" tone="coral" title="Next club meeting">
-            <NextMeetingCard meeting={meeting} />
+            <Suspense fallback={<NextMeetingCardSkeleton />}>
+              <NextMeetingCard user={user} now={now} fallback={meeting} />
+            </Suspense>
           </HubSection>
 
           <HubWidgetArea area="main" user={user} now={now} />

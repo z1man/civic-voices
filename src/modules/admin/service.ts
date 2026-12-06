@@ -248,7 +248,7 @@ export function auditFilterQuery(filters: AuditFilters): Record<string, string |
   return { action: filters.action, actor: filters.actorId, targetType: filters.targetType, targetId: filters.targetId };
 }
 
-export const AUDIT_ACTION_GROUPS: { label: string; options: { value: string; label: string }[] }[] = [
+const CORE_ACTION_GROUPS: { label: string; options: { value: string; label: string }[] }[] = [
   {
     label: "Members",
     options: [
@@ -287,6 +287,92 @@ export const AUDIT_ACTION_GROUPS: { label: string; options: { value: string; lab
   },
 ];
 
+/** Readable summaries for module actions (M2.5–M3). Also offered as audit filters, grouped by module. */
+const MODULE_ACTION_GROUPS: { label: string; actions: Record<string, string> }[] = [
+  {
+    label: "Meetings",
+    actions: {
+      "meeting.created": "Added a special meeting",
+      "meeting.details_updated": "Updated a meeting's details",
+      "meeting.agenda_updated": "Updated a meeting agenda",
+      "meeting.minutes_updated": "Posted meeting minutes",
+      "meeting.cancelled": "Cancelled a meeting",
+      "meeting.restored": "Restored a cancelled meeting",
+      "meeting.deleted": "Deleted a special meeting",
+      "meeting.check_in_opened": "Opened meeting check-in",
+      "meeting.check_in_closed": "Closed meeting check-in",
+      "meeting.attendance_marked": "Marked a member present",
+      "meeting.attendance_removed": "Marked a member absent",
+      "meeting.attendance_exported": "Exported an attendance list",
+      "meeting.reminder_sent": "Sent a meeting reminder",
+    },
+  },
+  {
+    label: "Forum & Q&A",
+    actions: {
+      "forum.thread_pinned": "Pinned a forum discussion",
+      "forum.thread_unpinned": "Unpinned a forum discussion",
+      "forum.thread_locked": "Locked a forum discussion",
+      "forum.thread_unlocked": "Unlocked a forum discussion",
+      "forum.thread_deleted": "Deleted a forum discussion",
+      "forum.post_deleted": "Deleted a forum reply",
+      "qa.question_deleted": "Deleted a question",
+      "qa.question_removed": "Removed a question (its answers stay)",
+      "qa.answer_deleted": "Deleted an answer",
+      "qa.answer_accepted": "Accepted an answer",
+      "qa.answer_unaccepted": "Unaccepted an answer",
+    },
+  },
+  {
+    label: "Blog",
+    actions: {
+      "blog.published": "Published a blog post",
+      "blog.unpublished": "Unpublished a blog post",
+      "blog.changes_requested": "Asked for changes to a blog post",
+      "blog.declined": "Declined a blog post",
+      "blog.edited": "Edited a published blog post",
+      "blog.takedown_requested": "Asked to take down a blog post",
+    },
+  },
+  {
+    label: "Volunteer",
+    actions: {
+      "volunteer.log_approved": "Approved volunteer hours",
+      "volunteer.log_rejected": "Didn't approve volunteer hours",
+      "volunteer.opportunity_created": "Added a volunteer opportunity",
+      "volunteer.opportunity_updated": "Edited a volunteer opportunity",
+      "volunteer.opportunity_archived": "Archived a volunteer opportunity",
+      "volunteer.opportunity_restored": "Restored a volunteer opportunity",
+    },
+  },
+  {
+    label: "Feedback",
+    actions: {
+      "feedback.replied": "Replied to member feedback",
+      "feedback.note_added": "Added an internal note to feedback",
+      "feedback.status_changed": "Changed a feedback status",
+      "feedback.reply_hidden": "Hid a feedback reply from the member",
+      "feedback.reply_restored": "Restored a feedback reply",
+      "feedback.deleted": "Deleted member feedback",
+      "feedback.update_drafted": "Drafted a site update",
+      "feedback.update_edited": "Edited a site update",
+      "feedback.update_published": "Published a site update",
+      "feedback.update_unpublished": "Unpublished a site update",
+      "feedback.update_deleted": "Deleted a site update",
+    },
+  },
+];
+
+const MODULE_ACTION_SUMMARIES: Record<string, string> = Object.assign({}, ...MODULE_ACTION_GROUPS.map((group) => group.actions));
+
+export const AUDIT_ACTION_GROUPS: { label: string; options: { value: string; label: string }[] }[] = [
+  ...CORE_ACTION_GROUPS,
+  ...MODULE_ACTION_GROUPS.map((group) => ({
+    label: group.label,
+    options: Object.entries(group.actions).map(([value, label]) => ({ value, label })),
+  })),
+];
+
 export function auditActionLabel(action: string): string {
   for (const group of AUDIT_ACTION_GROUPS) {
     const option = group.options.find((o) => o.value === action);
@@ -298,7 +384,7 @@ export function auditActionLabel(action: string): string {
 /** "meeting.attendance_updated" → "Meeting: attendance updated". */
 export function humanizeAction(action: string): string {
   const [head, ...rest] = action.split(".");
-  const subject = humanizeType(head ?? action);
+  const subject = head === "qa" ? "Q&A" : humanizeType(head ?? action);
   const verb = humanizeType(rest.join(" "));
   const cap = subject.charAt(0).toUpperCase() + subject.slice(1);
   return verb ? `${cap}: ${verb}` : cap;
@@ -469,8 +555,19 @@ export function describeAuditEntry(entry: AuditLike, ctx: AuditDescribeContext =
       return { category: "accounts", summary: "Changed their password" };
     case "seed.admin_created":
       return { category: "accounts", summary: `Created the advisor account${username ? ` (@${username})` : ""} during setup` };
-    default:
-      return { category: "other", summary: humanizeAction(entry.action), detail: note ? `Note: ${quote(note)}` : undefined };
+    default: {
+      const feedbackNumber = entry.action.startsWith("feedback.") ? num(meta.number) : undefined;
+      const details = [
+        feedbackNumber ? `Feedback #${feedbackNumber}` : null,
+        meta.by === "agent" ? "By the AI dev assistant" : null,
+        note ? `Note: ${quote(note)}` : null,
+      ].filter(Boolean);
+      return {
+        category: "other",
+        summary: MODULE_ACTION_SUMMARIES[entry.action] ?? humanizeAction(entry.action),
+        detail: details.join(" · ") || undefined,
+      };
+    }
   }
 }
 

@@ -96,3 +96,11 @@ production build without stopping the dev server, follow "Release rehearsal" in 
 calls the agent API when `AGENT_API_TOKEN` is set, publishes an update, then deletes what it created. It allows six
 feedback submissions per member per hour — clear `rate_limits` rows with keys `feedback:%` in the dev DB if you rerun
 it often.
+
+`e2e/m3.spec.ts` (M3 community journeys, also run by CI) uses the three demo accounts, the admin and a signed-out
+visitor. It runs a special meeting's check-in (skipped when another meeting is already scheduled today or after 23:30
+club time), a moderated forum discussion, a Q&A answer that gets accepted, a blog post through review → publish →
+unpublish, and volunteer hours the advisor approves, then checks the hub widgets. It works with pre-moderation on or
+off (leader_demo approves whatever waits) and deletes what it creates, except one approved 0.25-hour volunteer log for
+`member_demo` per run (members can't delete reviewed entries) and the rewards earned. Between local reruns, clear the
+`meetings:%`, `forum:%`, `qa:%`, `blog:%` and `volunteer:%` rows of `rate_limits`.

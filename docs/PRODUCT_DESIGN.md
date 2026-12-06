@@ -223,12 +223,16 @@ Club facts (schedule, advisor, leader) live only in [`src/config/club.ts`](../sr
 | 20 | Feedback is private (author + admins + AI agent) with admin-curated "You said, we did" updates; shipped as M2.5 before M3 | Owner choice: a feedback loop for M3 acceptance without a public, moderated board | 2026-12-06 |
 | 21 | AI dev assistant replies publish immediately, labeled, hideable by admins; AI update posts stay drafts | Owner choice: fast answers; members always know when an AI wrote something; public posts keep human review | 2026-12-06 |
 | 22 | The AI agent uses a bearer-token API (server keeps only the SHA-256) + `npm run feedback` CLI; authors are pseudonymized; nothing syncs to GitHub Issues | Works with a locked-down DB (no direct DB access), keeps minors' identities out of AI prompts; the repo is public | 2026-12-06 |
+| 23 | Meetings live in the DB (seeded from `CLUB.schedule`, staff edits never overwritten); check-in by a 6-character code + QR during a 15–60 min window on the meeting day; RSVPs/attendance private (members see anonymous counts) | Real cancellations/special meetings without code changes; no location tracking or photos; attendance rewards can't be farmed | 2026-12-06 |
+| 24 | Blog posts need editorial review (`/admin/blog`) before going public, show the display name only, have no comments, and writers can ask for a takedown; student leaders never review their own posts | The blog is the only public student writing; minors' names stay minimal and they keep control of what's online | 2026-12-06 |
+| 25 | Volunteer hours are self-logged, private to the member and the advisor (leaders don't see them), approved by an admin who isn't the logger; the only shared number is the anonymous club total | Service records matter for school/awards, so a trusted adult verifies them; no comparison between students | 2026-12-06 |
 
 ---
 
 ## 11. Open questions
 
-1. School-calendar **excluded meeting dates** (spring break, holidays) — add to `CLUB.schedule.excludedDates`.
+1. School-calendar **excluded meeting dates** (spring break, holidays) — add to `CLUB.schedule.excludedDates`
+   (since M3 the advisor can also cancel a single meeting with a reason in `/admin/meetings`; members who RSVP'd are notified).
 2. School review of privacy notice / parental-consent process; who confirms consent (advisor).
 3. Custom domain (e.g. `civicvoices.org`) and whether to move to a paid (non-dev/test) Azure subscription.
    Interim: the free short link `https://civicvoices.azurewebsites.net` (decision 17).

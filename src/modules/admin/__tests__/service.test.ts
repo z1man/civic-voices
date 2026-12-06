@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  AUDIT_ACTION_GROUPS,
   countdownLabel,
   dayKeyDiff,
   describeAuditEntry,
@@ -106,6 +107,17 @@ describe("describeAuditEntry", () => {
     expect(created.detail).toBe("30 uses · expires in 7 days");
     expect(JSON.stringify(created)).not.toContain("M9XP");
     expect(describeAuditEntry(entry("invite.revoked", { code: "CIVIC-7KQ2-M9XP" })).summary).toBe("Revoked invite CIVIC-7KQ2-••••");
+  });
+
+  it("describes module actions and who did them", () => {
+    expect(describeAuditEntry(entry("meeting.check_in_opened", null)).summary).toBe("Opened meeting check-in");
+    expect(describeAuditEntry(entry("feedback.replied", { number: 12, by: "agent" }))).toMatchObject({
+      summary: "Replied to member feedback",
+      detail: "Feedback #12 · By the AI dev assistant",
+    });
+    expect(describeAuditEntry(entry("volunteer.log_rejected", { note: "Add the date" })).detail).toBe("Note: “Add the date”");
+    expect(describeAuditEntry(entry("qa.something_new", null)).summary).toBe("Q&A: something new");
+    expect(AUDIT_ACTION_GROUPS.flatMap((group) => group.options).some((option) => option.value === "blog.published")).toBe(true);
   });
 
   it("describes moderation and reports", () => {

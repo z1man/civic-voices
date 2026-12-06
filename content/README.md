@@ -128,12 +128,20 @@ plural and past-tense forms. When adding answers, add them here too.
   "description": "Original 1-3 sentence summary",
   "category": "environment | community | education | civic | arts | health",
   "ageRequirement": "As stated by the organization, or \"Check with organization\"",
+  "minAge": 14,
+  "maxAge": 17,
+  "withAdultUnder": 14,
   "location": "Where it happens",
   "url": "Official page used for verification",
   "verifiedAt": "YYYY-MM",
   "notes": "Permissions, deadlines, background checks or anything uncertain"
 }
 ```
+
+- `minAge` / `maxAge` / `withAdultUnder` power the "Your age" filter on `/volunteer` and are optional:
+  `minAge: null` (or omitted) means no age is posted ("Ages not posted — check first"), `minAge: 0` means no minimum,
+  `maxAge` is the oldest eligible age, and `withAdultUnder` is the age below which a parent or guardian must come
+  along. Keep `ageRequirement` as the organization's own wording.
 
 - Only list opportunities you confirmed on the organization's own website. Never guess ages, dates or tasks;
   write `Check with organization` and explain in `notes` instead.

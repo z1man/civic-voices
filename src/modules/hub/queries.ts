@@ -11,8 +11,16 @@ import { getLedger, getStats, type UserStats } from "@/lib/economy";
 import { getUnreadCount, listNotifications, type NotificationItem } from "@/lib/notifications";
 import { getSetting } from "@/lib/settings";
 import { clubDayKey } from "@/lib/time";
+import { getNextMeetingOverview, hasMeetings } from "@/modules/meetings/queries";
 import { NOTIFICATIONS_PAGE_SIZE, XP_HISTORY_LIMIT } from "./config";
-import { ledgerEvents, normalizeUsernameParam, type NotificationFilter, type XpEvent } from "./service";
+import {
+  ledgerEvents,
+  normalizeUsernameParam,
+  summarizeNextMeeting,
+  type MeetingSummary,
+  type NotificationFilter,
+  type XpEvent,
+} from "./service";
 
 /**
  * Hub Data Access Layer. Every read that touches private data takes the viewer and decides what
@@ -61,18 +69,39 @@ export type HubDashboard = {
   unreadCount: number;
   /** Show the once-a-day check-in reward (members who earn rewards and haven't claimed today). */
   canClaimDaily: boolean;
+  /** The meeting the greeting mentions ("Club meets today at …"). */
+  taglineMeeting: TaglineMeeting | null;
 };
 
 export async function getHubDashboard(viewer: SessionUser, opts: DbOpts & { now?: Date } = {}): Promise<HubDashboard> {
   const earns = can(viewer, "rewards.earn");
-  const [stats, badges, recent, unreadCount, claimed] = await Promise.all([
+  const [stats, badges, recent, unreadCount, claimed, taglineMeeting] = await Promise.all([
     getStats(viewer.id, { db: opts.db, now: opts.now }),
     getUserBadges(viewer.id, { db: opts.db }),
     listNotifications(viewer.id, { limit: 5, db: opts.db }),
     getUnreadCount(viewer.id, { db: opts.db }),
     earns ? hasClaimedDailyVisit(viewer.id, opts) : Promise.resolve(true),
+    getTaglineMeeting(opts.now ?? new Date(), opts),
   ]);
-  return { stats, badges: newestFirst(badges), notifications: recent, unreadCount, canClaimDaily: earns && !claimed };
+  return { stats, badges: newestFirst(badges), notifications: recent, unreadCount, canClaimDaily: earns && !claimed, taglineMeeting };
+}
+
+export type TaglineMeeting = Pick<MeetingSummary, "status" | "start">;
+
+/**
+ * The meeting the hub greeting mentions: the next scheduled meeting from the meetings module, so a
+ * cancelled club day or a special meeting reads right. Falls back to the `CLUB` schedule before the
+ * meetings table has rows or when it can't be read (like `NextMeetingCard`). Never throws.
+ */
+export async function getTaglineMeeting(now: Date = new Date(), opts: DbOpts = {}): Promise<TaglineMeeting | null> {
+  try {
+    const next = await getNextMeetingOverview(now, opts);
+    if (next) return { status: next.phase === "live" || next.phase === "today" ? next.phase : "upcoming", start: next.meeting.startsAt };
+    if (await hasMeetings(opts)) return null;
+  } catch (error) {
+    console.error("[hub] couldn't load the next meeting for the greeting; using the club schedule", error);
+  }
+  return summarizeNextMeeting(now);
 }
 
 // ---------------------------------------------------------------------------------------------

@@ -30,7 +30,7 @@ No tables of its own (`schema.ts` is intentionally empty). Reads/writes the shar
 | --- | --- |
 | `config.ts` | **`BUILT_MODULES`** (client-safe) — the single list of shipped modules; `BADGE_MODULES` (badge → awarding module). |
 | `service.ts` | Pure, unit-tested logic: greeting/day part in club time, next-meeting summary + countdown, Explore groups, badge status/progress/next goal, level ladder, XP-guide list, ledger → XP events, club-day grouping, URL param parsing. |
-| `queries.ts` | Server-only DAL: `getHubDashboard`, `getAchievements`, `listNotificationsPage`, `getHubSettings`, `findPublicProfile`/`getPublicProfile` (cached), `getProfileView` (decides what a viewer may see), `hasClaimedDailyVisit`. |
+| `queries.ts` | Server-only DAL: `getHubDashboard` (incl. the greeting's meeting via `getTaglineMeeting`), `getAchievements`, `listNotificationsPage`, `getHubSettings`, `findPublicProfile`/`getPublicProfile` (cached), `getProfileView` (decides what a viewer may see), `hasClaimedDailyVisit`. |
 | `profile.ts` | Server-only write services: `saveProfile` (sign-up display-name rules + word filter, avatar allow-list, audit on name change), `setLeaderboardPreference`, `claimDailyVisit`. |
 | `actions.ts` | Server Actions: `updateProfileAction`, `setLeaderboardOptInAction`, `claimDailyVisitAction`. |
 | `widgets.tsx` | `HUB_WIDGETS` / `PROFILE_WIDGETS` registries + renderers (see below). |
@@ -95,8 +95,10 @@ import { getPublicProfile } from "@/modules/hub/queries";                       
 3. **Add a profile section** (optional) — same pattern with `PROFILE_WIDGETS`; `render` receives
    `{ viewer, profile, isSelf, canSeePrivate }`. Show only published content (use `visibilityWhere`) and private
    data only when `canSeePrivate`.
-4. The meetings module (M3) should also replace the hub's schedule-based next-meeting card data (RSVP button):
-   either add a `main` widget and remove the built-in card, or extend `NextMeetingCard` — coordinate with the hub owner.
+4. **Next club meeting** (done in M3): `NextMeetingCard` reads the meetings module (`getNextMeetingForUser`: RSVP
+   buttons, anonymous "going" count, check-in call to action) and the greeting uses `getTaglineMeeting`, so cancelled
+   club days and special meetings read right. Both fall back to the `CLUB` schedule (`summarizeNextMeeting`) until
+   the meetings table has rows or when it can't be read.
 
 ## Tests
 

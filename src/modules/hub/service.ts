@@ -109,7 +109,7 @@ export function hubTagline(now: Date, meeting: Pick<MeetingSummary, "status" | "
 }
 
 // ---------------------------------------------------------------------------------------------
-// Next meeting (from the CLUB schedule; RSVP arrives with the meetings module)
+// Next meeting from the CLUB schedule — the fallback until the meetings module's table has rows
 // ---------------------------------------------------------------------------------------------
 
 export type MeetingStatus = "live" | "today" | "upcoming";
@@ -294,6 +294,7 @@ export const XP_GUIDE: readonly { reason: RewardReason; module: ModuleId | null;
   { reason: "daily_challenge", module: "practice", label: "Complete the daily challenge", emoji: "bullseye" },
   { reason: "speech_logged", module: "speech", label: "Log a practice speech", emoji: "microphone" },
   { reason: "qa_answer_accepted", module: "qa", label: "Have your answer accepted", emoji: "light-bulb" },
+  { reason: "blog_published", module: "blog", label: "Get a blog post published", emoji: "newspaper" },
   { reason: "volunteer_hours", module: "volunteer", label: "Volunteer (per approved hour)", emoji: "handshake" },
 ];
 

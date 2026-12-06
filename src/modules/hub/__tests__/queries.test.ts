@@ -4,10 +4,13 @@ import { notifications } from "@/db/schema";
 import { awardBadge } from "@/lib/badges";
 import { award } from "@/lib/economy";
 import { notify } from "@/lib/notifications";
+import { clubDateTime } from "@/lib/time";
+import { meetingsMeetings } from "@/modules/meetings/schema";
 import { setupTestDb } from "@/test/db";
 import { createTestUser } from "@/test/factories";
 import { claimDailyVisit } from "../profile";
-import { getAchievements, getHubDashboard, getProfileView, listNotificationsPage } from "../queries";
+import { getAchievements, getHubDashboard, getProfileView, getTaglineMeeting, listNotificationsPage } from "../queries";
+import { hubTagline } from "../service";
 
 const t = setupTestDb();
 
@@ -131,6 +134,37 @@ describe("getHubDashboard", () => {
     expect(data.badges.map((b) => b.badge.id)).toEqual(["level-5", "welcome"]);
     expect(data.notifications).toHaveLength(5);
     expect(data.unreadCount).toBeGreaterThanOrEqual(8);
+  });
+});
+
+describe("getTaglineMeeting", () => {
+  const now = new Date("2027-01-05T18:00:00Z"); // 10:00 on a club day (club time)
+  const addMeeting = (date: string, values: Partial<typeof meetingsMeetings.$inferInsert> = {}) =>
+    t.db.insert(meetingsMeetings).values({
+      date,
+      kind: "regular",
+      status: "scheduled",
+      title: "Club meeting",
+      location: "Room 214",
+      startsAt: clubDateTime(date, "16:20"),
+      endsAt: clubDateTime(date, "17:20"),
+      ...values,
+    });
+
+  it("uses the club schedule until the meetings table has rows", async () => {
+    expect(await getTaglineMeeting(now)).toMatchObject({ status: "today", start: clubDateTime("2027-01-05", "16:20") });
+  });
+
+  it("doesn't announce a cancelled club day, and announces special meetings", async () => {
+    await addMeeting("2027-01-05", { status: "cancelled" });
+    await addMeeting("2027-01-07", { kind: "special", startsAt: clubDateTime("2027-01-07", "15:00"), endsAt: clubDateTime("2027-01-07", "16:00") });
+    expect(await getTaglineMeeting(now)).toEqual({ status: "upcoming", start: clubDateTime("2027-01-07", "15:00") });
+    expect(hubTagline(now, await getTaglineMeeting(now))).not.toMatch(/Club meets today/);
+
+    const special = new Date("2027-01-07T18:00:00Z");
+    expect(hubTagline(special, await getTaglineMeeting(special))).toBe("Club meets today at 3:00 PM — see you there!");
+    expect(await getTaglineMeeting(new Date("2027-01-07T23:30:00Z"))).toMatchObject({ status: "live" });
+    expect(await getTaglineMeeting(new Date("2027-01-08T01:00:00Z"))).toBeNull();
   });
 });
 

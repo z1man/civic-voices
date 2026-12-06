@@ -3,11 +3,17 @@ import { Suspense } from "react";
 import { can } from "@/lib/auth/permissions";
 import type { Permission, SessionUser } from "@/lib/auth/types";
 import type { ModuleId } from "@/modules/registry";
+import { BlogHubWidget } from "@/modules/blog/components/hub-widget";
+import { ForumHubWidget } from "@/modules/forum/components/hub-widget";
 import { ContinueLearningWidget } from "@/modules/learn/components/hub-widget";
 import { getContinueLearning } from "@/modules/learn/queries";
+import { MeetingsHubWidget } from "@/modules/meetings/components/hub-widget";
+import { MeetingsProfileWidget } from "@/modules/meetings/components/profile-widget";
 import { PracticeHubWidget } from "@/modules/practice/components/hub-widget";
 import { getDailyChallengeStatus, getPracticeSummary } from "@/modules/practice/queries";
+import { QaHubWidget } from "@/modules/qa/components/hub-widget";
 import { getSpeechSummary } from "@/modules/speech/queries";
+import { VolunteerHubWidget } from "@/modules/volunteer/components/hub-widget";
 import { HubCard, HubSection, HubSectionSkeleton } from "./components/hub-section";
 import { BUILT_MODULES, isModuleBuilt } from "./config";
 import type { PublicProfile } from "./queries";
@@ -102,10 +108,55 @@ export const HUB_WIDGETS: readonly HubWidget[] = [
       );
     },
   },
+  {
+    id: "volunteer.hours",
+    module: "volunteer",
+    area: "rail",
+    order: 50,
+    permission: "rewards.earn",
+    // Call async widgets as functions so WidgetSlot's try/catch covers their data loading.
+    render: (props) => VolunteerHubWidget(props),
+  },
+  {
+    id: "qa.help",
+    module: "qa",
+    area: "main",
+    order: 40,
+    permission: "content.post",
+    render: (props) => QaHubWidget(props),
+  },
+  {
+    id: "forum.recent",
+    module: "forum",
+    area: "main",
+    order: 50,
+    render: (props) => ForumHubWidget(props),
+  },
+  {
+    id: "blog.drafts",
+    module: "blog",
+    area: "rail",
+    order: 45,
+    render: (props) => BlogHubWidget(props),
+  },
+  {
+    id: "meetings.attendance",
+    module: "meetings",
+    area: "rail",
+    order: 35,
+    permission: "rewards.earn",
+    render: (props) => MeetingsHubWidget(props),
+  },
 ];
 
-// e.g. { id: "forum.recent-posts", module: "forum", order: 10, render: async (p) => … }
-export const PROFILE_WIDGETS: readonly ProfileWidget[] = [];
+export const PROFILE_WIDGETS: readonly ProfileWidget[] = [
+  {
+    id: "meetings.attendance",
+    module: "meetings",
+    order: 20,
+    render: (props) => MeetingsProfileWidget(props),
+  },
+];
 
 type Gated = { id: string; module: ModuleId; order: number; permission?: Permission };
 
