@@ -18,6 +18,8 @@ const MATRIX: Record<Permission, readonly Role[]> = {
   "games.play": ["admin", "leader", "member", "alumni", "guest"],
   "learn.use": ["admin", "leader", "member", "alumni", "guest"],
   "rewards.earn": ["admin", "leader", "member", "alumni"],
+  "feedback.submit": ["admin", "leader", "member", "alumni", "guest"],
+  "feedback.manage": ["admin"],
 };
 
 type MaybeUser = Pick<SessionUser, "role" | "banned" | "consentStatus"> | null | undefined;
@@ -31,6 +33,7 @@ export function can(user: MaybeUser, permission: Permission): boolean {
   if (!user || user.banned) return false;
   if (permission === "content.post" && user.consentStatus === "pending") return false;
   if (permission === "blog.write" && user.consentStatus === "pending") return false;
+  if (permission === "feedback.submit" && user.consentStatus === "pending") return false;
   return MATRIX[permission].includes(user.role);
 }
 

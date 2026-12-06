@@ -10,9 +10,11 @@
 > 6. 按里程碑推进（M1→M5，见第 0 节）：每个里程碑完成并部署后**停下来**，把测试清单交给 owner 测试，确认后再做下一个。
 > 7. 集成者就是 owner 的主 Copilot 会话（2026-12-05 owner 确认）：自己启动/重启本地服务、构建、生成并演练迁移、提交、推送并验证部署，
 >    不用等 owner。模块子 Agent 仍遵守 `AGENTS.md`（不启动服务、不构建、不提交）。
+> 8. 每次会话开始先查看会员反馈：`npm run feedback -- list --status needs-reply`，然后用 `show`/`reply` 回复（AI 回复会标注为 AI）。
+>    流程和回复规范见 `AGENTS.md`「Member feedback loop」，token 配置见第 6 节「AI agent API token」。
 
 **Owner:** z1man (GitHub) · **Repo:** https://github.com/z1man/civic-voices · **Local:** `D:\Source\Test\civic-voices`
-**Last updated:** 2026-12-05
+**Last updated:** 2026-12-06
 
 ---
 
@@ -25,8 +27,9 @@ after the owner has tested and given feedback.
 | # | Milestone | Scope | Status |
 | --- | --- | --- | --- |
 | **M1** | Foundation + public site + accounts + admin + hub core | Design system & shells; public pages (home, about, schedule, join, FAQ, guidelines, privacy); invite-code sign-up, sign-in, password change; admin console (members, invites with QR cards, moderation queue, reports, settings, audit); hub core (dashboard v1, settings with avatar, profile, notifications, achievements); first Azure deploy | ✅ Deployed 2026-12-04; owner approved proceeding to M2 on 2026-12-05 |
-| **M2** | Learning | Courses (6 courses, 30 lessons) with progress; Practice quizzes + daily challenge + quiz builder; Speech Studio (timer, Table Topics, log, rubric feedback); Live Quiz (Kahoot-style) | ✅ Deployed 2026-12-05 (commit `8274aeb`, CI run 47597461826); owner acceptance testing next |
-| **M3** | Community & club | Meetings (21 dates, RSVP, code/QR check-in, agenda/minutes, .ics); Forum; Q&A; Blog (public + studio + review); Volunteer hub | ⏳ |
+| **M2** | Learning | Courses (6 courses, 30 lessons) with progress; Practice quizzes + daily challenge + quiz builder; Speech Studio (timer, Table Topics, log, rubric feedback); Live Quiz (Kahoot-style) | ✅ Deployed 2026-12-05 (commit `8274aeb`); owner accepted 2026-12-06 |
+| **M2.5** | Feedback & AI dev loop | Topbar feedback (bug/idea/content/other + page/device details, on by default and easy to switch off); private threads; advisor inbox (blog-style), internal notes, statuses, hide replies; "You said, we did" updates; AI dev assistant API + `npm run feedback` CLI | 🔄 Built and verified locally; release in progress (owner: ship before M3, then start M3 without waiting) |
+| **M3** | Community & club | Meetings (21 dates, RSVP, code/QR check-in, agenda/minutes, .ics); Forum; Q&A; Blog (public + studio + review); Volunteer hub | ⏳ Approved 2026-12-06; starts right after M2.5 ships |
 | **M4** | Play | Farm (种菜), Kitchen (做菜), Arcade (10 games), opt-in leaderboards, club goals | ⏳ |
 | **M5** | More & polish | Writing Lab, Yearbook (校友录), hub widgets for every module, security/a11y/performance review, launch prep (domain, alerts) | ⏳ |
 
@@ -48,7 +51,8 @@ after the owner has tested and given feedback.
 | M2 release migration | ✅ Rehearsed | `drizzle/0001_m2_learning.sql` only creates the 15 M2 tables with their FKs/indexes; M1 tables are untouched. On a fresh `civic_ci` DB, the bundled container scripts ran migrate + production seed twice (restart-safe): 6 courses, 30 lessons, 10 quizzes, 120 questions. The migrated schema matches the dev schema (`pg_dump`) |
 | M2 CI-parity e2e | ✅ Passed | production build (`next start -p 3100`) on that fresh migrated DB with demo accounts: 9/9 Playwright tests (4 smoke + 5 M2) with 2 workers |
 | M2 deploy | ✅ Live | commit `8274aeb`, CI run 47597461826 green (verify 3m02s incl. e2e 9/9, deploy 2m40s). Revision `ca-civic-voices--0000004` is Running/Healthy with 100% traffic; its logs show `2 migrations recorded`, 6 courses + 10 quizzes seeded and all module seeds ✓. Existing M1 accounts/invites kept |
-| M2 owner acceptance | ⏳ Next | checklist below. Live Quiz edge cases (timer expiry, stale tabs, offline recovery, projector, fullscreen) are manual |
+| M2 owner acceptance | ✅ Accepted | 2026-12-06: owner tested M2, no issues; approved M3 and asked for a feedback feature first |
+| M2.5 feedback | 🔄 Release | module `feedback` (4 tables, migration `0002_feedback.sql`), agent API + CLI, privacy notice update. 269 unit/DB tests (39 files), lint/typecheck clean, `e2e/feedback.spec.ts` 7/7 on the dev server with desktop + 390px dark screenshots |
 
 ### M1 test checklist (for the owner)
 
@@ -80,6 +84,7 @@ Status legend: ⏳ not started · 🔄 in progress · ✅ done · 🧪 needs QA 
 | practice | M2 | ✅ | `/practice/**`, `/admin/quizzes/**` | 10 seeded quizzes, 120 questions; four question types; frozen attempts; daily challenge; private history; quiz builder |
 | speech | M2 | ✅ | `/speech/**` | timing lights, 150 Table Topics, private logs, invitation-scoped moderated rubric feedback, hub summary |
 | live | M2 | ✅ | `/live/**`, `/api/live/**` | DB-backed rooms, 6-digit PIN, host controls, polling, server-timed scoring, role-specific payloads, opt-in podium |
+| feedback | M2.5 | 🔄 | `/feedback/**`, `/admin/feedback/**`, `/api/agent/**` | private threads, AI dev assistant API (token hash, pseudonymous authors), updates feed; see `src/modules/feedback/README.md` |
 | meetings | M3 | ⏳ | `/meetings/**`, `/admin/meetings`, `/calendar.ics` | take over interim calendar feed |
 | forum | M3 | ⏳ | `/forum/**` | moderation sources, reactions |
 | qa | M3 | ⏳ | `/qa/**` | accepted answers, helpful votes |
@@ -121,8 +126,22 @@ move to a paid subscription for long-term production use.
 
 ## 2. Next steps
 
-1. **Owner acceptance (current step)**: the owner tests M2 with the checklist below. Fix feedback before M3.
-2. Only after owner sign-off: M3 (meetings, forum, Q&A, blog, volunteer).
+1. **M2.5 release (current step)**: push the feedback module, verify the new revision, set the production agent token
+   (runbook "AI agent API token"), and smoke-test `npm run feedback -- list`. Optional owner checks below — M3 does not
+   wait for them (owner decision 2026-12-06).
+2. **M3** (approved): meetings, forum, Q&A, blog, volunteer. First bring `content/volunteer/opportunities.json` from
+   `content/m2-data`, re-verify the Bellevue opportunities, and expand the M3 briefs in `docs/AGENT_PROMPTS.md`.
+3. Every session (integrator): check member feedback first — AGENTS.md → "Member feedback loop".
+
+### M2.5 feedback checklist (optional, for the owner)
+
+1. As a member (or a test member account), press **Feedback** in the top bar on any page, send a bug and an idea.
+   Check `/feedback` (your list) and the conversation page.
+2. As `admin`, open `/admin/feedback`: reply, add an internal note, change the status (try "Planned" with a note), and
+   hide a reply. The member sees replies and statuses, never internal notes or hidden replies, and gets notifications.
+3. Ask the integrator session to "check feedback": the AI dev assistant lists it with the CLI and replies (labeled AI).
+4. In `/admin/feedback/updates`, publish a "You said, we did" post linked to the feedback; the member sees "Including
+   yours" on `/feedback/updates`. Delete test items afterwards (Delete on the feedback page).
 
 ### M2 test checklist (for the owner)
 
@@ -161,6 +180,7 @@ and deletes its test speech log.
 | P1 | Custom domain + managed certificate on Container Apps (interim: free short link https://civicvoices.azurewebsites.net, `infra/short-link/`) |
 | P1 | School review: privacy notice, consent workflow, moderation plan |
 | P1 | Azure Monitor alert on health-check failures; budget alert on the subscription |
+| P1 | Probe hardening: Container Apps probes use the default 1 s timeout while `/api/health` waits up to 3 s for the DB, and liveness depends on the DB (4 isolated timeouts on 12/5–12/6, no restarts). Set `timeoutSeconds` ≥ 5 and give liveness a DB-free check so a DB blip can't restart the app |
 | P1 | Database backups policy review (7-day PITR now); export script for advisor |
 | P2 | Azure AI Content Safety (F0) as a second moderation signal |
 | P2 | Microsoft/Google sign-in for adults (advisor, guests) |
@@ -168,6 +188,7 @@ and deletes its test speech log.
 | P2 | PWA/offline support for the speech timer and games |
 | P2 | Spanish/Chinese UI (i18n) for families |
 | P3 | Certificates for course completion and service hours |
+| P3 | `npm audit --omit=dev` flags `cross-spawn` (critical, Windows-only command injection) via the `shadcn` CLI package; not used at runtime in the Linux image — update with the next dependency refresh |
 
 ---
 
@@ -295,9 +316,30 @@ Also compare `pg_dump -s` of the module tables in `civic_dev` and `civic_ci`; th
 
 ### Operations
 
-- Logs: Azure Portal → `ca-civic-voices` → Log stream, or Log Analytics `log-civic-voices`.
+- Logs: Azure Portal → `ca-civic-voices` → Log stream, or Log Analytics `log-civic-voices`. From the Copilot CLI,
+  `az containerapp logs show` crashes on the ✓ in seed logs (Windows console encoding); query Log Analytics with
+  `az rest --method post --url https://api.loganalytics.io/v1/workspaces/<customerId>/query --resource https://api.loganalytics.io --body @q.json`
+  (ASCII JSON body; wrap text in `replace_regex(Log_s, @'[^ -~]', '?')`; `first`/`last` are reserved KQL names).
 - Health: `GET /api/health`.
 - Reset a member's password: `/admin/users` → Reset password (temporary password, must change on next sign-in).
+
+### AI agent API token (member feedback)
+
+The AI dev assistant reads and answers feedback through `/api/agent/**` (`npm run feedback`, AGENTS.md → "Member
+feedback loop"). The server only stores the token's SHA-256.
+
+```powershell
+npm run feedback -- new-token        # prints token + sha256
+# 1) put the token in %USERPROFILE%\.civic-voices\agent-api.json:
+#    { "prod": { "url": "https://ca-civic-voices.happypond-efb65f80.centralus.azurecontainerapps.io", "token": "<token>" } }
+# 2) put the sha256 in azure-params.json as "agentApiTokenSha256" and deploy the Bicep with the running image
+#    (see "Infra changes" above) — the Container App gets secret agent-api-token-sha256 → AGENT_API_TOKEN_SHA256
+npm run feedback -- list --status all    # smoke test (401 = wrong token, 404 = hash not configured)
+```
+
+Rotate by repeating both steps; the old token stops working when the new revision starts. Use the Container App URL,
+not the short link (its 302 turns POSTs into GETs). Local dev: `.env.local` holds `AGENT_API_TOKEN` +
+`AGENT_API_TOKEN_SHA256`, and `npm run feedback -- --env local …` reads the token from there.
 
 ---
 
@@ -311,3 +353,4 @@ Also compare `pg_dump -s` of the module tables in `civic_dev` and `civic_ci`; th
 | 2026-12-05 (browser QA) | Confirmed the existing development server was already running and reused it. Completed the 15-page desktop/mobile inspection and added `e2e/m2.spec.ts`: all 5 core journeys passed, including real staff publication, fresh lesson completion, four-type quiz grading and partial resume, daily/history, non-repeating topics, timing controls, moderated peer feedback/revocation and host/player live rounds. Added 10 result screenshots at 1280px and 390px dark mode; no overflow; keyboard radio selection verified. Typecheck, scoped ESLint and diff whitespace checks passed. Tests account for Next.js streamed not-found responses by checking the denial UI and absence of private response content, not HTTP status alone. No production migration, build, commit, push or deployment. Remaining release and manual live-room resilience checks are listed above. |
 | 2026-12-05 (M2 release) | Integrator release prep. Generated `drizzle/0001_m2_learning.sql` (15 new tables only) and rehearsed the container start on a fresh `civic_ci` DB: bundled migrate + production seed ×2 produced 6 courses/30 lessons/10 quizzes/120 questions, with schema identical to dev. Full lint, typecheck, 250 unit/DB tests and production build passed. CI-parity e2e on `next start` + fresh DB passed 9/9. Moved the free short-link source into `infra/short-link/` (3 `node:test` tests) and documented it. Recorded the integrator role (main session runs servers, builds, migrations, commits, pushes). Pushed M2 to `main` for CI deploy. |
 | 2026-12-05 (M2 deployed) | Pushed `0186f85` (short link source) and `8274aeb` (M2). CI run 47597461826 passed: verify in 3m02s with e2e 9/9, deploy in 2m40s. Verified revision `ca-civic-voices--0000004` is Running/Healthy with 100% traffic. Its logs show migration 0001 applied (2 recorded), 6 courses + 10 quizzes seeded and all module seeds ✓. `/api/health` reports the DB up; M2 routes redirect signed-out visitors to `/login`; the short link redirects. **Next: owner acceptance testing of M2; do not start M3 before sign-off.** |
+| 2026-12-06 | Status review: production healthy (revision 0000004, no app errors since deploy; 4 isolated 1 s probe timeouts → backlog P1). Owner accepted M2, approved M3, and asked for a feedback feature first (private + curated updates, AI replies publish labeled, ship before M3). Built module `feedback` (M2.5): topbar dialog, member list/thread/updates, blog-style admin inbox + detail + updates editor, agent API with hashed token and pseudonymous authors, `npm run feedback` CLI, admin overview attention item, privacy notice, AGENTS.md feedback loop, Bicep param + `APP_VERSION` build arg + CI e2e token. Migration `0002_feedback.sql` (4 new tables only). 269 unit/DB tests, lint, typecheck green; `e2e/feedback.spec.ts` 7/7 locally. |

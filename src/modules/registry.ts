@@ -17,6 +17,7 @@ import {
   LayoutDashboard,
   ListChecks,
   MessageCircleQuestion,
+  MessageSquareHeart,
   MessagesSquare,
   Mic,
   Newspaper,
@@ -49,6 +50,7 @@ export type ModuleId =
   | "farm"
   | "kitchen"
   | "arcade"
+  | "feedback"
   | "admin";
 
 export type NavGroupId = "home" | "learn" | "community" | "club" | "play";
@@ -79,6 +81,7 @@ export const NAV_GROUPS: { id: NavGroupId; label: string }[] = [
 export const APP_NAV: NavItem[] = [
   { module: "hub", label: "My Hub", href: "/hub", icon: LayoutDashboard, group: "home", tone: "teal", emoji: "house", description: "Your next meeting, progress, and what's new." },
   { module: "hub", label: "Achievements", href: "/hub/achievements", icon: Award, group: "home", tone: "sun", emoji: "trophy", description: "Badges, levels, and club goals." },
+  { module: "feedback", label: "Feedback", href: "/feedback", icon: MessageSquareHeart, group: "home", tone: "berry", emoji: "thought-balloon", permission: "feedback.submit", description: "Tell the team what to fix or build next, and see what changed." },
 
   { module: "learn", label: "Courses", href: "/learn", icon: GraduationCap, group: "learn", tone: "teal", emoji: "graduation-cap", description: "Short lessons on writing, speaking, and civics." },
   { module: "practice", label: "Practice", href: "/practice", icon: ListChecks, group: "learn", tone: "sky", emoji: "bullseye", description: "Quizzes and a daily challenge to sharpen your skills." },
@@ -101,6 +104,7 @@ export const APP_NAV: NavItem[] = [
 
 export const ADMIN_NAV: NavItem[] = [
   { module: "admin", label: "Overview", href: "/admin", icon: LayoutDashboard, group: "home", tone: "ink", emoji: "bar-chart", permission: "content.moderate", description: "Club activity at a glance." },
+  { module: "feedback", label: "Feedback", href: "/admin/feedback", icon: MessageSquareHeart, group: "home", tone: "berry", emoji: "thought-balloon", permission: "feedback.manage", description: "Member feedback, replies, and site updates." },
   { module: "admin", label: "Moderation", href: "/admin/moderation", icon: ShieldCheck, group: "community", tone: "teal", emoji: "shield", permission: "content.moderate", description: "Approve or hide member content." },
   { module: "admin", label: "Reports", href: "/admin/reports", icon: Flag, group: "community", tone: "coral", emoji: "triangular-flag", permission: "content.moderate", description: "Reports from members." },
   { module: "meetings", label: "Meetings", href: "/admin/meetings", icon: CalendarDays, group: "club", tone: "coral", emoji: "calendar", permission: "meetings.manage", description: "Agendas, minutes, attendance." },
@@ -133,4 +137,5 @@ export const MODULE_OWNERSHIP: Record<ModuleId, { wave: 0 | 1 | 2; routes: strin
   farm: { wave: 2, routes: ["(app)/farm/**"] },
   kitchen: { wave: 2, routes: ["(app)/kitchen/**"] },
   arcade: { wave: 2, routes: ["(app)/arcade/**"] },
+  feedback: { wave: 2, routes: ["(app)/feedback/**", "admin/feedback/**", "api/agent/**"] },
 };

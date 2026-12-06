@@ -12,6 +12,7 @@ import { can } from "@/lib/auth/permissions";
 import type { SessionUser } from "@/lib/auth/types";
 import type { NotificationItem } from "@/lib/notifications";
 import { NAV_GROUPS, type NavItem } from "@/modules/registry";
+import { FeedbackButton } from "@/modules/feedback/components/feedback-button";
 
 type Context = { group?: string; label: string; emoji: string };
 
@@ -59,7 +60,7 @@ export type AppTopbarProps = {
   navItems: NavItem[];
 };
 
-/** Members topbar: sidebar toggle, page context, level/XP, coins, notifications, account menu. */
+/** Members topbar: sidebar toggle, page context, level/XP, coins, feedback, notifications, account menu. */
 export function AppTopbar({ user, stats, notifications, unreadCount, navItems }: AppTopbarProps) {
   const context = usePageContext(navItems);
   return (
@@ -69,6 +70,7 @@ export function AppTopbar({ user, stats, notifications, unreadCount, navItems }:
       <PageContextLabel context={context} />
       <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-2">
         {can(user, "rewards.earn") && <ProgressPills stats={stats} />}
+        {can(user, "feedback.submit") && <FeedbackButton />}
         <NotificationsMenu items={notifications} unreadCount={unreadCount} />
         <UserMenu user={user} />
       </div>

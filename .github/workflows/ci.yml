@@ -40,6 +40,9 @@ jobs:
       SEED_ADMIN_PASSWORD: ci-admin-password-123
       SEED_DEMO_USERS: "true"
       SEED_DEMO_PASSWORD: demo-password-123
+      # CI-only AI agent API token (e2e/feedback.spec.ts); the server only sees its SHA-256.
+      AGENT_API_TOKEN: ci-agent-token-0123456789abcdef0123456789abcdef
+      AGENT_API_TOKEN_SHA256: 700b2d7815ad2a8bb6e4be5dd08c04308547e4829d13f7f621f1b89f17780f61
       NEXT_TELEMETRY_DISABLED: "1"
     steps:
       - uses: actions/checkout@v7
@@ -108,6 +111,7 @@ jobs:
           tags: ${{ vars.AZURE_ACR_NAME }}.azurecr.io/civic-voices:${{ github.sha }}
           build-args: |
             NEXT_PUBLIC_SITE_URL=${{ vars.SITE_URL }}
+            APP_VERSION=${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
       - name: Deploy new revision

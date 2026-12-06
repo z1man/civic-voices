@@ -24,6 +24,7 @@ const PROTECTED_PREFIXES = [
   "/farm",
   "/kitchen",
   "/arcade",
+  "/feedback",
   "/studio",
   "/u",
   "/admin",

@@ -36,6 +36,10 @@ COPY --from=build --chown=nextjs:nodejs /app/content ./content
 COPY --from=build --chown=nextjs:nodejs /app/dist-scripts ./dist-scripts
 COPY --from=build --chown=nextjs:nodejs /app/scripts/start.mjs ./dist-scripts/start.mjs
 
+# The commit this image was built from (attached to member feedback so bugs can be traced to a release).
+ARG APP_VERSION=dev
+ENV APP_VERSION=$APP_VERSION
+
 USER nextjs
 EXPOSE 3000
 CMD ["node", "dist-scripts/start.mjs"]

@@ -10,7 +10,7 @@
 import type { BadgeId } from "@/lib/badges/catalog";
 import type { ModuleId } from "@/modules/registry";
 
-export const BUILT_MODULES: readonly ModuleId[] = ["hub", "learn", "practice", "speech", "live"];
+export const BUILT_MODULES: readonly ModuleId[] = ["hub", "learn", "practice", "speech", "live", "feedback"];
 
 export function isModuleBuilt(module: ModuleId | null | undefined, built: readonly ModuleId[] = BUILT_MODULES): boolean {
   return !!module && built.includes(module);

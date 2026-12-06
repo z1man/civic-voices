@@ -36,7 +36,7 @@ export function HubPreview({ signedIn }: { signedIn: boolean }) {
           </div>
 
           <ul className="mt-12 grid grid-cols-2 gap-2.5 sm:mt-14 sm:gap-3 md:grid-cols-3 lg:grid-cols-4">
-            {APP_NAV.map((item, i) => {
+            {APP_NAV.filter((item) => item.module !== "feedback").map((item, i) => {
               const t = tone(item.tone);
               return (
                 <li key={item.href}>

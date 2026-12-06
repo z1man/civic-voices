@@ -16,7 +16,8 @@
     "db:sync": "node scripts/with-lock.mjs db-sync -- npx drizzle-kit push --force",
     "db:seed": "node scripts/with-lock.mjs db-seed -- npx tsx --conditions=react-server scripts/seed.ts",
     "db:reset": "node scripts/with-lock.mjs db-sync -- npx tsx scripts/db-reset.ts",
-    "emoji": "node scripts/fetch-emoji.mjs"
+    "emoji": "node scripts/fetch-emoji.mjs",
+    "feedback": "node scripts/feedback.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

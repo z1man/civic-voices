@@ -59,6 +59,24 @@ contract. This file adds working rules for agents building modules in parallel.
   `alumni_demo` (password `SEED_DEMO_PASSWORD`). Use the browser tools to screenshot your pages at desktop
   (1280px) and mobile (390px) widths and fix what looks off.
 
+## Member feedback loop (integrator only)
+
+Members send site feedback from the **Feedback** button; the integrator session acts as the **AI dev assistant**
+that reads and answers it (`src/modules/feedback/README.md`). Module sub-agents never call the agent API.
+
+1. At the start of each session and before each release: `npm run feedback -- list --status needs-reply`
+   (production; add `--env local` for the dev DB), then `npm run feedback -- show <n>`. Config lives in
+   `%USERPROFILE%\.civic-voices\agent-api.json` (`prod`/`local` profiles with `url` + `token`; never commit it).
+2. Answer in the same session: `npm run feedback -- reply <n> --file reply.md [--status planned|in_progress]`, or a
+   team-only note with `--internal`. Real bugs go into the next release; bigger ideas go to the PROJECT_PLAN backlog.
+3. After the fix is live: `npm run feedback -- status <n> done --message "…"`, then
+   `npm run feedback -- draft-update --title "…" --kind fixed --file post.md --items <n>` (an admin publishes it).
+
+Replies go to students (grades 6–11) and are visibly labeled as AI: write in English, warm, short and concrete.
+Thank them, say what happens next, never promise dates you can't keep, never ask for personal details, never mention
+other members, and never paste secrets or internal links. Don't copy feedback text into GitHub issues, commits or
+PRs (the repo is public) — refer to it as "feedback #n".
+
 ## Final report (required)
 
 End with: routes added, tables added, actions, seed content, tests (and results), screenshots taken,

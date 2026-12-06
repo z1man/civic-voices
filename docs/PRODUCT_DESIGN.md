@@ -77,6 +77,7 @@ advisor confirms parent/guardian permission.
 | Play | `kitchen` | `/kitchen/**` | P1 | 做菜: recipes from harvest + pantry, cooking mini-game, orders board |
 | Play | `arcade` | `/arcade/**` | P1 | 10 games: 2048, Minesweeper, Sudoku, Memory, Civicle, Snake, Blocks, Breakout, Typing Sprint, Gomoku |
 | Admin | `admin` | `/admin/**` | P0 | Overview, members (roles/consent/resets/bans), invites (+QR cards), moderation queue, reports, settings, audit |
+| Home | `feedback` | `/feedback/**`, `/admin/feedback/**`, `/api/agent/**` | P0 | Private member feedback (topbar button), advisor + AI dev assistant replies, blog-style "You said, we did" updates |
 
 ---
 
@@ -98,6 +99,10 @@ advisor confirms parent/guardian permission.
 7. **Play** — Plant crops (real-time growth) → water/help classmates → harvest → cook dishes in the kitchen →
    fill orders for coins → spend coins on seeds and pantry items. Arcade games award small capped XP.
 8. **Moderate** — Reports and pending items appear in one queue; every action is audited.
+9. **Give feedback** — Press **Feedback** on any members page → pick bug / idea / content / other, write a message
+   (page and device details attached unless the member switches them off) → the advisor and the AI dev assistant read it in
+   `/admin/feedback` (the assistant via its API), reply, and move it through Seen → Planned → In progress → Done →
+   the member is notified at each step → when it ships, an update on `/feedback/updates` thanks them privately.
 
 ---
 
@@ -120,7 +125,8 @@ advisor confirms parent/guardian permission.
 | Unknown adults joining | Invite-only codes (role, max uses, expiry, revocable); registration switch |
 | Personal data | No student email (placeholder addresses), no photos/uploads, display names, generated avatars |
 | Harmful content | Word filter + PII detection, pre-moderation for members (setting), report button on all UGC, moderator queue, audit log |
-| Private contact | **No direct messages**; all discussion is in moderated, members-only spaces |
+| Private contact | **No direct messages**; all discussion is in moderated, members-only spaces. Feedback threads are member ↔ club team only: every admin sees them, members never see each other's, and team actions are audited |
+| AI assistance | The AI dev assistant reads feedback through a token API with authors pseudonymized (no names/usernames); its replies are labeled and admins can hide them; the form and privacy notice say an AI reads feedback |
 | Under-13 users | Age question at sign-up; posting gated until advisor confirms parent consent |
 | Pressure/competition | Private progress, opt-in leaderboards, weekly forgiving streaks |
 | Account recovery | Advisor resets to a temporary password; user must change it on next sign-in |
@@ -214,6 +220,9 @@ Club facts (schedule, advisor, leader) live only in [`src/config/club.ts`](../sr
 | 17 | Free short link: App Service F1 redirect (`civicvoices.azurewebsites.net`, West US 3) | Shorter URL at no cost while a custom domain is undecided; Central US has no F1 quota | 2026-12-05 |
 | 18 | The owner's main Copilot session is the integrator: it runs the dev server, builds, migrations, commits, pushes and deploy checks | Owner asked not to wait for manual steps; module sub-agents keep the AGENTS.md limits | 2026-12-05 |
 | 19 | Rehearse each schema release on a fresh `civic_ci` DB with the bundled container scripts before pushing | The container applies migrations and seeds at start; a bad migration or seed would block the new revision | 2026-12-05 |
+| 20 | Feedback is private (author + admins + AI agent) with admin-curated "You said, we did" updates; shipped as M2.5 before M3 | Owner choice: a feedback loop for M3 acceptance without a public, moderated board | 2026-12-06 |
+| 21 | AI dev assistant replies publish immediately, labeled, hideable by admins; AI update posts stay drafts | Owner choice: fast answers; members always know when an AI wrote something; public posts keep human review | 2026-12-06 |
+| 22 | The AI agent uses a bearer-token API (server keeps only the SHA-256) + `npm run feedback` CLI; authors are pseudonymized; nothing syncs to GitHub Issues | Works with a locked-down DB (no direct DB access), keeps minors' identities out of AI prompts; the repo is public | 2026-12-06 |
 
 ---
 

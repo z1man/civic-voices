@@ -33,6 +33,7 @@ const SHORT_VERSION = [
   "We collect as little as possible: a username, display name, grade, age band, and what members do in the hub.",
   "We never ask students for an email address, phone number, photo, or location.",
   "Progress and scores are private. Leaderboards are opt-in.",
+  "Feedback you send about the site is private. The advisor and an AI coding assistant read it, and the AI is never given your name.",
   "No ads, no tracking, and we never sell or share personal information.",
   `Families can ask ${advisor.name} to delete an account at any time.`,
 ];
@@ -46,6 +47,10 @@ const VISIBILITY: { what: string; who: string }[] = [
     who: `You — plus ${advisor.name} and the student leaders who need it`,
   },
   { what: "Leaderboard rankings", who: "Only if you opt in (members only)" },
+  {
+    what: "Feedback you send about the site, and the replies to it",
+    who: `You, ${advisor.name}, and the AI coding assistant that helps maintain the site (it is never given your name or username)`,
+  },
   { what: "Account settings, such as role and parent-permission status", who: `${advisor.name}` },
 ];
 
@@ -122,6 +127,10 @@ export default function PrivacyPage() {
                 <>
                   <strong>Activity in the members hub</strong> — such as posts and replies, quiz answers and scores, course progress,
                   meeting RSVPs and attendance, speech and writing feedback, volunteer hours, XP, coins, badges, and game scores.
+                </>,
+                <>
+                  <strong>Feedback about the site</strong> — your message and, unless you switch it off, the page you were on, your screen
+                  size, light or dark mode, and browser type.
                 </>,
                 <>
                   <strong>Sign-in and security details</strong> — a sign-in cookie, plus the IP address and browser type saved with each
@@ -204,6 +213,12 @@ export default function PrivacyPage() {
             <p>
               There are no ads on {CLUB.name}. We never sell, rent, or share members&apos; personal information, and we only use it to
               run the club.
+            </p>
+            <p>
+              Feedback about the site is also read by an AI coding assistant (GitHub Copilot) that helps maintain {CLUB.name}, so
+              bugs get fixed faster. It sees the message, the page and device details attached to it (you can switch these off), and whether you are a
+              member, leader, or guest. It is never given your name, username, or account details, so please leave them out of your message. Its replies are labeled as AI, and{" "}
+              {advisor.name} can see and hide everything it writes.
             </p>
           </PolicySection>
 

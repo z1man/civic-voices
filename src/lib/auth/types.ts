@@ -57,5 +57,7 @@ export const PERMISSIONS = [
   "games.play",
   "learn.use",
   "rewards.earn",
+  "feedback.submit",
+  "feedback.manage",
 ] as const;
 export type Permission = (typeof PERMISSIONS)[number];

@@ -24,7 +24,7 @@ src/
     (auth)/            /login, /signup, /change-password            (layout: centered card)
     (app)/             members-only area; layout calls requireUser() (layout: AppShell with sidebar)
     admin/             admin console; layout calls requireRole("admin","leader")
-    api/               route handlers (auth, live polling, feeds)
+    api/               route handlers (auth, live polling, feeds, AI agent API under api/agent)
   components/
     ui/                shadcn/ui primitives (do not edit casually)
     shared/            app-wide building blocks (PageHeader, EmptyState, UserAvatar, Markdown, ...)
@@ -70,9 +70,11 @@ UI checks are cosmetic only.
 | `users.manage`, `invites.manage`, `settings.manage`, `audit.view` | ✓ | – | – | – | – |
 | `games.play`, `learn.use` | ✓ | ✓ | ✓ | ✓ | ✓ |
 | `rewards.earn` (XP, coins, badges) | ✓ | ✓ | ✓ | ✓ | – |
+| `feedback.submit` (send site feedback, follow up on your own) | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `feedback.manage` (feedback inbox, replies, notes, status, updates) | ✓ | – | – | – | – |
 
 Members whose `consentStatus` is `pending` (under 13, parent consent not yet confirmed by the advisor) may read,
-learn and play, but `content.post` is denied until an admin marks consent as granted.
+learn and play, but `content.post`, `blog.write` and `feedback.submit` are denied until an admin marks consent as granted.
 
 ## Safety & privacy requirements (minors)
 
@@ -80,7 +82,9 @@ learn and play, but `content.post` is denied until an admin marks consent as gra
 2. **No student email.** Better Auth needs an email, so accounts use the placeholder
    `<uuid>@users.civicvoices.invalid`. Never display, export, or email it.
 3. **Display names, not full names.** Show `displayName` and `@username` only. Encourage "First name + last initial".
-4. **No direct messages** between users. All discussion happens in moderated, members-only spaces.
+4. **No direct messages** between users. All discussion happens in moderated, members-only spaces. Site feedback
+   (`feedback` module) is a private thread between one member and the club team: every admin can read it, members
+   never see each other's feedback, and every team action is audited.
 5. **No student uploads** of photos, audio or video. Avatars are generated (`AvatarConfig`: emoji + colors).
 6. **Moderation.** All user-generated content (UGC) carries a `status` (`pending | published | hidden | rejected`).
    Use `initialStatusFor(user, text)` when creating content; it applies the word filter, pre-moderation setting,
@@ -96,6 +100,10 @@ learn and play, but `content.post` is denied until an admin marks consent as gra
 10. **Audit.** Admin/moderation actions call `audit()`.
 11. Content written for the site must be original, age-appropriate, factual, and in English. Do not invent facts
     about real people. Club facts live in `src/config/club.ts`.
+12. **AI access.** The AI dev assistant reads and answers feedback only through `/api/agent/**` (bearer token; the
+    server keeps the SHA-256). Responses never include usernames, display names or emails: authors appear as
+    `role-xxxxxx` pseudonyms. Its replies are labeled "AI dev assistant", admins can hide them, and its update posts
+    stay drafts until an admin publishes. Never sync member feedback to GitHub (the repository is public).
 
 ## Shared services (server-only unless noted)
 
@@ -191,6 +199,9 @@ Confident, welcoming and student-led — not childish, not corporate.
 | `SEED_ADMIN_DISPLAY_NAME`, `SEED_DEV_INVITE_CODE` | optional: admin display name (default "Club Advisor"); fixed dev invite code |
 | `BETTER_AUTH_TRUSTED_ORIGINS` | optional comma-separated extra origins (e.g. a staging host) |
 | `DATABASE_POOL_MAX`, `MIGRATIONS_DIR` | optional: pg pool size (default 10); migrations folder for `db:migrate` (default `./drizzle`) |
+| `AGENT_API_TOKEN_SHA256` | optional: SHA-256 (hex) of the AI dev assistant token; unset → `/api/agent/**` answers 404. Production: Container App secret from the Bicep param `agentApiTokenSha256` |
+| `AGENT_API_TOKEN` | local/CI only: the raw token used by `npm run feedback -- --env local` and `e2e/feedback.spec.ts` (never on the server) |
+| `APP_VERSION` | set in the image from the commit SHA (Docker build arg); stored with feedback so reports map to a release |
 
 ## Foundation services cookbook
 

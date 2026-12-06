@@ -9,23 +9,25 @@ import { can } from "@/lib/auth/permissions";
 import { requireUser } from "@/lib/auth/session";
 import { clubNow } from "@/lib/time";
 import { AuditItem } from "@/modules/admin/components/audit/audit-list";
-import { AttentionCard, attentionItems } from "@/modules/admin/components/overview/attention";
+import { AttentionCard, attentionItems, feedbackAttentionItems } from "@/modules/admin/components/overview/attention";
 import { NextMeetingCard } from "@/modules/admin/components/overview/next-meeting";
 import { MemberSearch, QuickActions, RoleBreakdown, type QuickAction } from "@/modules/admin/components/overview/overview-widgets";
 import { getAdminOverview, recentAuditEntries } from "@/modules/admin/queries";
 import { greetingFor, plural } from "@/modules/admin/service";
+import { getFeedbackAttention } from "@/modules/feedback/queries";
 
 export const metadata: Metadata = { title: "Overview" };
 
 export default async function AdminOverviewPage() {
   const viewer = await requireUser();
   const isAdvisor = can(viewer, "users.manage");
-  const [overview, recent] = await Promise.all([
+  const [overview, recent, feedback] = await Promise.all([
     getAdminOverview(viewer),
     can(viewer, "audit.view") ? recentAuditEntries(viewer, 6) : Promise.resolve(null),
+    getFeedbackAttention(viewer),
   ]);
   const now = new Date();
-  const items = attentionItems(overview);
+  const items = [...feedbackAttentionItems(feedback), ...attentionItems(overview)];
   const { moderation, members, activeInvites } = overview;
 
   const actions: QuickAction[] = isAdvisor

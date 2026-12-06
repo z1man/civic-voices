@@ -16,4 +16,5 @@ export * from "../../modules/farm/schema";
 export * from "../../modules/kitchen/schema";
 export * from "../../modules/arcade/schema";
 export * from "../../modules/hub/schema";
+export * from "../../modules/feedback/schema";
 

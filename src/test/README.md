@@ -90,3 +90,9 @@ closes the room and deletes the log. Learning history and rewards earned by demo
 unless the site is on localhost and `DATABASE_URL` points at a local `civic_dev` or `civic_ci` database. Traces are
 off in that file because it types passwords. Desktop and mobile-dark screenshots go to `test-results/`. To test a
 production build without stopping the dev server, follow "Release rehearsal" in `docs/PROJECT_PLAN.md`.
+
+`e2e/feedback.spec.ts` (also run by CI) signs in as `member_demo`, `leader_demo` and the admin
+(`SEED_ADMIN_PASSWORD`), sends feedback from the topbar, replies/notes/plans it as the advisor, checks privacy,
+calls the agent API when `AGENT_API_TOKEN` is set, publishes an update, then deletes what it created. It allows six
+feedback submissions per member per hour — clear `rate_limits` rows with keys `feedback:%` in the dev DB if you rerun
+it often.

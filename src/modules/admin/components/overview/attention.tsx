@@ -1,12 +1,28 @@
 import Link from "next/link";
-import { ArrowRight, CirclePause, Flag, Hourglass, ShieldCheck, Sparkles, Ticket, type LucideIcon } from "lucide-react";
+import { ArrowRight, CirclePause, Flag, Hourglass, MessageSquareHeart, ShieldCheck, Sparkles, Ticket, type LucideIcon } from "lucide-react";
 import type { Tone } from "@/lib/tones";
 import { tone } from "@/lib/tones";
 import { cn } from "@/lib/utils";
 import type { AdminOverview } from "../../queries";
 import { plural } from "../../service";
 
-type AttentionItem = { key: string; icon: LucideIcon; tone: Tone; title: string; description: string; href: string; cta: string };
+export type AttentionItem = { key: string; icon: LucideIcon; tone: Tone; title: string; description: string; href: string; cta: string };
+
+/** Feedback waiting for the advisor (null when the viewer can't manage feedback). */
+export function feedbackAttentionItems(feedback: { new: number; needsReply: number } | null): AttentionItem[] {
+  if (!feedback || feedback.needsReply === 0) return [];
+  return [
+    {
+      key: "feedback",
+      icon: MessageSquareHeart,
+      tone: "berry",
+      title: `${plural(feedback.needsReply, "feedback message")} waiting for a reply`,
+      description: feedback.new > 0 ? `${feedback.new} new. Members get notified when you or the AI dev assistant answer.` : "Members are waiting to hear back.",
+      href: "/admin/feedback?view=needs-reply",
+      cta: "Reply",
+    },
+  ];
+}
 
 /** Action-oriented to-dos computed from the overview counts (only what the viewer can act on). */
 export function attentionItems(overview: AdminOverview): AttentionItem[] {

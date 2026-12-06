@@ -35,6 +35,10 @@ param authSecret string
 @description('Password for the bootstrap admin account (created on first start if no admin exists).')
 param seedAdminPassword string
 
+@secure()
+@description('SHA-256 (hex) of the AI dev assistant API token. Empty disables /api/agent/** (it answers 404).')
+param agentApiTokenSha256 string = ''
+
 @description('Minimum replicas (0 = scale to zero, cheaper but cold starts).')
 param minReplicas int = 1
 
@@ -174,11 +178,13 @@ resource app 'Microsoft.App/containerApps@2024-03-01' = {
           identity: pullIdentity.id
         }
       ]
-      secrets: [
+      secrets: concat([
         { name: 'database-url', value: databaseUrl }
         { name: 'better-auth-secret', value: authSecret }
         { name: 'seed-admin-password', value: seedAdminPassword }
-      ]
+      ], empty(agentApiTokenSha256) ? [] : [
+        { name: 'agent-api-token-sha256', value: agentApiTokenSha256 }
+      ])
     }
     template: {
       containers: [
@@ -189,7 +195,7 @@ resource app 'Microsoft.App/containerApps@2024-03-01' = {
             cpu: json('0.5')
             memory: '1Gi'
           }
-          env: [
+          env: concat([
             { name: 'NODE_ENV', value: 'production' }
             { name: 'PORT', value: string(targetPort) }
             { name: 'HOSTNAME', value: '0.0.0.0' }
@@ -202,7 +208,9 @@ resource app 'Microsoft.App/containerApps@2024-03-01' = {
             { name: 'SEED_ADMIN_PASSWORD', secretRef: 'seed-admin-password' }
             { name: 'RUN_MIGRATIONS', value: 'true' }
             { name: 'RUN_SEED', value: 'true' }
-          ]
+          ], empty(agentApiTokenSha256) ? [] : [
+            { name: 'AGENT_API_TOKEN_SHA256', secretRef: 'agent-api-token-sha256' }
+          ])
           probes: enableProbes
             ? [
                 {
