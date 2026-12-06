@@ -104,3 +104,7 @@ unpublish, and volunteer hours the advisor approves, then checks the hub widgets
 off (leader_demo approves whatever waits) and deletes what it creates, except one approved 0.25-hour volunteer log for
 `member_demo` per run (members can't delete reviewed entries) and the rewards earned. Between local reruns, clear the
 `meetings:%`, `forum:%`, `qa:%`, `blog:%` and `volunteer:%` rows of `rate_limits`.
+
+Optimistic buttons (reactions, RSVPs, helpful marks) update before the server answers. After clicking one, wait for
+the confirmation (`aria-busy` gone, or the live-region message) before `reload()`/`goto()`, or the navigation cancels
+the save and the next assertion fails only on fast production builds.
