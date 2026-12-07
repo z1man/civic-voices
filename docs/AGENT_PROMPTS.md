@@ -308,9 +308,9 @@ Own: `src/modules/volunteer/**`, `src/app/(app)/volunteer/**`, `src/app/admin/vo
 
 ## M4 — farm · kitchen · arcade
 
-- **farm** (种菜): owns `src/modules/farm/items.ts`; real-time server-authoritative growth, watering boost,
+- **farm** (growing crops): owns `src/modules/farm/items.ts`; real-time server-authoritative growth, watering boost,
   harvest to inventory, seed shop, sell crops, visit & help classmates (no stealing), daily gift, club goal.
-- **kitchen** (做菜): owns `src/modules/kitchen/items.ts`; recipes from crops + pantry, cooking mini-game
+- **kitchen** (cooking): owns `src/modules/kitchen/items.ts`; recipes from crops + pantry, cooking mini-game
   (chop/stir/heat/plate → stars), orders board, recipe book.
 - **arcade-puzzle**: `/arcade` lobby + `/arcade/[game]` route + games 2048, minesweeper, sudoku, memory, civicle
   (`content/arcade/civicle-*.txt|json`).
@@ -320,5 +320,5 @@ Own: `src/modules/volunteer/**`, `src/app/(app)/volunteer/**`, `src/app/admin/vo
 
 - **writing**: prompts (`content/writing/prompts.json`), drafts + versions, peer review rubric, advisor feedback,
   submit to blog via `createBlogDraft()`.
-- **yearbook** (校友录): class-year pages, member entries, moderated signatures, alumni section.
+- **yearbook** (class pages and alumni book): class-year pages, member entries, moderated signatures, alumni section.
 - Hub widgets for all modules, security review, accessibility & performance passes.

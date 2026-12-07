@@ -45,6 +45,8 @@ contract. This file adds working rules for agents building modules in parallel.
    keyboard access, and `prefers-reduced-motion` handling. Aim for polished, premium, delightful UI.
 8. **Content** is original, age-appropriate, accurate, English. No copyrighted text (song lyrics, book passages,
    proprietary quiz banks). Public-domain historical quotes are fine when attributed.
+9. **Everything in the repo is English.** That includes docs, comments, commit messages and content, even when the owner
+   chats in Chinese (owner decision 2026-12-06).
 
 ## Verifying your work
 

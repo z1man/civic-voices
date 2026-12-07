@@ -1,20 +1,30 @@
 # Civic Voices — Project Plan & Status
 
-> **中文概要（下次从这里继续）**
-> 1. 先读本文件的「当前状态」和「下一步」，再读 `docs/PRODUCT_DESIGN.md`（设计）和 `docs/ARCHITECTURE.md`（技术约定）。
-> 2. 本地开发：启动 Docker 里的 Postgres（`docker start civic-voices-pg`）→ `npm run db:sync` → `npm run db:seed` → `npm run dev`。
-> 3. 部署：推送到 `main` 分支即自动测试并部署到 Azure（GitHub Actions + OIDC）。基础设施在 `infra/main.bicep`，
->    密钥参数文件在本机 `C:\Users\xiangz\.civic-voices\azure-params.json`（不进 Git）。
-> 4. 多 Agent 并行开发规则见 `AGENTS.md`；每个模块只改自己的目录，共享文件由集成者修改。
-> 5. 每完成一个阶段，更新本文件的状态表和「会话日志」。
-> 6. 按里程碑推进（M1→M5，见第 0 节）：每个里程碑完成并部署后**停下来**，把测试清单交给 owner 测试，确认后再做下一个。
->    **M4（农场、厨房、小游戏）自 2026-12-06 起暂停**：owner 没有明确要求之前不要开始。
-> 7. 集成者就是 owner 的主 Copilot 会话（2026-12-05 owner 确认）：自己启动/重启本地服务、构建、生成并演练迁移、提交、推送并验证部署，
->    不用等 owner。模块子 Agent 仍遵守 `AGENTS.md`（不启动服务、不构建、不提交）。
-> 8. 每次会话开始先查看会员反馈：`npm run feedback -- list --status needs-reply`，然后用 `show`/`reply` 回复（AI 回复会标注为 AI）。
->    流程和回复规范见 `AGENTS.md`「Member feedback loop」，token 配置见第 6 节「AI agent API token」。
-> 9. 给 owner/管理员的中文使用说明（网址、管理员登录、角色权限、每个页面怎么操作）在 `docs/USER_GUIDE.md`。
->    功能或界面有变化时同步更新它；仓库是公开的，里面不能写密码。
+> **Quick summary (resume here next time)**
+> 1. Read "Current status" and "Next steps" in this file first, then `docs/PRODUCT_DESIGN.md` (design) and
+>    `docs/ARCHITECTURE.md` (technical conventions).
+> 2. Local development: start Postgres in Docker (`docker start civic-voices-pg`) → `npm run db:sync` →
+>    `npm run db:seed` → `npm run dev`.
+> 3. Deploy: pushing to `main` runs the checks and deploys to Azure automatically (GitHub Actions + OIDC).
+>    - Infrastructure: `infra/main.bicep`.
+>    - Secret parameters: only on the owner's PC, `C:\Users\xiangz\.civic-voices\azure-params.json` (never in Git).
+> 4. Rules for parallel agents are in `AGENTS.md`: each module edits only its own folder, and the integrator changes
+>    shared files.
+> 5. After each phase, update the status tables and the session log in this file.
+> 6. Work milestone by milestone (M1→M5, section 0). When a milestone is finished and deployed, **stop** and give the
+>    owner a test checklist. Start the next one only after the owner confirms.
+>    **M4 (farm, kitchen, games) has been on hold since 2026-12-06:** don't start it until the owner asks.
+> 7. The integrator is the owner's main Copilot session (confirmed by the owner on 2026-12-05). It starts and restarts
+>    local services, builds, generates and rehearses migrations, commits, pushes and verifies deploys itself, without
+>    waiting for the owner. Module sub-agents still follow `AGENTS.md`: no servers, no builds, no commits.
+> 8. At the start of every session, check member feedback first: run
+>    `npm run feedback -- list --status needs-reply`, then answer with `show`/`reply`. AI replies are labeled as AI.
+>    The process and reply guidelines are in `AGENTS.md` ("Member feedback loop"); token setup is in section 6
+>    ("AI agent API token").
+> 9. `docs/USER_GUIDE.md` is the quick guide for the owner and advisor: site addresses, admin sign-in, roles, how to use
+>    each page. Update it when features or screens change. The repo is public, so never put passwords in it.
+> 10. Everything in this repository is written in English, even when the owner chats in Chinese (owner decision,
+>     2026-12-06).
 
 **Owner:** z1man (GitHub) · **Repo:** https://github.com/z1man/civic-voices · **Local:** `D:\Source\Test\civic-voices`
 **Last updated:** 2026-12-06
@@ -33,8 +43,8 @@ after the owner has tested and given feedback.
 | **M2** | Learning | Courses (6 courses, 30 lessons) with progress; Practice quizzes + daily challenge + quiz builder; Speech Studio (timer, Table Topics, log, rubric feedback); Live Quiz (Kahoot-style) | ✅ Deployed 2026-12-05 (commit `8274aeb`); owner accepted 2026-12-06 |
 | **M2.5** | Feedback & AI dev loop | Topbar feedback (bug/idea/content/other + page/device details, on by default and easy to switch off); private threads; advisor inbox (blog-style), internal notes, statuses, hide replies; "You said, we did" updates; AI dev assistant API + `npm run feedback` CLI | ✅ Deployed 2026-12-06 (commit `69a52c7`, CI run 47685716107); production agent token set (revision `0000006`) |
 | **M3** | Community & club | Meetings (21 dates, RSVP, code/QR check-in, agenda/minutes, .ics); Forum; Q&A; Blog (public + studio + review); Volunteer hub | ✅ Deployed 2026-12-06 (commit `2b25b56`, CI run 47700739931, revision `0000007`); waiting for owner acceptance |
-| **M4** | Play | Farm (种菜), Kitchen (做菜), Arcade (10 games), opt-in leaderboards, club goals | ⏸️ On hold — owner decision 2026-12-06: don't start farm, kitchen or games until the owner asks |
-| **M5** | More & polish | Writing Lab, Yearbook (校友录), hub widgets for every module, security/a11y/performance review, launch prep (domain, alerts) | ⏳ |
+| **M4** | Play | Farm (growing crops), Kitchen (cooking), Arcade (10 games), opt-in leaderboards, club goals | ⏸️ On hold — owner decision 2026-12-06: don't start farm, kitchen or games until the owner asks |
+| **M5** | More & polish | Writing Lab, Yearbook (class pages and alumni), hub widgets for every module, security/a11y/performance review, launch prep (domain, alerts) | ⏳ |
 
 ---
 

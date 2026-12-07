@@ -1,13 +1,20 @@
 # Civic Voices — Product & System Design
 
-> **中文概要**：Civic Voices 是 BASIS Independent Bellevue 学生社团（6–11 年级）的网站平台。
-> 公开部分介绍社团、活动时间和博客；会员区（邀请码注册）提供：课程、练习题/每日挑战、
-> 现场竞答（类似 Kahoot）、演讲工作室（计时灯、即兴题卡、反馈）、写作工坊、论坛、问答、
-> 会议（RSVP/签到/纪要）、志愿服务（机会+时长认证）、校友录/同学录，以及种菜、做菜、街机小游戏。
-> 由于成员多为未成年人：只用邀请码、不收集学生邮箱和照片、没有私信、内容需审核、
-> 13 岁以下需家长同意、学习进度私密、排行榜需主动开启。技术栈：Next.js 16 + Postgres +
-> Better Auth，部署在 Azure Container Apps（Central US）。项目进度与恢复步骤见
-> [`PROJECT_PLAN.md`](./PROJECT_PLAN.md)。
+> **Summary:** Civic Voices is the website platform for a student club at BASIS Independent Bellevue (grades 6–11).
+> The public site introduces the club, its meeting schedule and its blog. The members area (sign-up by invite code)
+> offers courses, practice quizzes and a daily challenge, live quizzes (Kahoot-style), a Speech Studio (timing lights,
+> impromptu topic cards, feedback), a Writing Lab, a forum, Q&A, meetings (RSVP, check-in, minutes), volunteering
+> (opportunities and verified hours), a yearbook with class and alumni pages, and farming, cooking and arcade mini-games.
+> Because most members are minors, sign-up is by invite code only. The site:
+> - collects no student emails or photos;
+> - has no private messages;
+> - moderates content;
+> - requires parental consent for members under 13;
+> - keeps learning progress private;
+> - makes leaderboards opt-in.
+>
+> Stack: Next.js 16 + Postgres + Better Auth, deployed on Azure Container Apps (Central US). Project status and how to
+> resume work: [`PROJECT_PLAN.md`](./PROJECT_PLAN.md).
 
 Related docs: [`ARCHITECTURE.md`](./ARCHITECTURE.md) (technical contracts & services) ·
 [`DESIGN.md`](./DESIGN.md) (visual design system & components) · [`PROJECT_PLAN.md`](./PROJECT_PLAN.md)
@@ -70,11 +77,11 @@ advisor confirms parent/guardian permission.
 | Learn | `writing` | `/writing/**` | P1 | Prompts, drafts with versions, peer review, submit to blog |
 | Community | `forum` | `/forum/**` | P1 | Categories, threads, replies, reactions, pin/lock, moderation |
 | Community | `qa` | `/qa/**` | P0 | Questions, answers, helpful votes, accepted answer, "ask the advisor" |
-| Community | `yearbook` | `/yearbook/**` | P2 | 校友录: class pages, member entries, moderated signatures, alumni |
+| Community | `yearbook` | `/yearbook/**` | P2 | Yearbook: class pages, member entries, moderated signatures, alumni |
 | Club | `meetings` | `/meetings/**`, `/admin/meetings`, `/calendar.ics` | P0 | 21 scheduled meetings, agenda/minutes, RSVP, code/QR check-in, attendance export |
 | Club | `volunteer` | `/volunteer/**`, `/admin/volunteer` | P1 | Verified Bellevue opportunities, hours log, advisor approval, service summary |
-| Play | `farm` | `/farm/**` | P1 | 种菜: real-time crops, watering, harvest, shop, help classmates' farms |
-| Play | `kitchen` | `/kitchen/**` | P1 | 做菜: recipes from harvest + pantry, cooking mini-game, orders board |
+| Play | `farm` | `/farm/**` | P1 | Farming: real-time crops, watering, harvest, shop, help classmates' farms |
+| Play | `kitchen` | `/kitchen/**` | P1 | Cooking: recipes from harvest + pantry, cooking mini-game, orders board |
 | Play | `arcade` | `/arcade/**` | P1 | 10 games: 2048, Minesweeper, Sudoku, Memory, Civicle, Snake, Blocks, Breakout, Typing Sprint, Gomoku |
 | Admin | `admin` | `/admin/**` | P0 | Overview, members (roles/consent/resets/bans), invites (+QR cards), moderation queue, reports, settings, audit |
 | Home | `feedback` | `/feedback/**`, `/admin/feedback/**`, `/api/agent/**` | P0 | Private member feedback (topbar button), advisor + AI dev assistant replies, blog-style "You said, we did" updates |

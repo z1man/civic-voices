@@ -4,8 +4,9 @@ Start with **[PROJECT_PLAN.md](./PROJECT_PLAN.md)** to see the current status, n
 
 | Document | What it covers |
 | --- | --- |
-| [PROJECT_PLAN.md](./PROJECT_PLAN.md) | 项目管理: status board, roadmap, backlog, risks, agent playbook, runbook, session log |
-| [PRODUCT_DESIGN.md](./PRODUCT_DESIGN.md) | 设计文档: vision, roles, feature map, journeys, economy, safety, architecture, decisions |
+| [PROJECT_PLAN.md](./PROJECT_PLAN.md) | Project management: status board, roadmap, backlog, risks, agent playbook, runbook, session log |
+| [PRODUCT_DESIGN.md](./PRODUCT_DESIGN.md) | Design document: vision, roles, feature map, journeys, economy, safety, architecture, decisions |
+| [USER_GUIDE.md](./USER_GUIDE.md) | Owner & advisor quick guide: site addresses, Azure, admin sign-in, roles, common tasks, operations |
 | [ARCHITECTURE.md](./ARCHITECTURE.md) | Technical contracts: stack, directory layout, permissions, shared services, module contract |
 | [DESIGN.md](./DESIGN.md) | Visual design system: tokens, typography, components, motion & accessibility |
 | [../AGENTS.md](../AGENTS.md) | Rules for AI coding agents working in this repo |

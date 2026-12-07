@@ -1,466 +1,544 @@
-# Civic Voices 使用说明（管理员与各角色）
+# Civic Voices — Owner & Advisor Quick Guide
 
-> 更新于 2026-12-06（M3 上线后，生产版本 `2b25b56`）。功能有变化时请同步更新本文件。
-> ⚠️ 本仓库是**公开**的，所以这里**不写任何密码**，只写密码保存在哪里、怎么查看。
-> 网站界面是英文的；下文中 **粗体英文** 就是界面上按钮、标题的原文，方便对照查找。
+> Updated 2026-12-06, after M3 (production build `2b25b56`). Update this file whenever features change.
+> ⚠️ This repository is **public**, so this guide **never contains passwords**. It only says where they are stored and
+> how to view them.
+> The site's UI is in English. **Bold text** below is the exact label of a button, field or title on screen.
+> For every role's actions step by step, see the detailed role guide (`ROLE_GUIDE.md`, being added next).
 
-目录：
-1. 网址与环境
-2. 管理员账号与登录
-3. 角色与权限
-4. 管理员上手：从零开始拉学生进来
-5. 管理后台逐页说明（`/admin`）
-6. 成员区功能与操作（学生端）
-7. 常用操作流程
-8. 安全与隐私规则
-9. 目前还没有的功能
-10. 运维速查
+Contents:
+1. Site addresses and environment
+2. The admin account and signing in
+3. Roles and permissions
+4. Getting started as the advisor: bringing students in
+5. The Admin console, page by page (`/admin`)
+6. The members area (what students use)
+7. Common tasks
+8. Safety and privacy rules
+9. Not built yet
+10. Operations quick reference
 
 ---
 
-## 1. 网址与环境
+## 1. Site addresses and environment
 
-| 用途 | 地址 |
+| What | Address |
 | --- | --- |
-| 网站（主地址） | https://ca-civic-voices.happypond-efb65f80.centralus.azurecontainerapps.io |
-| 短链接（跳转到主地址） | https://civicvoices.azurewebsites.net（闲置一段时间后第一次打开要等约 10 秒） |
-| 登录 | `<网站>/login` |
-| 成员首页 | `<网站>/hub` |
-| 管理后台 | `<网站>/admin` |
-| 健康检查 | `<网站>/api/health`（看到 `"status":"ok"` 和 `"db":"up"` 就是正常） |
-| 公开博客 / RSS / 日历订阅 | `/blog`、`/blog/feed.xml`、`/calendar.ics` |
-| 代码仓库（公开） | https://github.com/z1man/civic-voices |
-| Azure 门户（资源组） | https://portal.azure.com/#resource/subscriptions/efae4e59-e2a1-4f9c-8427-b8bde9dbdf6e/resourceGroups/rg-civic-voices/overview |
+| Website (main address) | https://ca-civic-voices.happypond-efb65f80.centralus.azurecontainerapps.io |
+| Short link (redirects to the main address) | https://civicvoices.azurewebsites.net — after a quiet period, the first visit can take about 10 seconds |
+| Sign in | `<website>/login` |
+| Members home | `<website>/hub` |
+| Admin console | `<website>/admin` |
+| Health check | `<website>/api/health` (healthy when it shows `"status":"ok"` and `"db":"up"`) |
+| Public blog / RSS / calendar subscription | `/blog`, `/blog/feed.xml`, `/calendar.ics` |
+| Code repository (public) | https://github.com/z1man/civic-voices |
+| Azure portal (resource group) | https://portal.azure.com/#resource/subscriptions/efae4e59-e2a1-4f9c-8427-b8bde9dbdf6e/resourceGroups/rg-civic-voices/overview |
 
-公开页面（不用登录）：首页 `/`、`/about`、`/schedule`（学期例会日历）、`/join`、`/faq`、`/guidelines`（社区准则）、
-`/privacy`（隐私说明）、`/blog`。
+Public pages (no sign-in needed): home `/`, `/about`, `/schedule` (the term's meeting calendar), `/join`, `/faq`,
+`/guidelines` (community guidelines), `/privacy` (privacy notice), `/blog`.
 
-Azure 资源（订阅 `efae4e59-e2a1-4f9c-8427-b8bde9dbdf6e`，Visual Studio Enterprise；资源组 `rg-civic-voices`）：
+Azure resources (subscription `efae4e59-e2a1-4f9c-8427-b8bde9dbdf6e`, Visual Studio Enterprise; resource group
+`rg-civic-voices`):
 
-| 资源 | 名称 | 说明 |
+| Resource | Name | Purpose |
 | --- | --- | --- |
-| Container App | `ca-civic-voices`（Central US） | 运行网站。每次推送到 `main` 会自动部署一个新版本（revision） |
-| PostgreSQL | `psql-civic-voices-centralus-pvf5jkqtocrkk`（数据库 `civic_voices`） | 全部数据；可恢复到 7 天内任意时间点 |
-| Container Registry | `acrcivicpvf5jkqtocrkk` | Docker 镜像 |
-| Log Analytics | `log-civic-voices` | 应用日志 |
-| App Service（F1 免费） | `civicvoices` | 只负责短链接跳转 |
+| Container App | `ca-civic-voices` (Central US) | Runs the website. Every push to `main` deploys a new version (revision) automatically |
+| PostgreSQL | `psql-civic-voices-centralus-pvf5jkqtocrkk` (database `civic_voices`) | All data; can be restored to any point in the last 7 days |
+| Container Registry | `acrcivicpvf5jkqtocrkk` | Docker images |
+| Log Analytics | `log-civic-voices` | Application logs |
+| App Service (F1, free) | `civicvoices` | Only serves the short-link redirect |
 
-费用大约每月 $26–40（PostgreSQL 约 $16、ACR 约 $5、Container Apps 约 $5–20）。注意：Visual Studio 订阅的额度只授权
-开发/测试，长期正式使用应换到付费订阅。
+Cost is roughly $26–40 a month: PostgreSQL about $16, ACR about $5, Container Apps about $5–20. Note: Visual Studio
+subscription credits are licensed for development and testing only. For long-term production use, move to a paid
+subscription.
 
-本地开发环境只在 owner 电脑上（`http://localhost:3000`），里面有 demo 账号 `member_demo`、`leader_demo`、`alumni_demo`。
-**生产环境没有 demo 账号**，测试时请用邀请码注册测试账号，测完在 `/admin/users` 删除。
+Local development runs only on the owner's PC (`http://localhost:3000`). It has demo accounts `member_demo`,
+`leader_demo` and `alumni_demo`. **Production has no demo accounts.** To test there, sign up test accounts with invite
+codes and delete them in `/admin/users` afterward.
 
-## 2. 管理员账号与登录
+## 2. The admin account and signing in
 
-- **用户名**：`admin`（网站用用户名登录，不用邮箱）。
-- **密码**：第一次部署时设置的 `seedAdminPassword`，只保存在 owner 电脑上的
-  `C:\Users\xiangz\.civic-voices\azure-params.json`（不在 Git 里）。在 PowerShell 里查看：
+- **Username:** `admin`. The site signs in with usernames, not emails.
+- **Password:** the `seedAdminPassword` set at the first deploy. It is stored only on the owner's PC, in
+  `C:\Users\xiangz\.civic-voices\azure-params.json` (not in Git). To show it, run this in PowerShell:
 
   ```powershell
   (Get-Content "$env:USERPROFILE\.civic-voices\azure-params.json" -Raw | ConvertFrom-Json).parameters.seedAdminPassword.value
   ```
 
-- 如果你已经在网站上改过密码，就用改过的密码。部署脚本**不会**覆盖已有管理员的密码。
-- **登录**：打开 `/login`，填 **Username** 和 **Password**，点 **Sign in**。管理员和学生干部登录后，左侧边栏和右上角头像菜单里
-  都有 **Admin console**（管理后台入口）。
-- **改密码**：`/hub/settings` 的 **Password** 部分，或者直接打开 `/change-password`。建议第一次登录后马上改，并存到密码管理器里。
-- 截至 2026-12-06，生产环境只有 **1 个管理员**（`admin`）和 1 个普通成员。
+- If you already changed the password on the site, use your new password. Deploys **never** overwrite an existing
+  admin's password.
+- **Sign in:** open `/login`, fill in **Username** and **Password**, and click **Sign in**. Advisors and Student Leaders
+  then see **Admin console** in the left sidebar and in the avatar menu (top right).
+- **Change the password:** use the **Password** section of `/hub/settings`, or open `/change-password`. Change it right
+  after the first sign-in and keep it in a password manager.
+- As of 2026-12-06, production has **1 admin** (`admin`) and 1 regular member.
 
-**管理员忘记密码怎么办**：管理员可以在 `/admin/users` 给**别人**重置密码，但不能给自己重置。如果唯一的管理员忘了密码，
-只能请集成者（Copilot 会话）直接在数据库里处理。所以建议再加一位可信的成年人做第二个管理员（见 7.10）。
+**If the admin forgets the password:** an admin can reset **other people's** passwords in `/admin/users`, but not their
+own. If the only admin forgets theirs, the integrator (Copilot session) has to fix it directly in the database. That is
+why a second trusted adult should be added as a second admin (see 7.10).
 
-## 3. 角色与权限
+## 3. Roles and permissions
 
-一共 5 种角色（界面上显示括号里的英文名）：
+There are 5 roles (the label on screen is in parentheses):
 
-| 角色 | 适合谁 | 简单说 |
+| Role | For | In short |
 | --- | --- | --- |
-| `admin`（**Advisor / Admin**） | 指导老师等可信的成年人 | 全部权限 |
-| `leader`（**Student Leader**） | 学生干部 | 在普通成员基础上，帮忙审核内容、管理例会、主持 Live Quiz、审核发布博客、编辑课程和测验 |
-| `member`（**Member**） | 普通学生 | 学习、练习、发帖（受审核）、写博客投稿、例会签到、记录志愿时长、赚 XP 和徽章 |
-| `alumni`（**Alumni**） | 毕业的校友 | 和 member 一样（以后的校友录会有校友专区） |
-| `guest`（**Guest**） | 家长、嘉宾 | 只读：可以学课程、做练习、参加 Live Quiz，不能发帖，也不赚奖励 |
+| `admin` (**Advisor / Admin**) | The advisor and other trusted adults | Every permission |
+| `leader` (**Student Leader**) | Student officers | Everything a member can do, plus: moderate content, run meetings, host Live Quiz, review and publish blog posts, edit courses and quizzes |
+| `member` (**Member**) | Students | Learn, practice, post (moderated), submit blog posts, check in at meetings, log volunteer hours, earn XP and badges |
+| `alumni` (**Alumni**) | Graduates | Same as a member (the future Yearbook will add an alumni section) |
+| `guest` (**Guest**) | Parents, guest speakers | Read-only: courses, practice, Live Quiz. Can't post and earns no rewards |
 
-角色由注册时用的邀请码决定，管理员之后可以在 `/admin/users` 修改（邀请码不能直接创建管理员）。
+The invite code someone signs up with decides their role. The advisor can change it later in `/admin/users`. Invite
+codes can't create an admin.
 
-账号状态（叠加在角色上）：
+Account states (on top of the role):
 
-- **Waiting for parent**（注册时选了 12 岁及以下，家长同意还没确认）：不能发帖、写博客、发反馈；学习、练习、例会签到、
-  记录志愿时长、赚 XP 都可以。管理员确认后立即解除（见 4.5）。
-- **Paused**（账号被暂停）：不能登录，所有权限关闭。
+- **Waiting for parent**: the student signed up as 12 or younger, and the advisor hasn't confirmed a parent's
+  permission yet. They can't post, write blog posts or send feedback. They can still learn, practice, RSVP, check in at
+  meetings, log volunteer hours and earn XP. The restriction is lifted as soon as the advisor confirms (see 4.5).
+- **Paused**: the account can't sign in, and every permission is off.
 
-权限对照表：
+Permission table:
 
-| 能做什么 | admin | leader | member / alumni | guest |
+| What | admin | leader | member / alumni | guest |
 | --- | --- | --- | --- | --- |
-| 课程、练习、每日挑战、演讲计时器和即兴题 | ✓ | ✓ | ✓ | ✓ |
-| 加入 Live Quiz | ✓ | ✓ | ✓ | ✓ |
-| 浏览论坛、问答、例会安排、志愿机会、公开博客 | ✓ | ✓ | ✓ | ✓ |
-| 发帖、回复、提问、回答、点反应、写演讲日志 | ✓ | ✓ | ✓ ¹ | — |
-| 在 Blog Studio 写稿投稿 | ✓ | ✓ | ✓ ¹ | — |
-| 例会 RSVP 和签到、记录志愿时长、赚 XP/金币/徽章 | ✓ | ✓ | ✓ | — |
-| 发送反馈（顶部 **Feedback** 按钮） | ✓ | ✓ | ✓ ¹ | ✓ |
-| 主持 Live Quiz | ✓ | ✓ | — | — |
-| 内容审核（Moderation）、处理举报（Reports） | ✓ | ✓ ² | — | — |
-| 审核和发布博客（Blog review） | ✓ | ✓ ² | — | — |
-| 管理例会（开签到、出勤名单、CSV、取消、议程和纪要） | ✓ | ✓ | — | — |
-| 编辑课程和测验 | ✓ | ✓ | — | — |
-| 批准志愿时长、管理志愿机会 | ✓ ³ | — | — | — |
-| 成员管理、邀请码、站点设置、审计日志、反馈收件箱 | ✓ | — | — | — |
+| Courses, practice, daily challenge, speech timer and Table Topics | ✓ | ✓ | ✓ | ✓ |
+| Join a Live Quiz | ✓ | ✓ | ✓ | ✓ |
+| Read the forum, Q&A, meeting schedule, volunteer listings, public blog | ✓ | ✓ | ✓ | ✓ |
+| Post, reply, ask, answer, react, keep a speech log | ✓ | ✓ | ✓ ¹ | — |
+| Write and submit posts in Blog Studio | ✓ | ✓ | ✓ ¹ | — |
+| RSVP and check in at meetings, log volunteer hours, earn XP/coins/badges | ✓ | ✓ | ✓ | — |
+| Send feedback (the top-bar **Feedback** button) | ✓ | ✓ | ✓ ¹ | ✓ |
+| Host a Live Quiz | ✓ | ✓ | — | — |
+| Moderation and reports | ✓ | ✓ ² | — | — |
+| Review and publish blog posts (Blog review) | ✓ | ✓ ² | — | — |
+| Manage meetings (check-in, attendance roster, CSV, cancel, agenda and minutes) | ✓ | ✓ | — | — |
+| Edit courses and quizzes | ✓ | ✓ | — | — |
+| Approve volunteer hours, manage volunteer listings | ✓ ³ | — | — | — |
+| Members, invite codes, site settings, audit log, feedback inbox | ✓ | — | — | — |
 
-¹ 处于 **Waiting for parent** 状态的账号不行。
-² 学生干部不能审核、发布或隐藏**自己**的内容，也看不到举报人是谁。
-³ 管理员不能批准自己的志愿时长，需要另一位管理员。
+¹ Not while **Waiting for parent**.
+² Student Leaders can't review, publish or hide their **own** content, and can't see who filed a report.
+³ An admin can't approve their own volunteer hours; another admin has to.
 
-## 4. 管理员上手：从零开始拉学生进来
+## 4. Getting started as the advisor: bringing students in
 
-### 4.1 检查站点开关（`/admin/settings` → **Club switches**）
+### 4.1 Check the site switches (`/admin/settings` → **Club switches**)
 
-| 开关 | 默认 | 作用 |
+| Switch | Default | What it does |
 | --- | --- | --- |
-| **Sign-ups with invite codes** | Open | 改成 **Paused** 后谁都不能注册（有邀请码也不行），适合学期之间 |
-| **Pre-moderation** | On | 开启时，member 和 alumni 的新帖要等学生干部或管理员批准才公开。被词语或个人信息过滤器标记的帖子，不管开关如何都要审核。管理员和学生干部的帖子直接发布 |
-| **Leaderboards** | On | 排行榜只列出在个人设置里打开 **Show me on leaderboards** 的成员；关掉后对所有人隐藏 |
+| **Sign-ups with invite codes** | Open | Set to **Paused** and nobody can sign up, even with a valid invite code. Handy between terms |
+| **Pre-moderation** | On | New posts from members and alumni wait until a Student Leader or the advisor approves them. Posts flagged by the word/personal-info filter always wait. Posts by admins and leaders publish right away |
+| **Leaderboards** | On | Leaderboards list only members who turned on **Show me on leaderboards** in their settings; turn it off to hide leaderboards for everyone |
 
-改动立即生效，并记入审计日志。
+Changes take effect immediately and are recorded in the audit log.
 
-### 4.2 发公告（同一页的 **Announcement banner**）
+### 4.2 Post an announcement (same page, **Announcement banner**)
 
-填 **Message**（必填）。链接可选，填站内路径，比如 `/meetings`，公告会多一个 Details 链接。**Style** 选 **News**（例会提醒）、
-**Celebration**（喜讯）或 **Important**（取消、紧急变化），然后保存。公告会显示在成员区每个页面顶部；不需要时点 **Remove**。
+1. Fill in **Message** (required).
+2. Optionally add a link, using a path inside the site such as `/meetings`. The banner then gets a "Details" link.
+3. Pick a **Style**:
+   - **News**, for meeting reminders;
+   - **Celebration**, for good news;
+   - **Important**, for cancellations and urgent changes.
+4. Save. The banner appears at the top of every page in the members area. Use **Remove** to take it down.
 
-### 4.3 创建邀请码（`/admin/invites`）
+### 4.3 Create invite codes (`/admin/invites`)
 
-1. **Who is it for?** 选 Member、Student Leader、Alumni 或 Guest。
-2. **How many people can use it?** 填 1 就是给一个学生专用；5、10、30 可以给一个班共用。
-3. **Expires after** 选 1 week、30 days（默认）、90 days、6 months 或 Never。
-4. 备注可选，比如 “Spring cohort”，只有管理员看得到。
-5. 创建后会显示 **Invite code** 和 **Sign-up link**：点 **Copy code** 或 **Copy link** 发给学生，也可以打印带二维码的邀请卡
-   （扫码会自动填好邀请码）。
-6. 邀请码列表里可以随时 **Revoke invite**（作废）。
+1. **Who is it for?** Choose Member, Student Leader, Alumni or Guest.
+2. **How many people can use it?** Use 1 for a single student, or 5, 10 or 30 to share one code with a group.
+3. **Expires after:** 1 week, 30 days (default), 90 days, 6 months or Never.
+4. Add a note if you like, e.g. "Spring cohort". Only advisors see it.
+5. After you create it, the page shows the **Invite code** and the **Sign-up link**. Use **Copy code** or **Copy link**
+   to send them, or print the invite card with a QR code (scanning it fills in the code).
+6. You can **Revoke invite** at any time from the invite list.
 
-### 4.4 学生注册（`/signup`，或扫邀请卡二维码）
+### 4.4 How a student signs up (`/signup`, or by scanning the card's QR code)
 
-依次填写：
+They fill in:
+1. **Invite code** (already filled in from the link or QR code).
+2. **Display name**: first name + last initial, e.g. "Maya R.".
+3. **Username**, e.g. `maya_r`.
+4. **Password**.
+5. **Grade**: 6–11, or Adult / alumni.
+6. **Are you 13 or older?** (students only).
 
-1. **Invite code**：用链接或二维码打开会自动填好。
-2. **Display name**：名字加姓的首字母，比如 “Maya R.”。
-3. **Username**：比如 `maya_r`。
-4. **Password**。
-5. **Grade**：6–11 年级，或 Adult / alumni。
-6. **Are you 13 or older?**：只问学生。
+Then they agree to the community guidelines and privacy notice and click **Join Civic Voices**, which takes them
+straight to **My Hub**. Students who choose **No, I'm 12 or younger** start in the **Waiting for parent** state.
 
-然后勾选同意社区准则和隐私说明，点 **Join Civic Voices**，会直接进入 **My Hub**。
-选了 **No, I'm 12 or younger** 的学生，账号状态是 **Waiting for parent**。
+### 4.5 Confirm parent consent (students 12 or younger)
 
-### 4.5 确认家长同意（12 岁及以下的学生）
+- **Needs your attention** on `/admin` shows "N members waiting for parent consent". Click **Confirm** to open
+  `/admin/users?consent=pending`.
+- After you receive a parent's permission (in person or by email), click **Confirm consent** on the student's row, then
+  **Yes, consent received**. The student can post right away (still moderated) and gets a notification.
+- The row menu's **Parent consent…** can also set any state: Waiting for parent, Parent confirmed or Not needed.
 
-- 有学生在等时，`/admin` 首页的 **Needs your attention** 会显示 “N members waiting for parent consent”，点 **Confirm** 进入
-  `/admin/users?consent=pending`。
-- 线下或通过邮件收到家长同意后，在这个学生那一行点 **Confirm consent**，再点 **Yes, consent received**。学生马上就能发帖
-  （仍然受审核），也会收到通知。
-- 也可以用那一行末尾的菜单 **Parent consent…** 把状态改成 Waiting for parent、Parent confirmed 或 Not needed。
+### 4.6 Make someone a Student Leader
 
-### 4.6 指定学生干部
+Either sign them up with a Student Leader invite, or go to `/admin/users`, open the row menu, choose **Change role…**,
+pick Student Leader, and click **Save role**. They get a notification. The screen warns that advisor access is for
+trusted adults only; students should be Student Leaders.
 
-用 Student Leader 邀请码注册，或者在 `/admin/users` 那一行的菜单里选 **Change role…**，选 Student Leader，点 **Save role**。
-对方会收到通知。界面会提醒：管理员权限只给可信的成年人，学生给 Student Leader 就够了。
+## 5. The Admin console, page by page (`/admin`)
 
-## 5. 管理后台逐页说明（`/admin`）
+The left menu depends on permissions. Student Leaders see only Overview, Moderation, Reports, Meetings, Courses, Quizzes
+and Blog review. Admins see everything.
 
-左侧菜单按权限显示：学生干部只看到 Overview、Moderation、Reports、Meetings、Courses、Quizzes、Blog review；管理员看到全部。
+### Overview (`/admin`)
 
-### Overview（`/admin`）
+**Needs your attention** is your to-do list. Click an item to go straight to it. Items appear when there is:
+- feedback waiting for a reply;
+- a post waiting for approval;
+- an open report;
+- a blog takedown request;
+- a member waiting for parent consent;
+- a blog post to review;
+- volunteer hours to approve;
+- a paused sign-up switch;
+- no active invite code.
 
-- **Needs your attention** 是待办清单：待回复的反馈、待审核的帖子、未处理的举报、博客下架请求、等家长同意的成员、待审的博客、
-  待批的志愿时长、注册已暂停、没有可用的邀请码。点每一项直接进入处理页面。
-- **Next club meeting**：下一次例会，以及报名和签到人数。
-- **At a glance**：成员数、可用邀请码、待审核数、未处理举报数。
-- 下面还有 **Quick actions**、成员搜索、角色分布，以及 **Recent activity**（最近的操作记录，写成通俗的英文句子）。
+The page also shows:
+- **Next club meeting**, with going and checked-in counts;
+- **At a glance**: members, active invites, posts to review, open reports;
+- **Quick actions**, member search and the role breakdown;
+- **Recent activity**: latest actions, described in plain words.
 
-### Feedback（`/admin/feedback`，仅管理员）
+### Feedback (`/admin/feedback`, admins only)
 
-- 成员在任意页面点顶部 **Feedback** 按钮发来的反馈，类型有 **Something's broken**、**An idea**、**Content fix**、**Something else**。
-- 你可以回复，也可以写成员看不到的内部备注，还能隐藏某条回复。
-- 状态依次是 New → Seen → Planned → In progress → Done，或 Closed（暂不做）。
-- 在 updates 页发布 “You said, we did” 更新，说明根据反馈做了什么。
-- AI 开发助手（Copilot 集成会话）也能读反馈并回复，它的回复会标注 AI。反馈只有作者本人、管理员和 AI 助手看得到，而且 AI
-  看不到真实姓名。
+Feedback members send with the top-bar **Feedback** button. The kinds are **Something's broken**, **An idea**,
+**Content fix** and **Something else**.
 
-### Moderation（`/admin/moderation`）
+- **Reply.** You can reply, write internal notes (members never see them) and hide a reply.
+- **Status.** Move it through New → Seen → Planned → In progress → Done, or Closed (not planned).
+- **Updates.** Publish "You said, we did" posts on the updates page.
 
-等待审核的内容，包括论坛、问答、演讲日志和点评等。每条有三个按钮：
+The AI dev assistant (the Copilot integrator session) can also read and answer feedback; its replies are labeled AI.
+Only the author, admins and the AI assistant can see a piece of feedback, and the AI never sees real names.
 
-- **Approve**：直接通过。
-- **Hide**：隐藏，可以写备注，之后还能再批准。
-- **Don't approve**：不通过。作者会收到一条温和的私下通知，看不到你的备注。
+### Moderation (`/admin/moderation`)
 
-博客不在这里审核，在 Blog review 里。
+Content waiting for review: forum posts, Q&A, speech logs and speech feedback, and so on. Each item has:
+- **Approve**: publishes it with one click.
+- **Hide**: hides it. You can add a note, and approve it later.
+- **Don't approve**: the author gets a gentle private notice and doesn't see your note.
 
-### Reports（`/admin/reports`）
+Blog posts aren't reviewed here; they're reviewed in Blog review.
 
-成员用举报按钮提交的举报（保密，学生干部看不到举报人）。处理方式：
+### Reports (`/admin/reports`)
 
-- **Hide & resolve**：隐藏内容，并关闭这条举报。
-- **Dismiss report**：内容没问题，驳回举报。
-- **Mark resolved**：已经用别的方式处理了，比如和学生谈过。
+Reports members file with the report button. They're confidential: Student Leaders don't see who reported. Ways to
+handle one:
+- **Hide & resolve**: hide the content and close the report.
+- **Dismiss report**: the content is fine.
+- **Mark resolved**: you handled it another way, e.g. by talking with the student.
 
-### Meetings（`/admin/meetings`）
+### Meetings (`/admin/meetings`)
 
-列表显示本学期每一场例会（Upcoming / Past / All），以及 going、maybe、present 人数。这一页有 **Add a special meeting**
-（加一场特别例会）和 **Calendar feed**。点进某一场（`/admin/meetings/<日期>`）可以：
+The list shows every meeting in the term (Upcoming / Past / All) with going, maybe and present counts. Use **Add a
+special meeting** for an extra meeting, and **Calendar feed** for the subscription link. Open a meeting
+(`/admin/meetings/<date>`) to:
 
-- **签到**：在 **Keep it open for** 选 15、30 或 60 分钟，点 **Open check-in**，页面会显示大号签到码。
-  - **Copy check-in link** 复制签到链接。
-  - **Projector view** 是全屏投影，显示二维码、倒计时和已签到人数，按 Esc 退出。
-  - **Close check-in** 提前结束签到。
-  - **只能在例会当天开签到。**
-- **出勤名单**：可以筛选和搜索，用 **Mark present** / **Mark absent** 手动补签或撤销；补签一样发 XP。
-- **议程和纪要**：Agenda 会前给成员看，Minutes 会后写。
-- **改时间地点**：会通知已经报名（RSVP）的人。
-- **Send reminder**：每场例会只能发一次提醒。
-- **其他**：
-  - **Attendance CSV** 导出出勤表（不含邮箱）。
-  - **Cancel meeting…** 取消例会，要写原因，会通知已报名的人；已经有人签到的例会不能取消。
-  - **Restore meeting** 恢复已取消的例会。
-  - 特别例会可以 **Delete special meeting**。
+- **Run check-in.**
+  1. Choose 15, 30 or 60 minutes under **Keep it open for** and click **Open check-in**. A large code appears.
+  2. **Copy check-in link** copies the link.
+  3. **Projector view** goes full screen with the QR code, countdown and checked-in count; press Esc to exit.
+  4. **Close check-in** ends it early.
 
-### Courses（`/admin/courses`）
+  **Check-in can only be opened on the meeting day.**
+- **Keep the attendance roster.** Filter and search it. **Mark present** / **Mark absent** fixes attendance by hand,
+  and marking someone present gives the same XP as checking in.
+- **Write the agenda and minutes.** The agenda is for before the meeting; minutes are for after it.
+- **Change the time or place.** Everyone who RSVP'd is notified.
+- **Send reminder**, once per meeting.
+- **Export and cancel.**
+  - **Attendance CSV** exports attendance, with no emails.
+  - **Cancel meeting…** needs a reason and notifies RSVPs. A meeting can't be cancelled once anyone has checked in.
+  - **Restore meeting** undoes a cancellation.
+  - Special meetings can also be deleted with **Delete special meeting**.
 
-**New course** 先建一个草稿课程，再 **Add lesson** 加课时（每课带小检查题），然后发布；可以用 **Preview course** 和
-**Preview lesson** 预览。现在已经有 6 门课、30 个课时，都已发布。
+### Courses (`/admin/courses`)
 
-### Quizzes（`/admin/quizzes`）
+1. **New course** creates a draft course.
+2. **Add lesson** adds lessons, each with short checks.
+3. Publish the lessons and the course.
 
-**Create quiz** 支持四种题型，可以写解析和资料来源。发布后会出现在 Practice 里，也能用于 Live Quiz。现在已经有 10 个测验、
-120 道题。
+**Preview course** and **Preview lesson** show them as members will. 6 courses and 30 lessons are already published.
 
-### Blog review（`/admin/blog`）
+### Quizzes (`/admin/quizzes`)
 
-筛选：In review / Changes requested / Published / Not published。点开一篇稿子：
+**Create quiz** supports four question types, with explanations and sources. Published quizzes appear in Practice and
+can be used for Live Quiz. 10 quizzes with 120 questions are already published.
 
-- 待审稿子：
-  - **Publish**：发布。被过滤器标记过的稿子要先勾选确认。
-  - **Request changes**：退回修改，在 **Your note to the writer** 里写几句友善的意见，点 **Send note**。
-  - **Decline**：拒绝。
-- 已发布的稿子：
-  - **View on the blog**：查看线上页面。
-  - **Edit post**：直接修改线上稿。
-  - **Unpublish**：撤下并退回作者。
-- 作者请求下架时，页面顶部会有横幅提醒。
+### Blog review (`/admin/blog`)
 
-学生干部不能审核自己的稿子。
+Filters: In review / Changes requested / Published / Not published. Open a post to decide.
 
-### Volunteer hours（`/admin/volunteer`，仅管理员）
+- **Posts waiting for review:**
+  - **Publish** puts it on the public blog. If the filter flagged it, tick the confirmation first.
+  - **Request changes** sends it back: write a kind, specific note in **Your note to the writer**, then click **Send
+    note**.
+  - **Decline** turns it down.
+- **Live posts:**
+  - **View on the blog** opens the public page.
+  - **Edit post** changes the live post directly.
+  - **Unpublish** takes it down and returns it to the writer.
 
-- 默认显示待审队列，最早提交的在最前；也可以看 Approved、Not approved、All。
-- **Approve**（备注可选）→ **Approve hours**：成员每小时得 10 XP 和 5 金币，累计 5 小时和 20 小时各有一枚徽章。
-- **Don't approve** 必须写备注。决定之后还能改，已经发的 XP 不收回。
-- `/admin/volunteer/opportunities` 管理志愿机会（现有 18 条核实过的 Bellevue/Eastside 机会）：**Add opportunity** 新增，
-  也可以编辑、归档或恢复。不能写邮箱、电话、社交账号，只放官网链接。
+A banner at the top flags writers' takedown requests. Student Leaders can't review their own posts.
 
-### Members（`/admin/users`，仅管理员）
+### Volunteer hours (`/admin/volunteer`, admins only)
 
-可以搜索，按角色、家长同意、账号状态筛选，并排序。每一行末尾的菜单：
+- **The queue.** It opens on entries waiting for review, oldest first. You can also view Approved, Not approved and All.
+- **Approve.** Click **Approve** (the note is optional), then **Approve hours**. The member gets 10 XP and 5 coins per
+  hour, plus a badge at 5 and at 20 total hours.
+- **Don't approve.** You must write a note.
+- **Change your mind.** You can change a decision later; XP already given is never taken back.
+- **Listings.** `/admin/volunteer/opportunities` manages the volunteer listings (18 verified Bellevue/Eastside
+  opportunities today). Use **Add opportunity** to add one; you can also edit, archive and restore. Listings can't
+  include emails, phone numbers or social handles, only a link to the organization's own page.
 
-- **Change role…**：改角色。
-- **Parent consent…**：改家长同意状态。
-- **Edit name & grade…**：改昵称和年级。
-- **Reset password…**：生成临时密码，请当面交给学生，学生下次登录时必须改密码。
-- **View activity**：在审计日志里查看此人的操作记录。
-- **Pause account…**：暂停账号，可以设天数和原因（原因只有管理员看得到）；**Unpause account…** 恢复。
-- **Delete account…**：永久删除，需要输入确认，无法撤销。只是想让学生休息一下的话，用暂停就行。
+### Members (`/admin/users`, admins only)
 
-管理员不能改自己的角色；最后一个管理员不能被降级、暂停或删除。
+Search, filter by role, consent and account status, and sort. Each row's menu has:
+- **Change role…**
+- **Parent consent…**
+- **Edit name & grade…**
+- **Reset password…** — creates a temporary password. Give it to the student in person; they must choose a new
+  password at their next sign-in.
+- **View activity**
+- **Pause account…** — you can set a number of days and a reason (only advisors see it). **Unpause account…** undoes it.
+- **Delete account…** — permanent, and you have to type to confirm. If a student just needs a break, pause instead.
 
-### Invites（`/admin/invites`，仅管理员）
+Admins can't change their own role. The last admin can't be demoted, paused or deleted.
 
-见 4.3。
+### Invites (`/admin/invites`, admins only)
 
-### Settings（`/admin/settings`，仅管理员）
+See 4.3.
 
-见 4.1 和 4.2。
+### Settings (`/admin/settings`, admins only)
 
-### Audit log（`/admin/audit`，仅管理员）
+See 4.1 and 4.2.
 
-谁在什么时候做了什么：成员、邀请码、审核、设置、例会、博客、志愿时长、反馈等。可以按人和操作类型筛选。
+### Audit log (`/admin/audit`, admins only)
 
-## 6. 成员区功能与操作（学生端）
+Who did what, and when: members, invites, moderation, settings, meetings, blog, volunteer hours, feedback and more.
+Filter by person and by action type.
 
-左侧菜单分 5 组：Home、Learn、Community、Club、Play。
+## 6. The members area (what students use)
+
+The left menu has 5 groups: Home, Learn, Community, Club and Play.
 
 ### Home
 
-- **My Hub**（`/hub`）：
-  - 顶部是问候语和当天提示，例会当天会提醒时间。
-  - 私人统计：XP、金币、连续周数。
-  - **Next club meeting** 卡片：可以直接 RSVP；签到开放时会出现 **Check in now**。
-  - 各模块的小组件：继续学习、可以帮忙回答的问题、最近的讨论、志愿时长、出勤、博客草稿等。
-  - 还有通知、徽章，以及每天一次的签到奖励。
-- **Achievements**（`/hub/achievements`）：徽章、等级、XP 记录，以及 **Ways to earn XP**（每种行为能得多少 XP）。
-- **Feedback**（`/feedback`）：自己发过的反馈和收到的回复；任意页面顶部都有 **Feedback** 按钮。
-- 右上角：通知铃铛和头像菜单。个人设置在 `/hub/settings`：
-  - **Profile**：昵称和头像。
-  - **Privacy**：排行榜开关 **Show me on leaderboards**。
-  - **Appearance**：浅色、深色或跟随系统。
-  - **Password**：改密码。
-- 个人主页 `/u/<用户名>`：别人只能看到昵称、头像、角色、年级和徽章；分数和进度只有本人和管理员看得到。
+- **My Hub** (`/hub`):
+  - A greeting and a tip for the day; on meeting days it reminds you of the time.
+  - Private stats: XP, coins, weekly streak.
+  - The **Next club meeting** card: RSVP directly, and use **Check in now** while check-in is open.
+  - Widgets from each module: continue learning, questions you could help with, recent discussions, volunteer hours,
+    attendance, blog drafts, and so on.
+  - Notifications, badges and a once-a-day check-in reward.
+- **Achievements** (`/hub/achievements`): badges, levels, XP history, and **Ways to earn XP** (how much XP each action
+  gives).
+- **Feedback** (`/feedback`): your own feedback and the replies to it. The **Feedback** button is in the top bar on
+  every page.
+- **Top right:** the notification bell and the avatar menu. Personal settings are at `/hub/settings`:
+  - **Profile**: display name and avatar.
+  - **Privacy**: the **Show me on leaderboards** switch.
+  - **Appearance**: light, dark, or match the device.
+  - **Password**.
+- **Profile pages** (`/u/<username>`): other people see only the display name, avatar, role, grade and badges. Scores
+  and progress are visible only to the member and admins.
 
 ### Learn
 
-- **Courses**（`/learn`）：6 门短课（写作、演讲、公民），每个课时后有 3 道小检查题，进度自动保存。
-- **Practice**（`/practice`）：
-  - 10 个测验，中途刷新可以接着做。
-  - 每日挑战在 `/practice/daily`。
-  - 做题记录在 `/practice/history`，只有自己看得到。
-- **Live Quiz**（`/live`）：例会上大家一起玩的抢答。
-  - 学生在 **Join your room** 里输入大屏上的 6 位 PIN 加入。
-  - 主持流程（学生干部或管理员）：
-    1. 点 **Host a quiz**，在 **Choose a published quiz** 里选一个已发布的测验。
-    2. 大屏显示 PIN，等大家加入后点 **Start quiz**。
-    3. 每题点 **Reveal answer** 公布答案，再点 **Next question**。
-    4. 最后一题后点 **Finish & show results**。
-  - 中途结束点 **Close room**。
-  - 结果只公开自愿上榜的人。
-- **Speech Studio**（`/speech`）：
-  - 计时器 `/speech/timer`：绿、黄、红灯，可以全屏。
-  - 即兴题抽签 `/speech/topics`：150 个 Table Topics。
-  - 私人演讲日志：**Log a speech**（`/speech/log/new`）。
-  - 在日志页 **Choose your reviewers** 最多邀请 5 位同学点评，可以随时 **Revoke** 撤回。
-  - 被邀请点评的人在 `/speech/feedback` 里写点评。
-  - 日志和点评都受审核。
-- **Writing Lab**：还没开放（M5），点进去是 “coming soon” 页面。
+- **Courses** (`/learn`): 6 short courses (writing, speaking, civics). Each lesson ends with 3 short checks, and
+  progress saves automatically.
+- **Practice** (`/practice`): 10 quizzes. You can reload in the middle of a quiz and pick up where you left off. The
+  daily challenge is at `/practice/daily`, and your history at `/practice/history` (only you can see it).
+- **Live Quiz** (`/live`): a Kahoot-style quiz played together at meetings.
+  - **Students** enter the 6-digit PIN from the big screen under **Join your room**.
+  - **Hosts** (Student Leaders or the advisor):
+    1. Click **Host a quiz** and pick one under **Choose a published quiz**. The big screen shows the PIN.
+    2. Click **Start quiz** when everyone has joined.
+    3. For each question, click **Reveal answer**, then **Next question**.
+    4. After the last question, click **Finish & show results**.
+
+    **Close room** ends the quiz early.
+  - Results only show people who opted in to leaderboards.
+- **Speech Studio** (`/speech`):
+  - **Timer** (`/speech/timer`): green/yellow/red lights, full screen.
+  - **Table Topics** (`/speech/topics`): draw from 150 impromptu topics.
+  - **Speech log**: a private log; add an entry with **Log a speech** (`/speech/log/new`).
+  - **Reviewers**: on a log, **Choose your reviewers** lets you invite up to 5 classmates to give feedback. **Revoke**
+    removes one at any time. Invited reviewers write their feedback at `/speech/feedback`.
+  - Logs and feedback are both moderated.
+- **Writing Lab:** not open yet (M5). It shows a "coming soon" page.
 
 ### Community
 
-- **Forum**（`/forum`）：
-  - 7 个分区：Announcements（只有学生干部和管理员能发新帖）、Introductions、Speech Practice、Writing Workshop、Civic Ideas、
-    Volunteering & Projects、Lounge。
-  - 发帖：**Start a discussion** → 选分区，填 **Title** 和 **Your post**（支持 Markdown）→ **Post discussion**。预审核开启时，
-    帖子会显示 **Awaiting approval**。
-  - 回复：**Your reply** → **Post reply**。
-  - 四种反应：点赞、庆祝、灵感、爱心。
-  - 作者可以编辑或删除自己的帖子。学生干部和管理员在 **More actions for this discussion** 菜单里可以置顶（**Pin to top**）、
-    锁帖（**Lock replies**），以及批准或隐藏。
-  - 有关键字搜索，每条内容都有举报按钮。
-- **Q&A**（`/qa`）：
-  - 提问：**Ask a question**（`/qa/ask`）→ 填 **Your question** 和 **Details (optional)**，选 1–3 个主题（Writing、Speaking、
-    Civics、Volunteering、Club、Site help、Other）。打开 **Ask the advisor** 会通知管理员。最后点 **Post question**。
-  - 回答：**Your answer** → **Post answer**。
-  - 大家可以给答案点 **Helpful**；提问者可以 **Accept answer** 采纳一个答案（也能 **Unaccept**）。
-  - 列表筛选：All、Unanswered、Answered、Mine。
-- **Yearbook**：还没开放（M5）。
-- **Blog Studio**（`/studio/blog`）：
-  - 写稿：**New post** → 填 **Title**、**Summary (optional)**、**Your post**（Markdown），选封面 emoji 和颜色、最多 3 个主题。
-  - 投稿：**Save draft** → **Submit for review** → **Send for review**。正文至少 200 个字符才能投稿。
-  - 审稿人要求修改时，会看到审稿意见，改完点 **Resubmit for review**。
-  - 审核中的稿子可以撤回（Withdraw），没发布的稿子可以删除，已发布的可以 **Ask to take it down**（请求下架）。
-  - 公开博客 `/blog` 只显示昵称，没有评论区。
+- **Forum** (`/forum`):
+  - **Categories** (7): Announcements (only Student Leaders and the advisor can start threads), Introductions, Speech
+    Practice, Writing Workshop, Civic Ideas, Volunteering & Projects, Lounge.
+  - **Start a thread:** click **Start a discussion**, pick a category, fill in **Title** and **Your post** (Markdown
+    works), then click **Post discussion**. With pre-moderation on, it shows **Awaiting approval**.
+  - **Reply:** **Your reply** → **Post reply**.
+  - **Reactions:** thumbs up, party popper, light bulb and sparkling heart.
+  - **Your own posts:** authors can edit or delete them.
+  - **Staff tools:** in the **More actions for this discussion** menu, Student Leaders and the advisor can **Pin to
+    top**, **Lock replies**, approve or hide.
+  - There's a keyword search, and every post has a report button.
+- **Q&A** (`/qa`):
+  - **Ask:** **Ask a question** (`/qa/ask`) → fill in **Your question** and **Details (optional)**, and pick 1–3 topics
+    (Writing, Speaking, Civics, Volunteering, Club, Site help, Other). Turning on **Ask the advisor** notifies the
+    advisor. Then click **Post question**.
+  - **Answer:** **Your answer** → **Post answer**.
+  - Anyone can mark an answer **Helpful**. The asker can pick one with **Accept answer** (and **Unaccept** it).
+  - Filters: All, Unanswered, Answered, Mine.
+- **Yearbook:** not open yet (M5).
+- **Blog Studio** (`/studio/blog`):
+  - **Write:** click **New post**, fill in **Title**, **Summary (optional)** and **Your post** (Markdown), and pick a
+    cover emoji, a color and up to 3 topics.
+  - **Submit:** **Save draft** → **Submit for review** → **Send for review**. The post needs at least 200 characters.
+  - **Changes requested:** you'll see the reviewer's note. Make your changes, then click **Resubmit for review**.
+  - **Your own posts:**
+    - Withdraw a post while it's in review.
+    - Delete a post that isn't published.
+    - Use **Ask to take it down** for a published one.
+  - The public blog (`/blog`) shows display names only and has no comments.
 
 ### Club
 
-- **Meetings**（`/meetings`）：
-  - 下一次例会：倒计时、**Will you be there?**（Going / Maybe / Can't make it）、匿名的 “N going”、**Add to calendar**。
-  - 按月列出本学期所有例会，过去的例会可以看纪要。
-  - 自己的出勤统计，只有自己看得到。
-  - **签到**：例会时打开 `/meetings/check-in`，输入投影上的 6 位码（或者扫二维码），点 **Check in**，看到 “You're checked in!”
-    就成功了，会得到 XP。第一次出勤、整月全勤还有徽章。
-- **Volunteer**（`/volunteer`）：
-  - 18 条核实过的志愿机会，可以按类别（Environment、Community、Education、Civic、Arts、Health）和年龄筛选。
-  - 详情页有对方官网链接（在新标签页打开）和 **Log hours here**。每个列表都会提醒先和家长商量。
-  - 记录时长（`/volunteer/hours`）：填 **Where did you serve?**、**What did you do?**、**Date**（一年以内，不能是未来的日期）、
-    **Hours**（0.25–12，按 15 分钟一档，每天最多 12 小时）、**Reflection (optional)**，点 **Log hours**。
-  - 等待审核时可以修改或删除；批准后进入服务记录 `/volunteer/summary`，按学年分组，可以 **Print or save as PDF**。
+- **Meetings** (`/meetings`):
+  - **The next meeting:** a countdown; **Will you be there?** (Going / Maybe / Can't make it); an anonymous "N going";
+    **Add to calendar**.
+  - **The term:** every meeting grouped by month, with minutes for past meetings.
+  - **Your attendance:** your own record, which only you can see.
+  - **Checking in:** at the meeting, open `/meetings/check-in`, type the 6-character code from the screen (or scan the
+    QR code), and click **Check in**. "You're checked in!" means it worked and you earned XP. Your first meeting and a
+    perfect month earn badges.
+- **Volunteer** (`/volunteer`):
+  - **Browsing:** 18 verified opportunities. Filter by category (Environment, Community, Education, Civic, Arts,
+    Health) and by age. Each listing links to the organization's website (opens in a new tab) and has **Log hours
+    here**. Every list reminds students to check with a parent first.
+  - **Logging hours** (`/volunteer/hours`): fill in **Where did you serve?**, **What did you do?**, **Date** (within the
+    last year, not in the future), **Hours** (0.25–12 in quarter-hour steps, at most 12 hours a day) and **Reflection
+    (optional)**, then click **Log hours**.
+  - **After logging:** you can edit or delete an entry while it waits for review. Approved entries appear in your
+    service record (`/volunteer/summary`), grouped by school year, with **Print or save as PDF**.
 
 ### Play
 
-Farm、Kitchen、Arcade 属于 M4，**已暂停开发**。菜单里还看得到，点进去是 “coming soon” 页面。
+Farm, Kitchen and Arcade are part of M4, which is **on hold**. They still appear in the menu and open a "coming soon"
+page.
 
-## 7. 常用操作流程
+## 7. Common tasks
 
-**7.1 每周例会签到（例会当天）**
+**7.1 Weekly meeting check-in (on the meeting day)**
 
-1. 在 `/admin/meetings` 点开今天的例会。
-2. **Keep it open for** 选 30 分钟，点 **Open check-in**，再点 **Projector view** 投到大屏上。
-3. 学生用手机扫二维码，或打开 `/meetings/check-in` 输入 6 位码。
-4. 名单里实时显示已签到的人。没带手机的学生，用 **Mark present** 帮他补签。
-5. 结束后点 **Close check-in**，需要的话再导出 **Attendance CSV**。
+1. In `/admin/meetings`, open today's meeting.
+2. Choose 30 minutes under **Keep it open for**, click **Open check-in**, then **Projector view** to show it on the big
+   screen.
+3. Students scan the QR code with their phones, or open `/meetings/check-in` and type the 6-character code.
+4. The roster updates live. Use **Mark present** for anyone without a phone.
+5. Click **Close check-in** at the end, and export the **Attendance CSV** if you need it.
 
-学期从 2027-01-05 开始，每周二 4:20–5:20 PM，共 21 次。学期开始前想试签到，就先 **Add a special meeting** 加一场今天的
-特别例会，试完删掉。
+The term starts 2027-01-05: Tuesdays 4:20–5:20 PM, 21 meetings. To try check-in before the term starts, **Add a special
+meeting** for today, then delete it afterward.
 
-**7.2 放假或临时取消例会**
+**7.2 A holiday or a last-minute cancellation**
 
-在 `/admin/meetings` 点开那一场，点 **Cancel meeting…**，写原因（例如 “No meeting — spring break”）。已经报名的成员会收到通知，
-日历订阅里也会显示已取消。需要恢复时点 **Restore meeting**。也可以同时在 Settings 发一条 **Important** 公告。
+1. In `/admin/meetings`, open the meeting and click **Cancel meeting…**.
+2. Write the reason, e.g. "No meeting — spring break". Members who RSVP'd are notified, and calendar subscriptions show
+   it as cancelled.
+3. To undo it, click **Restore meeting**.
 
-**7.3 主持 Live Quiz**：见第 6 节 Learn → Live Quiz。
+You can also post an **Important** announcement in Settings.
 
-**7.4 审核学生博客**
+**7.3 Host a Live Quiz:** see section 6 → Learn → Live Quiz.
 
-1. 在 `/admin/blog` 的 In review 里点开稿子，读完。
-2. 写得好就点 **Publish**；需要修改就点 **Request changes**，写具体又友善的意见。
-3. 作者请求下架时点 **Unpublish**。
+**7.4 Review a student's blog post**
 
-**7.5 处理举报**：在 `/admin/reports` 先看内容。确实违规就 **Hide & resolve**；没问题就 **Dismiss report**；已经线下沟通过就
-**Mark resolved**。
+1. In `/admin/blog` → In review, open the post and read it.
+2. If it's ready, click **Publish**. If it needs work, click **Request changes** and write specific, kind advice.
+3. When a writer asks for a takedown, click **Unpublish**.
 
-**7.6 预审核模式下批准帖子**：在 `/admin/moderation` 逐条 **Approve**、**Hide** 或 **Don't approve**。也可以在帖子页面上，
-直接用 **More actions** 菜单里的 Approve。
+**7.5 Handle a report:** in `/admin/reports`, read the content first.
+- If it breaks the rules: **Hide & resolve**.
+- If it's fine: **Dismiss report**.
+- If you've already talked it through in person: **Mark resolved**.
 
-**7.7 批准志愿时长**：在 `/admin/volunteer` 核对时长、日期和机构。合理就 **Approve** → **Approve hours**；不合理就
-**Don't approve**，并写清楚原因，比如 “请把每个周六分开记录”。
+**7.6 Approve posts with pre-moderation on:** in `/admin/moderation`, go through each item with **Approve**, **Hide**
+or **Don't approve**. You can also use Approve in the **More actions** menu on the post's own page.
 
-**7.8 学生忘记密码**：在 `/admin/users` 找到学生，菜单里选 **Reset password…** → **Reset password**，复制临时密码当面交给学生。
-学生登录后会被要求设新密码。
+**7.7 Approve volunteer hours:** in `/admin/volunteer`, check the hours, date and organization.
+- If it looks right: **Approve** → **Approve hours**.
+- If not: **Don't approve**, with a clear reason, e.g. "Please log each Saturday as its own entry".
 
-**7.9 暂停或删除账号**：违反准则时，在菜单里选 **Pause account…**（可以设天数，原因只有管理员看得到）；恢复用
-**Unpause account…**。**Delete account…** 无法撤销，一般用暂停就够了。
+**7.8 A student forgot their password**
 
-**7.10 添加第二个管理员（建议做）**
+1. In `/admin/users`, find the student and choose **Reset password…** → **Reset password**.
+2. Copy the temporary password and give it to them in person.
 
-1. 用 Member 或 Student Leader 邀请码，请那位老师注册一个账号。
-2. 在 `/admin/users` 那一行的菜单里选 **Change role…**，选 **Advisor / Admin**，点 **Save role**。
-3. 以后两位管理员可以互相重置密码，也可以互相批准志愿时长。
+They will be asked to choose a new password when they sign in.
 
-**7.11 学期之间暂停注册**：在 Settings 把 **Sign-ups with invite codes** 改成 **Paused**；下学期开学再改回 Open。
+**7.9 Pause or delete an account:** if someone breaks the guidelines, choose **Pause account…**. You can set a number of
+days, and the reason is visible to advisors only. **Unpause account…** restores access. **Delete account…** can't be
+undone; a pause is usually enough.
 
-**7.12 查看某人做过什么**：在 `/admin/users` 的菜单里选 **View activity**，或者直接打开 `/admin/audit` 筛选。
+**7.10 Add a second admin (recommended)**
 
-**7.13 回复成员反馈**：在 `/admin/feedback` 打开一条反馈，回复并修改状态。也可以让集成者 Copilot 会话 “查看反馈”，AI 会帮忙回复，
-回复会标注 AI。
+1. Have the other teacher sign up with a Member or Student Leader invite.
+2. In `/admin/users`, open their row menu, choose **Change role…**, pick **Advisor / Admin**, and click **Save role**.
 
-## 8. 安全与隐私规则（设计上的硬性要求）
+The two admins can then reset each other's passwords and approve each other's volunteer hours.
 
-- 没有私信。学生不能上传图片和文件（博客封面用 emoji）。任何地方都不显示邮箱。
-- 学习进度、分数、志愿时长都是私密的，只有本人和管理员看得到。例会出勤是本人、学生干部和管理员能看到；其他成员只能看到
-  匿名的人数。
-- 排行榜完全自愿，要在个人设置里自己打开。
-- 12 岁及以下的学生，要管理员确认家长同意后才能发帖。
-- 所有学生发布的内容都有审核状态和举报按钮。词语和个人信息过滤器会自动拦下可疑内容等待审核。
-- 公开博客和 RSS 只显示昵称；学生可以请求下架自己的文章。
-- 学生干部不能审核自己的内容，也看不到是谁举报的。
-- 网站不发邮件，所有提醒都是站内通知（右上角铃铛）。
+**7.11 Pause sign-ups between terms:** in Settings, set **Sign-ups with invite codes** to **Paused**. Set it back to
+Open when the new term starts.
 
-## 9. 目前还没有的功能
+**7.12 See what someone did:** choose **View activity** in their `/admin/users` row menu, or filter `/admin/audit`.
 
-- **M4 Play**（Farm、Kitchen、Arcade、排行榜玩法、社团目标）：owner 2026-12-06 决定暂停，没有明确要求之前不做。
-- **M5**：Writing Lab、Yearbook、自定义域名、监控告警等。
-- 待办和已知问题见 `docs/PROJECT_PLAN.md` 第 3 节 Backlog。
+**7.13 Answer member feedback:** open the feedback in `/admin/feedback`, reply and update the status. You can also ask
+the integrator Copilot session to "check feedback"; the AI will help reply, and its replies are labeled AI.
 
-## 10. 运维速查
+## 8. Safety and privacy rules (built into the design)
 
-- **部署**：推送到 `main` 后，GitHub Actions 依次跑 lint、类型检查、单元测试、构建和浏览器测试，通过后自动部署新版本。
-  只改文档不会触发部署。
-- **自动迁移**：新版本容器启动时会自动做数据库迁移和初始数据，不会覆盖已有数据或管理员密码。
-- **检查是否正常**：
-  - 打开 `/api/health`。
-  - Azure 门户 → `ca-civic-voices` → Revisions（版本）、Log stream（实时日志）。
-  - GitHub → Actions（部署记录）。
-- **本机密钥文件**（不要发给别人，不要提交到 Git）：
-  - `C:\Users\xiangz\.civic-voices\azure-params.json`：数据库、管理员、登录相关的密钥。
-  - `C:\Users\xiangz\.civic-voices\agent-api.json`：AI 反馈助手的 token。
-- **要改需求或修 bug**：直接在 Copilot 集成会话里说。成员也可以用 Feedback 按钮，集成会话每次开始都会先看反馈。
-- **更多信息**：进度和计划见 `docs/PROJECT_PLAN.md`，产品设计和决策记录见 `docs/PRODUCT_DESIGN.md`，技术约定见
-  `docs/ARCHITECTURE.md`。
+- **No private messages and no uploads.** Students can't upload images or files (blog covers are emoji). Emails are
+  never shown anywhere.
+- **Private progress.**
+  - Learning progress, scores and volunteer hours are private: only the member and admins can see them.
+  - Meeting attendance is visible to the member, Student Leaders and admins.
+  - Other members see only anonymous counts.
+- **Opt-in leaderboards.** Each member turns them on in their own settings.
+- **Parental consent.** Students 12 or younger can post only after the advisor confirms a parent's permission.
+- **Moderation.** Everything students publish has a moderation status and a report button. The word and
+  personal-information filter automatically holds suspicious content for review.
+- **The public blog and RSS show display names only.** Students can ask for their posts to be taken down.
+- **Student Leaders** can't moderate their own content, and can't see who filed a report.
+- **No email.** The site sends no emails; all reminders are notifications in the site (the bell, top right).
+
+## 9. Not built yet
+
+- **M4 Play** (Farm, Kitchen, Arcade, leaderboard games, club goals): on hold by the owner's decision on 2026-12-06; not
+  started until the owner asks.
+- **M5:** Writing Lab, Yearbook, a custom domain, monitoring alerts and more.
+- Open items and known issues: `docs/PROJECT_PLAN.md`, section 3 (Backlog).
+
+## 10. Operations quick reference
+
+- **Deploys.** After a push to `main`, GitHub Actions runs lint, typecheck, unit tests, a build and browser tests.
+  If they pass, it deploys a new version automatically. Docs-only changes don't trigger a deploy.
+- **Database updates.** Each new version runs database migrations and seed data automatically when its container
+  starts. Existing data and the admin password are never overwritten.
+- **Is it healthy?**
+  - Open `/api/health`.
+  - In the Azure portal, open `ca-civic-voices` → Revisions (versions) and Log stream (live logs).
+  - On GitHub, check Actions (deploy history).
+- **Secret files on the owner's PC.** Never share them and never commit them to Git.
+  - `C:\Users\xiangz\.civic-voices\azure-params.json`: database, admin and sign-in secrets.
+  - `C:\Users\xiangz\.civic-voices\agent-api.json`: the AI feedback assistant's token.
+- **Changes and bug fixes.** Ask in the Copilot integrator session. Members can also use the Feedback button; the
+  integrator session checks feedback at the start of every session.
+- **More.** Progress and plans are in `docs/PROJECT_PLAN.md`, product design and decisions in
+  `docs/PRODUCT_DESIGN.md`, and technical conventions in `docs/ARCHITECTURE.md`.
