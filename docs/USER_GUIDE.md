@@ -4,7 +4,7 @@
 > ⚠️ This repository is **public**, so this guide **never contains passwords**. It only says where they are stored and
 > how to view them.
 > The site's UI is in English. **Bold text** below is the exact label of a button, field or title on screen.
-> For every role's actions step by step, see the detailed role guide (`ROLE_GUIDE.md`, being added next).
+> For every role's actions step by step, see the detailed [Role Guide](ROLE_GUIDE.md).
 
 Contents:
 1. Site addresses and environment
@@ -131,7 +131,7 @@ Permission table:
 | --- | --- | --- |
 | **Sign-ups with invite codes** | Open | Set to **Paused** and nobody can sign up, even with a valid invite code. Handy between terms |
 | **Pre-moderation** | On | New posts from members and alumni wait until a Student Leader or the advisor approves them. Posts flagged by the word/personal-info filter always wait. Posts by admins and leaders publish right away |
-| **Leaderboards** | On | Leaderboards list only members who turned on **Show me on leaderboards** in their settings; turn it off to hide leaderboards for everyone |
+| **Leaderboards** | On | Leaderboards list only members who turned on **Show me on club leaderboards** in their settings; turn it off to hide leaderboards for everyone |
 
 Changes take effect immediately and are recorded in the audit log.
 
@@ -147,11 +147,11 @@ Changes take effect immediately and are recorded in the audit log.
 
 ### 4.3 Create invite codes (`/admin/invites`)
 
-1. **Who is it for?** Choose Member, Student Leader, Alumni or Guest.
+1. **Who is it for?** Choose **Student member**, **Student Leader**, **Alumni** or **Guest**.
 2. **How many people can use it?** Use 1 for a single student, or 5, 10 or 30 to share one code with a group.
 3. **Expires after:** 1 week, 30 days (default), 90 days, 6 months or Never.
-4. Add a note if you like, e.g. "Spring cohort". Only advisors see it.
-5. After you create it, the page shows the **Invite code** and the **Sign-up link**. Use **Copy code** or **Copy link**
+4. Optionally add a **Private note**, e.g. "Spring cohort". Only advisors see it.
+5. Click **Create invite**. The page then shows the **Invite code** and the **Sign-up link**. Use **Copy code** or **Copy link**
    to send them, or print the invite card with a QR code (scanning it fills in the code).
 6. You can **Revoke invite** at any time from the invite list.
 
@@ -162,7 +162,7 @@ They fill in:
 2. **Display name**: first name + last initial, e.g. "Maya R.".
 3. **Username**, e.g. `maya_r`.
 4. **Password**.
-5. **Grade**: 6–11, or Adult / alumni.
+5. **Grade**: Grade 6–12, or Adult / alumni.
 6. **Are you 13 or older?** (students only).
 
 Then they agree to the community guidelines and privacy notice and click **Join Civic Voices**, which takes them
@@ -345,7 +345,7 @@ The left menu has 5 groups: Home, Learn, Community, Club and Play.
   every page.
 - **Top right:** the notification bell and the avatar menu. Personal settings are at `/hub/settings`:
   - **Profile**: display name and avatar.
-  - **Privacy**: the **Show me on leaderboards** switch.
+  - **Privacy**: the **Show me on club leaderboards** switch.
   - **Appearance**: light, dark, or match the device.
   - **Password**.
 - **Profile pages** (`/u/<username>`): other people see only the display name, avatar, role, grade and badges. Scores
@@ -489,7 +489,8 @@ undone; a pause is usually enough.
 
 **7.10 Add a second admin (recommended)**
 
-1. Have the other teacher sign up with a Member or Student Leader invite.
+1. Have the other teacher sign up with a **Student member** or **Student Leader** invite, choosing **Adult / alumni** as
+   their grade.
 2. In `/admin/users`, open their row menu, choose **Change role…**, pick **Advisor / Admin**, and click **Save role**.
 
 The two admins can then reset each other's passwords and approve each other's volunteer hours.

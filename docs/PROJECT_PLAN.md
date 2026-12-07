@@ -21,8 +21,12 @@
 >    `npm run feedback -- list --status needs-reply`, then answer with `show`/`reply`. AI replies are labeled as AI.
 >    The process and reply guidelines are in `AGENTS.md` ("Member feedback loop"); token setup is in section 6
 >    ("AI agent API token").
-> 9. `docs/USER_GUIDE.md` is the quick guide for the owner and advisor: site addresses, admin sign-in, roles, how to use
->    each page. Update it when features or screens change. The repo is public, so never put passwords in it.
+> 9. Guides:
+>    - `docs/USER_GUIDE.md`, the quick guide for the owner and advisor: site addresses, Azure, admin sign-in, common
+>      tasks.
+>    - `docs/ROLE_GUIDE.md`, every role's actions step by step, with the exact on-screen labels.
+>
+>    Update both when features or screens change. The repo is public, so never put passwords in them.
 > 10. Everything in this repository is written in English, even when the owner chats in Chinese (owner decision,
 >     2026-12-06).
 
@@ -240,6 +244,7 @@ and deletes its test speech log.
 | P2 | PWA/offline support for the speech timer and games |
 | P2 | Spanish/Chinese UI (i18n) for families |
 | P3 | Certificates for course completion and service hours |
+| P3 | Approving a private speech log or speech feedback sends the generic "Your post is live" notice, which can suggest the log is now public. Use content-type-aware approval copy in `src/lib/moderation/queue.ts` (`AUTHOR_MESSAGES`) |
 | P3 | `npm audit --omit=dev` flags `cross-spawn` (critical, Windows-only command injection) via the `shadcn` CLI package; not used at runtime in the Linux image — update with the next dependency refresh |
 
 ---
@@ -414,3 +419,4 @@ Container App URL, not the short link (its 302 turns POSTs into GETs). Local dev
 | 2026-12-06 (M2.5 deployed) | A code-review agent found two path issues, both fixed with tests: `/u/<username>` paths are redacted before storage and in agent JSON, and dot-segment tricks (`/.//host`) can no longer produce an off-site link. Rehearsal on a fresh `civic_ci` passed (migrate 3 recorded, seed ×2, 16/16 e2e on `next start`). Pushed `69a52c7`; CI run 47685716107 green (e2e 16/16). Revision `0000005` applied migration 0002; then set the agent token hash with `az containerapp secret set` + `update --set-env-vars` (a full Bicep what-if also touched PostgreSQL/ACR, so it was skipped) → revision `0000006` Healthy at 100%. Production smoke passed, including `npm run feedback -- list`. Production token lives in `%USERPROFILE%\.civic-voices\agent-api.json`; its hash is in `azure-params.json`. **Next: M3.** |
 | 2026-12-06 (M3 deployed) | Imported the volunteer content from `content/m2-data`, expanded the M3 briefs and ran 5 module agents (meetings, forum, qa, blog, volunteer) in parallel. Integrated hub widgets, `BUILT_MODULES`, the XP guide, a DB-backed hub greeting (cancelled days and special meetings read right), admin overview to-dos and readable audit entries; generated `0003_m3_community.sql` (13 new tables). Code review: nothing high/critical; fixed two medium races (blog publish and volunteer approval now check the version the reviewer saw); the forum/Q&A variant went to backlog P2. `e2e/m3.spec.ts` (7 journeys) found a `/qa` overflow at 390px (fixed there and in the blog topic filter); two of its own optimistic-UI waits were tightened after the production-build run. Rehearsal on a fresh `civic_ci`: migrate 4 recorded, seed ×2 idempotent, schema identical to dev, 23/23 e2e on `next start`. Pushed `c6a3f4d` + `2b25b56`; CI run 47700739931 green; revision `0000007` healthy; production smoke passed; no member feedback waiting. **Next: owner acceptance of M3 (checklist in §2), then M4.** |
 | 2026-12-06 (later) | Owner asked to push to GitHub (already in sync at `3f1dc25`) and put M4 (farm, kitchen, games) on hold. Recorded in §0/§2 and PRODUCT_DESIGN decision 26. **Next: owner acceptance of M3; ask the owner before starting anything new.** |
+| 2026-12-06 (guides) | Owner asked for a guide and then for an English-only repo. All Chinese text is now English (`ed52175`), and AGENTS.md rule 9 keeps everything in the repo English. Added `docs/ROLE_GUIDE.md`: 4 parallel agents drafted the parts from the code (225 step-by-step tasks), and the integrator wrote the role overview, guests/consent, rewards and safety appendices and checked labels against the code. Fixes found along the way: the Settings page now names the switch "Show me on club leaderboards" (as members see it), and the guide uses the real invite label "Student member" and the Grade 6–12 range. Backlog P3: approval notice copy for private speech logs. |
