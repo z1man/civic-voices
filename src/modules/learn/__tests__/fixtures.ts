@@ -30,8 +30,11 @@ export function lessonInput(overrides: Partial<LessonInput> = {}): LessonInput {
   };
 }
 
-export async function publishedCourse(db: Database, lessonCount = 2, overrides: Partial<CourseInput> = {}) {
-  const [course] = await db.insert(learnCourses).values({ ...courseInput(overrides), status: "published" }).returning();
+/** A published course for members; `publicListed` also puts it on the public website. */
+export async function publishedCourse(
+  db: Database, lessonCount = 2, { publicListed = false, ...overrides }: Partial<CourseInput> & { publicListed?: boolean } = {},
+) {
+  const [course] = await db.insert(learnCourses).values({ ...courseInput(overrides), status: "published", publicListed }).returning();
   const lessons = await db.insert(learnLessons).values(Array.from({ length: lessonCount }, (_, i) => ({
     ...lessonInput({ slug: `lesson-${i + 1}`, position: i + 1 }),
     courseId: course.id, status: "published" as const,
@@ -39,9 +42,10 @@ export async function publishedCourse(db: Database, lessonCount = 2, overrides: 
   return { course, lessons };
 }
 
-export function submission(lesson: typeof learnLessons.$inferSelect, correct = true) {
+/** What the viewer's own lesson page sends. */
+export function submission(viewer: { id: string }, lesson: typeof learnLessons.$inferSelect, correct = true) {
   return {
-    lessonId: lesson.id, revision: lesson.revision,
+    account: viewer.id, lessonId: lesson.id, revision: lesson.revision,
     answers: lesson.checks.map((check) => ({
       checkId: check.id, choiceIndex: correct ? check.answerIndex : (check.answerIndex + 1) % check.choices.length,
     })),

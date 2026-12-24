@@ -8,11 +8,14 @@ import { cn } from "@/lib/utils";
 import { HubCard, HubSection } from "@/modules/hub/components/hub-section";
 import type { ContinueLearning } from "../types";
 
-export function ContinueLearningWidget({ data }: { data: ContinueLearning }) {
+export function ContinueLearningWidget({ data, showAllLink = true }: {
+  data: ContinueLearning;
+  /** Off on the course library itself. */
+  showAllLink?: boolean;
+}) {
   return (
-    <HubSection id="learn-continue" eyebrow="A little learning, a little momentum" emoji="books" tone={data.course.tone}
-      title={data.mode === "continue" ? "Pick up where you left off" : "Your next chapter"}
-      href="/learn" linkLabel="All courses">
+    <HubSection id="learn-continue" title={data.mode === "continue" ? "Pick up where you left off" : "Your next chapter"}
+      href={showAllLink ? "/learn" : undefined} linkLabel="All courses">
       <HubCard className="flex flex-col gap-5 sm:flex-row sm:items-center">
         <div aria-hidden className={cn("grid size-16 shrink-0 place-items-center rounded-2xl", tone(data.course.tone).softBg)}>
           <Emoji name={data.course.emoji} size={44} decorative />

@@ -11,14 +11,20 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import { Textarea } from "@/components/ui/textarea";
+import { keepForm } from "@/lib/actions";
 import { TONES, TONE_LABELS } from "@/lib/tones";
 import { createCourseAction, updateCourseAction } from "../actions";
 import type { Course } from "../queries";
 import { COURSE_EMOJIS, LEVELS, PILLARS, PILLAR_LABELS } from "../types";
 import type { CourseInput } from "../validation";
 import { EditorFeedback } from "./editor-feedback";
+import { useSavedVersion } from "./editor-version";
 
-export function CourseForm({ course, position = 1 }: { course?: Course; position?: number }) {
+export function CourseForm({ course, position = 1, readOnly = false }: {
+  course?: Course; position?: number;
+  /** The page says why (`PublicCourseNote`). */
+  readOnly?: boolean;
+}) {
   const [data, setData] = useState<CourseInput>(() => course ? {
     slug: course.slug, title: course.title, summary: course.summary, description: course.description,
     level: course.level, pillar: course.pillar, emoji: course.emoji as CourseInput["emoji"], tone: course.tone,
@@ -27,7 +33,9 @@ export function CourseForm({ course, position = 1 }: { course?: Course; position
     slug: "", title: "", summary: "", description: "", level: "beginner", pillar: "speak",
     emoji: "microphone", tone: "teal", position, sources: [],
   });
-  const [state, action, pending] = useActionState(course ? updateCourseAction.bind(null, course.id) : createCourseAction, null);
+  const [state, action, pending] = useActionState(keepForm(course ? updateCourseAction.bind(null, course.id) : createCourseAction), null);
+  useSavedVersion(state);
+  const locked = pending || readOnly;
   const prefix = useId();
   const change = <K extends keyof CourseInput>(key: K, value: CourseInput[K]) => setData((current) => ({ ...current, [key]: value }));
   const invalid = (field: string) => !!getFieldError(state, field);
@@ -41,7 +49,7 @@ export function CourseForm({ course, position = 1 }: { course?: Course; position
 
   return (
     <form action={action} onReset={(event) => event.preventDefault()} className="space-y-6">
-      <fieldset disabled={pending} className="min-w-0 space-y-6 rounded-2xl bg-card p-5 shadow-xs ring-1 ring-foreground/8 sm:p-7">
+      <fieldset disabled={locked} className="min-w-0 space-y-6 rounded-2xl bg-card p-5 shadow-xs ring-1 ring-foreground/8 sm:p-7">
         <legend className="sr-only">Course details</legend>
         <div>
           <h2 className="font-display text-xl font-semibold">The course at a glance</h2>
@@ -102,7 +110,7 @@ export function CourseForm({ course, position = 1 }: { course?: Course; position
         </div>
         <MarkdownEditor name="description" label="What members will learn" value={data.description}
           onValueChange={(value) => change("description", value)} required minLength={20} maxLength={10000} rows={5}
-          error={getFieldError(state, "description")} disabled={pending}
+          error={getFieldError(state, "description")} disabled={locked}
           helperText="Describe the course in a few clear, encouraging sentences. Use original, age-appropriate writing." />
         <section aria-labelledby={`${prefix}-sources`} className="space-y-4 border-t border-border pt-5">
           <div>
@@ -132,7 +140,7 @@ export function CourseForm({ course, position = 1 }: { course?: Course; position
       </fieldset>
       <EditorFeedback state={state} />
       <div className="flex flex-wrap items-center gap-3">
-        <SubmitButton pendingLabel="Saving course…" size="lg">{course ? "Save course details" : "Create course draft"}</SubmitButton>
+        <SubmitButton pendingLabel="Saving course…" size="lg" disabled={readOnly}>{course ? "Save course details" : "Create course draft"}</SubmitButton>
         <Button asChild variant="ghost"><Link href={course ? `/learn/${course.slug}` : "/admin/courses"}>{course ? "Preview course" : "Cancel"}</Link></Button>
       </div>
     </form>

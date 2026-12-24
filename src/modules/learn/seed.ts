@@ -10,7 +10,7 @@ export async function seed({ db, adminId, log }: SeedContext): Promise<void> {
   for (const { lessons, ...course } of courses) {
     const added = await db.transaction(async (tx) => {
       const [inserted] = await tx.insert(learnCourses)
-        .values({ ...course, seedKey: course.slug, createdBy: adminId, status: "published" })
+        .values({ ...course, seedKey: course.slug, createdBy: adminId, status: "published", publicListed: true })
         .onConflictDoNothing().returning({ id: learnCourses.id });
       if (!inserted) return false;
       await tx.insert(learnLessons).values(lessons.map((lesson) => ({

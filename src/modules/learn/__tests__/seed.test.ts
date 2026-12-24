@@ -16,11 +16,12 @@ it("imports all six validated courses and thirty Markdown lessons, preserving ed
   const courses = await t.db.select().from(learnCourses);
   const lessons = await t.db.select().from(learnLessons);
   expect(courses).toHaveLength(6);
+  expect(courses.every((course) => course.status === "published" && course.publicListed)).toBe(true);
   expect(lessons).toHaveLength(30);
   expect(lessons.every((lesson) => lesson.checks.length === 3 && lesson.body.includes("## Try it"))).toBe(true);
   const editedCourse = courses[0];
   const editedLesson = lessons.find((lesson) => lesson.courseId === editedCourse.id)!;
-  await t.db.update(learnCourses).set({ slug: "editor-renamed-course", title: "Editor-managed curriculum", status: "draft" })
+  await t.db.update(learnCourses).set({ slug: "editor-renamed-course", title: "Editor-managed curriculum", status: "draft", publicListed: false })
     .where(eq(learnCourses.id, editedCourse.id));
   await t.db.update(learnLessons).set({ body: "An editor's carefully reviewed replacement lesson.", status: "draft" })
     .where(eq(learnLessons.id, editedLesson.id));
@@ -28,7 +29,7 @@ it("imports all six validated courses and thirty Markdown lessons, preserving ed
   expect(await t.db.select().from(learnCourses)).toHaveLength(6);
   expect(await t.db.select().from(learnLessons)).toHaveLength(30);
   expect((await t.db.select().from(learnCourses).where(eq(learnCourses.id, editedCourse.id)))[0])
-    .toMatchObject({ slug: "editor-renamed-course", title: "Editor-managed curriculum", status: "draft" });
+    .toMatchObject({ slug: "editor-renamed-course", title: "Editor-managed curriculum", status: "draft", publicListed: false });
   expect((await t.db.select().from(learnLessons).where(eq(learnLessons.id, editedLesson.id)))[0])
     .toMatchObject({ body: "An editor's carefully reviewed replacement lesson.", status: "draft" });
 });

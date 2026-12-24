@@ -10,13 +10,19 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { keepForm } from "@/lib/actions";
 import { createLessonAction, updateLessonAction } from "../actions";
 import type { Lesson } from "../queries";
 import type { KnowledgeCheck } from "../types";
 import type { LessonInput } from "../validation";
 import { EditorFeedback } from "./editor-feedback";
+import { useSavedVersion } from "./editor-version";
 
-export function LessonForm({ courseId, lesson, position = 1 }: { courseId: string; lesson?: Lesson; position?: number }) {
+export function LessonForm({ courseId, lesson, position = 1, readOnly = false }: {
+  courseId: string; lesson?: Lesson; position?: number;
+  /** The page says why (`PublicCourseNote`). */
+  readOnly?: boolean;
+}) {
   const [data, setData] = useState<LessonInput>(() => lesson ? {
     slug: lesson.slug, title: lesson.title, summary: lesson.summary, body: lesson.body,
     minutes: lesson.minutes, position: lesson.position, checks: lesson.checks,
@@ -27,7 +33,9 @@ export function LessonForm({ courseId, lesson, position = 1 }: { courseId: strin
     })),
   });
   const action = lesson ? updateLessonAction.bind(null, courseId, lesson.id) : createLessonAction.bind(null, courseId);
-  const [state, submit, pending] = useActionState(action, null);
+  const [state, submit, pending] = useActionState(keepForm(action), null);
+  useSavedVersion(state);
+  const locked = pending || readOnly;
   const prefix = useId();
   const change = <K extends keyof LessonInput>(key: K, value: LessonInput[K]) => setData((current) => ({ ...current, [key]: value }));
   const changeCheck = (index: number, patch: Partial<KnowledgeCheck>) =>
@@ -43,7 +51,7 @@ export function LessonForm({ courseId, lesson, position = 1 }: { courseId: strin
 
   return (
     <form action={submit} onReset={(event) => event.preventDefault()} className="space-y-6">
-      <fieldset disabled={pending} className="min-w-0 space-y-6">
+      <fieldset disabled={locked} className="min-w-0 space-y-6">
         <legend className="sr-only">Lesson editor</legend>
         <div className="space-y-5 rounded-2xl bg-card p-5 shadow-xs ring-1 ring-foreground/8 sm:p-7">
           <h2 className="font-display text-xl font-semibold">Shape the lesson</h2>
@@ -77,7 +85,7 @@ export function LessonForm({ courseId, lesson, position = 1 }: { courseId: strin
               onChange={(event) => change("summary", event.target.value)} aria-invalid={invalid("summary")} />
           </div>
           <MarkdownEditor name="body" label="Lesson reading & activity" value={data.body} onValueChange={(value) => change("body", value)}
-            required minLength={20} maxLength={30000} rows={18} error={getFieldError(state, "body")} disabled={pending}
+            required minLength={20} maxLength={30000} rows={18} error={getFieldError(state, "body")} disabled={locked}
             helperText="Start with a hook. Use short sections, a practical “Try it” activity, and key takeaways. Original writing only; no student photos, uploads, or personal information." />
         </div>
         <section aria-labelledby={`${prefix}-checks`} className="space-y-5">
@@ -131,7 +139,7 @@ export function LessonForm({ courseId, lesson, position = 1 }: { courseId: strin
       </fieldset>
       <EditorFeedback state={state} />
       <div className="flex flex-wrap items-center gap-3">
-        <SubmitButton pendingLabel="Saving lesson…" size="lg">{lesson ? "Save lesson & checks" : "Create lesson draft"}</SubmitButton>
+        <SubmitButton pendingLabel="Saving lesson…" size="lg" disabled={readOnly}>{lesson ? "Save lesson & checks" : "Create lesson draft"}</SubmitButton>
         <Button asChild variant="ghost"><Link href={`/admin/courses/${courseId}`}>Back to course</Link></Button>
       </div>
     </form>

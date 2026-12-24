@@ -32,8 +32,8 @@ describe("published, private learning", () => {
     expect(JSON.stringify(reader)).not.toContain("answerIndex");
     expect(JSON.stringify(reader)).not.toContain("explanation");
     for (const viewer of [member, leader]) {
-      await expect(completeLesson(viewer, submission(lessons[1]))).rejects.toThrow("not available");
-      await expect(completeLesson(viewer, submission(draftLesson))).rejects.toThrow("not available");
+      await expect(completeLesson(viewer, submission(viewer, lessons[1]))).rejects.toThrow("not available");
+      await expect(completeLesson(viewer, submission(viewer, draftLesson))).rejects.toThrow("not available");
     }
     expect(await t.db.select().from(learnProgress)).toHaveLength(0);
   });
@@ -44,7 +44,7 @@ describe("published, private learning", () => {
     const manager = await createTestUser(t.db, { role: "admin" });
     const { course, lessons } = await publishedCourse(t.db);
     expect(await getContinueLearning(member.id)).toMatchObject({ mode: "start", lesson: { id: lessons[0].id, number: 1 } });
-    await completeLesson(member, submission(lessons[0]));
+    await completeLesson(member, submission(member, lessons[0]));
     expect(await getContinueLearning(member.id)).toMatchObject({ mode: "continue", lesson: { id: lessons[1].id, number: 2 } });
     expect(await getContinueLearning(other.id)).toMatchObject({ mode: "start", lesson: { id: lessons[0].id } });
     expect(await getLearningSummary(member.id)).toEqual({
@@ -55,7 +55,7 @@ describe("published, private learning", () => {
     for (const viewer of [other, manager]) {
       expect((await getLesson(viewer, course.slug, lessons[0].slug))?.completion).toBeNull();
     }
-    await completeLesson(member, submission(lessons[1]));
+    await completeLesson(member, submission(member, lessons[1]));
     expect(await getContinueLearning(member.id)).toBeNull();
     expect((await getLearningSummary(member.id)).completedCourses).toBe(1);
   });
@@ -65,23 +65,23 @@ describe("published, private learning", () => {
     const pending = await createTestUser(t.db, { ageBand: "under13" });
     const { lessons } = await publishedCourse(t.db, 1);
     expect(await listPublishedCourses(guest)).toHaveLength(1);
-    const guestResult = await completeLesson(guest, submission(lessons[0]));
+    const guestResult = await completeLesson(guest, submission(guest, lessons[0]));
     expect(guestResult).toMatchObject({ rewards: { xp: 0, coins: 0 }, badges: [], courseJustCompleted: true });
     expect((await getLearningSummary(guest.id)).completedCourses).toBe(1);
     expect(await t.db.select().from(ledger).where(eq(ledger.userId, guest.id))).toHaveLength(0);
     expect(await t.db.select().from(userBadges).where(eq(userBadges.userId, guest.id))).toHaveLength(0);
     expect(await t.db.select().from(notifications).where(eq(notifications.userId, guest.id))).toHaveLength(0);
-    expect((await completeLesson(pending, submission(lessons[0]))).rewards.xp).toBe(120);
+    expect((await completeLesson(pending, submission(pending, lessons[0]))).rewards.xp).toBe(120);
   });
 
   it("denies paused accounts even with a stale session and cascades private progress on account deletion", async () => {
     const member = await createTestUser(t.db);
     const { course, lessons } = await publishedCourse(t.db, 1);
     await t.db.update(user).set({ banned: true }).where(eq(user.id, member.id));
-    await expect(completeLesson(member, submission(lessons[0]))).rejects.toThrow(UserFacingError);
+    await expect(completeLesson(member, submission(member, lessons[0]))).rejects.toThrow(UserFacingError);
     expect(await getContinueLearning(member.id)).toBeNull();
     await t.db.update(user).set({ banned: false }).where(eq(user.id, member.id));
-    await completeLesson(member, submission(lessons[0]));
+    await completeLesson(member, submission(member, lessons[0]));
     await t.db.delete(user).where(eq(user.id, member.id));
     expect(await t.db.select().from(learnProgress)).toHaveLength(0);
     expect(await t.db.select().from(learnCourseCompletions)).toHaveLength(0);
@@ -93,7 +93,7 @@ describe("canonical grading and durable rewards", () => {
   it("grades canonical answers on the server and encourages completion even when every answer needs a correction", async () => {
     const member = await createTestUser(t.db);
     const { lessons } = await publishedCourse(t.db);
-    const result = await completeLesson(member, submission(lessons[0], false));
+    const result = await completeLesson(member, submission(member, lessons[0], false));
     expect(result.completion).toMatchObject({ correct: 0, total: 3 });
     expect(result.completion.feedback.every((item) => !item.correct)).toBe(true);
     expect(result.completion.feedback[0]).toMatchObject({ answerIndex: 1, explanation: lessons[0].checks[0].explanation });
@@ -104,7 +104,7 @@ describe("canonical grading and durable rewards", () => {
   it("rejects incomplete, duplicate, unknown, out-of-range, forged-score and stale submissions without persisting anything", async () => {
     const member = await createTestUser(t.db);
     const { lessons } = await publishedCourse(t.db);
-    const input = submission(lessons[0]);
+    const input = submission(member, lessons[0]);
     const invalid = [
       { ...input, answers: input.answers.slice(1) },
       { ...input, answers: [input.answers[0], input.answers[0], input.answers[2]] },
@@ -119,11 +119,20 @@ describe("canonical grading and durable rewards", () => {
     expect(await t.db.select().from(ledger)).toHaveLength(0);
   });
 
+  it("refuses answers from a page that was opened with another account", async () => {
+    const maya = await createTestUser(t.db);
+    const leo = await createTestUser(t.db);
+    const { lessons } = await publishedCourse(t.db, 1);
+    // Maya's tab is still open, but Leo has signed in on the same computer.
+    await expect(completeLesson(leo, submission(maya, lessons[0]))).rejects.toThrow("opened with another account");
+    expect(await t.db.select().from(learnProgress)).toHaveLength(0);
+  });
+
   it("keeps the original score, feedback, timestamps and grants on replay, even after an editor changes the checks", async () => {
     const member = await createTestUser(t.db);
     const leader = await createTestUser(t.db, { role: "leader" });
     const { course, lessons } = await publishedCourse(t.db, 1);
-    const first = await completeLesson(member, submission(lessons[0], false));
+    const first = await completeLesson(member, submission(member, lessons[0], false));
     const [saved] = await t.db.select().from(learnProgress);
     const [milestone] = await t.db.select().from(learnCourseCompletions);
     const initialLedger = await t.db.select().from(ledger);
@@ -131,7 +140,7 @@ describe("canonical grading and durable rewards", () => {
     await updateLesson(leader, course.id, lessons[0].id, lessonInput({
       checks: lessonInput().checks.map((check) => ({ ...check, explanation: "New explanation for a later edition." })),
     }));
-    const replay = await completeLesson(member, submission(lessons[0]));
+    const replay = await completeLesson(member, submission(member, lessons[0]));
     expect(replay.completion).toEqual(first.completion);
     expect(replay).toMatchObject({ alreadyCompleted: true, rewards: { xp: 0, coins: 0 }, badges: [], courseJustCompleted: false });
     expect(await t.db.select().from(learnProgress)).toEqual([saved]);
@@ -144,10 +153,10 @@ describe("canonical grading and durable rewards", () => {
     const member = await createTestUser(t.db);
     const { lessons } = await publishedCourse(t.db, 2);
     await award(member.id, { xp: 200, coins: 100 }, "lesson_complete", { refType: "test", refId: "cap" });
-    const completed = await completeLesson(member, submission(lessons[0]));
+    const completed = await completeLesson(member, submission(member, lessons[0]));
     expect(completed.rewards).toEqual({ xp: 0, coins: 0 });
     await t.db.update(ledger).set({ createdAt: new Date(Date.now() - 2 * 86400000) }).where(eq(ledger.reason, "lesson_complete"));
-    const replay = await completeLesson(member, submission(lessons[0]));
+    const replay = await completeLesson(member, submission(member, lessons[0]));
     expect(replay.rewards).toEqual({ xp: 0, coins: 0 });
     expect(replay.completion).toEqual(completed.completion);
     expect(await t.db.select().from(ledger).where(eq(ledger.refId, lessons[0].id))).toHaveLength(0);
@@ -156,7 +165,7 @@ describe("canonical grading and durable rewards", () => {
   it("grants a final lesson, course and badges exactly once under concurrent retries", async () => {
     const member = await createTestUser(t.db);
     const { course, lessons } = await publishedCourse(t.db, 1);
-    const results = await Promise.all(Array.from({ length: 4 }, () => completeLesson(member, submission(lessons[0]))));
+    const results = await Promise.all(Array.from({ length: 4 }, () => completeLesson(member, submission(member, lessons[0]))));
     expect(results.filter((result) => !result.alreadyCompleted)).toHaveLength(1);
     expect(results.filter((result) => result.courseJustCompleted)).toHaveLength(1);
     expect(new Set(results.map((result) => result.completion.completedAt)).size).toBe(1);
@@ -171,7 +180,7 @@ describe("canonical grading and durable rewards", () => {
   it("does not miss a course completion when different final lessons finish together", async () => {
     const member = await createTestUser(t.db);
     const { lessons } = await publishedCourse(t.db, 2);
-    const results = await Promise.all(lessons.map((lesson) => completeLesson(member, submission(lesson))));
+    const results = await Promise.all(lessons.map((lesson) => completeLesson(member, submission(member, lesson))));
     expect(results.filter((result) => result.courseJustCompleted)).toHaveLength(1);
     expect(await t.db.select().from(learnCourseCompletions)).toHaveLength(1);
     expect((await getStats(member.id)).xp).toBe(140);
@@ -181,7 +190,7 @@ describe("canonical grading and durable rewards", () => {
     const member = await createTestUser(t.db);
     const courses = [];
     for (let i = 0; i < 3; i++) courses.push(await publishedCourse(t.db, 1, { position: i + 1 }));
-    await Promise.all(courses.map(({ lessons }) => completeLesson(member, submission(lessons[0]))));
+    await Promise.all(courses.map(({ lessons }) => completeLesson(member, submission(member, lessons[0]))));
     expect(await t.db.select().from(userBadges).where(eq(userBadges.badgeId, "three-courses"))).toHaveLength(1);
     expect(await t.db.select().from(learnCourseCompletions)).toHaveLength(3);
     expect(await getContinueLearning(member.id)).toBeNull();
@@ -189,7 +198,7 @@ describe("canonical grading and durable rewards", () => {
       ...lessonInput({ slug: "one-more-idea", position: 2 }), courseId: courses[0].course.id, status: "published",
     }).returning();
     expect((await getContinueLearning(member.id))?.lesson.id).toBe(newLesson.id);
-    const added = await completeLesson(member, submission(newLesson));
+    const added = await completeLesson(member, submission(member, newLesson));
     expect(added.courseJustCompleted).toBe(false);
     expect(added.rewards.xp).toBe(20);
     expect(await t.db.select().from(learnCourseCompletions)).toHaveLength(3);

@@ -58,3 +58,58 @@ export type ContinueLearning = {
   href: string;
   mode: "start" | "continue";
 };
+
+/** A note as stored. `savedAt` (ISO) is also the version the next save is based on. */
+export type SavedNote = { body: string; savedAt: string };
+export type NoteSaveResult =
+  | { status: "saved"; savedAt: string | null }
+  /** Someone (the member, elsewhere) changed the note in the meantime; nothing was written. */
+  | { status: "conflict"; note: SavedNote }
+  /** The page's owner is signed out, or someone else is signed in by now; nothing was read or written. */
+  | { status: "signed-out" | "other-account" };
+
+/** One note in a list. `lesson` and `course` are null while staff have the lesson or its course hidden. */
+export type LessonNote = {
+  lessonId: string;
+  body: string;
+  updatedAt: Date;
+  lesson: { title: string; href: string } | null;
+  course: { id: string; title: string; emoji: string; tone: Tone } | null;
+};
+
+export type WeekActivity = {
+  /** Monday of the club week, e.g. "2026-12-21". */
+  start: string;
+  lessons: number;
+  minutes: number;
+};
+
+export type CourseProgress = {
+  id: string;
+  slug: string;
+  title: string;
+  emoji: string;
+  tone: Tone;
+  completedLessons: number;
+  totalLessons: number;
+  lastActivityAt: Date;
+  /** The first lesson still to do, or null when every published lesson is done. */
+  next: { title: string; href: string } | null;
+};
+
+export type EarnedCertificate = { courseId: string; title: string; completedAt: Date; href: string };
+
+export type LearningProgress = {
+  /** Everything the member has done, including lessons that are no longer in the library. */
+  totals: { lessons: number; minutes: number; courses: number; certificates: number };
+  /** Published courses the member has started, most recent activity first. */
+  courses: CourseProgress[];
+  /** Published courses not started yet. */
+  coursesLeft: number;
+  /** The last eight club weeks (Monday to Sunday), oldest first, ending with this week. */
+  weeks: WeekActivity[];
+  /** Newest first. */
+  certificates: EarnedCertificate[];
+  /** The three notes edited last. */
+  recentNotes: LessonNote[];
+};

@@ -1,9 +1,12 @@
 import { z } from "zod";
 import { TONES } from "@/lib/tones";
+import { NOTE_MAX, RESERVED_COURSE_SLUGS, RESERVED_LESSON_SLUGS } from "./constants";
 import { COURSE_EMOJIS, LEVELS, PILLARS, PUBLICATION_STATUSES } from "./types";
 
 export const slugSchema = z.string().trim().min(1).max(100)
   .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Use lowercase words separated by hyphens.");
+const unreservedSlug = (reserved: readonly string[]) =>
+  slugSchema.refine((slug) => !reserved.includes(slug), "That word is already used by another page. Choose a different URL slug.");
 export const idSchema = z.uuid({ error: "That item could not be found." });
 export const statusSchema = z.enum(PUBLICATION_STATUSES);
 export const sourceSchema = z.object({
@@ -36,7 +39,7 @@ export const checksSchema = z.array(checkSchema).length(3, "Each lesson needs th
     "Each knowledge check needs a unique ID.");
 
 export const courseInputSchema = z.object({
-  slug: slugSchema,
+  slug: unreservedSlug(RESERVED_COURSE_SLUGS),
   title: z.string().trim().min(3, "Give the course a title.").max(180),
   summary: z.string().trim().min(10, "Add a short course summary.").max(500),
   description: z.string().trim().min(20, "Describe what members will learn.").max(10000),
@@ -49,7 +52,7 @@ export const courseInputSchema = z.object({
 });
 
 export const lessonInputSchema = z.object({
-  slug: slugSchema,
+  slug: unreservedSlug(RESERVED_LESSON_SLUGS),
   title: z.string().trim().min(3, "Give the lesson a title.").max(180),
   summary: z.string().trim().min(10, "Add a short lesson summary.").max(500),
   body: z.string().trim().min(20, "Write the lesson before saving.").max(30000),
@@ -63,10 +66,27 @@ export const answersSchema = z.array(z.object({
   choiceIndex: z.number().int().min(0).max(3),
 }).strict()).length(3, "Choose an answer for all three checks.");
 
+/**
+ * Who the page was opened for. A tab can outlive its session, and on a shared computer someone else may be signed in by
+ * the time it sends something: that must never end up in their note or their progress.
+ */
+const pageAccountSchema = z.string({ error: "Reload the page and try again." }).min(1).max(64);
+
 export const completionInputSchema = z.object({
+  account: pageAccountSchema,
   lessonId: idSchema,
   revision: z.number().int().positive(),
   answers: answersSchema,
+}).strict();
+
+export const noteRefSchema = z.object({ lessonId: idSchema, account: pageAccountSchema }).strict();
+
+export const noteInputSchema = noteRefSchema.extend({
+  // Postgres text can't hold NUL characters, which some apps leave in copied text.
+  body: z.string().transform((value) => value.replaceAll("\u0000", ""))
+    .pipe(z.string().max(NOTE_MAX, `Notes can be up to ${NOTE_MAX.toLocaleString("en-US")} characters.`)),
+  /** When the text this save is based on was saved (null for a new note). */
+  basedOn: z.iso.datetime().nullable(),
 }).strict();
 
 export const courseSeedSchema = courseInputSchema.omit({ position: true }).extend({

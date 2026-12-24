@@ -1,12 +1,16 @@
 import { eq } from "drizzle-orm";
 import { expect, it } from "vitest";
+import { CLUB } from "@/config/club";
 import { auditLog, user } from "@/db/schema";
 import { UserFacingError } from "@/lib/actions";
 import { setupTestDb } from "@/test/db";
 import { createTestUser } from "@/test/factories";
-import { getManagedCourse, getManagedLesson, listManagedCourses } from "../queries";
+import { getManagedCourse, getManagedLesson, getPublicCourse, getPublicPreview, listManagedCourses, listPublicCourses, listPublishedCourses } from "../queries";
 import { learnCourses, learnLessons } from "../schema";
-import { createCourse, createLesson, setCoursePublication, setLessonPublication, updateCourse, updateLesson } from "../service";
+import {
+  courseVersion, createCourse, createLesson, lessonVersion, setCourseListed, setCoursePublication, setLessonPublication, updateCourse,
+  updateLesson,
+} from "../service";
 import { courseInput, lessonInput, publishedCourse } from "./fixtures";
 
 const t = setupTestDb();
@@ -19,6 +23,7 @@ it("authorizes every management read and mutation, including direct IDs and stal
     () => createCourse(member, courseInput()),
     () => updateCourse(member, course.id, courseInput()),
     () => setCoursePublication(member, course.id, "draft"),
+    () => setCourseListed(member, course.id, true),
     () => createLesson(member, course.id, lessonInput()),
     () => updateLesson(member, course.id, lessons[0].id, lessonInput()),
     () => setLessonPublication(member, course.id, lessons[0].id, "draft"),
@@ -140,6 +145,125 @@ it("provides audited course/lesson drafts, edits, ordering and publication with 
     "learn.lesson_published", "learn.course_published", "learn.course_unpublished", "learn.lesson_unpublished",
   ]);
   expect(audits.every((item) => item.actorId === leader.id)).toBe(true);
+});
+
+it("lets only the advisor decide what is on the public website, apart from publishing for members", async () => {
+  const advisorOnly = `Only ${CLUB.advisor.name} can change`;
+  const admin = await createTestUser(t.db, { role: "admin" });
+  const leader = await createTestUser(t.db, { role: "leader" });
+  const { course } = await publishedCourse(t.db, 1);
+  const publicReads = async () => [
+    (await listPublicCourses()).map((item) => item.slug), !!await getPublicCourse(course.slug), !!await getPublicPreview(course.slug),
+  ];
+  const hidden = [[], false, false];
+  const shown = [[course.slug], true, true];
+
+  // A leader's published course is for members. Neither the switch nor an edit with an extra field changes that.
+  await expect(setCourseListed(leader, course.id, true)).rejects.toThrow(advisorOnly);
+  await updateCourse(leader, course.id, { ...courseInput({ slug: course.slug }), publicListed: true });
+  expect((await createCourse(leader, { ...courseInput(), publicListed: true })).publicListed).toBe(false);
+  expect(await publicReads()).toEqual(hidden);
+
+  await setCourseListed(admin, course.id, true);
+  await setCourseListed(admin, course.id, true);
+  expect(await publicReads()).toEqual(shown);
+  await expect(setCourseListed(leader, course.id, false)).rejects.toThrow(advisorOnly);
+  await setCourseListed(admin, course.id, false);
+  expect(await publicReads()).toEqual(hidden);
+  expect((await listPublishedCourses(leader)).map((item) => item.slug)).toContain(course.slug);
+
+  // On a draft the switch takes effect with publishing. That puts the course on the internet, so a leader can't do it.
+  await setCoursePublication(leader, course.id, "draft");
+  await setCourseListed(admin, course.id, true);
+  await updateCourse(leader, course.id, courseInput({ slug: course.slug, summary: "An edit while the course is down." }));
+  await expect(setCoursePublication(leader, course.id, "published")).rejects.toThrow(`only ${CLUB.advisor.name} can publish it`);
+  expect(await publicReads()).toEqual(hidden);
+  await setCoursePublication(admin, course.id, "published");
+  expect(await publicReads()).toEqual(shown);
+
+  // An open admin page of someone who isn't the advisor anymore can't change it either.
+  await t.db.update(user).set({ role: "leader" }).where(eq(user.id, admin.id));
+  await expect(setCourseListed(admin, course.id, false)).rejects.toThrow(advisorOnly);
+  const audits = (await t.db.select().from(auditLog)).filter((entry) => entry.action.endsWith("listed"));
+  expect(audits.map((entry) => [entry.action, entry.actorId, entry.targetId])).toEqual(
+    ["learn.course_listed", "learn.course_unlisted", "learn.course_listed"].map((action) => [action, admin.id, course.id]));
+});
+
+it("needs the advisor for every change to what visitors read about a public course, but not for drafts in it", async () => {
+  const admin = await createTestUser(t.db, { role: "admin" });
+  const leader = await createTestUser(t.db, { role: "leader" });
+  const { course, lessons } = await publishedCourse(t.db, 2, { publicListed: true });
+  const publicText = async () => JSON.stringify([await getPublicCourse(course.slug), await getPublicPreview(course.slug)]);
+  const before = await publicText();
+  const details = courseInput({ slug: course.slug, description: "Anything a leader would like the internet to read." });
+  const draft = await createLesson(leader, course.id, lessonInput({ slug: "a-new-start", position: 1, title: "A draft that would come first" }));
+  for (const change of [
+    () => updateCourse(leader, course.id, details),
+    () => updateLesson(leader, course.id, lessons[0].id, lessonInput({ slug: "lesson-1", body: "Another text for the lesson everyone can read." })),
+    () => updateLesson(leader, course.id, lessons[1].id, lessonInput({ slug: "lesson-2", position: 1 })),
+    () => setLessonPublication(leader, course.id, draft.id, "published"),
+  ]) await expect(change()).rejects.toThrow(`only ${CLUB.advisor.name} can change what visitors read`);
+  await updateLesson(leader, course.id, draft.id, lessonInput({ slug: "a-new-start", position: 1, title: "A better draft" }));
+  expect(await publicText()).toBe(before);
+
+  await updateCourse(admin, course.id, details);
+  await setLessonPublication(admin, course.id, draft.id, "published");
+  expect(await getPublicPreview(course.slug)).toMatchObject({ course: { description: details.description }, lesson: { title: "A better draft" } });
+  // Off the public website, the course is the leaders' to edit again.
+  await setCourseListed(admin, course.id, false);
+  await updateCourse(leader, course.id, courseInput({ slug: course.slug }));
+  await updateLesson(leader, course.id, lessons[0].id, lessonInput({ slug: "lesson-1", position: 4 }));
+});
+
+it("lets leaders take public text down, without showing visitors a lesson nobody agreed to", async () => {
+  const admin = await createTestUser(t.db, { role: "admin" });
+  const leader = await createTestUser(t.db, { role: "leader" });
+  const { course, lessons } = await publishedCourse(t.db, 3, { publicListed: true });
+  const lessonsShown = async () => (await getPublicPreview(course.slug))?.course.lessonCount ?? 0;
+  expect((await setLessonPublication(leader, course.id, lessons[2].id, "draft")).leftWebsite).toBe(false);
+  expect(await lessonsShown()).toBe(2);
+  // Without the first lesson, visitors could read all of the second one. For members nothing else changes.
+  expect((await setLessonPublication(leader, course.id, lessons[0].id, "draft")).leftWebsite).toBe(true);
+  expect(await lessonsShown()).toBe(0);
+  expect((await listPublishedCourses(leader))[0]).toMatchObject({ id: course.id, totalLessons: 1 });
+
+  await setLessonPublication(leader, course.id, lessons[0].id, "published");
+  await setCourseListed(admin, course.id, true);
+  expect((await setLessonPublication(admin, course.id, lessons[0].id, "draft")).leftWebsite).toBe(false);
+  expect(await lessonsShown()).toBe(1);
+  await setCoursePublication(leader, course.id, "draft");
+  expect(await lessonsShown()).toBe(0);
+});
+
+it("puts on the public website what the advisor had on screen, never an edit that came in between", async () => {
+  const admin = await createTestUser(t.db, { role: "admin" });
+  const leader = await createTestUser(t.db, { role: "leader" });
+  const { course, lessons } = await publishedCourse(t.db, 1);
+  const onScreen = async () => {
+    const page = (await getManagedCourse(admin, course.id))!;
+    return { version: courseVersion(page.course, page.lessons) };
+  };
+  const changed = "changed this after you opened it";
+  let page = await onScreen();
+  await updateLesson(leader, course.id, lessons[0].id, lessonInput({ slug: "lesson-1", body: "Swapped in just before the switch was turned on." }));
+  await expect(setCourseListed(admin, course.id, true, page)).rejects.toThrow(changed);
+  await setCourseListed(admin, course.id, true, await onScreen());
+
+  const draft = await createLesson(leader, course.id, lessonInput({ slug: "a-draft" }));
+  await updateLesson(leader, course.id, draft.id, lessonInput({ slug: "a-draft", body: "Swapped in just before the lesson was published." }));
+  await expect(setLessonPublication(admin, course.id, draft.id, "published", { version: lessonVersion(draft) })).rejects.toThrow(changed);
+
+  await setCoursePublication(leader, course.id, "draft");
+  page = await onScreen();
+  await updateCourse(leader, course.id, courseInput({ slug: course.slug, summary: "Swapped in just before the course was published." }));
+  await expect(setCoursePublication(admin, course.id, "published", page)).rejects.toThrow(changed);
+  // The switch is checked on a draft too. It isn't an edit itself, so the same page can publish right after it.
+  await setCourseListed(admin, course.id, false);
+  await expect(setCourseListed(admin, course.id, true, page)).rejects.toThrow(changed);
+  page = await onScreen();
+  await setCourseListed(admin, course.id, true, page);
+  await setCoursePublication(admin, course.id, "published", page);
+  expect(await getPublicCourse(course.slug)).toMatchObject({ summary: "Swapped in just before the course was published." });
 });
 
 it("rejects duplicate slugs, malformed check keys, and cross-course lesson mutations without partial edits", async () => {

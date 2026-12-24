@@ -1,6 +1,6 @@
 import "server-only";
-import { and, asc, count, eq, sql } from "drizzle-orm";
-import type { z } from "zod";
+import { and, asc, eq, sql } from "drizzle-orm";
+import { z } from "zod";
 import { db as defaultDb, type Database } from "@/db";
 import { user } from "@/db/schema/auth";
 import { isUniqueViolation } from "@/db/errors";
@@ -12,7 +12,12 @@ import { awardBadge } from "@/lib/badges";
 import type { BadgeId } from "@/lib/badges/catalog";
 import { award, REWARDS } from "@/lib/economy";
 import { assertCanPost, checkText, TEXT_FLAG_LABELS } from "@/lib/moderation";
-import { assertCourseManager, assertLearner } from "./access";
+import { assertSameVersion, contentVersion } from "@/lib/moderation/version";
+import {
+  assertCanChangePublicText, assertCanListCourses, assertCanPublishCourse, assertCourseManager, assertLearner, canListCourses,
+  isOnPublicWebsite, lockLearner,
+} from "./access";
+import { finishCourseIfDone } from "./completion";
 import { gradeChecks } from "./grading";
 import { learnCourseCompletions, learnCourses, learnLessons, learnProgress } from "./schema";
 import type { CompletionResult, LessonCompletion, PublicationStatus } from "./types";
@@ -22,6 +27,10 @@ import {
 } from "./validation";
 
 type Options = { db?: Database };
+/** `version`: what the advisor had on screen (`EditorVersion`). Text that changed since then doesn't go on the public website unread. */
+type ReleaseOptions = Options & { version?: string };
+type Course = typeof learnCourses.$inferSelect;
+type Lesson = typeof learnLessons.$inferSelect;
 
 function parse<S extends z.ZodType>(schema: S, input: unknown): z.infer<S> {
   const result = schema.safeParse(input);
@@ -36,6 +45,7 @@ async function checkManagerAccount(viewer: SessionUser, db: Database) {
     .from(user).where(eq(user.id, viewer.id)).for("share");
   if (!can(account, "courses.manage")) throw new UserFacingError("Only course managers can make this change.");
   assertCanPost(account);
+  return account;
 }
 
 function assertSafeText(kind: "course" | "lesson", parts: string[]) {
@@ -68,6 +78,33 @@ async function lockCourse(db: Database, courseId: string) {
   return course;
 }
 
+/** The published lessons in reading order. The first one is what visitors can read in full. */
+async function publishedLessons(db: Database, courseId: string) {
+  return db.select().from(learnLessons).where(and(eq(learnLessons.courseId, courseId), eq(learnLessons.status, "published")))
+    .orderBy(asc(learnLessons.position), asc(learnLessons.slug));
+}
+
+/** Fingerprint of everything the course form edits. The public switch and publishing don't change it. */
+export const courseTextVersion = (course: Course): string =>
+  contentVersion(...courseInputSchema.keyof().options.map((field) => JSON.stringify(course[field])));
+
+/** What the public website would show of a course: `<its own text>.<its published lessons>` (`EditorVersion` relies on the dot). */
+export function courseVersion(course: Course, lessons: Pick<Lesson, "id" | "status" | "revision">[]): string {
+  const shown = lessons.filter((lesson) => lesson.status === "published").map(lessonVersion);
+  return `${courseTextVersion(course)}.${contentVersion(...shown.sort())}`;
+}
+
+/** Every edit of a lesson is a new revision. */
+export const lessonVersion = (lesson: Pick<Lesson, "id" | "revision">): string => `${lesson.id}:${lesson.revision}`;
+
+async function saveListing(tx: Database, actorId: string, course: Course, listed: boolean) {
+  const [saved] = await tx.update(learnCourses).set({ publicListed: listed, updatedAt: new Date() })
+    .where(eq(learnCourses.id, course.id)).returning();
+  await audit(actorId, listed ? "learn.course_listed" : "learn.course_unlisted",
+    { targetType: "learn_course", targetId: course.id, meta: { title: course.title } }, { db: tx });
+  return saved;
+}
+
 async function slugConflict<T>(work: () => Promise<T>, kind: "course" | "lesson"): Promise<T> {
   try {
     return await work();
@@ -95,8 +132,8 @@ export async function updateCourse(viewer: SessionUser, courseId: string, input:
   parse(idSchema, courseId);
   const data = parse(courseInputSchema, input);
   return slugConflict(() => (opts.db ?? defaultDb).transaction(async (tx) => {
-    await checkManagerAccount(viewer, tx);
-    await lockCourse(tx, courseId);
+    const account = await checkManagerAccount(viewer, tx);
+    assertCanChangePublicText(account, await lockCourse(tx, courseId));
     assertSafeCourse(data);
     const [course] = await tx.update(learnCourses).set({ ...data, updatedAt: new Date() })
       .where(eq(learnCourses.id, courseId)).returning();
@@ -105,19 +142,21 @@ export async function updateCourse(viewer: SessionUser, courseId: string, input:
   }), "course");
 }
 
-export async function setCoursePublication(viewer: SessionUser, courseId: string, status: PublicationStatus, opts: Options = {}) {
+/** Taking a course down is always possible. Publishing one that is set to be public is the advisor's decision. */
+export async function setCoursePublication(viewer: SessionUser, courseId: string, status: PublicationStatus, opts: ReleaseOptions = {}) {
   assertCourseManager(viewer);
   parse(idSchema, courseId);
   parse(statusSchema, status);
   return (opts.db ?? defaultDb).transaction(async (tx) => {
-    await checkManagerAccount(viewer, tx);
+    const account = await checkManagerAccount(viewer, tx);
     const course = await lockCourse(tx, courseId);
     if (status === "published") {
+      assertCanPublishCourse(account, course);
       assertSafeCourse(parse(courseInputSchema, course));
-      const lessons = await tx.select().from(learnLessons)
-        .where(and(eq(learnLessons.courseId, courseId), eq(learnLessons.status, "published")));
+      const lessons = await publishedLessons(tx, courseId);
       if (!lessons.length) throw new UserFacingError("Publish at least one lesson before publishing this course.");
       for (const lesson of lessons) assertSafeLesson(parse(lessonInputSchema, lesson));
+      if (course.publicListed) assertSameVersion(opts.version, courseVersion(course, lessons));
     }
     if (course.status === status) return course;
     const [saved] = await tx.update(learnCourses).set({ status, updatedAt: new Date() })
@@ -128,6 +167,25 @@ export async function setCoursePublication(viewer: SessionUser, courseId: string
   });
 }
 
+/**
+ * Put a course on the public website or take it off. That is the advisor's decision, apart from publishing the course
+ * for members. On a draft it takes effect once the course is published.
+ */
+export async function setCourseListed(viewer: SessionUser, courseId: string, listed: boolean, opts: ReleaseOptions = {}) {
+  assertCourseManager(viewer);
+  assertCanListCourses(viewer);
+  parse(idSchema, courseId);
+  parse(z.boolean(), listed);
+  return (opts.db ?? defaultDb).transaction(async (tx) => {
+    assertCanListCourses(await checkManagerAccount(viewer, tx));
+    const course = await lockCourse(tx, courseId);
+    if (course.publicListed === listed) return course;
+    if (listed) assertSameVersion(opts.version, courseVersion(course, await publishedLessons(tx, courseId)));
+    return saveListing(tx, viewer.id, course, listed);
+  });
+}
+
+/** New lessons are drafts, so leaders can add them to public courses too. */
 export async function createLesson(viewer: SessionUser, courseId: string, input: unknown, opts: Options = {}) {
   assertCourseManager(viewer);
   parse(idSchema, courseId);
@@ -149,8 +207,11 @@ export async function updateLesson(viewer: SessionUser, courseId: string, lesson
   parse(idSchema, lessonId);
   const data = parse(lessonInputSchema, input);
   return slugConflict(() => (opts.db ?? defaultDb).transaction(async (tx) => {
-    await checkManagerAccount(viewer, tx);
-    await lockCourse(tx, courseId);
+    const account = await checkManagerAccount(viewer, tx);
+    const course = await lockCourse(tx, courseId);
+    const [current] = await tx.select({ status: learnLessons.status }).from(learnLessons)
+      .where(and(eq(learnLessons.id, lessonId), eq(learnLessons.courseId, courseId)));
+    if (current?.status === "published") assertCanChangePublicText(account, course);
     assertSafeLesson(data);
     const [lesson] = await tx.update(learnLessons)
       .set({ ...data, revision: sql`${learnLessons.revision} + 1`, updatedAt: new Date() })
@@ -162,34 +223,45 @@ export async function updateLesson(viewer: SessionUser, courseId: string, lesson
   }), "lesson");
 }
 
+/**
+ * Taking a lesson down is always possible. Without the first lesson, though, visitors could read all of the next one,
+ * which nobody agreed to. So when a leader takes the first lesson of a public course down, the course also leaves the
+ * public website (`leftWebsite`) until the advisor puts it back.
+ *
+ * Returns the lesson with its course, which decides who sees it now.
+ */
 export async function setLessonPublication(
-  viewer: SessionUser, courseId: string, lessonId: string, status: PublicationStatus, opts: Options = {},
+  viewer: SessionUser, courseId: string, lessonId: string, status: PublicationStatus, opts: ReleaseOptions = {},
 ) {
   assertCourseManager(viewer);
   parse(idSchema, courseId);
   parse(idSchema, lessonId);
   parse(statusSchema, status);
   return (opts.db ?? defaultDb).transaction(async (tx) => {
-    await checkManagerAccount(viewer, tx);
-    const course = await lockCourse(tx, courseId);
+    const account = await checkManagerAccount(viewer, tx);
+    let course = await lockCourse(tx, courseId);
     const [lesson] = await tx.select().from(learnLessons)
       .where(and(eq(learnLessons.id, lessonId), eq(learnLessons.courseId, courseId)));
     if (!lesson) throw new UserFacingError("That lesson could not be found in this course.");
     if (status === "published") {
+      assertCanChangePublicText(account, course);
       assertSafeCourse(parse(courseInputSchema, course));
       assertSafeLesson(parse(lessonInputSchema, lesson));
     }
-    if (lesson.status === status) return lesson;
+    let leftWebsite = false;
+    if (lesson.status === status) return { ...lesson, course, leftWebsite };
+    if (status === "published" && isOnPublicWebsite(course)) assertSameVersion(opts.version, lessonVersion(lesson));
     if (status === "draft" && course.status === "published") {
-      const [published] = await tx.select({ total: count() }).from(learnLessons)
-        .where(and(eq(learnLessons.courseId, courseId), eq(learnLessons.status, "published")));
-      if (published.total <= 1) throw new UserFacingError("Unpublish the course before hiding its last published lesson.");
+      const published = await publishedLessons(tx, courseId);
+      if (published.length <= 1) throw new UserFacingError("Unpublish the course before hiding its last published lesson.");
+      leftWebsite = isOnPublicWebsite(course) && published[0].id === lessonId && !canListCourses(account);
+      if (leftWebsite) course = await saveListing(tx, viewer.id, course, false);
     }
     const [saved] = await tx.update(learnLessons).set({ status, updatedAt: new Date() })
       .where(eq(learnLessons.id, lessonId)).returning();
     await audit(viewer.id, status === "published" ? "learn.lesson_published" : "learn.lesson_unpublished",
       { targetType: "learn_lesson", targetId: lessonId, meta: { courseId } }, { db: tx });
-    return saved;
+    return { ...saved, course, leftWebsite };
   });
 }
 
@@ -207,11 +279,11 @@ export function completionSnapshot(progress: typeof learnProgress.$inferSelect):
 export async function completeLesson(viewer: SessionUser, input: unknown, opts: Options = {}): Promise<CompletionResult> {
   assertLearner(viewer);
   const data = parse(completionInputSchema, input);
+  if (data.account !== viewer.id) {
+    throw new UserFacingError("This page was opened with another account, so nothing was saved. Reload it to see your own progress, or sign in with that account in another tab and try again.");
+  }
   return (opts.db ?? defaultDb).transaction(async (tx) => {
-    // Serialize this learner's completions (including the third-course badge) without blocking FK key-share locks.
-    const [account] = await tx.select({ role: user.role, banned: user.banned, consentStatus: user.consentStatus })
-      .from(user).where(eq(user.id, viewer.id)).for("no key update");
-    if (!can(account, "learn.use")) throw new UserFacingError("You don't have access to learning right now.");
+    await lockLearner(tx, viewer.id);
     const [location] = await tx.select({ courseId: learnLessons.courseId }).from(learnLessons)
       .where(eq(learnLessons.id, data.lessonId));
     if (!location) throw new UserFacingError("That lesson is not available.");
@@ -246,34 +318,13 @@ export async function completeLesson(viewer: SessionUser, input: unknown, opts: 
     const badges: BadgeId[] = [];
     if (await awardBadge(viewer.id, "first-lesson", { db: tx })) badges.push("first-lesson");
 
-    const publishedLessons = await tx.select({ id: learnLessons.id, progressId: learnProgress.id })
-      .from(learnLessons).leftJoin(learnProgress,
-        and(eq(learnProgress.lessonId, learnLessons.id), eq(learnProgress.userId, viewer.id)))
-      .where(and(eq(learnLessons.courseId, course.id), eq(learnLessons.status, "published")))
-      .orderBy(asc(learnLessons.position), asc(learnLessons.slug));
-    const allDone = publishedLessons.length > 0 && publishedLessons.every((item) => item.progressId !== null);
-    let courseJustCompleted = false;
-    const rewards = { xp: lessonReward.xp, coins: lessonReward.coins };
-    if (allDone && !courseMilestone) {
-      const milestones = await tx.insert(learnCourseCompletions)
-        .values({ userId: viewer.id, courseId: course.id, lessonIds: publishedLessons.map((item) => item.id) })
-        .onConflictDoNothing({ target: [learnCourseCompletions.userId, learnCourseCompletions.courseId] })
-        .returning({ id: learnCourseCompletions.id });
-      courseJustCompleted = milestones.length > 0;
-      if (courseJustCompleted) {
-        const reward = await award(viewer.id, REWARDS.course_complete, "course_complete",
-          { db: tx, once: true, refType: "course", refId: course.id });
-        rewards.xp += reward.xp;
-        rewards.coins += reward.coins;
-        if (await awardBadge(viewer.id, "course-complete", { db: tx })) badges.push("course-complete");
-        const [finished] = await tx.select({ total: count() }).from(learnCourseCompletions)
-          .where(eq(learnCourseCompletions.userId, viewer.id));
-        if (finished.total >= 3 && await awardBadge(viewer.id, "three-courses", { db: tx })) badges.push("three-courses");
-      }
-    }
+    const finish = courseMilestone ? null : await finishCourseIfDone(tx, viewer.id, course);
+    const courseJustCompleted = !!finish?.justCompleted;
     return {
       completion: completionSnapshot(progress), alreadyCompleted: false,
-      courseCompleted: !!courseMilestone || courseJustCompleted, courseJustCompleted, rewards, badges,
+      courseCompleted: !!courseMilestone || courseJustCompleted, courseJustCompleted,
+      rewards: { xp: lessonReward.xp + (finish?.rewards.xp ?? 0), coins: lessonReward.coins + (finish?.rewards.coins ?? 0) },
+      badges: [...badges, ...(finish?.badges ?? [])],
     };
   });
 }

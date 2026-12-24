@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { check, index, integer, jsonb, pgTable, text, timestamp, uniqueIndex } from "drizzle-orm/pg-core";
+import { boolean, check, index, integer, jsonb, pgTable, text, timestamp, uniqueIndex } from "drizzle-orm/pg-core";
 import { user } from "../../db/schema/auth";
 import type { Tone } from "../../lib/tones";
 import type { CheckFeedback, CourseSource, KnowledgeCheck, PublicationStatus } from "./types";
@@ -22,6 +22,8 @@ export const learnCourses = pgTable("learn_courses", {
   tone: text("tone").$type<Tone>().notNull(),
   position: integer("position").default(1).notNull(),
   status: text("status").$type<PublicationStatus>().default("draft").notNull(),
+  /** On the public website while the course is published. Only the advisor decides this (`setCourseListed`). */
+  publicListed: boolean("public_listed").default(false).notNull(),
   sources: jsonb("sources").$type<CourseSource[]>().default([]).notNull(),
   createdBy: text("created_by").references(() => user.id, { onDelete: "set null" }),
   createdAt: createdAt(),
@@ -79,7 +81,28 @@ export const learnCourseCompletions = pgTable("learn_course_completions", {
   courseId: text("course_id").notNull().references(() => learnCourses.id, { onDelete: "cascade" }),
   lessonIds: jsonb("lesson_ids").$type<string[]>().notNull(),
   completedAt: timestamp("completed_at", { withTimezone: true }).defaultNow().notNull(),
+  /** Eight characters from `shortCode()`, shown as CV-XXXX-XXXX. Null on older rows until the certificate is first opened. */
+  certificateCode: text("certificate_code"),
+  /** The course title as printed on the certificate, so renaming or hiding the course later never changes it. */
+  certificateTitle: text("certificate_title"),
 }, (t) => [
   uniqueIndex("learn_course_completions_user_course_unique").on(t.userId, t.courseId),
+  uniqueIndex("learn_course_completions_certificate_code_unique").on(t.certificateCode),
   index("learn_course_completions_course_idx").on(t.courseId),
+]);
+
+/** One private note per lesson per member. Only its owner can read it: there is no staff view. */
+export const learnNotes = pgTable("learn_notes", {
+  id: id(),
+  userId: text("user_id").notNull().references(() => user.id, { onDelete: "cascade" }),
+  lessonId: text("lesson_id").notNull().references(() => learnLessons.id, { onDelete: "cascade" }),
+  /** Plain text. Clearing a note deletes the row. */
+  body: text("body").notNull(),
+  createdAt: createdAt(),
+  /** Written by the service in whole milliseconds: it doubles as the version a later save is based on. */
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull(),
+}, (t) => [
+  uniqueIndex("learn_notes_user_lesson_unique").on(t.userId, t.lessonId),
+  index("learn_notes_lesson_idx").on(t.lessonId),
+  check("learn_notes_body_check", sql`char_length(${t.body}) between 1 and 5000`),
 ]);
