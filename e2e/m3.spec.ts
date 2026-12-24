@@ -1,6 +1,8 @@
-import { randomInt } from "node:crypto";
-import { expect, test, type BrowserContext, type Locator, type Page, type TestInfo } from "@playwright/test";
-import { z } from "zod";
+import { expect, test, type BrowserContext, type Page } from "@playwright/test";
+import {
+  activate, captureLayouts, CHECK_IN_CODE, choose, cleanUp, clock, clubNow, confirm, escapeRegExp, expectDeleted, expectUnavailable,
+  lastSegment, localOrigin, menuAction, newRunId, openContexts, signIn, UUID,
+} from "./support";
 
 /*
  * M3 community journeys: meetings, forum, Q&A, blog, volunteer hours and the hub widgets, as member_demo,
@@ -16,114 +18,7 @@ import { z } from "zod";
  */
 test.use({ trace: "off" });
 
-const LOCAL_HOSTS = ["localhost", "127.0.0.1", "[::1]"];
-const CLUB_TIME_ZONE = "America/Los_Angeles";
-const UUID = "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}";
-const CHECK_IN_CODE = /^[2-9A-HJKMNP-Z]{6}$/;
 const PREFIX = "Browser check";
-/** Consonants only, so the run id never reads as a word to the profanity filter (and stays searchable). */
-const RUN_LETTERS = "bdghjmnpqrvwxz";
-
-function newRunId(): string {
-  let value = Date.now() * 100 + randomInt(100);
-  let id = "";
-  do {
-    id = RUN_LETTERS[value % RUN_LETTERS.length] + id;
-    value = Math.floor(value / RUN_LETTERS.length);
-  } while (value > 0);
-  return id;
-}
-
-/** Today's club day (YYYY-MM-DD) and the minutes since midnight, in club time. */
-function clubNow(): { day: string; minutes: number } {
-  const parts = new Intl.DateTimeFormat("en-US", {
-    timeZone: CLUB_TIME_ZONE,
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-    hourCycle: "h23",
-  }).formatToParts(new Date());
-  const part = (type: Intl.DateTimeFormatPartTypes) => parts.find((item) => item.type === type)?.value ?? "";
-  return { day: `${part("year")}-${part("month")}-${part("day")}`, minutes: Number(part("hour")) * 60 + Number(part("minute")) };
-}
-
-const clock = (minutes: number) => `${String(Math.floor(minutes / 60)).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`;
-const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-const lastSegment = (page: Page) => new URL(page.url()).pathname.split("/").at(-1);
-
-async function signIn(page: Page, username: string, password: string | undefined) {
-  if (!password) throw new Error(`A password for ${username} is required for M3 browser checks.`);
-  await page.goto("/login?next=%2Fhub", { waitUntil: "load" });
-  await page.getByLabel("Username", { exact: true }).fill(username);
-  const passwordInput = page.getByLabel("Password", { exact: true });
-  await expect(passwordInput).toBeVisible();
-  await passwordInput.fill(password);
-  await page.getByRole("button", { name: "Sign in", exact: true }).click();
-  await expect(page).toHaveURL(/\/hub$/);
-}
-
-/** Keyboard selection (also proves the visually hidden radios and checkboxes are reachable). */
-async function choose(input: Locator) {
-  await input.focus();
-  await input.press("Space");
-  await expect(input).toBeChecked();
-}
-
-/** Keyboard activation for buttons in sticky bottom bars, which share their corner with toasts. */
-async function activate(button: Locator) {
-  await button.focus();
-  await button.press("Enter");
-}
-
-async function noOverflow(page: Page) {
-  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
-}
-
-async function captureLayouts(page: Page, info: TestInfo, name: string) {
-  await page.evaluate(() => document.fonts.ready.then(() => undefined));
-  await page.screenshot({ path: info.outputPath(`${name}-desktop.png`), fullPage: true, animations: "disabled", caret: "initial" });
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.emulateMedia({ colorScheme: "dark" });
-  await expect(page.locator("html")).toHaveClass(/(?:^|\s)dark(?:\s|$)/);
-  await noOverflow(page);
-  await page.screenshot({ path: info.outputPath(`${name}-mobile-dark.png`), fullPage: true, animations: "disabled", caret: "initial" });
-  await page.setViewportSize({ width: 1280, height: 900 });
-  await page.emulateMedia({ colorScheme: "light" });
-}
-
-/** A page other members can't open: the not-found heading, and the private text isn't in the HTML. */
-async function expectUnavailable(page: Page, path: string, heading: string, privateText: string) {
-  const response = await page.goto(path, { waitUntil: "load" });
-  if (!response) throw new Error(`${path} did not return a response.`);
-  // A streamed Next.js not-found response can keep HTTP 200.
-  await expect(page.getByRole("heading", { name: heading, exact: true })).toBeVisible();
-  expect(await response.text()).not.toContain(privateText);
-}
-
-/**
- * A deleted item is gone for its author too. (Only the heading is checked: the author's own notifications,
- * e.g. "New reply to …", may still quote the title.)
- */
-async function expectDeleted(page: Page, path: string, heading: string) {
-  await page.goto(path, { waitUntil: "load" });
-  await expect(page.getByRole("heading", { name: heading, exact: true })).toBeVisible();
-}
-
-/** Confirms an alert dialog (ConfirmDialog / ConfirmAction) and waits for it to close. */
-async function confirm(page: Page, title: string, button: string) {
-  const dialog = page.getByRole("alertdialog", { name: title });
-  await dialog.getByRole("button", { name: button, exact: true }).click();
-  await expect(dialog).toBeHidden();
-}
-
-/** Opens a "More actions" menu inside `scope` and picks an item. */
-async function menuAction(page: Page, scope: Locator, menu: string, item: string) {
-  await scope.getByRole("button", { name: menu, exact: true }).click();
-  await page.getByRole("menuitem", { name: item, exact: true }).click();
-}
-
 /** Closes check-in if it is open, then deletes the special meeting (its RSVPs and check-ins go with it). */
 async function removeMeeting(admin: Page, date: string) {
   await admin.goto(`/admin/meetings/${date}`, { waitUntil: "load" });
@@ -232,17 +127,8 @@ test.describe("M3 community journeys", () => {
 
   test.beforeAll(async ({ browser, baseURL }) => {
     test.setTimeout(120_000);
-    const target = new URL(baseURL ?? origin);
-    if (!LOCAL_HOSTS.includes(target.hostname)) throw new Error("M3 browser journeys only run against a local development/CI site.");
-    const database = z.url().safeParse(process.env.DATABASE_URL);
-    if (!database.success) throw new Error("A local DATABASE_URL is required for M3 browser checks.");
-    const databaseUrl = new URL(database.data);
-    if (!LOCAL_HOSTS.includes(databaseUrl.hostname) || !["/civic_dev", "/civic_ci"].includes(databaseUrl.pathname)) {
-      throw new Error("M3 browser journeys require the local development or CI database.");
-    }
-    origin = target.origin;
-    contexts = await Promise.all([1, 2, 3, 4].map(() =>
-      browser.newContext({ baseURL: origin, viewport: { width: 1280, height: 900 }, colorScheme: "light", reducedMotion: "reduce" })));
+    origin = localOrigin(baseURL);
+    contexts = await openContexts(browser, origin, 4);
     [member, leader, alumni, admin] = await Promise.all(contexts.map((context) => context.newPage()));
     await signIn(member, "member_demo", process.env.SEED_DEMO_PASSWORD);
     await signIn(leader, "leader_demo", process.env.SEED_DEMO_PASSWORD);
@@ -252,7 +138,7 @@ test.describe("M3 community journeys", () => {
 
   test.afterAll(async () => {
     test.setTimeout(180_000);
-    const cleanups = [
+    await cleanUp(contexts, [
       async () => {
         if (meetingDate) await removeMeeting(admin, meetingDate);
         meetingDate = undefined;
@@ -285,20 +171,7 @@ test.describe("M3 community journeys", () => {
         if (logId) await deletePendingLog(member, logId);
         logId = undefined;
       },
-    ];
-    const errors: unknown[] = [];
-    try {
-      for (const cleanup of cleanups) {
-        try {
-          await cleanup();
-        } catch (error) {
-          errors.push(error);
-        }
-      }
-    } finally {
-      await Promise.all(contexts.map((context) => context.close()));
-    }
-    if (errors.length) throw new AggregateError(errors, "M3 browser fixture cleanup failed.");
+    ], "M3");
   });
 
   test("meetings: staff run check-in for a special meeting and attendance stays private", async ({}, info) => {
@@ -718,7 +591,7 @@ test.describe("M3 community journeys", () => {
       await expect(member.getByRole("region", { name: "Recent discussions", exact: true }).getByRole("link").first()).toBeVisible();
       await expect(member.getByRole("region", { name: "Your service hours", exact: true }).getByText(/approved hours?$/)).toBeVisible();
       await expect(
-        member.getByRole("region", { name: "Your drafts", exact: true }).or(member.getByRole("region", { name: "Fresh from the blog", exact: true })),
+        member.getByRole("region", { name: "Your blog posts", exact: true }).or(member.getByRole("region", { name: "Fresh from the blog", exact: true })),
       ).toBeVisible();
       await captureLayouts(member, info, "hub");
     } finally {
