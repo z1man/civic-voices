@@ -10,6 +10,7 @@ import { Field, FieldContent, FieldDescription, FieldError, FieldLabel, FieldLeg
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
 import { Switch } from "@/components/ui/switch";
+import { tryAction } from "@/lib/actions";
 import type { AvatarConfig } from "@/lib/auth/types";
 import { DISPLAY_NAME_MAX } from "@/lib/auth/validation";
 import { setLeaderboardOptInAction, updateProfileAction } from "../actions";
@@ -126,7 +127,7 @@ export function LeaderboardSetting({ optIn, enabled, canEarn }: LeaderboardSetti
     const previous = checked;
     setChecked(next);
     startTransition(async () => {
-      const result = await setLeaderboardOptInAction(next);
+      const result = await tryAction(setLeaderboardOptInAction(next));
       if (!result.ok) {
         setChecked(previous);
         toast.error(result.error);
@@ -144,8 +145,8 @@ export function LeaderboardSetting({ optIn, enabled, canEarn }: LeaderboardSetti
             Show me on club leaderboards
           </FieldLabel>
           <FieldDescription id="leaderboard-opt-in-help">
-            Off unless you turn it on. When it&apos;s on, members can see your display name, avatar, and level or game scores on
-            club leaderboards. Your coins and history always stay private.
+            Off unless you turn it on. When it&apos;s on, members can see your display name, avatar, and level on
+            club leaderboards. Your history always stays private.
           </FieldDescription>
         </FieldContent>
         <Switch

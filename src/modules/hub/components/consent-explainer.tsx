@@ -3,8 +3,8 @@ import { Emoji } from "@/components/shared/emoji";
 import { CLUB } from "@/config/club";
 import { HubCard } from "./hub-section";
 
-const NOW = ["Read everything in the club spaces", "Take lessons, quizzes, and challenges", "Play games, earn XP, coins, and badges"];
-const SOON = ["Post in the forum and Q&A", "Write drafts for the club blog", "Sign classmates' yearbook pages"];
+const NOW = ["Read everything in the club spaces", "Take lessons, quizzes, and challenges", "Join classes and meetings, and earn XP and badges"];
+const SOON = ["Post in the forum and Q&A", "Turn in class assignments", "Write for the club blog"];
 
 /**
  * For under-13 members whose parent/guardian consent is still pending: what works today, what

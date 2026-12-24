@@ -34,12 +34,10 @@ export function AccountCard({ user, joinedAt }: { user: SessionUser; joinedAt: D
       </div>
       <dl className="divide-y divide-border/70 text-sm">
         {rows.map((row) => (
-          <div key={row.label} className="space-y-1 px-5 py-3">
-            <div className="flex items-center justify-between gap-3">
-              <dt className="text-muted-foreground">{row.label}</dt>
-              <dd className="text-right font-medium">{row.value}</dd>
-            </div>
-            {row.hint && <p className="text-xs text-muted-foreground">{row.hint}</p>}
+          <div key={row.label} className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-1 px-5 py-3">
+            <dt className="text-muted-foreground">{row.label}</dt>
+            <dd className="text-right font-medium">{row.value}</dd>
+            {row.hint && <dd className="col-span-2 text-xs text-muted-foreground">{row.hint}</dd>}
           </div>
         ))}
       </dl>
@@ -53,7 +51,7 @@ export function AccountCard({ user, joinedAt }: { user: SessionUser; joinedAt: D
 const PRIVACY_POINTS = [
   "We never ask for your email address, phone number, or photos.",
   "Members see your display name, @username, avatar, role, grade, and badges.",
-  "Your level, XP, coins, streak, and history are private — only you and the advisor can see them.",
+  "Your level, XP, streak, and history are private — only you and the advisor can see them.",
   "There are no private messages. Conversations happen in moderated club spaces.",
   "Want your account deleted? Ask the advisor and everything in it is removed.",
 ];

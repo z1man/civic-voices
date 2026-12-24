@@ -13,6 +13,7 @@ import {
   groupByClubDay,
   hubTagline,
   ledgerEvents,
+  listedEvents,
   levelLadder,
   meetingCountdown,
   nextBadgeGoal,
@@ -83,21 +84,20 @@ describe("next meeting", () => {
 });
 
 describe("explore groups", () => {
-  it("skips the Home group, follows the sidebar's permissions, and marks built modules", () => {
-    const groups = exploreGroups(member, ["forum"]);
-    expect(groups.map((g) => g.id)).toEqual(["learn", "community", "club", "play"]);
-    const tiles = groups.flatMap((g) => g.tiles);
-    expect(tiles.find((t) => t.href === "/forum")?.built).toBe(true);
-    expect(tiles.find((t) => t.href === "/learn")?.built).toBe(false);
-    expect(tiles.some((t) => t.href === "/studio/blog")).toBe(true);
-    expect(tiles.every((t) => !("icon" in t))).toBe(true);
+  it("lists live modules only, without the Home group or empty groups", () => {
+    const groups = exploreGroups(member, ["hub", "forum", "meetings"]);
+    expect(groups.map((g) => [g.id, g.tiles.map((t) => t.href)])).toEqual([
+      ["community", ["/forum"]],
+      ["club", ["/meetings"]],
+    ]);
+    expect(groups.flatMap((g) => g.tiles).every((t) => !("icon" in t))).toBe(true);
   });
 
   it("hides the blog studio from guests and from members awaiting parent consent", () => {
     const hrefs = (u: typeof member) => exploreGroups(u).flatMap((g) => g.tiles.map((t) => t.href));
     expect(hrefs({ ...member, consentStatus: "pending" })).not.toContain("/studio/blog");
     expect(hrefs({ ...member, role: "guest" })).not.toContain("/studio/blog");
-    expect(hrefs({ ...member, role: "guest" })).toContain("/arcade");
+    expect(hrefs({ ...member, role: "guest" })).toContain("/learn");
   });
 });
 
@@ -157,10 +157,10 @@ describe("XP history", () => {
     expect(events).toHaveLength(4);
     expect(events[0]).toMatchObject({ label: "Checked in at your hub", xp: 5, coins: 5 });
     expect(events[1]).toMatchObject({ label: "Badge bonus", detail: "Welcome Aboard", emoji: "waving-hand", coins: 20 });
-    expect(formatDelta(events[0])).toBe("+5 XP · +5 coins");
-    expect(formatDelta(events[2])).toBe("−12 coins");
+    expect(formatDelta(events[0])).toBe("+5 XP");
     expect(events[3]).toMatchObject({ label: "Club activity", emoji: "sparkles" });
-    expect(formatDelta({ xp: 0, coins: 1 })).toBe("+1 coin");
+    // Coins stay out of sight until the farm or kitchen opens, so coin-only entries aren't listed.
+    expect(listedEvents(events)).toEqual([events[0], events[3]]);
   });
 
   it("groups by club day with friendly labels", () => {

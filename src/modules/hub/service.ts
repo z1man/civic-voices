@@ -20,7 +20,7 @@ import type { RewardReason } from "@/lib/economy";
 import type { EmojiName } from "@/lib/emoji";
 import { levelForXp, xpForLevel } from "@/lib/levels";
 import { clubDateTime, clubDayKey, formatClub, nextMeetingFrom } from "@/lib/time";
-import { APP_NAV, NAV_GROUPS, type ModuleId, type NavGroupId, type NavItem } from "@/modules/registry";
+import { APP_NAV, NAV_GROUPS, SHOW_COINS, type ModuleId, type NavGroupId, type NavItem } from "@/modules/registry";
 import { BADGE_MODULES, BUILT_MODULES, isModuleBuilt } from "./config";
 
 const nf = new Intl.NumberFormat("en-US");
@@ -150,13 +150,13 @@ export function meetingCountdown(meeting: Pick<MeetingSummary, "status" | "daysU
 // Explore grid
 // ---------------------------------------------------------------------------------------------
 
-/** A serializable APP_NAV entry (no icon component) plus whether its module is live yet. */
-export type ExploreTile = Pick<NavItem, "module" | "label" | "href" | "description" | "tone" | "emoji"> & { built: boolean };
+/** A serializable APP_NAV entry (no icon component). */
+export type ExploreTile = Pick<NavItem, "module" | "label" | "href" | "description" | "tone" | "emoji">;
 export type ExploreGroup = { id: NavGroupId; label: string; tiles: ExploreTile[] };
 
 /**
- * APP_NAV modules the member may open (permission-filtered like the sidebar), grouped like the
- * sidebar without the "Home" group, each marked built / coming soon.
+ * Live APP_NAV modules the member may open (permission-filtered like the sidebar), grouped like the
+ * sidebar without the "Home" group. Groups with nothing live are dropped.
  */
 export function exploreGroups(
   user: Pick<SessionUser, "role" | "banned" | "consentStatus">,
@@ -166,14 +166,15 @@ export function exploreGroups(
     .map((group) => ({
       id: group.id,
       label: group.label,
-      tiles: APP_NAV.filter((item) => item.group === group.id && (!item.permission || can(user, item.permission))).map((item) => ({
+      tiles: APP_NAV.filter(
+        (item) => item.group === group.id && isModuleBuilt(item.module, built) && (!item.permission || can(user, item.permission)),
+      ).map((item) => ({
         module: item.module,
         label: item.label,
         href: item.href,
         description: item.description,
         tone: item.tone,
         emoji: item.emoji,
-        built: isModuleBuilt(item.module, built),
       })),
     }))
     .filter((group) => group.tiles.length > 0);
@@ -289,10 +290,15 @@ export function levelLadder(xp: number, through = 10): LadderStep[] {
 export const XP_GUIDE: readonly { reason: RewardReason; module: ModuleId | null; label: string; emoji: EmojiName }[] = [
   { reason: "daily_login", module: null, label: "Visit your hub (once a day)", emoji: "house" },
   { reason: "meeting_attend", module: "meetings", label: "Check in at a club meeting", emoji: "calendar" },
+  { reason: "class_attend", module: "classes", label: "Attend a class session", emoji: "school" },
+  { reason: "assignment_submitted", module: "classes", label: "Turn in an assignment", emoji: "bookmark-tabs" },
+  { reason: "event_attend", module: "events", label: "Attend a club event", emoji: "ticket" },
   { reason: "lesson_complete", module: "learn", label: "Finish a lesson", emoji: "open-book" },
   { reason: "quiz_complete", module: "practice", label: "Finish a practice quiz", emoji: "clipboard" },
   { reason: "daily_challenge", module: "practice", label: "Complete the daily challenge", emoji: "bullseye" },
   { reason: "speech_logged", module: "speech", label: "Log a practice speech", emoji: "microphone" },
+  { reason: "writing_submitted", module: "writing", label: "Share a draft in the Writing Lab", emoji: "memo" },
+  { reason: "resource_shared", module: "resources", label: "Share a resource that gets approved", emoji: "books" },
   { reason: "qa_answer_accepted", module: "qa", label: "Have your answer accepted", emoji: "light-bulb" },
   { reason: "blog_published", module: "blog", label: "Get a blog post published", emoji: "newspaper" },
   { reason: "volunteer_hours", module: "volunteer", label: "Volunteer (per approved hour)", emoji: "handshake" },
@@ -322,6 +328,11 @@ const REASONS: Record<string, { label: string; emoji: EmojiName }> = {
   writing_submitted: { label: "Shared a piece of writing", emoji: "memo" },
   peer_review: { label: "Reviewed a classmate's draft", emoji: "writing-hand" },
   volunteer_hours: { label: "Volunteer hours approved", emoji: "handshake" },
+  class_attend: { label: "Attended a class", emoji: "school" },
+  assignment_submitted: { label: "Turned in an assignment", emoji: "bookmark-tabs" },
+  event_register: { label: "Signed up for an event", emoji: "ticket" },
+  event_attend: { label: "Attended an event", emoji: "confetti-ball" },
+  resource_shared: { label: "Shared a resource", emoji: "books" },
   yearbook_signature: { label: "Signed a yearbook page", emoji: "fountain-pen" },
   game_played: { label: "Played an arcade game", emoji: "video-game" },
   farm_harvest: { label: "Harvested crops", emoji: "seedling" },
@@ -389,12 +400,17 @@ export function ledgerEvents(entries: readonly LedgerLike[]): XpEvent[] {
   return events;
 }
 
-/** "+20 XP · +10 coins" / "−12 coins" */
+/** Events worth listing: coin-only entries (badge bonuses, shop purchases) stay out while coins are hidden. */
+export function listedEvents(events: readonly XpEvent[]): XpEvent[] {
+  return events.filter((event) => event.xp !== 0 || (SHOW_COINS && event.coins !== 0));
+}
+
+/** "+20 XP", or "+20 XP · +10 coins" / "−12 coins" once coins are in use. */
 export function formatDelta(event: Pick<XpEvent, "xp" | "coins">): string {
   const sign = (n: number) => (n > 0 ? `+${formatNumber(n)}` : `−${formatNumber(Math.abs(n))}`);
   const parts: string[] = [];
   if (event.xp !== 0) parts.push(`${sign(event.xp)} XP`);
-  if (event.coins !== 0) parts.push(`${sign(event.coins)} ${Math.abs(event.coins) === 1 ? "coin" : "coins"}`);
+  if (SHOW_COINS && event.coins !== 0) parts.push(`${sign(event.coins)} ${Math.abs(event.coins) === 1 ? "coin" : "coins"}`);
   return parts.join(" · ") || "—";
 }
 
@@ -442,7 +458,7 @@ export const CONSENT_LABELS: Record<ConsentStatus, { label: string; description:
   not_required: { label: "Not needed", description: "You're 13 or older, so you can post right away." },
   pending: {
     label: "Waiting for a parent or guardian",
-    description: "Ms. Liu confirms permission with your family before you can post. You can read, learn, and play meanwhile.",
+    description: "Ms. Liu confirms permission with your family before you can post. You can read and learn meanwhile.",
   },
   granted: { label: "Confirmed", description: "Your parent or guardian said yes — you can post in every club space." },
 };

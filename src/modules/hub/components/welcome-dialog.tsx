@@ -12,10 +12,10 @@ import type { AvatarConfig } from "@/lib/auth/types";
 import { cn } from "@/lib/utils";
 
 const AREAS = [
-  { emoji: "graduation-cap", title: "Learn", text: "Lessons, quizzes, and speech practice", tone: "bg-teal-soft" },
-  { emoji: "speech-balloon", title: "Community", text: "Forum, Q&A, and the yearbook", tone: "bg-sky-soft" },
-  { emoji: "calendar", title: "Club", text: "Meetings and volunteering", tone: "bg-coral-soft" },
-  { emoji: "video-game", title: "Play", text: "Farm, kitchen, and arcade", tone: "bg-grape-soft" },
+  { emoji: "school", title: "Classes & courses", text: "Live sessions, assignments, and lessons at your own pace", tone: "bg-teal-soft" },
+  { emoji: "speech-balloon", title: "Community", text: "Forum, Q&A, and a library of useful links", tone: "bg-sky-soft" },
+  { emoji: "confetti-ball", title: "Meetings & events", text: "RSVP, sign up, check in, and volunteer", tone: "bg-coral-soft" },
+  { emoji: "calendar", title: "Your calendar", text: "Everything that's coming up and due", tone: "bg-grape-soft" },
 ] as const;
 
 const SAFETY = [
@@ -82,7 +82,7 @@ export function WelcomeDialog({ open, onOpenChange, name, avatar, consentPending
                   </li>
                 ))}
               </ul>
-              <p className="mt-4 text-center text-xs text-muted-foreground">New spaces open during the year — they&apos;ll appear on your hub.</p>
+              <p className="mt-4 text-center text-xs text-muted-foreground">Looking for something? Press Ctrl + K (or the search button) on any page.</p>
             </>
           )}
 
@@ -107,7 +107,7 @@ export function WelcomeDialog({ open, onOpenChange, name, avatar, consentPending
               </ul>
               {consentPending && (
                 <p className="mt-4 rounded-lg bg-teal-soft px-3.5 py-2.5 text-sm text-teal-ink">
-                  You can post once the advisor confirms permission with your parent or guardian. Until then, read, learn, and play!
+                  You can post once the advisor confirms permission with your parent or guardian. Until then, you can read and learn.
                 </p>
               )}
               <p className="mt-4 text-sm text-muted-foreground">

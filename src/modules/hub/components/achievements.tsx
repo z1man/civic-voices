@@ -6,6 +6,7 @@ import { LevelMedallion, XpProgress } from "@/components/shared/xp-progress";
 import { quizCompleteXp, REWARDS, type UserStats } from "@/lib/economy";
 import { formatClub } from "@/lib/time";
 import { cn } from "@/lib/utils";
+import { SHOW_COINS } from "@/modules/registry";
 import { isModuleBuilt } from "../config";
 import {
   formatDelta,
@@ -22,7 +23,7 @@ import {
 import { HubCard } from "./hub-section";
 import { GoalBar } from "./rail-cards";
 
-/** Level, XP progress, badge count, streak and coins at a glance (private: the viewer's own). */
+/** Level, XP progress, badge count and streak at a glance (private: the viewer's own). */
 export function AchievementsSummary({ stats, earned, total }: { stats: UserStats; earned: number; total: number }) {
   return (
     <HubCard className="grid gap-6 bg-linear-to-br from-sun-soft/70 via-card to-card p-5 sm:p-6 md:grid-cols-[auto_minmax(0,1fr)] md:items-center md:gap-10">
@@ -45,9 +46,11 @@ export function AchievementsSummary({ stats, earned, total }: { stats: UserStats
             <Emoji name={stats.weeklyStreak > 0 ? "fire" : "seedling"} size={20} decorative />
             {stats.weeklyStreak > 0 ? `${plural(stats.weeklyStreak, "week")} streak` : "No streak yet"}
           </li>
-          <li>
-            <CoinPill amount={stats.coins} />
-          </li>
+          {SHOW_COINS && (
+            <li>
+              <CoinPill amount={stats.coins} />
+            </li>
+          )}
         </ul>
       </div>
     </HubCard>
@@ -96,7 +99,7 @@ function BadgeCard({ status }: { status: BadgeStatus }) {
               <span className="font-medium text-muted-foreground tabular-nums">{progressLabel(progress)}</span>
             </span>
           ) : null}
-          {badge.coins > 0 && (
+          {SHOW_COINS && badge.coins > 0 && (
             <span className="inline-flex items-center gap-1 font-semibold text-sun-ink">
               <Emoji name="coin" size={14} decorative />
               {earned ? `+${badge.coins} coins earned` : `+${badge.coins} coins`}
@@ -150,7 +153,7 @@ export function LevelLadder({ steps, xp }: { steps: LadderStep[]; xp: number }) 
             )}
           >
             <div className="flex items-center justify-between gap-2">
-              <LevelMedallion level={step.level} size="sm" className={step.state === "upcoming" ? "opacity-60" : undefined} />
+              <LevelMedallion level={step.level} size="sm" className={step.state === "upcoming" ? "opacity-75" : undefined} />
               {step.badge && <Emoji name={step.badge.emoji} size={22} label={`${step.badge.name} badge`} />}
             </div>
             <p className="mt-2.5 text-sm font-semibold tabular-nums">{formatNumber(step.xp)} XP</p>
@@ -201,13 +204,13 @@ export function XpGuide() {
         })}
       </ul>
       <p className="border-t border-border/70 bg-muted/40 px-4 py-3 text-xs text-muted-foreground sm:px-5">
-        Daily limits keep things fair, so there&apos;s never a reason to grind. Badges add bonus coins too.
+        Daily limits keep things fair, so there&apos;s never a reason to grind.
       </p>
     </HubCard>
   );
 }
 
-/** Private XP & coin history grouped by club day. */
+/** Private XP history grouped by club day. */
 export function XpHistory({ groups, truncated }: { groups: DayGroup<XpEvent>[]; truncated: boolean }) {
   if (groups.length === 0) {
     return (
@@ -217,7 +220,7 @@ export function XpHistory({ groups, truncated }: { groups: DayGroup<XpEvent>[]; 
         emoji="chart-increasing"
         tone="teal"
         title="No XP yet"
-        description="Your XP and coins will be listed here as you take part — starting with a daily visit to your hub."
+        description="Your XP will be listed here as you take part, starting with a daily visit to your hub."
       />
     );
   }
@@ -254,20 +257,5 @@ export function XpHistory({ groups, truncated }: { groups: DayGroup<XpEvent>[]; 
       ))}
       {truncated && <p className="text-center text-xs text-muted-foreground">Showing your most recent activity.</p>}
     </div>
-  );
-}
-
-/** Placeholder until cooperative club goals ship (M4). */
-export function ClubGoalsPlaceholder() {
-  return (
-    <EmptyState
-      size="sm"
-      variant="card"
-      level={3}
-      emoji="people-hugging"
-      tone="leaf"
-      title="Club goals are coming"
-      description="Soon we'll work toward goals together — like volunteer hours or lessons finished as a club. Everyone's effort counts, and there are no rankings."
-    />
   );
 }

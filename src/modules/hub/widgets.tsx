@@ -3,7 +3,10 @@ import { Suspense } from "react";
 import { can } from "@/lib/auth/permissions";
 import type { Permission, SessionUser } from "@/lib/auth/types";
 import type { ModuleId } from "@/modules/registry";
+import { AnnouncementsHubWidget } from "@/modules/announcements/components/hub-widget";
 import { BlogHubWidget } from "@/modules/blog/components/hub-widget";
+import { ClassesHubWidget } from "@/modules/classes/components/hub-widget";
+import { EventsHubWidget } from "@/modules/events/components/hub-widget";
 import { ForumHubWidget } from "@/modules/forum/components/hub-widget";
 import { ContinueLearningWidget } from "@/modules/learn/components/hub-widget";
 import { getContinueLearning } from "@/modules/learn/queries";
@@ -12,8 +15,10 @@ import { MeetingsProfileWidget } from "@/modules/meetings/components/profile-wid
 import { PracticeHubWidget } from "@/modules/practice/components/hub-widget";
 import { getDailyChallengeStatus, getPracticeSummary } from "@/modules/practice/queries";
 import { QaHubWidget } from "@/modules/qa/components/hub-widget";
+import { ResourcesHubWidget } from "@/modules/resources/components/hub-widget";
 import { getSpeechSummary } from "@/modules/speech/queries";
 import { VolunteerHubWidget } from "@/modules/volunteer/components/hub-widget";
+import { WritingHubWidget } from "@/modules/writing/components/hub-widget";
 import { HubCard, HubSection, HubSectionSkeleton } from "./components/hub-section";
 import { BUILT_MODULES, isModuleBuilt } from "./config";
 import type { PublicProfile } from "./queries";
@@ -21,9 +26,10 @@ import type { PublicProfile } from "./queries";
 /**
  * Extension points for other modules (see README.md → "Adding a hub widget").
  *
- * - `HUB_WIDGETS` render on the dashboard (/hub). `area: "main"` widgets appear in the wide column
- *   between "Next club meeting" and "What's new"; `area: "rail"` widgets appear in the side column
- *   after "Badges". Lower `order` renders first.
+ * - `HUB_WIDGETS` render on the dashboard (/hub). `area: "top"` widgets span the page under "Next club
+ *   meeting" and "Your week" (announcements); `area: "main"` widgets appear in the wide column (things to
+ *   do next); `area: "rail"` widgets appear in the side column after "Your progress". Lower `order`
+ *   renders first.
  * - `PROFILE_WIDGETS` render on member profiles (/u/[username]) after the badges.
  *
  * A widget only renders when its module is in `BUILT_MODULES` and the viewer has its `permission`.
@@ -38,7 +44,7 @@ export type HubWidget = {
   /** Stable id, e.g. "learn.continue" (React key + logs). */
   id: string;
   module: ModuleId;
-  area: "main" | "rail";
+  area: "top" | "main" | "rail";
   order: number;
   permission?: Permission;
   render: (props: HubWidgetProps) => React.ReactNode | Promise<React.ReactNode>;
@@ -60,7 +66,30 @@ export type ProfileWidget = {
   render: (props: ProfileWidgetProps) => React.ReactNode | Promise<React.ReactNode>;
 };
 
+// Call async widgets as functions so WidgetSlot's try/catch covers their data loading.
 export const HUB_WIDGETS: readonly HubWidget[] = [
+  {
+    id: "announcements.latest",
+    module: "announcements",
+    area: "top",
+    order: 10,
+    // Also sends the notifications of scheduled posts that came due.
+    render: (props) => AnnouncementsHubWidget(props),
+  },
+  {
+    id: "classes.next",
+    module: "classes",
+    area: "main",
+    order: 10,
+    render: (props) => ClassesHubWidget(props),
+  },
+  {
+    id: "events.upcoming",
+    module: "events",
+    area: "main",
+    order: 15,
+    render: (props) => EventsHubWidget(props),
+  },
   {
     id: "learn.continue",
     module: "learn",
@@ -71,6 +100,14 @@ export const HUB_WIDGETS: readonly HubWidget[] = [
       const data = await getContinueLearning(user.id);
       return data ? <ContinueLearningWidget data={data} /> : null;
     },
+  },
+  {
+    id: "writing.desk",
+    module: "writing",
+    area: "main",
+    order: 25,
+    permission: "learn.use",
+    render: (props) => WritingHubWidget(props),
   },
   {
     id: "practice.daily",
@@ -114,7 +151,6 @@ export const HUB_WIDGETS: readonly HubWidget[] = [
     area: "rail",
     order: 50,
     permission: "rewards.earn",
-    // Call async widgets as functions so WidgetSlot's try/catch covers their data loading.
     render: (props) => VolunteerHubWidget(props),
   },
   {
@@ -138,6 +174,14 @@ export const HUB_WIDGETS: readonly HubWidget[] = [
     area: "rail",
     order: 45,
     render: (props) => BlogHubWidget(props),
+  },
+  {
+    id: "resources.fresh",
+    module: "resources",
+    area: "rail",
+    order: 55,
+    permission: "learn.use",
+    render: (props) => ResourcesHubWidget(props),
   },
   {
     id: "meetings.attendance",

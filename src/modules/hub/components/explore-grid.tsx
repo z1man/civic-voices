@@ -1,58 +1,40 @@
+import Link from "next/link";
+import { ChevronRight } from "lucide-react";
 import { Emoji } from "@/components/shared/emoji";
-import { ToneTile } from "@/components/shared/tone-tile";
 import { tone as toneClasses } from "@/lib/tones";
 import { cn } from "@/lib/utils";
-import type { ExploreGroup, ExploreTile } from "../service";
+import type { ExploreGroup } from "../service";
+import { HubCard } from "./hub-section";
 
-/** Static (non-link) tile for a module that hasn't opened yet — same shape as a small ToneTile. */
-function ComingSoonTile({ tile, className }: { tile: ExploreTile; className?: string }) {
-  const t = toneClasses(tile.tone);
-  return (
-    <div
-      data-slot="coming-soon-tile"
-      className={cn(
-        "relative isolate flex min-h-28 flex-col justify-between overflow-hidden rounded-xl bg-card p-4 text-card-foreground shadow-xs ring-1 ring-foreground/8",
-        className,
-      )}
-    >
-      <span aria-hidden className={cn("absolute inset-0 -z-10 opacity-60", t.gradient)} />
-      <div className="flex items-start justify-between gap-2">
-        <span className="rounded-full bg-muted px-2 py-0.5 text-[0.625rem] font-semibold tracking-wide whitespace-nowrap text-muted-foreground uppercase ring-1 ring-foreground/8 ring-inset">
-          Coming soon
-        </span>
-        <Emoji name={tile.emoji} size={36} decorative className="-mt-1 -mr-1 shrink-0 rotate-6 opacity-80 saturate-[0.85]" />
-      </div>
-      <div className="mt-3 space-y-1">
-        <h3 className="font-display text-base font-semibold tracking-tight text-foreground/85">{tile.label}</h3>
-        <p className="line-clamp-2 text-xs text-muted-foreground">{tile.description}</p>
-      </div>
-    </div>
-  );
-}
-
-/**
- * Every APP_NAV module the member can open, grouped like the sidebar. Live modules are links;
- * modules that haven't shipped yet (see `BUILT_MODULES`) show as calm "Coming soon" tiles.
- */
+/** Every space the member can open, grouped like the sidebar: one card per group, one row per space. */
 export function ExploreGrid({ groups }: { groups: ExploreGroup[] }) {
   return (
-    <div className="space-y-7">
+    <div className="grid items-start gap-5 md:grid-cols-2 lg:grid-cols-3">
       {groups.map((group) => (
-        <div key={group.id}>
-          <p id={`explore-${group.id}`} className="mb-3 text-xs font-semibold tracking-[0.14em] text-muted-foreground uppercase">
+        <HubCard key={group.id} className="p-0">
+          <h3 id={`explore-${group.id}`} className="border-b border-border/70 px-5 py-3 font-sans text-xs font-semibold tracking-[0.14em] text-muted-foreground uppercase">
             {group.label}
-          </p>
-          <ul
-            aria-labelledby={`explore-${group.id}`}
-            className="grid grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fill,minmax(10.5rem,1fr))] sm:gap-4"
-          >
+          </h3>
+          <ul aria-labelledby={`explore-${group.id}`} className="p-2">
             {group.tiles.map((tile) => (
-              <li key={tile.href} className="flex">
-                {tile.built ? <ToneTile item={tile} size="sm" className="w-full" /> : <ComingSoonTile tile={tile} className="w-full" />}
+              <li key={tile.href}>
+                <Link
+                  href={tile.href}
+                  className="group flex items-center gap-3 rounded-lg px-3 py-2.5 outline-none hover:bg-muted/60 focus-visible:ring-3 focus-visible:ring-ring/50"
+                >
+                  <span aria-hidden className={cn("grid size-10 shrink-0 place-items-center rounded-lg", toneClasses(tile.tone).softBg)}>
+                    <Emoji name={tile.emoji} size={24} decorative />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[0.9375rem] leading-snug font-semibold">{tile.label}</span>
+                    <span className="block text-xs leading-snug text-muted-foreground">{tile.description}</span>
+                  </span>
+                  <ChevronRight aria-hidden className="size-4 shrink-0 text-muted-foreground/60 transition-transform group-hover:translate-x-0.5" />
+                </Link>
               </li>
             ))}
           </ul>
-        </div>
+        </HubCard>
       ))}
     </div>
   );

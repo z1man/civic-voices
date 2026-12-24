@@ -1,25 +1,17 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { Emoji } from "@/components/shared/emoji";
-import { Section } from "@/components/shared/section";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { EmojiName } from "@/lib/emoji";
-import { tone as toneClasses, type Tone } from "@/lib/tones";
+import type { Tone } from "@/lib/tones";
 import { cn } from "@/lib/utils";
 
 export type HubSectionProps = {
   /** Anchor + accessible name source (`${id}-title`). Use your module id, e.g. "learn-continue". */
   id: string;
   title: React.ReactNode;
-  /** Small uppercase label above the title, e.g. "Keep learning". */
-  eyebrow?: React.ReactNode;
-  /** Fluent emoji shown before the eyebrow (decorative). */
-  emoji?: EmojiName | (string & {});
-  /** Accent for the eyebrow emoji tile. */
-  tone?: Tone;
   description?: React.ReactNode;
-  /** Adds a "See all" style link in the header. */
+  /** Adds a "See all" style link beside the title. */
   href?: string;
   linkLabel?: string;
   /** Extra header actions (shown before the link). */
@@ -27,71 +19,47 @@ export type HubSectionProps = {
   className?: string;
   contentClassName?: string;
   children: React.ReactNode;
+  /** @deprecated Ignored. The dashboard keeps one quiet heading per section. */
+  eyebrow?: React.ReactNode;
+  /** @deprecated Ignored. */
+  emoji?: EmojiName | (string & {});
+  /** @deprecated Ignored. */
+  tone?: Tone;
 };
 
 /**
- * The building block of the hub dashboard (and the pattern for widgets from other modules): a
- * titled section with an optional emoji eyebrow and a "See all" link. Server Component.
+ * The building block of the hub dashboard (and the pattern for widgets from other modules): a titled section with
+ * an optional "See all" link on the same line, also on phones. Server Component.
  *
- *   <HubSection id="learn-continue" eyebrow="Keep learning" emoji="graduation-cap" tone="teal"
- *     title="Pick up where you left off" href="/learn" linkLabel="All courses">
+ *   <HubSection id="learn-continue" title="Pick up where you left off" href="/learn" linkLabel="All courses">
  *     <HubCard>…</HubCard>
  *   </HubSection>
  */
-export function HubSection({
-  id,
-  title,
-  eyebrow,
-  emoji,
-  tone = "teal",
-  description,
-  href,
-  linkLabel = "See all",
-  actions,
-  className,
-  contentClassName,
-  children,
-}: HubSectionProps) {
-  const t = toneClasses(tone);
-  const eyebrowContent =
-    eyebrow && emoji ? (
-      <span className="inline-flex items-center gap-2">
-        <span aria-hidden className={cn("grid size-6 place-items-center rounded-md", t.softBg)}>
-          <Emoji name={emoji} size={16} decorative />
-        </span>
-        {eyebrow}
-      </span>
-    ) : (
-      eyebrow
-    );
-
-  const headerActions =
-    actions || href ? (
-      <>
-        {actions}
-        {href && (
-          <Button asChild variant="ghost" size="sm" className="-mr-2 text-muted-foreground hover:text-foreground">
-            <Link href={href}>
-              {linkLabel}
-              <ArrowRight aria-hidden data-icon="inline-end" />
-            </Link>
-          </Button>
-        )}
-      </>
-    ) : undefined;
-
+export function HubSection({ id, title, description, href, linkLabel = "See all", actions, className, contentClassName, children }: HubSectionProps) {
+  const headingId = `${id}-title`;
   return (
-    <Section
-      id={id}
-      title={title}
-      eyebrow={eyebrowContent}
-      description={description}
-      actions={headerActions}
-      className={cn("min-w-0", className)}
-      contentClassName={contentClassName}
-    >
-      {children}
-    </Section>
+    <section id={id} aria-labelledby={headingId} className={cn("min-w-0 scroll-mt-24", className)}>
+      <div className="mb-4 flex items-center justify-between gap-3">
+        <h2 id={headingId} className="min-w-0 text-xl tracking-tight sm:text-2xl">
+          {title}
+        </h2>
+        {(actions || href) && (
+          <div className="flex shrink-0 items-center gap-2">
+            {actions}
+            {href && (
+              <Button asChild variant="ghost" size="sm" className="-mr-2 text-muted-foreground hover:text-foreground">
+                <Link href={href}>
+                  {linkLabel}
+                  <ArrowRight aria-hidden data-icon="inline-end" />
+                </Link>
+              </Button>
+            )}
+          </div>
+        )}
+      </div>
+      {description && <p className="-mt-2 mb-4 max-w-2xl text-sm text-muted-foreground">{description}</p>}
+      <div className={contentClassName}>{children}</div>
+    </section>
   );
 }
 
@@ -112,10 +80,7 @@ export function HubCard({ className, children, ...props }: React.HTMLAttributes<
 export function HubSectionSkeleton({ rows = 3, className }: { rows?: number; className?: string }) {
   return (
     <div aria-hidden className={cn("min-w-0", className)}>
-      <div className="mb-5 space-y-2">
-        <Skeleton className="h-3 w-24" />
-        <Skeleton className="h-6 w-56 max-w-[70%]" />
-      </div>
+      <Skeleton className="mb-4 h-7 w-56 max-w-[70%]" />
       <div className="divide-y divide-border/70 overflow-hidden rounded-xl bg-card shadow-xs ring-1 ring-foreground/8">
         {Array.from({ length: rows }, (_, i) => (
           <div key={i} className="flex items-center gap-4 px-5 py-4">

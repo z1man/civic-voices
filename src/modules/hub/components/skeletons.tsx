@@ -12,13 +12,13 @@ function Loading({ children, className }: { children: React.ReactNode; className
   );
 }
 
-function HeaderSkeleton({ hero = false }: { hero?: boolean }) {
+function HeaderSkeleton() {
   return (
     <div aria-hidden className="mb-8 flex items-center gap-5 border-b border-border/80 pb-8 sm:mb-10">
-      <Skeleton className={cn("shrink-0 rounded-2xl", hero ? "size-16 sm:size-20" : "size-14 sm:size-16")} />
+      <Skeleton className="size-14 shrink-0 rounded-2xl sm:size-16" />
       <div className="flex-1 space-y-3">
         <Skeleton className="h-3 w-28" />
-        <Skeleton className={cn("max-w-[75%]", hero ? "h-10 w-80" : "h-8 w-64")} />
+        <Skeleton className="h-8 w-64 max-w-[75%]" />
         <Skeleton className="h-4 w-96 max-w-[85%]" />
       </div>
     </div>
@@ -57,49 +57,30 @@ function SectionTitleSkeleton() {
 export function DashboardSkeleton() {
   return (
     <Loading>
-      <HeaderSkeleton hero />
-      <div aria-hidden className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        {Array.from({ length: 4 }, (_, i) => (
-          <CardSkeleton key={i} className={cn("space-y-3", (i === 0 || i === 3) && "col-span-2 lg:col-span-1")}>
-            <Skeleton className="h-3 w-20" />
-            <Skeleton className="h-8 w-16" />
-            <Skeleton className="h-3 w-32" />
+      <HeaderSkeleton />
+      <div aria-hidden className="grid gap-x-8 gap-y-10 lg:grid-cols-12">
+        <div className="lg:col-span-7">
+          <Skeleton className="mb-5 h-6 w-48" />
+          <CardSkeleton className="flex gap-5">
+            <Skeleton className="h-24 w-16 rounded-xl" />
+            <div className="flex-1 space-y-3">
+              <Skeleton className="h-5 w-28 rounded-full" />
+              <Skeleton className="h-7 w-56 max-w-full" />
+              <Skeleton className="h-4 w-40" />
+            </div>
           </CardSkeleton>
-        ))}
-      </div>
-      <div aria-hidden className="mt-12 grid gap-x-8 gap-y-12 lg:grid-cols-12">
-        <div className="space-y-12 lg:col-span-7">
-          <div>
-            <SectionTitleSkeleton />
-            <CardSkeleton className="flex gap-5">
-              <Skeleton className="h-24 w-16 rounded-xl" />
-              <div className="flex-1 space-y-3">
-                <Skeleton className="h-5 w-28 rounded-full" />
-                <Skeleton className="h-7 w-56 max-w-full" />
-                <Skeleton className="h-4 w-40" />
-              </div>
-            </CardSkeleton>
-          </div>
-          <div>
-            <SectionTitleSkeleton />
-            <RowsSkeleton rows={3} />
-          </div>
         </div>
-        <div className="space-y-12 lg:col-span-5">
-          <div>
-            <SectionTitleSkeleton />
-            <CardSkeleton className="flex items-center gap-4">
-              <Skeleton className="size-20 rounded-full" />
-              <div className="flex-1 space-y-2">
-                <Skeleton className="h-5 w-32" />
-                <Skeleton className="h-3 w-24" />
-              </div>
-            </CardSkeleton>
-          </div>
-          <div>
-            <SectionTitleSkeleton />
-            <RowsSkeleton rows={2} />
-          </div>
+        <div className="lg:col-span-5">
+          <Skeleton className="mb-5 h-6 w-32" />
+          <RowsSkeleton rows={2} />
+        </div>
+        <div className="lg:col-span-7">
+          <SectionTitleSkeleton />
+          <RowsSkeleton rows={3} />
+        </div>
+        <div className="lg:col-span-5">
+          <Skeleton className="mb-5 h-6 w-40" />
+          <CardSkeleton className="h-60" />
         </div>
       </div>
     </Loading>
@@ -209,6 +190,28 @@ export function ProfileSkeleton() {
             ))}
           </div>
         </div>
+      </div>
+    </Loading>
+  );
+}
+
+export function HelpSkeleton() {
+  return (
+    <Loading>
+      <HeaderSkeleton />
+      <div aria-hidden className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-12">
+        <div>
+          <Skeleton className="h-12 w-full rounded-full" />
+          <div className="mt-8 space-y-10">
+            {Array.from({ length: 2 }, (_, i) => (
+              <div key={i}>
+                <SectionTitleSkeleton />
+                <CardSkeleton className="h-64" />
+              </div>
+            ))}
+          </div>
+        </div>
+        <CardSkeleton className="h-72" />
       </div>
     </Loading>
   );

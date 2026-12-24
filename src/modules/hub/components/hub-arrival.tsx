@@ -3,7 +3,9 @@
 import { startTransition, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { celebrate } from "@/components/shared/celebrate";
+import { tryAction } from "@/lib/actions";
 import type { AvatarConfig } from "@/lib/auth/types";
+import { rewardText } from "@/lib/reward-text";
 import { claimDailyVisitAction } from "../actions";
 import { WelcomeDialog } from "./welcome-dialog";
 
@@ -64,15 +66,15 @@ export function DailyCheckIn({ quiet = false }: { quiet?: boolean }) {
     if (started.current) return;
     started.current = true;
     startTransition(async () => {
-      const result = await claimDailyVisitAction();
+      const result = await tryAction(claimDailyVisitAction());
       if (!result.ok) return;
-      const { xp, coins, levelUp, newLevel } = result.data;
+      const { levelUp, newLevel } = result.data;
+      const earned = rewardText(result.data);
       if (levelUp) {
         void celebrate("stars");
         toast.success(`You reached level ${newLevel}!`, { description: "Keep learning, speaking up, and helping out." });
-      } else if (!quiet && (xp > 0 || coins > 0)) {
-        const parts = [xp > 0 ? `+${xp} XP` : null, coins > 0 ? `+${coins} coins` : null].filter(Boolean).join(" and ");
-        toast.success("Thanks for checking in today!", { description: `${parts} for your first visit of the day.` });
+      } else if (!quiet && earned) {
+        toast.success("Thanks for checking in today!", { description: `${earned} for your first visit of the day.` });
       }
     });
   }, [quiet]);

@@ -15,6 +15,7 @@ import { getNextMeetingOverview, hasMeetings } from "@/modules/meetings/queries"
 import { NOTIFICATIONS_PAGE_SIZE, XP_HISTORY_LIMIT } from "./config";
 import {
   ledgerEvents,
+  listedEvents,
   normalizeUsernameParam,
   summarizeNextMeeting,
   type MeetingSummary,
@@ -78,7 +79,7 @@ export async function getHubDashboard(viewer: SessionUser, opts: DbOpts & { now?
   const [stats, badges, recent, unreadCount, claimed, taglineMeeting] = await Promise.all([
     getStats(viewer.id, { db: opts.db, now: opts.now }),
     getUserBadges(viewer.id, { db: opts.db }),
-    listNotifications(viewer.id, { limit: 5, db: opts.db }),
+    listNotifications(viewer.id, { limit: 3, db: opts.db }),
     getUnreadCount(viewer.id, { db: opts.db }),
     earns ? hasClaimedDailyVisit(viewer.id, opts) : Promise.resolve(true),
     getTaglineMeeting(opts.now ?? new Date(), opts),
@@ -127,7 +128,7 @@ export async function getAchievements(viewer: SessionUser, opts: DbOpts = {}): P
   let history = ledgerEvents(truncated ? rows.slice(0, XP_HISTORY_LIMIT) : rows);
   // The oldest loaded award may be missing its other currency row — drop it rather than show half.
   if (truncated && history.length > 1) history = history.slice(0, -1);
-  return { stats, badges: newestFirst(badges), history, historyTruncated: truncated };
+  return { stats, badges: newestFirst(badges), history: listedEvents(history), historyTruncated: truncated };
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -292,7 +293,7 @@ export async function getProfileView(
     canSeePrivate
       ? Promise.all([getStats(profile.id, { db: opts.db }), getLedger(profile.id, 24, { db: opts.db })]).then(([stats, rows]) => ({
           stats,
-          recentXp: ledgerEvents(rows).slice(0, 6),
+          recentXp: listedEvents(ledgerEvents(rows)).slice(0, 6),
         }))
       : Promise.resolve(null),
   ]);

@@ -43,7 +43,7 @@ describe("getProfileView (privacy)", () => {
     const self = await getProfileView(maya, "maya_r");
     expect(self).toMatchObject({ isSelf: true, canSeePrivate: true });
     expect(self!.private?.stats).toMatchObject({ xp: 120, coins: 50 }); // 30 + welcome badge bonus
-    expect(self!.private?.recentXp[0]).toMatchObject({ label: "Badge bonus", detail: "Welcome Aboard", coins: 20 });
+    expect(self!.private?.recentXp).toEqual([]); // the badge's coin-only bonus isn't listed while coins are hidden
 
     expect((await getProfileView(admin, "maya_r"))?.private?.stats.xp).toBe(120);
     expect((await getProfileView(leader, "maya_r"))?.private).toBeNull();
@@ -125,14 +125,14 @@ describe("getHubDashboard", () => {
     expect((await getHubDashboard(guest, { now })).canClaimDaily).toBe(false);
   });
 
-  it("returns badges newest first and the five latest notifications", async () => {
+  it("returns badges newest first and the three latest notifications", async () => {
     const member = await createTestUser(t.db);
     await awardBadge(member.id, "welcome");
     await award(member.id, { xp: 1000 }, "admin_grant", { dailyCap: null }); // reaches level 5 → "level-5" badge
     for (let i = 0; i < 6; i++) await notify(member.id, { type: "test", title: `Extra ${i}` });
     const data = await getHubDashboard(member);
     expect(data.badges.map((b) => b.badge.id)).toEqual(["level-5", "welcome"]);
-    expect(data.notifications).toHaveLength(5);
+    expect(data.notifications).toHaveLength(3);
     expect(data.unreadCount).toBeGreaterThanOrEqual(8);
   });
 });
@@ -174,13 +174,7 @@ describe("getAchievements", () => {
     await claimDailyVisit(member);
     await awardBadge(member.id, "welcome");
     const data = await getAchievements(member);
-    expect(data.history.map((e) => [e.reason, e.xp, e.coins])).toEqual(
-      expect.arrayContaining([
-        ["badge", 0, 20],
-        ["daily_login", 5, 5],
-      ]),
-    );
-    expect(data.history).toHaveLength(2);
+    expect(data.history.map((e) => [e.reason, e.xp, e.coins])).toEqual([["daily_login", 5, 5]]);
     expect(data.historyTruncated).toBe(false);
     expect(data.badges).toHaveLength(1);
   });

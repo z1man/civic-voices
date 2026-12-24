@@ -1,20 +1,15 @@
 /**
  * Hub configuration (client-safe).
  *
- * `BUILT_MODULES` is the single list that decides what the hub treats as "live": the Explore grid
- * links to these modules and shows every other APP_NAV module as a "Coming soon" tile, the
- * achievements page marks badges from unbuilt modules "Opens soon", and dashboard/profile widgets
- * only render for built modules. When a module's member pages ship, add its id here
- * (see src/modules/hub/README.md → "When your module ships").
+ * `BUILT_MODULES` follows `LIVE_MODULES` in `@/modules/registry`, the single list of shipped modules: the
+ * Explore grid, badges, XP guide and widgets only show live modules (see src/modules/hub/README.md).
  */
 import type { BadgeId } from "@/lib/badges/catalog";
-import type { ModuleId } from "@/modules/registry";
+import { isModuleLive, LIVE_MODULES, type ModuleId } from "@/modules/registry";
 
-export const BUILT_MODULES: readonly ModuleId[] = ["hub", "learn", "practice", "speech", "live", "feedback", "volunteer", "qa", "forum", "blog", "meetings"];
+export const BUILT_MODULES: readonly ModuleId[] = LIVE_MODULES;
 
-export function isModuleBuilt(module: ModuleId | null | undefined, built: readonly ModuleId[] = BUILT_MODULES): boolean {
-  return !!module && built.includes(module);
-}
+export const isModuleBuilt = isModuleLive;
 
 /**
  * Which module awards each badge (mirrors the notes in `@/lib/badges/catalog`). Badges that are not
@@ -41,6 +36,11 @@ export const BADGE_MODULES: Partial<Record<BadgeId, ModuleId>> = {
   "perfect-attendance-month": "meetings",
   "volunteer-5": "volunteer",
   "volunteer-20": "volunteer",
+  "first-class": "classes",
+  "first-assignment": "classes",
+  "resource-sharer": "resources",
+  "first-event": "events",
+  "events-5": "events",
   "green-thumb": "farm",
   "bumper-crop": "farm",
   "good-neighbor": "farm",

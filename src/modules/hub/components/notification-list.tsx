@@ -8,6 +8,7 @@ import { Emoji } from "@/components/shared/emoji";
 import { RelativeTime } from "@/components/shared/relative-time";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { tryAction } from "@/lib/actions";
 import type { NotificationItem } from "@/lib/notifications";
 import { markAllNotificationsReadAction, markNotificationReadAction } from "@/lib/notifications-actions";
 import { cn } from "@/lib/utils";
@@ -33,7 +34,7 @@ function useNotificationReads() {
     if (!isUnread(n)) return;
     startTransition(async () => {
       apply({ type: "one", id: n.id });
-      const result = await markNotificationReadAction(n.id);
+      const result = await tryAction(markNotificationReadAction(n.id));
       if (!result.ok) toast.error(result.error);
       else if (announce) setAnnouncement(`Marked “${n.title}” as read.`);
     });
@@ -42,7 +43,7 @@ function useNotificationReads() {
   function markAll() {
     startTransition(async () => {
       apply({ type: "all" });
-      const result = await markAllNotificationsReadAction();
+      const result = await tryAction(markAllNotificationsReadAction());
       if (!result.ok) toast.error(result.error);
       else setAnnouncement(result.data.count > 0 ? "All notifications marked as read." : "Everything was already read.");
     });

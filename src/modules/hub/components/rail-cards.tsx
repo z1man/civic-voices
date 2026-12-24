@@ -1,14 +1,11 @@
 import Link from "next/link";
-import { Lock, Pencil, UserRound } from "lucide-react";
+import { Pencil, UserRound } from "lucide-react";
 import { Emoji } from "@/components/shared/emoji";
-import { EmptyState } from "@/components/shared/empty-state";
-import { RelativeTime } from "@/components/shared/relative-time";
 import { RoleBadge } from "@/components/shared/role-badge";
 import { UserAvatar } from "@/components/shared/user-avatar";
 import { Button } from "@/components/ui/button";
 import { DEFAULT_AVATAR, type SessionUser } from "@/lib/auth/types";
-import type { EarnedBadge } from "@/lib/badges";
-import { gradeLabel, progressLabel, type BadgeStatus } from "../service";
+import { gradeLabel } from "../service";
 import { HubCard } from "./hub-section";
 
 /** "You" card on the dashboard rail: how classmates see you, with shortcuts to profile + settings. */
@@ -70,76 +67,23 @@ export function GoalBar({ current, target, label }: { current: number; target: n
   );
 }
 
-/** Newest earned badges and the closest badge to earn next. */
-export function RecentBadges({ badges, goal }: { badges: EarnedBadge[]; goal: BadgeStatus | null }) {
-  const recent = badges.slice(0, 3);
-  return (
-    <HubCard className="p-0">
-      {recent.length > 0 ? (
-        <ul className="divide-y divide-border/70">
-          {recent.map(({ badge, awardedAt }) => (
-            <li key={badge.id} className="flex items-center gap-3.5 px-5 py-3.5">
-              <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-xl bg-sun-soft">
-                <Emoji name={badge.emoji} size={30} decorative />
-              </span>
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-[0.9375rem] font-semibold">{badge.name}</p>
-                <p className="text-xs text-muted-foreground">
-                  Earned <RelativeTime date={awardedAt} />
-                </p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <EmptyState
-          size="sm"
-          variant="plain"
-          level={3}
-          emoji="sports-medal"
-          tone="sun"
-          title="Your first badge is waiting"
-          description="Badges celebrate milestones across the club — keep exploring to earn one."
-        />
-      )}
-      {goal?.progress && (
-        <div className="space-y-2.5 border-t border-border/70 bg-muted/40 px-5 py-4">
-          <p className="text-[0.6875rem] font-semibold tracking-[0.14em] text-muted-foreground uppercase">Next up</p>
-          <div className="flex items-center gap-3.5">
-            <span aria-hidden className="relative grid size-11 shrink-0 place-items-center rounded-xl bg-card ring-1 ring-foreground/8">
-              <Emoji name={goal.badge.emoji} size={28} decorative className="opacity-60 grayscale" />
-              <Lock className="absolute -right-1 -bottom-1 size-4 rounded-full bg-card p-0.5 text-muted-foreground ring-1 ring-foreground/10" />
-            </span>
-            <div className="min-w-0 flex-1 space-y-1.5">
-              <p className="text-sm">
-                <span className="font-semibold">{goal.badge.name}</span>
-                <span className="text-muted-foreground"> — {goal.badge.description}</span>
-              </p>
-              <GoalBar current={goal.progress.current} target={goal.progress.target} label={`Progress toward ${goal.badge.name}`} />
-              <p className="text-xs font-medium text-muted-foreground tabular-nums">{progressLabel(goal.progress)}</p>
-            </div>
-          </div>
-        </div>
-      )}
-    </HubCard>
-  );
-}
-
-/** Shown instead of the progress row for guests (they don't earn XP, coins, or badges). */
+/** Shown instead of the progress row for guests (they don't earn XP or badges). */
 export function GuestNote({ showLink = true }: { showLink?: boolean }) {
   return (
-    <HubCard className="flex flex-col gap-4 sm:flex-row sm:items-center">
-      <span aria-hidden className="grid size-14 shrink-0 place-items-center rounded-2xl bg-sky-soft">
-        <Emoji name="compass" size={36} decorative />
-      </span>
-      <div className="min-w-0 flex-1 space-y-1">
-        <p className="font-display text-lg font-semibold">You&apos;re exploring as a guest</p>
-        <p className="text-sm text-muted-foreground">
-          Read, learn, and play as much as you like. XP, coins, and badges are saved for student members.
-        </p>
+    <HubCard className="grid gap-4">
+      <div className="flex items-start gap-4">
+        <span aria-hidden className="grid size-14 shrink-0 place-items-center rounded-2xl bg-sky-soft">
+          <Emoji name="compass" size={36} decorative />
+        </span>
+        <div className="min-w-0 flex-1 space-y-1">
+          <p className="font-display text-lg font-semibold">You&apos;re exploring as a guest</p>
+          <p className="text-sm text-muted-foreground">
+            Read and learn as much as you like. XP and badges are saved for student members.
+          </p>
+        </div>
       </div>
       {showLink && (
-        <Button asChild variant="outline" className="shrink-0">
+        <Button asChild variant="outline" size="sm" className="w-fit">
           <Link href="/hub/achievements">How rewards work</Link>
         </Button>
       )}

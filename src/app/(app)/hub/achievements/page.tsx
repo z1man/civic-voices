@@ -4,11 +4,9 @@ import { PageHeader } from "@/components/shared/page-header";
 import { Section } from "@/components/shared/section";
 import { can } from "@/lib/auth/permissions";
 import { requireUser } from "@/lib/auth/session";
-import { BADGES } from "@/lib/badges/catalog";
 import {
   AchievementsSummary,
   BadgeCatalog,
-  ClubGoalsPlaceholder,
   LevelLadder,
   XpGuide,
   XpHistory,
@@ -26,7 +24,8 @@ export default async function AchievementsPage() {
   const user = await requireUser();
   const data = await getAchievements(user);
   const earns = can(user, "rewards.earn");
-  const statuses = badgeStatuses(data.badges, data.stats);
+  // Badges from spaces that haven't opened yet stay out of the collection (unless someone already has one).
+  const statuses = badgeStatuses(data.badges, data.stats).filter((status) => status.available || status.earned);
   let chapter = 0;
 
   return (
@@ -38,7 +37,7 @@ export default async function AchievementsPage() {
         tone={nav.tone}
       />
 
-      {earns ? <AchievementsSummary stats={data.stats} earned={data.badges.length} total={BADGES.length} /> : <GuestNote showLink={false} />}
+      {earns ? <AchievementsSummary stats={data.stats} earned={data.badges.length} total={statuses.length} /> : <GuestNote showLink={false} />}
 
       <Section
         id="badges"
@@ -80,10 +79,6 @@ export default async function AchievementsPage() {
           <XpHistory groups={groupByClubDay(data.history)} truncated={data.historyTruncated} />
         </Section>
       )}
-
-      <Section id="club-goals" className="mt-14" chapter={{ number: ++chapter, label: "Together", tone: "leaf" }} title="Club goals">
-        <ClubGoalsPlaceholder />
-      </Section>
     </>
   );
 }

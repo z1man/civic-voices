@@ -10,6 +10,7 @@ import type { EarnedBadge } from "@/lib/badges";
 import type { UserStats } from "@/lib/economy";
 import { formatClub } from "@/lib/time";
 import { cn } from "@/lib/utils";
+import { SHOW_COINS } from "@/modules/registry";
 import { formatDelta, plural, type XpEvent } from "../service";
 import { HubCard } from "./hub-section";
 
@@ -58,7 +59,7 @@ export function SelfViewNote() {
       <Eye aria-hidden className="mt-0.5 size-4 shrink-0" />
       <p>
         <span className="font-semibold">This is how members see your profile:</span> your avatar, display name, @username, role,
-        grade, and badges. Your level, XP, coins, and history are private to you (and the advisor).
+        grade, and badges. Your level, XP, and history are private to you (and the advisor).
       </p>
     </div>
   );
@@ -84,7 +85,7 @@ export function PrivateProgress({
         <div className="space-y-4">
           <XpProgress level={stats.level} xpIntoLevel={stats.xpIntoLevel} xpForNextLevel={stats.xpForNextLevel} />
           <div className="flex flex-wrap items-center gap-2 text-sm">
-            <CoinPill amount={stats.coins} />
+            {SHOW_COINS && <CoinPill amount={stats.coins} />}
             <span className="inline-flex h-8 items-center gap-1.5 rounded-full bg-coral-soft pr-3 pl-1.5 font-semibold text-coral-ink">
               <Emoji name={stats.weeklyStreak > 0 ? "fire" : "seedling"} size={20} decorative />
               {stats.weeklyStreak > 0 ? `${plural(stats.weeklyStreak, "week")} streak` : "No streak yet"}

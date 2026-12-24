@@ -1,0 +1,65 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight, LifeBuoy, MessageCircleQuestion, MessageSquareHeart, ShieldCheck, type LucideIcon } from "lucide-react";
+import { PageHeader } from "@/components/shared/page-header";
+import { CLUB } from "@/config/club";
+import { can } from "@/lib/auth/permissions";
+import { requireUser } from "@/lib/auth/session";
+import { HelpBrowser } from "@/modules/hub/components/help-browser";
+import { helpFor, parseTopic } from "@/modules/hub/help";
+
+export const metadata: Metadata = { title: "Help" };
+
+function StillStuck({ canAsk, canSendFeedback }: { canAsk: boolean; canSendFeedback: boolean }) {
+  const ways: { href: string; label: string; text: string; icon: LucideIcon }[] = [
+    ...(canAsk ? [{ href: "/qa/ask", label: "Ask in Q&A", text: "Classmates and leaders answer.", icon: MessageCircleQuestion }] : []),
+    ...(canSendFeedback ? [{ href: "/feedback/new", label: "Send feedback", text: "Report a bug or suggest an idea.", icon: MessageSquareHeart }] : []),
+    { href: "/guidelines", label: "Community guidelines", text: "How we treat each other here.", icon: ShieldCheck },
+  ];
+  return (
+    <aside aria-labelledby="still-stuck-title" className="rounded-2xl bg-card p-5 shadow-xs ring-1 ring-foreground/8 lg:sticky lg:top-20 lg:self-start">
+      <h2 id="still-stuck-title" className="flex items-center gap-2 font-display text-lg font-semibold tracking-tight">
+        <LifeBuoy aria-hidden className="size-5 text-teal-ink" />
+        Still stuck?
+      </h2>
+      <ul className="mt-3 space-y-1">
+        {ways.map(({ href, label, text, icon: Icon }) => (
+          <li key={href}>
+            <Link href={href} className="group/way -mx-2 flex items-start gap-3 rounded-lg px-2 py-2 outline-none hover:bg-muted/60 focus-visible:ring-3 focus-visible:ring-ring/50">
+              <Icon aria-hidden className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+              <span className="min-w-0 flex-1">
+                <span className="block text-sm font-semibold">{label}</span>
+                <span className="block text-sm text-muted-foreground">{text}</span>
+              </span>
+              <ArrowRight aria-hidden className="mt-0.5 size-4 shrink-0 text-muted-foreground opacity-0 transition-opacity group-hover/way:opacity-100" />
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-3 border-t border-border/70 pt-3 text-sm text-muted-foreground">
+        You can always talk to {CLUB.advisor.name}, the club {CLUB.advisor.title.toLowerCase()}, at a meeting.
+      </p>
+    </aside>
+  );
+}
+
+export default async function HelpPage({ searchParams }: PageProps<"/hub/help">) {
+  const viewer = await requireUser();
+  const groups = helpFor(viewer);
+  const topic = parseTopic((await searchParams).topic, groups);
+  return (
+    <>
+      <PageHeader
+        title="Help"
+        description="Short answers for getting things done."
+        emoji="light-bulb"
+        tone="sun"
+        breadcrumb={[{ label: "My Hub", href: "/hub" }, { label: "Help" }]}
+      />
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-12">
+        <HelpBrowser key={topic ?? "all"} groups={groups} topic={topic} />
+        <StillStuck canAsk={can(viewer, "content.post")} canSendFeedback={can(viewer, "feedback.submit")} />
+      </div>
+    </>
+  );
+}
