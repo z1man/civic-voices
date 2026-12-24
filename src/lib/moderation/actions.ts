@@ -7,7 +7,7 @@ import { getCurrentUser } from "@/lib/auth/session";
 import { notifyRoles } from "@/lib/notifications";
 import { rateLimit } from "@/lib/rate-limit";
 import { getModerationSource } from "@/modules/moderation-sources";
-import { createReport } from "./index";
+import { fileReport } from "./queue";
 import { REPORT_REASONS, type ReportReason } from "./types";
 
 const reportSchema = z.object({
@@ -48,7 +48,7 @@ export async function createReportAction(input: {
   const limit = await rateLimit(`report:user:${user.id}`, { limit: 10, windowSec: 60 * 60 });
   if (!limit.ok) return fail("You've sent a lot of reports recently. A moderator will look at them soon — please try again later.");
 
-  const report = await createReport({ reporterId: user.id, targetType, targetId, reason, details });
+  const report = await fileReport({ reporterId: user.id, targetType, targetId, reason, details });
   if (!report.duplicate) {
     const label = REPORT_REASONS.find((r) => r.id === reason)?.label ?? reason;
     await notifyRoles(

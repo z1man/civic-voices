@@ -7,8 +7,11 @@ import { audit } from "@/lib/audit";
 import { can } from "@/lib/auth/permissions";
 import type { SessionUser } from "@/lib/auth/types";
 import { notify } from "@/lib/notifications";
+import { truncate } from "@/lib/text";
 import { MODERATION_SOURCES, getModerationSource } from "@/modules/moderation-sources";
-import { CONTENT_STATUS_LABELS, REPORT_REASONS, type ContentStatus, type ModerationItem, type ModerationSource } from "./types";
+import { createReport, type NewReport } from "./index";
+import { CONTENT_STATUS_LABELS, REPORT_REASONS, type ContentStatus, type ModerationItem, type ModerationSource, type ReportSnapshot } from "./types";
+import { assertSameVersion } from "./version";
 
 /**
  * Admin moderation queue + reports, built on every module's `ModerationSource`
@@ -46,9 +49,9 @@ function sourceFor(type: string, opts: SourceOpts): ModerationSource {
   return source;
 }
 
-/** A restricted moderator wrote this item. */
-function isOwnItem(actor: SessionUser, item: { authorId: string | null } | null | undefined): boolean {
-  return !isUnrestricted(actor) && !!item?.authorId && item.authorId === actor.id;
+/** A restricted moderator wrote this item, or it is about their work. */
+function isOwnItem(actor: SessionUser, item: { authorId: string | null; subjectId?: string } | null | undefined): boolean {
+  return !isUnrestricted(actor) && !!item && (item.authorId === actor.id || item.subjectId === actor.id);
 }
 
 type ReportTarget = { targetType: string; targetId: string };
@@ -85,15 +88,46 @@ async function loadTargets(targets: readonly ReportTarget[], opts: SourceOpts): 
 
 /**
  * May this moderator handle a report on `target`? Restricted moderators can't handle reports about
- * themselves or their content — and when authorship can't be verified (deleted item, unregistered
- * type, lookup error) the report goes to the advisor.
+ * themselves or their content — and when authorship can't be verified (unregistered type, lookup error, or a
+ * deleted item without a snapshot) the report goes to the advisor.
  */
-function canHandleReport(actor: SessionUser, target: ReportTarget, info: TargetInfo | undefined): boolean {
+function canHandleReport(
+  actor: SessionUser,
+  target: ReportTarget & { snapshot: Pick<ReportSnapshot, "authorId" | "subjectId"> | null },
+  info: TargetInfo | undefined,
+): boolean {
   if (isUnrestricted(actor)) return true;
   if (target.targetType === "user") return target.targetId !== actor.id;
-  if (!info || info.lookup !== "ok" || !info.item) return false;
-  return !isOwnItem(actor, info.item);
+  if (!info || info.lookup !== "ok") return false;
+  if (info.item) return !isOwnItem(actor, info.item);
+  return !!target.snapshot?.authorId && !isOwnItem(actor, target.snapshot);
 }
+
+const textOf = (item: ModerationItem) => item.fullText ?? item.excerpt;
+
+/**
+ * File a report with a copy of what it is about, so changing or deleting the item later doesn't hide it from moderators.
+ * The report comes first: some sources only show an item that was taken back while a report about it is open.
+ */
+export async function fileReport(input: NewReport, opts: SourceOpts & { db?: Database } = {}): Promise<{ id: string; duplicate: boolean }> {
+  const report = await createReport(input, { db: opts.db });
+  if (report.duplicate) return report;
+  const item = (await loadTargets([input], opts)).get(targetKey(input))?.item;
+  if (item) {
+    const snapshot: ReportSnapshot = { title: item.title, text: textOf(item), authorId: item.authorId, authorName: item.authorName, subjectId: item.subjectId };
+    await (opts.db ?? defaultDb).update(reports).set({ snapshot }).where(eq(reports.id, report.id));
+  }
+  return report;
+}
+
+/** The reported words, when the item has changed or is gone since. */
+function originalOf({ status, snapshot }: { status: ReportStatus; snapshot: ReportSnapshot | null }, item: ModerationItem | null | undefined): ReportSnapshot | null {
+  if (status !== "open" || !snapshot || (item && item.title === snapshot.title && textOf(item) === snapshot.text)) return null;
+  return snapshot;
+}
+
+/** Closing a report clears the reported words. The ids stay: leaders never see reports about their own posts. */
+const withoutWords = sql<ReportSnapshot | null>`${reports.snapshot} || '{"title":"","text":"","authorName":""}'::jsonb`;
 
 /** SQL: hide reports about the actor's own account from restricted moderators. */
 function notAboutActor(actor: SessionUser): SQL | undefined {
@@ -151,19 +185,26 @@ export async function countQueue(actor: SessionUser, opts: SourceOpts = {}): Pro
   return { total: bySource.reduce((sum, s) => sum + s.count, 0), bySource };
 }
 
-const AUTHOR_MESSAGES: Partial<Record<ContentStatus, { title: string; body: string; emoji: string }>> = {
-  published: { title: "Your post is live", body: "A moderator approved it — thanks for sharing!", emoji: "check-mark" },
-  rejected: {
-    title: "A post wasn't approved",
-    body: "A moderator didn't approve one of your posts. Please review the community guidelines, or ask a club leader if you have questions.",
-    emoji: "speech-balloon",
-  },
-};
+/** What the author is told. Authors can open and edit their own items in every module, whatever the status. */
+function authorMessage(status: ContentStatus, source: ModerationSource, item: ModerationItem): { title: string; body: string; emoji: string } | null {
+  if (status === "published") {
+    return { title: "Your post is live", body: "A moderator approved it — thanks for sharing!", ...source.approvedNotice, emoji: "check-mark" };
+  }
+  if (status === "rejected") {
+    return {
+      title: `Not approved: ${truncate(item.title, 100)}`,
+      body: "A moderator didn't approve it. Read the community guidelines, then open it to make changes: it will be reviewed again. You can also ask a club leader what to change.",
+      emoji: "speech-balloon",
+    };
+  }
+  return null;
+}
 
 /**
  * Approve / hide / reject one item (calls the module's `setStatus`), notify the author for
  * approve/reject, and audit. Returns the updated item (or null if the source can't load it).
- * Student leaders can't change the status of their own items.
+ * Student leaders can't change the status of their own items. Pass `expectedVersion` (the item's `version` when the
+ * moderator read it) for every approval that comes from a person: it is refused if the text changed since.
  */
 export async function setContentStatus(
   actor: SessionUser,
@@ -171,27 +212,31 @@ export async function setContentStatus(
   id: string,
   status: ContentStatus,
   note?: string,
-  opts: SourceOpts & { db?: Database; notifyAuthor?: boolean } = {},
+  opts: SourceOpts & { db?: Database; notifyAuthor?: boolean; expectedVersion?: string } = {},
 ): Promise<ModerationItem | null> {
   assertModerator(actor);
   const source = sourceFor(type, opts);
   const before = await source.getItem(id);
   if (!before) throw new UserFacingError("That item no longer exists.");
   if (isOwnItem(actor, before)) throw new UserFacingError(OWN_CONTENT_MESSAGE);
+  // Only approvals depend on the text; hiding always works.
+  const expectedVersion = status === "published" && before.version !== undefined ? opts.expectedVersion : undefined;
+  assertSameVersion(expectedVersion, before.version ?? "");
   // Snapshot first: a source may hand back an object that setStatus mutates.
   const { status: previousStatus, authorId, href } = before;
-  await source.setStatus(id, status, actor.id, note?.trim().slice(0, 500) || undefined);
+  const message = authorMessage(status, source, before);
+  await source.setStatus(id, status, actor.id, note?.trim().slice(0, 500) || undefined, expectedVersion);
   await audit(
     actor.id,
     "content.status_changed",
     { targetType: type, targetId: id, meta: { from: previousStatus, to: status, note: note?.slice(0, 500) } },
     { db: opts.db },
   );
-  const message = AUTHOR_MESSAGES[status];
   if (opts.notifyAuthor !== false && message && previousStatus !== status && authorId && authorId !== actor.id) {
     await notify(
       authorId,
-      { type: "moderation", title: message.title, body: message.body, href: status === "published" ? href : undefined, emoji: message.emoji },
+      // Blog posts link to their review page, which writers can't open.
+      { type: "moderation", ...message, href: href.startsWith("/admin/") ? undefined : href },
       { db: opts.db },
     );
   }
@@ -216,6 +261,8 @@ export type ReportView = {
   resolvedBy: { id: string; displayName: string } | null;
   /** The reported item (any status), or null if deleted / unknown type. */
   item: ModerationItem | null;
+  /** What it said when it was reported, if it was changed or deleted since. Only while the report is open. */
+  original: ReportSnapshot | null;
   /** Label of the content type, e.g. "Forum replies". */
   sourceLabel: string | null;
   /** How many open reports exist for the same item. */
@@ -245,6 +292,7 @@ export async function listReports(
       targetId: reports.targetId,
       reason: reports.reason,
       details: reports.details,
+      snapshot: reports.snapshot,
       status: reports.status,
       createdAt: reports.createdAt,
       resolvedAt: reports.resolvedAt,
@@ -296,6 +344,7 @@ export async function listReports(
           : null,
       resolvedBy: resolver ? { id: resolver.id, displayName: resolver.name } : null,
       item: info?.item ?? null,
+      original: originalOf(row, info?.item),
       sourceLabel: info?.source?.label ?? null,
       openReportsForItem: openCounts.find((c) => c.targetType === row.targetType && c.targetId === row.targetId)?.count ?? 0,
     };
@@ -311,7 +360,11 @@ export async function countOpenReports(actor: SessionUser, opts: SourceOpts & { 
     return Number(row?.count ?? 0);
   }
   const rows = await database
-    .select({ targetType: reports.targetType, targetId: reports.targetId })
+    .select({
+      targetType: reports.targetType,
+      targetId: reports.targetId,
+      snapshot: sql<{ authorId: string; subjectId?: string } | null>`${reports.snapshot} - 'text' - 'title'`,
+    })
     .from(reports)
     .where(and(eq(reports.status, "open"), notAboutActor(actor)))
     .limit(1000);
@@ -322,7 +375,7 @@ export async function countOpenReports(actor: SessionUser, opts: SourceOpts & { 
 /**
  * Resolve or dismiss a report. With `contentStatus` (e.g. "hidden"), also changes the reported
  * item's status and closes every other open report on the same item. Audited. Student leaders
- * can't handle reports about themselves or their own content.
+ * can't handle reports about themselves or their own content. Closing a report clears its copy of the reported words.
  */
 export async function resolveReport(
   actor: SessionUser,
@@ -347,13 +400,13 @@ export async function resolveReport(
   const now = new Date();
   await database
     .update(reports)
-    .set({ status: input.outcome, resolvedBy: actor.id, resolvedAt: now, resolution: note })
+    .set({ status: input.outcome, resolvedBy: actor.id, resolvedAt: now, resolution: note, snapshot: withoutWords })
     .where(eq(reports.id, reportId));
   if (input.contentStatus) {
     const label = CONTENT_STATUS_LABELS[input.contentStatus];
     await database
       .update(reports)
-      .set({ status: input.outcome, resolvedBy: actor.id, resolvedAt: now, resolution: note ?? `Item marked "${label}"` })
+      .set({ status: input.outcome, resolvedBy: actor.id, resolvedAt: now, resolution: note ?? `Item marked "${label}"`, snapshot: withoutWords })
       .where(
         and(
           eq(reports.targetType, report.targetType),

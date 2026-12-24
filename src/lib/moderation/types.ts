@@ -10,6 +10,14 @@ export const CONTENT_STATUS_LABELS: Record<ContentStatus, string> = {
   rejected: "Not approved",
 };
 
+/**
+ * Status after an author's edit. Once something isn't published (it waits, was hidden or was turned down), only a
+ * moderator's approval publishes it: editing twice never brings it back unread. New content passes no previous status.
+ */
+export function statusAfterEdit(previous: ContentStatus | null | undefined, screened: ContentStatus): ContentStatus {
+  return previous && previous !== "published" ? "pending" : screened;
+}
+
 /** One item in the admin moderation queue. */
 export type ModerationItem = {
   id: string;
@@ -17,8 +25,14 @@ export type ModerationItem = {
   type: string;
   title: string;
   excerpt: string;
+  /** Everything the author wrote, when it is longer than the excerpt (the queue offers it before approving). */
+  fullText?: string;
+  /** `contentVersion(...)` of that text, so approving something that changed meanwhile is refused. */
+  version?: string;
   authorId: string;
   authorName: string;
+  /** Whose work it is about, when that isn't the author (feedback on someone's draft or speech). */
+  subjectId?: string;
   createdAt: Date;
   status: ContentStatus;
   /** Link to view the item in context. */
@@ -37,8 +51,17 @@ export type ModerationSource = {
   countPending(): Promise<number>;
   /** Load a single item (any status) — used to show reported content. */
   getItem(id: string): Promise<ModerationItem | null>;
-  setStatus(id: string, status: ContentStatus, actorId: string, note?: string): Promise<void>;
+  /**
+   * Change the status. `expectedVersion` is what the moderator read when approving: compare it with the row after
+   * locking it (`assertSameVersion` in `version.ts`).
+   */
+  setStatus(id: string, status: ContentStatus, actorId: string, note?: string, expectedVersion?: string): Promise<void>;
+  /** What the author is told on approval, when "Your post is live" would be wrong (e.g. private speech logs). */
+  approvedNotice?: { title: string; body: string };
 };
+
+/** What a reported item said when the report was filed. Closing the report clears the words and keeps the ids. */
+export type ReportSnapshot = { title: string; text: string; authorId: string; authorName: string; subjectId?: string };
 
 export const REPORT_REASONS = [
   { id: "unkind", label: "Unkind or bullying" },

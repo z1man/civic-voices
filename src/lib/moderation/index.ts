@@ -24,10 +24,10 @@ export function assertCanPost(user: Poster | null | undefined): asserts user is 
   if (user.banned) throw new UserFacingError("Your account can't post right now. Please talk to the club advisor.");
   if (user.consentStatus === "pending") {
     throw new UserFacingError(
-      "You can post once the club advisor confirms your parent's permission. You can still learn, practice, and play in the meantime!",
+      "You can post once the club advisor confirms your parent's permission. You can still learn and practice in the meantime.",
     );
   }
-  throw new UserFacingError("Your account can read and play, but can't post.");
+  throw new UserFacingError("Your account can read and learn, but can't post.");
 }
 
 export type Screening = {
@@ -112,7 +112,8 @@ export function isReportReason(value: string): value is ReportReason {
 
 /**
  * File a confidential report. If the same reporter already has an open report on the same item,
- * that report is returned instead of creating a duplicate. (The action adds auth + rate limits.)
+ * that report is returned instead of creating a duplicate. (The action adds auth + rate limits; `fileReport` in
+ * `queue.ts` adds a copy of what was reported.)
  */
 export async function createReport(input: NewReport, opts: { db?: Database } = {}): Promise<{ id: string; duplicate: boolean }> {
   const database = opts.db ?? defaultDb;
