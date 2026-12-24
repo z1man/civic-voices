@@ -13,12 +13,14 @@ import type { SessionUser } from "@/lib/auth/types";
 import type { NotificationItem } from "@/lib/notifications";
 import { NAV_GROUPS, type NavItem } from "@/modules/registry";
 import { FeedbackButton } from "@/modules/feedback/components/feedback-button";
+import { SearchPalette } from "@/modules/search/components/search-palette";
 
 type Context = { group?: string; label: string; emoji: string };
 
 const EXTRA_CONTEXT: { prefix: string; context: Context }[] = [
   { prefix: "/hub/settings", context: { group: "Home", label: "Settings", emoji: "gear" } },
   { prefix: "/hub/notifications", context: { group: "Home", label: "Notifications", emoji: "bell" } },
+  { prefix: "/search", context: { label: "Search", emoji: "compass" } },
   { prefix: "/u/", context: { group: "Community", label: "Profile", emoji: "busts" } },
 ];
 
@@ -60,7 +62,7 @@ export type AppTopbarProps = {
   navItems: NavItem[];
 };
 
-/** Members topbar: sidebar toggle, page context, level/XP, coins, feedback, notifications, account menu. */
+/** Members topbar: sidebar toggle, page context, search, level/XP, feedback, notifications, account menu. */
 export function AppTopbar({ user, stats, notifications, unreadCount, navItems }: AppTopbarProps) {
   const context = usePageContext(navItems);
   return (
@@ -69,6 +71,7 @@ export function AppTopbar({ user, stats, notifications, unreadCount, navItems }:
       <Separator orientation="vertical" className="mx-1 data-vertical:h-5 data-vertical:self-center" />
       <PageContextLabel context={context} />
       <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-2">
+        <SearchPalette user={user} />
         {can(user, "rewards.earn") && <ProgressPills stats={stats} />}
         {can(user, "feedback.submit") && <FeedbackButton />}
         <NotificationsMenu items={notifications} unreadCount={unreadCount} />

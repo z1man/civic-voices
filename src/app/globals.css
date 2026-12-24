@@ -295,7 +295,7 @@
   --secondary: #1d3a42;
   --secondary-foreground: #cdebe8;
   --muted: #182b38;
-  --muted-foreground: #9fb2bf;
+  --muted-foreground: #a7b9c6;
   --accent: #e86c55;
   --accent-foreground: #10202d;
   --destructive: #f2766b;
@@ -431,6 +431,11 @@ html [data-sonner-toaster][data-sonner-theme] {
   --error-bg: color-mix(in oklab, var(--destructive) 10%, var(--card));
   --error-border: color-mix(in oklab, var(--destructive) 35%, var(--card));
   --error-text: var(--destructive);
+}
+/* Editors with a sticky `data-action-bar`: toasts sit above it, so a message never covers the next button. */
+html:has([data-action-bar]) [data-sonner-toaster] {
+  --offset-bottom: 5.5rem !important;
+  --mobile-offset-bottom: 8rem !important;
 }
 
 /* ------------------------------------------------------------------------------------------------
@@ -629,7 +634,7 @@ html [data-sonner-toaster][data-sonner-theme] {
     font-size: 1.125rem;
     line-height: 1.75;
   }
-  .prose-civic :where(p, ul, ol, blockquote, pre, table, figure, hr, .md-image) {
+  .prose-civic :where(p, ul, ol, blockquote, pre, .md-table, figure, hr, .md-image) {
     margin-block: 0 var(--prose-gap);
   }
   .prose-civic > :where(:last-child) {
@@ -745,12 +750,18 @@ html [data-sonner-toaster][data-sonner-theme] {
     background: var(--border);
     margin-block: 2em;
   }
+  .prose-civic :where(.md-table) {
+    overflow-x: auto;
+    border-radius: 6px;
+    outline: none;
+  }
+  .prose-civic :where(.md-table):focus-visible {
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent);
+  }
   .prose-civic :where(table) {
     width: 100%;
     border-collapse: collapse;
     font-size: 0.92em;
-    display: block;
-    overflow-x: auto;
   }
   .prose-civic :where(th, td) {
     border-bottom: 1px solid var(--border);

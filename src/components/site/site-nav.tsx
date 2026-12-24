@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRight, CalendarDays, Menu } from "lucide-react";
 import { Logo } from "@/components/site/logo";
-import { SITE_NAV, isActivePath } from "@/components/site/site-links";
+import { isActiveLink, SITE_NAV } from "@/components/site/site-links";
 import { ThemeSwitcher } from "@/components/shared/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
@@ -17,7 +17,7 @@ export function SiteNav({ className }: { className?: string }) {
   return (
     <nav aria-label="Main" className={cn("items-center gap-0.5", className)}>
       {SITE_NAV.map((link) => {
-        const active = isActivePath(pathname, link.href);
+        const active = isActiveLink(pathname, link);
         const isJoin = link.href === "/join";
         return (
           <Link
@@ -66,7 +66,7 @@ export function SiteMobileMenu({ signedIn, className }: { signedIn: boolean; cla
         <nav aria-label="Main" className="flex-1 overflow-y-auto px-3 py-4">
           <ul className="space-y-1">
             {SITE_NAV.map((link, i) => {
-              const active = isActivePath(pathname, link.href);
+              const active = isActiveLink(pathname, link);
               return (
                 <li key={link.href}>
                   <SheetClose asChild>

@@ -19,6 +19,7 @@ import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
+import { tryAction } from "@/lib/actions";
 import { createReportAction } from "@/lib/moderation/actions";
 import { REPORT_REASONS, type ReportReason } from "@/lib/moderation/types";
 import { cn } from "@/lib/utils";
@@ -67,12 +68,7 @@ export function ReportButton({ targetType, targetId, noun = "post", label = "Rep
     }
     setError(null);
     startTransition(async () => {
-      const result = await createReportAction({
-        targetType,
-        targetId,
-        reason,
-        details: details.trim() || undefined,
-      });
+      const result = await tryAction(createReportAction({ targetType, targetId, reason, details: details.trim() || undefined }));
       if (result.ok) {
         toast.success("Thanks for speaking up. A moderator will take a look.");
         setOpen(false);

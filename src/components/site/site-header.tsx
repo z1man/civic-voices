@@ -18,7 +18,7 @@ export async function SiteHeader() {
     <header className="elevate-on-scroll sticky top-0 z-40 border-b border-transparent surface-glass">
       <Container className="flex h-16 items-center gap-4 lg:gap-8">
         <Logo />
-        <SiteNav className="hidden md:flex" />
+        <SiteNav className="hidden lg:flex" />
         <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
           <ThemeToggle className="hidden sm:inline-flex" />
           {user ? (
@@ -34,7 +34,7 @@ export async function SiteHeader() {
               <Link href="/login">Member sign in</Link>
             </Button>
           )}
-          <SiteMobileMenu signedIn={Boolean(user)} className="md:hidden" />
+          <SiteMobileMenu signedIn={Boolean(user)} className="lg:hidden" />
         </div>
       </Container>
     </header>

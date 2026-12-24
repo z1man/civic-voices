@@ -45,7 +45,7 @@ export function ConsentPendingBanner() {
       <Emoji name="hourglass" size={22} decorative />
       <p className="min-w-0 flex-1 text-foreground">
         <span className="font-semibold">Posting unlocks after your advisor confirms parent permission.</span>{" "}
-        <span className="text-muted-foreground">You can still read, learn, and play in the meantime.</span>
+        <span className="text-muted-foreground">You can still read and learn in the meantime.</span>
       </p>
     </BannerRow>
   );

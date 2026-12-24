@@ -19,6 +19,8 @@ export type AppShellProps = {
   notifications: NotificationItem[];
   unreadCount: number;
   announcement: Announcement | null;
+  /** Unread counts for sidebar links, by href. */
+  navCounts?: Readonly<Record<string, number>>;
   /** From the `sidebar_state` cookie so the server render matches the user's last choice. */
   defaultSidebarOpen?: boolean;
   children: React.ReactNode;
@@ -34,12 +36,13 @@ export function AppShell({
   notifications,
   unreadCount,
   announcement,
+  navCounts,
   defaultSidebarOpen = true,
   children,
 }: AppShellProps) {
   return (
     <SidebarProvider defaultOpen={defaultSidebarOpen}>
-      <AppSidebar user={user} />
+      <AppSidebar user={user} counts={navCounts} />
       <div data-slot="app-inset" className="relative flex min-h-svh w-full min-w-0 flex-1 flex-col bg-background">
         <AppTopbar user={user} stats={stats} notifications={notifications} unreadCount={unreadCount} navItems={APP_NAV} />
         {announcement && <AnnouncementBanner announcement={announcement} />}

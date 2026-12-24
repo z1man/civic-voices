@@ -17,6 +17,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { tryAction } from "@/lib/actions";
 import type { NotificationItem } from "@/lib/notifications";
 import { markAllNotificationsReadAction, markNotificationReadAction } from "@/lib/notifications-actions";
 import { cn } from "@/lib/utils";
@@ -62,7 +63,7 @@ export function NotificationsMenu({ items, unreadCount, className }: Notificatio
   function markAll() {
     startTransition(async () => {
       apply({ type: "all" });
-      const result = await markAllNotificationsReadAction();
+      const result = await tryAction(markAllNotificationsReadAction());
       if (!result.ok) toast.error(result.error);
       router.refresh();
     });
@@ -72,7 +73,7 @@ export function NotificationsMenu({ items, unreadCount, className }: Notificatio
     if (!isUnread(n)) return;
     startTransition(async () => {
       apply({ type: "one", id: n.id });
-      await markNotificationReadAction(n.id);
+      await tryAction(markNotificationReadAction(n.id));
       router.refresh();
     });
   }

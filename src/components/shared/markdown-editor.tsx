@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { useReady } from "@/hooks/use-ready";
 import { cn } from "@/lib/utils";
 
 const Markdown = dynamic(() => import("@/components/shared/markdown").then((m) => m.Markdown), {
@@ -133,6 +134,7 @@ export function MarkdownEditor({
   const value = valueProp ?? inner;
   const [mode, setMode] = useState<"write" | "preview">("write");
   const ref = useRef<HTMLTextAreaElement>(null);
+  const ready = useReady();
 
   const setValue = (next: string) => {
     if (valueProp === undefined) setInner(next);
@@ -231,6 +233,7 @@ export function MarkdownEditor({
         <TabsContent value="write" forceMount className="data-[state=inactive]:hidden">
           <textarea
             ref={ref}
+            inert={!ready}
             id={fieldId}
             name={name}
             value={value}

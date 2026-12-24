@@ -16,6 +16,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
+import { noAnswerMessage } from "@/lib/actions";
 import type { EmojiName } from "@/lib/emoji";
 
 export type ConfirmDialogProps = {
@@ -84,8 +85,7 @@ export function ConfirmDialog({
         if (message) toast.success(message);
         setOpen(false);
       } catch (error) {
-        if (error && typeof error === "object" && "digest" in error) throw error;
-        toast.error("Something went wrong. Please try again.");
+        toast.error(noAnswerMessage(error));
       }
     });
   }

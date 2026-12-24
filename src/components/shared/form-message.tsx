@@ -26,7 +26,7 @@ export function FormMessage({ result, success, className }: FormMessageProps) {
         role="alert"
         data-slot="form-message"
         className={cn(
-          "flex items-start gap-2.5 rounded-lg border border-destructive/25 bg-destructive/8 px-3.5 py-3 text-sm text-destructive",
+          "flex scroll-my-24 items-start gap-2.5 rounded-lg border border-destructive/25 bg-destructive/8 px-3.5 py-3 text-sm text-destructive",
           className,
         )}
       >
@@ -43,7 +43,7 @@ export function FormMessage({ result, success, className }: FormMessageProps) {
       role="status"
       data-slot="form-message"
       className={cn(
-        "flex items-start gap-2.5 rounded-lg border border-leaf/30 bg-leaf-soft px-3.5 py-3 text-sm text-leaf-ink",
+        "flex scroll-my-24 items-start gap-2.5 rounded-lg border border-leaf/30 bg-leaf-soft px-3.5 py-3 text-sm text-leaf-ink",
         className,
       )}
     >

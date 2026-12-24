@@ -27,7 +27,8 @@ function subscribe(listener: () => void) {
   };
 }
 const getSnapshot = () => now;
-const getServerSnapshot = () => Date.now();
+// The server renders with the current time. While hydrating, React needs the same value on every call.
+const getServerSnapshot = () => (typeof window === "undefined" ? Date.now() : now);
 
 const rtf = new Intl.RelativeTimeFormat("en-US", { numeric: "auto" });
 const exact = new Intl.DateTimeFormat("en-US", {

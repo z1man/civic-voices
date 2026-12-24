@@ -8,6 +8,7 @@ import { LevelMedallion, XpProgress } from "@/components/shared/xp-progress";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
+import { SHOW_COINS } from "@/modules/registry";
 
 export type ShellStats = {
   xp: number;
@@ -20,7 +21,7 @@ export type ShellStats = {
 
 const nf = new Intl.NumberFormat("en-US");
 
-/** Level + XP pill (opens a details popover) and the coin balance — topbar only. */
+/** Level + XP pill (opens a details popover) and, once coins are in use, the balance — topbar only. */
 export function ProgressPills({ stats, className }: { stats: ShellStats; className?: string }) {
   const pct = stats.xpForNextLevel > 0 ? Math.min(100, (stats.xpIntoLevel / stats.xpForNextLevel) * 100) : 0;
   return (
@@ -60,14 +61,16 @@ export function ProgressPills({ stats, className }: { stats: ShellStats; classNa
             </span>{" "}
             to Level {stats.level + 1}. Learn, practice, and help others to earn more.
           </p>
-          <div className="grid grid-cols-2 gap-2">
-            <div className="rounded-lg bg-muted/70 px-3 py-2.5">
-              <p className="text-[0.6875rem] font-semibold tracking-wide text-muted-foreground uppercase">Coins</p>
-              <p className="mt-1 flex items-center gap-1.5 font-display text-lg font-semibold tabular-nums">
-                <Emoji name="coin" size={20} decorative />
-                {nf.format(stats.coins)}
-              </p>
-            </div>
+          <div className={cn("grid gap-2", SHOW_COINS && "grid-cols-2")}>
+            {SHOW_COINS && (
+              <div className="rounded-lg bg-muted/70 px-3 py-2.5">
+                <p className="text-[0.6875rem] font-semibold tracking-wide text-muted-foreground uppercase">Coins</p>
+                <p className="mt-1 flex items-center gap-1.5 font-display text-lg font-semibold tabular-nums">
+                  <Emoji name="coin" size={20} decorative />
+                  {nf.format(stats.coins)}
+                </p>
+              </div>
+            )}
             <div className="rounded-lg bg-muted/70 px-3 py-2.5">
               <p className="text-[0.6875rem] font-semibold tracking-wide text-muted-foreground uppercase">Weekly streak</p>
               <p className="mt-1 flex items-center gap-1.5 font-display text-lg font-semibold tabular-nums">
@@ -84,7 +87,7 @@ export function ProgressPills({ stats, className }: { stats: ShellStats; classNa
           </Button>
         </PopoverContent>
       </Popover>
-      <CoinPill amount={stats.coins} size="sm" className="h-8 pr-2.5 pl-1 [&_img]:size-[22px]" />
+      {SHOW_COINS && <CoinPill amount={stats.coins} size="sm" className="h-8 pr-2.5 pl-1 [&_img]:size-[22px]" />}
     </div>
   );
 }

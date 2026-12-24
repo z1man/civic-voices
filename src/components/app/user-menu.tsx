@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { ChevronsUpDown, LogOut, Monitor, Moon, Palette, Settings, ShieldCheck, Sun, UserRound } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { ChevronsUpDown, LifeBuoy, LogOut, Monitor, Moon, Palette, Settings, ShieldCheck, Sun, UserRound } from "lucide-react";
 import { useTheme } from "next-themes";
+import { toast } from "sonner";
 import { RoleBadge } from "@/components/shared/role-badge";
 import { UserAvatar } from "@/components/shared/user-avatar";
 import { Button } from "@/components/ui/button";
@@ -22,6 +24,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { SidebarMenuButton } from "@/components/ui/sidebar";
+import { isSignedOut, noAnswerMessage } from "@/lib/actions";
 import { signOutAction } from "@/lib/auth/actions";
 import { can } from "@/lib/auth/permissions";
 import type { SessionUser } from "@/lib/auth/types";
@@ -31,7 +34,17 @@ export const SIGN_OUT_FORM_ID = "cv-sign-out-form";
 
 /** Hidden form the "Sign out" menu items submit (kept outside menus so it never unmounts mid-submit). */
 export function SignOutForm() {
-  return <form id={SIGN_OUT_FORM_ID} action={signOutAction} hidden />;
+  const router = useRouter();
+  async function signOut() {
+    try {
+      await signOutAction();
+    } catch (error) {
+      // Another tab signed out already.
+      if (isSignedOut(error)) router.push("/");
+      else toast.error(noAnswerMessage(error));
+    }
+  }
+  return <form id={SIGN_OUT_FORM_ID} action={signOut} hidden />;
 }
 
 type MenuUser = Pick<SessionUser, "username" | "displayName" | "avatar" | "role" | "banned" | "consentStatus">;
@@ -72,6 +85,12 @@ function UserMenuContent({
           <Link href="/hub/settings">
             <Settings aria-hidden />
             Settings
+          </Link>
+        </DropdownMenuItem>
+        <DropdownMenuItem asChild>
+          <Link href="/hub/help">
+            <LifeBuoy aria-hidden />
+            Help
           </Link>
         </DropdownMenuItem>
         {showAdminLink && can(user, "content.moderate") && (

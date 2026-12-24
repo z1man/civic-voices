@@ -1,12 +1,12 @@
 import { can } from "@/lib/auth/permissions";
 import type { SessionUser } from "@/lib/auth/types";
-import { NAV_GROUPS, type NavGroupId, type NavItem } from "@/modules/registry";
+import { isModuleLive, NAV_GROUPS, type NavGroupId, type NavItem } from "@/modules/registry";
 
 type NavUser = Pick<SessionUser, "role" | "banned" | "consentStatus">;
 
-/** Nav items the user may see (`permission` checked with `can`). UI-only — routes still authorize. */
+/** Shipped nav items the user may see (`permission` checked with `can`). UI-only — routes still authorize. */
 export function visibleNav(items: NavItem[], user: NavUser): NavItem[] {
-  return items.filter((item) => !item.permission || can(user, item.permission));
+  return items.filter((item) => isModuleLive(item.module) && (!item.permission || can(user, item.permission)));
 }
 
 /** Items grouped in NAV_GROUPS order; empty groups are dropped. */

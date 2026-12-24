@@ -31,6 +31,7 @@ import type { SessionUser } from "@/lib/auth/types";
 import { tone } from "@/lib/tones";
 import { cn } from "@/lib/utils";
 import { ADMIN_NAV } from "@/modules/registry";
+import { SearchPalette } from "@/modules/search/components/search-palette";
 
 const ADMIN_BUTTON_CLASS = cn(
   "h-10 gap-3 rounded-lg px-2.5 font-medium text-sidebar-foreground/80 transition-colors md:h-8",
@@ -50,7 +51,7 @@ function AdminSidebar({ user }: { user: SessionUser }) {
 
   return (
     <Sidebar collapsible="icon" className="sidebar-ink border-r-0">
-      <div className="sidebar-ink flex size-full min-h-0 flex-col bg-sidebar text-sidebar-foreground">
+      <nav aria-label="Admin console" className="sidebar-ink flex size-full min-h-0 flex-col bg-sidebar text-sidebar-foreground">
         <SidebarHeader className="h-14 flex-row items-center gap-2 px-3 group-data-[collapsible=icon]:px-2">
           <Logo href="/admin" size="sm" variant="paper" wordmarkClassName="group-data-[collapsible=icon]:hidden" />
           <span className="ml-auto rounded-full bg-white/10 px-2 py-0.5 text-[0.625rem] font-bold tracking-[0.14em] text-sun uppercase group-data-[collapsible=icon]:hidden">
@@ -97,7 +98,7 @@ function AdminSidebar({ user }: { user: SessionUser }) {
             </SidebarMenuItem>
           </SidebarMenu>
         </SidebarFooter>
-      </div>
+      </nav>
       <SidebarRail />
     </Sidebar>
   );
@@ -121,6 +122,7 @@ export function AdminShell({ user, defaultSidebarOpen = true, children }: AdminS
           <Separator orientation="vertical" className="mx-1 data-vertical:h-5 data-vertical:self-center" />
           <PageContextLabel context={context ? { ...context, group: "Admin" } : null} />
           <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-2">
+            <SearchPalette user={user} />
             <Button asChild variant="outline" size="sm" className="hidden rounded-full sm:inline-flex">
               <Link href="/hub">
                 <ArrowLeft aria-hidden data-icon="inline-start" />

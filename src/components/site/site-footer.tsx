@@ -1,12 +1,12 @@
 import Link from "next/link";
-import { ArrowUpRight, CalendarDays, Mail, MapPin } from "lucide-react";
+import { ArrowUpRight, Mail, MapPin } from "lucide-react";
 import { Container } from "@/components/shared/container";
 import { Emoji } from "@/components/shared/emoji";
 import { Logo } from "@/components/site/logo";
-import { SITE_NAV, SITE_POLICIES } from "@/components/site/site-links";
+import { SITE_CLUB, SITE_LEARN, SITE_POLICIES } from "@/components/site/site-links";
 import { CLUB } from "@/config/club";
+import { clubNow } from "@/lib/time";
 
-const YEAR = CLUB.schedule.lastDate.slice(0, 4);
 
 function FooterColumn({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -61,23 +61,25 @@ export function SiteFooter() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-10 sm:grid-cols-3">
+          <div className="grid grid-cols-2 gap-10 sm:grid-cols-4">
+            <FooterColumn title="Learn">
+              {SITE_LEARN.map((l) => (
+                <FooterLink key={l.href} href={l.href}>
+                  {l.label}
+                </FooterLink>
+              ))}
+            </FooterColumn>
             <FooterColumn title="Club">
-              {SITE_NAV.map((l) => (
+              {SITE_CLUB.map((l) => (
                 <FooterLink key={l.href} href={l.href}>
                   {l.label}
                 </FooterLink>
               ))}
             </FooterColumn>
             <FooterColumn title="Members">
-              <FooterLink href="/login">Member sign in</FooterLink>
+              <FooterLink href="/login">Sign in</FooterLink>
+              <FooterLink href="/signup">Use an invite code</FooterLink>
               <FooterLink href="/hub">My Hub</FooterLink>
-              <FooterLink href="/schedule">
-                <span className="inline-flex items-center gap-1.5">
-                  <CalendarDays aria-hidden className="size-3.5" />
-                  Meeting calendar
-                </span>
-              </FooterLink>
             </FooterColumn>
             <FooterColumn title="Policies & contact">
               {SITE_POLICIES.map((l) => (
@@ -91,7 +93,7 @@ export function SiteFooter() {
                   className="inline-flex items-center gap-1.5 text-foreground/80 underline-offset-4 transition-colors hover:text-foreground hover:underline"
                 >
                   <Mail aria-hidden className="size-3.5" />
-                  Contact {advisor.name} ({advisor.title})
+                  Contact {advisor.name}
                 </a>
               </li>
             </FooterColumn>
@@ -100,7 +102,7 @@ export function SiteFooter() {
 
         <div className="mt-12 flex flex-col gap-3 border-t border-border/70 pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {YEAR} {CLUB.name} · A student club at {CLUB.school}
+            © {clubNow().getFullYear()} {CLUB.name} · A student club at {CLUB.school}
           </p>
           <p>
             3D emoji from{" "}

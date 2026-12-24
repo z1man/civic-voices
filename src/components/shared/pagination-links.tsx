@@ -73,7 +73,7 @@ export function PaginationLinks({
           <span>Previous</span>
         </Link>
       ) : (
-        <span aria-hidden className={cn(buttonVariants({ variant: "outline", size: "sm" }), "pointer-events-none opacity-40")}>
+        <span aria-hidden className={cn(buttonVariants({ variant: "outline", size: "sm" }), "invisible")}>
           <ChevronLeft />
           <span>Previous</span>
         </span>
@@ -113,7 +113,7 @@ export function PaginationLinks({
           <ChevronRight aria-hidden />
         </Link>
       ) : (
-        <span aria-hidden className={cn(buttonVariants({ variant: "outline", size: "sm" }), "pointer-events-none opacity-40")}>
+        <span aria-hidden className={cn(buttonVariants({ variant: "outline", size: "sm" }), "invisible")}>
           <span>Next</span>
           <ChevronRight />
         </span>
