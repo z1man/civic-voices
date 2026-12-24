@@ -2,7 +2,7 @@
 
 import { useCallback, useState, useTransition } from "react";
 import { toast } from "sonner";
-import type { ActionResult } from "@/lib/actions";
+import { tryAction, type ActionResult } from "@/lib/actions";
 
 /**
  * Run a Server Action inside a transition: keeps the last result (for inline `<FormMessage>` and
@@ -15,17 +15,11 @@ export function useActionRunner<T>() {
   const run = useCallback(
     (action: () => Promise<ActionResult<T>>, opts: { onSuccess?: (data: T) => void; toastSuccess?: boolean } = {}) => {
       startTransition(async () => {
-        try {
-          const next = await action();
-          setResult(next);
-          if (next.ok) {
-            if (opts.toastSuccess !== false && next.message) toast.success(next.message);
-            opts.onSuccess?.(next.data);
-          }
-        } catch (error) {
-          if (error && typeof error === "object" && "digest" in error) throw error;
-          setResult({ ok: false, error: "Something went wrong. Please try again." });
-        }
+        const next = await tryAction(action());
+        setResult(next);
+        if (!next.ok) return;
+        if (opts.toastSuccess !== false && next.message) toast.success(next.message);
+        opts.onSuccess?.(next.data);
       });
     },
     [],

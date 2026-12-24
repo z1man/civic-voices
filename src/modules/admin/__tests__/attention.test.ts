@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { attentionItems } from "../components/overview/attention";
+import type { StaffClassList } from "@/modules/classes/staff/queries";
+import { attentionItems, teachingAttentionItems } from "../components/overview/attention";
 import type { AdminOverview } from "../queries";
 
 const members: NonNullable<AdminOverview["members"]> = {
@@ -11,6 +12,31 @@ const members: NonNullable<AdminOverview["members"]> = {
   mustChangePassword: 0,
 };
 const overview: AdminOverview = { moderation: null, members, activeInvites: 2, settings: null };
+
+describe("teachingAttentionItems", () => {
+  const card = (id: string, change: Partial<StaffClassList["classes"][number]> = {}): StaffClassList["classes"][number] => ({
+    id, title: `Class ${id}`, summary: "", emoji: "school", tone: "grape", status: "active", scheduleNote: "", capacity: null,
+    updatedAt: new Date(), teachers: [], teaching: true, students: 5, waiting: 0, nextSession: null, ...change,
+  });
+
+  it("only counts classes the viewer teaches, so the advisor isn't asked to grade for a student leader", () => {
+    const classes = [card("a", { waiting: 2 }), card("b", { waiting: 9, teaching: false }), card("c", { waiting: 4, status: "archived" })];
+    const [item, ...rest] = teachingAttentionItems({ classes, today: [] });
+    expect(rest).toEqual([]);
+    expect(item).toMatchObject({ title: "2 pieces of class work to grade", href: "/admin/classes/a" });
+  });
+
+  it("lists today's own sessions until they end", () => {
+    const now = new Date("2027-01-12T20:00:00Z");
+    const session = (id: string, classId: string, endsAt: string) => ({
+      id, classId, classTitle: `Class ${classId}`, title: "Openings", startsAt: new Date("2027-01-12T19:00:00Z"), endsAt: new Date(endsAt),
+      status: "scheduled" as const, place: "Room 204", room: null, students: 5, marked: 0,
+    });
+    const today = [session("s1", "a", "2027-01-12T21:00:00Z"), session("s2", "b", "2027-01-12T21:00:00Z"), session("s3", "a", "2027-01-12T19:30:00Z")];
+    const items = teachingAttentionItems({ classes: [card("a"), card("b", { teaching: false })], today }, now);
+    expect(items.map((item) => item.href)).toEqual(["/admin/classes/a/sessions/s1"]);
+  });
+});
 
 describe("attentionItems — community modules", () => {
   it("lists blog takedowns, posts to review and volunteer hours only when there's something to do, most urgent first", () => {

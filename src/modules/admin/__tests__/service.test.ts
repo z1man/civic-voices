@@ -116,6 +116,10 @@ describe("describeAuditEntry", () => {
       detail: "Feedback #12 · By the AI dev assistant",
     });
     expect(describeAuditEntry(entry("volunteer.log_rejected", { note: "Add the date" })).detail).toBe("Note: “Add the date”");
+    expect(describeAuditEntry(entry("class.work_returned", { class: "Debate Basics", title: "Opening statement", username: "maya_r", attempt: 2 }))).toMatchObject({
+      summary: "Returned a graded assignment",
+      detail: "“Debate Basics” · “Opening statement” · @maya_r",
+    });
     expect(describeAuditEntry(entry("qa.something_new", null)).summary).toBe("Q&A: something new");
     expect(AUDIT_ACTION_GROUPS.flatMap((group) => group.options).some((option) => option.value === "blog.published")).toBe(true);
   });
@@ -136,9 +140,9 @@ describe("describeAuditEntry", () => {
   it("describes settings changes", () => {
     expect(describeAuditEntry(entry("settings.updated", { value: false }, { targetId: "registrationOpen" })).summary).toBe("Paused sign-ups");
     expect(describeAuditEntry(entry("settings.updated", { value: true }, { targetId: "premoderation" })).summary).toBe("Turned pre-moderation on");
-    expect(describeAuditEntry(entry("settings.updated", { value: null }, { targetId: "announcement" })).summary).toBe("Removed the announcement banner");
+    expect(describeAuditEntry(entry("settings.updated", { value: null }, { targetId: "announcement" })).summary).toBe("Took the site banner down");
     expect(describeAuditEntry(entry("settings.updated", { value: { text: "No meeting Tuesday", tone: "info" } }, { targetId: "announcement" }))).toMatchObject({
-      summary: "Updated the announcement banner",
+      summary: "Updated the site banner",
       detail: "“No meeting Tuesday”",
     });
   });

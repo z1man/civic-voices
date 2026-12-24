@@ -1,50 +1,76 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Flag, Hourglass, Megaphone, ShieldCheck, Ticket, Users } from "lucide-react";
+import { ArrowRight, CalendarPlus, Flag, Hourglass, Megaphone, Presentation, ShieldCheck, Ticket, Users } from "lucide-react";
 import { PageHeader } from "@/components/shared/page-header";
 import { Section } from "@/components/shared/section";
 import { StatCard } from "@/components/shared/stat-card";
 import { Button } from "@/components/ui/button";
 import { can } from "@/lib/auth/permissions";
-import { requireUser } from "@/lib/auth/session";
+import { requireRole } from "@/lib/auth/session";
 import { clubNow } from "@/lib/time";
 import { AuditItem } from "@/modules/admin/components/audit/audit-list";
-import { AttentionCard, attentionItems, feedbackAttentionItems } from "@/modules/admin/components/overview/attention";
+import {
+  AttentionCard,
+  attentionItems,
+  feedbackAttentionItems,
+  libraryAttentionItems,
+  teachingAttentionItems,
+} from "@/modules/admin/components/overview/attention";
 import { NextMeetingCard } from "@/modules/admin/components/overview/next-meeting";
 import { MemberSearch, QuickActions, RoleBreakdown, type QuickAction } from "@/modules/admin/components/overview/overview-widgets";
 import { getAdminOverview, recentAuditEntries } from "@/modules/admin/queries";
 import { greetingFor, plural } from "@/modules/admin/service";
+import { runAnnouncementDispatch } from "@/modules/announcements/dispatch";
 import { countReviewPosts } from "@/modules/blog/queries";
+import { listStaffClasses } from "@/modules/classes/staff/queries";
 import { getFeedbackAttention } from "@/modules/feedback/queries";
+import { getLibraryAttention } from "@/modules/resources/queries";
 import { getVolunteerAttention } from "@/modules/volunteer/queries";
 
 export const metadata: Metadata = { title: "Overview" };
 
 export default async function AdminOverviewPage() {
-  const viewer = await requireUser();
+  const viewer = await requireRole("admin", "leader");
   const isAdvisor = can(viewer, "users.manage");
-  const [overview, recent, feedback, blog, volunteer] = await Promise.all([
+  const now = new Date();
+  await runAnnouncementDispatch(now);
+  const [overview, recent, feedback, blog, volunteer, teaching, library] = await Promise.all([
     getAdminOverview(viewer),
     can(viewer, "audit.view") ? recentAuditEntries(viewer, 6) : Promise.resolve(null),
     getFeedbackAttention(viewer),
     countReviewPosts(viewer),
     getVolunteerAttention(viewer),
+    listStaffClasses(viewer, { now }),
+    getLibraryAttention(viewer, now),
   ]);
-  const now = new Date();
-  const items = [...feedbackAttentionItems(feedback), ...attentionItems(overview, { blog, volunteer })];
+  const items = [
+    ...teachingAttentionItems(teaching, now),
+    ...feedbackAttentionItems(feedback),
+    ...attentionItems(overview, { blog, volunteer }),
+    ...libraryAttentionItems(library),
+  ];
   const { moderation, members, activeInvites } = overview;
 
+  const organize: QuickAction[] = [
+    {
+      href: "/admin/announcements/new",
+      title: "Post an announcement",
+      description: isAdvisor ? "For members, or for everyone on the news page." : "News and reminders for members.",
+      icon: Megaphone,
+      tone: "coral",
+    },
+    { href: "/admin/classes/new", title: "Start a class", description: "Sessions, materials, assignments, and grades.", icon: Presentation, tone: "grape" },
+    { href: "/admin/events/new", title: "Plan an event", description: "Sign-ups, helpers, and check-in.", icon: CalendarPlus, tone: "sun" },
+  ];
+  const review: QuickAction = { href: "/admin/moderation", title: "Review posts", description: "Approve or hide what's waiting.", icon: ShieldCheck, tone: "teal" };
   const actions: QuickAction[] = isAdvisor
     ? [
-        { href: "/admin/invites#create", title: "Create an invite", description: "A code + printable QR card for a new member.", icon: Ticket, tone: "sun" },
-        { href: "/admin/users?consent=pending", title: "Confirm parent consent", description: "Let under-13 members start posting.", icon: Hourglass, tone: "grape" },
-        { href: "/admin/moderation", title: "Review posts", description: "Approve or hide what's waiting.", icon: ShieldCheck, tone: "teal" },
-        { href: "/admin/settings#announcement", title: "Post an announcement", description: "A banner on every members page.", icon: Megaphone, tone: "sky" },
+        ...organize,
+        { href: "/admin/invites#create", title: "Create an invite", description: "A code and printable QR card for a new member.", icon: Ticket, tone: "sky" },
+        review,
+        { href: "/admin/users?consent=pending", title: "Confirm parent consent", description: "Let under-13 members start posting.", icon: Hourglass, tone: "berry" },
       ]
-    : [
-        { href: "/admin/moderation", title: "Review posts", description: "Approve or hide what's waiting.", icon: ShieldCheck, tone: "teal" },
-        { href: "/admin/reports", title: "Check reports", description: "Confidential reports from members.", icon: Flag, tone: "coral" },
-      ];
+    : [...organize, review, { href: "/admin/reports", title: "Check reports", description: "Confidential reports from members.", icon: Flag, tone: "sky" }];
 
   return (
     <>

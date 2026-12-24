@@ -44,7 +44,7 @@ export function AuditItem({ row, compact = false }: { row: AuditRow; compact?: b
             <span className="inline-flex min-w-0 items-center gap-1.5">
               <UserAvatar avatar={row.actor.avatar} size="xs" />
               <span className="truncate">
-                {row.actor.displayName} <span className="text-muted-foreground/80">@{row.actor.username}</span>
+                {row.actor.displayName} @{row.actor.username}
               </span>
             </span>
           ) : (

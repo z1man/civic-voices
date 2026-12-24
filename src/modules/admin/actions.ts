@@ -20,8 +20,10 @@ import { ROLE_LABELS, ROLES, type Permission, type SessionUser } from "@/lib/aut
 import { displayNameSchema, gradeSchema } from "@/lib/auth/validation";
 import { resolveReport, setContentStatus } from "@/lib/moderation/queue";
 import { CONTENT_STATUSES, type ContentStatus } from "@/lib/moderation/types";
+import { failFrom } from "@/lib/moderation/version";
 import { rateLimit } from "@/lib/rate-limit";
 import { SETTING_SCHEMAS, setSetting } from "@/lib/settings";
+import { hiddenBannerNote } from "@/modules/announcements/dispatch";
 import { getSiteOrigin, getUserBasics } from "./queries";
 import { CONSENT_STATUSES, INVITE_ROLE_OPTIONS, signupUrl, type CreatedInvite } from "./service";
 
@@ -51,7 +53,7 @@ async function run<T>(fn: () => Promise<ActionResult<T>>): Promise<ActionResult<
   try {
     return await fn();
   } catch (error) {
-    if (error instanceof UserFacingError) return fail(error.message);
+    if (error instanceof UserFacingError) return failFrom(error);
     throw error;
   }
 }
@@ -247,10 +249,10 @@ export async function revokeInviteAction(input: z.input<typeof revokeSchema>): P
 const sourceType = z.string().trim().regex(/^[a-z][a-z0-9_]{1,39}$/, { error: "Unknown content type." });
 const note = z.string().trim().max(500, { error: "Keep the note under 500 characters." }).optional();
 
-const moderateSchema = z.object({ type: sourceType, id, status: z.enum(CONTENT_STATUSES), note });
+const moderateSchema = z.object({ type: sourceType, id, status: z.enum(CONTENT_STATUSES), note, version: z.string().max(100).optional() });
 
 const MODERATION_MESSAGES: Record<ContentStatus, string> = {
-  published: "Approved — it's live and the author was told.",
+  published: "Approved. The author was told.",
   hidden: "Hidden from members.",
   rejected: "Not approved — the author was gently told.",
   pending: "Moved back to the queue.",
@@ -262,7 +264,8 @@ export async function moderateContentAction(input: z.input<typeof moderateSchema
   return run(async () => {
     const actor = await authorize("content.moderate");
     await limit(actor, "moderate", 120, 60);
-    await setContentStatus(actor, parsed.data.type, parsed.data.id, parsed.data.status, parsed.data.note);
+    // A missing version counts as "didn't see the current text" for sources that have one.
+    await setContentStatus(actor, parsed.data.type, parsed.data.id, parsed.data.status, parsed.data.note, { expectedVersion: parsed.data.version ?? "" });
     refreshConsole();
     return ok(undefined, MODERATION_MESSAGES[parsed.data.status]);
   });
@@ -272,7 +275,7 @@ const resolveSchema = z.object({
   reportId: id,
   outcome: z.enum(["resolved", "dismissed"]),
   note,
-  contentStatus: z.enum(CONTENT_STATUSES).optional(),
+  contentStatus: z.enum(["hidden", "rejected"]).optional(),
 });
 
 export async function resolveReportAction(input: z.input<typeof resolveSchema>): Promise<ActionResult<undefined>> {
@@ -301,7 +304,7 @@ export async function resolveReportAction(input: z.input<typeof resolveSchema>):
 // ---------------------------------------------------------------------------------------------
 
 const announcementSchema = z.object({
-  text: z.string({ error: "Write the announcement." }).trim().min(1, { error: "Write the announcement." }).max(280, { error: "Keep it under 280 characters." }),
+  text: z.string({ error: "Write a message." }).trim().min(1, { error: "Write a message." }).max(280, { error: "Keep it under 280 characters." }),
   href: z
     .string()
     .trim()
@@ -328,9 +331,11 @@ export async function saveAnnouncementAction(_prev: ActionResult<undefined> | nu
       href: parsed.data.href || undefined,
       tone: parsed.data.tone,
     });
+    const hidden = await hiddenBannerNote(value);
+    if (hidden && !hidden.waiting) return fail(hidden.text, { href: [hidden.text] });
     await setSetting("announcement", value, actor.id);
     refreshEverywhere();
-    return ok(undefined, "Announcement published — members see it at the top of every page.");
+    return ok(undefined, hidden ? `Saved, but not showing yet. ${hidden.text}` : "The banner is up. Members see it at the top of every page.");
   });
 }
 
@@ -340,7 +345,7 @@ export async function clearAnnouncementAction(): Promise<ActionResult<undefined>
     await limit(actor, "settings", 30, 60);
     await setSetting("announcement", null, actor.id);
     refreshEverywhere();
-    return ok(undefined, "Announcement removed.");
+    return ok(undefined, "The banner is down.");
   });
 }
 

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BellRing, ClipboardCheck, ScrollText, ShieldCheck, Sparkles } from "lucide-react";
+import { BellRing, ClipboardCheck, FilePenLine, ScrollText, ShieldCheck, Sparkles } from "lucide-react";
 import { EmptyState } from "@/components/shared/empty-state";
 import { PageHeader } from "@/components/shared/page-header";
 import { Button } from "@/components/ui/button";
@@ -27,10 +27,11 @@ function HowItWorks({ premoderation, canChangeSettings }: { premoderation: boole
       icon: ClipboardCheck,
       text: premoderation
         ? "Pre-moderation is on: new posts from members and alumni wait here until a moderator approves them."
-        : "Pre-moderation is off: clean posts go live right away, and only flagged posts wait here.",
+        : "Pre-moderation is off: clean posts go live right away. Flagged posts and everything shared in the resource library wait here.",
     },
     { icon: ShieldCheck, text: "The word filter also holds anything that looks unkind or shares personal info — even from leaders." },
-    { icon: BellRing, text: "Approving tells the author their post is live. Not approving sends a gentle, private notice." },
+    { icon: FilePenLine, text: "You only approve what you read: if the author edits a post in the meantime, you're asked to read it again." },
+    { icon: BellRing, text: "Approving tells the author. Not approving sends a gentle, private notice." },
     { icon: ScrollText, text: "Every decision is saved in the audit log." },
   ];
   return (
@@ -123,7 +124,7 @@ export default async function ModerationPage({ searchParams }: PageProps<"/admin
                 <li key={`${item.type}:${item.id}`} className="rounded-xl bg-card p-4 shadow-xs ring-1 ring-foreground/8 sm:p-5">
                   <ContentPreview item={item} sourceLabel={labels[item.type] ?? humanizeType(item.type)} />
                   <div className="mt-4 border-t border-border/70 pt-4">
-                    <ModerationActions type={item.type} id={item.id} title={item.title || "Untitled"} />
+                    <ModerationActions type={item.type} id={item.id} title={item.title || "Untitled"} version={item.version} />
                   </div>
                 </li>
               ))}

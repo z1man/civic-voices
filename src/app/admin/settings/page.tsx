@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { EyeOff } from "lucide-react";
 import { PageHeader } from "@/components/shared/page-header";
 import { RelativeTime } from "@/components/shared/relative-time";
 import { Section } from "@/components/shared/section";
 import { can } from "@/lib/auth/permissions";
 import { requireUser } from "@/lib/auth/session";
 import { getSettings } from "@/lib/settings";
+import { hiddenBannerNote } from "@/modules/announcements/dispatch";
 import { NoAccess } from "@/modules/admin/components/no-access";
 import { AnnouncementForm } from "@/modules/admin/components/settings/announcement-form";
 import { SettingSwitch, type SwitchKey } from "@/modules/admin/components/settings/setting-switch";
@@ -54,20 +56,21 @@ export default async function SettingsPage() {
   if (!can(viewer, "settings.manage")) return <NoAccess item={nav} />;
 
   const [settings, changes] = await Promise.all([getSettings(), getSettingChanges(viewer)]);
+  const hidden = await hiddenBannerNote(settings.announcement);
 
   return (
     <>
       <PageHeader
         title="Settings"
-        description="Club-wide switches and the announcement banner. Every change is saved right away and recorded in the audit log."
+        description="Club-wide switches and the site banner. Every change is saved right away and recorded in the audit log."
         emoji={nav.emoji}
         tone={nav.tone}
       />
 
       <Section
         id="announcement"
-        title="Announcement banner"
-        description="A short message at the top of every members page — meeting changes, celebrations, reminders."
+        title="Site banner"
+        description="A short message at the top of every members page. It doesn't notify anyone: for news people should read or confirm, post an announcement."
         actions={
           <p className="text-xs text-muted-foreground">
             <ChangedBy change={changes.announcement} />
@@ -75,7 +78,15 @@ export default async function SettingsPage() {
         }
       >
         <div className="rounded-xl bg-card p-5 shadow-xs ring-1 ring-foreground/8 sm:p-6">
-          <AnnouncementForm current={settings.announcement} />
+          {hidden && (
+            <p className="mb-5 flex items-start gap-2.5 rounded-lg bg-sun-soft px-3.5 py-3 text-sm text-foreground ring-1 ring-sun/40">
+              <EyeOff aria-hidden className="mt-0.5 size-4 shrink-0 text-sun-ink" />
+              <span>
+                <strong className="font-semibold">{hidden.waiting ? "Members don't see this banner yet." : "Members don't see this banner anymore."}</strong> {hidden.text}
+              </span>
+            </p>
+          )}
+          <AnnouncementForm current={settings.announcement} hidden={hidden && (hidden.waiting ? "waiting" : "over")} />
         </div>
       </Section>
 

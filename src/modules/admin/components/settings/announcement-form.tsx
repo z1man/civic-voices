@@ -25,8 +25,11 @@ const TONES: { value: Announcement["tone"]; label: string; hint: string }[] = [
   { value: "warning", label: "Important", hint: "Cancellations and urgent changes" },
 ];
 
-/** Edit, preview, publish and remove the members-area announcement banner. */
-export function AnnouncementForm({ current }: { current: Announcement | null }) {
+/**
+ * Edit, preview, show and remove the members-area site banner. `hidden`: members don't see the saved one right now,
+ * because the announcement it links to isn't out yet or is over.
+ */
+export function AnnouncementForm({ current, hidden = null }: { current: Announcement | null; hidden?: "waiting" | "over" | null }) {
   const { state, pending, formProps } = useActionForm(saveAnnouncementAction, null);
   const [text, setText] = useState(current?.text ?? "");
   const [href, setHref] = useState(current?.href ?? "");
@@ -34,8 +37,9 @@ export function AnnouncementForm({ current }: { current: Announcement | null }) 
   const id = useId();
   const textError = getFieldError(state, "text");
   const hrefError = getFieldError(state, "href");
-  const isLive = !!current && current.text === text.trim() && (current.href ?? "") === href.trim() && current.tone === tone;
-  const preview: Announcement = { text: text.trim() || "Your announcement will appear here.", href: href.trim() || undefined, tone };
+  const isSaved = !!current && current.text === text.trim() && (current.href ?? "") === href.trim() && current.tone === tone;
+  const isLive = isSaved && !hidden;
+  const preview: Announcement = { text: text.trim() || "Your message will appear here.", href: href.trim() || undefined, tone };
 
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-8">
@@ -107,21 +111,21 @@ export function AnnouncementForm({ current }: { current: Announcement | null }) 
         <FormMessage result={state && !textError && !hrefError ? state : null} />
 
         <div className="flex flex-wrap items-center gap-2">
-          <Button type="submit" disabled={pending || isLive || !text.trim()} aria-busy={pending || undefined}>
+          <Button type="submit" disabled={pending || isSaved || !text.trim()} aria-busy={pending || undefined}>
             {pending ? <Spinner aria-hidden data-icon="inline-start" /> : <Megaphone aria-hidden data-icon="inline-start" />}
-            {current ? "Update announcement" : "Publish announcement"}
+            {current ? "Update banner" : "Show banner"}
           </Button>
           {current && (
             <ConfirmDialog
-              title="Remove the announcement?"
-              description="The banner disappears from every members page right away."
-              confirmLabel="Remove"
+              title="Take the banner down?"
+              description="It disappears from every members page right away."
+              confirmLabel="Take it down"
               destructive
               onConfirm={() => clearAnnouncementAction()}
               trigger={
                 <Button type="button" variant="ghost" className="text-muted-foreground hover:bg-destructive/10 hover:text-destructive">
                   <Trash2 aria-hidden data-icon="inline-start" />
-                  Remove
+                  Take it down
                 </Button>
               }
             />
@@ -139,7 +143,7 @@ export function AnnouncementForm({ current }: { current: Announcement | null }) 
             )}
           >
             <span aria-hidden className={cn("size-1.5 rounded-full", isLive ? "bg-leaf" : "bg-muted-foreground/50")} />
-            {isLive ? "Live now" : current ? "Unsaved changes" : "Not published"}
+            {isLive ? "Live now" : isSaved ? (hidden === "waiting" ? "Not showing yet" : "Not showing anymore") : current ? "Unsaved changes" : "Not shown"}
           </span>
         </p>
         <div inert className="overflow-hidden rounded-xl bg-background shadow-xs ring-1 ring-foreground/10">

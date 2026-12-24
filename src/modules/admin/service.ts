@@ -36,10 +36,10 @@ export type InviteRoleOption = (typeof INVITE_ROLE_OPTIONS)[number];
 export const ROLE_ORDER: readonly Role[] = ["member", "leader", "alumni", "guest", "admin"];
 
 export const ROLE_DESCRIPTIONS: Record<Role, string> = {
-  member: "Learns, practices, posts (with moderation), and plays.",
-  leader: "Moderates posts, runs meetings and live quizzes, and publishes blog posts.",
-  alumni: "Like a member, plus the yearbook alumni section.",
-  guest: "Read-only for parents and guest speakers: can learn and play, can't post or earn rewards.",
+  member: "Joins classes and events, learns, writes, and posts (with moderation).",
+  leader: "Everything a member does, plus teaching classes, posting announcements to members, planning events, moderating, and running meetings.",
+  alumni: "The same as a member, for students who have graduated.",
+  guest: "For parents and guest speakers: reads, learns, and practices. Can't join classes, sign up, post, or earn rewards.",
   admin: "Advisor access: members, invites, settings, and the audit log. Give this to trusted adults only.",
 };
 
@@ -287,8 +287,151 @@ const CORE_ACTION_GROUPS: { label: string; options: { value: string; label: stri
   },
 ];
 
-/** Readable summaries for module actions (M2.5–M3). Also offered as audit filters, grouped by module. */
+/** Readable summaries for module actions. Also offered as audit filters, grouped by module. */
 const MODULE_ACTION_GROUPS: { label: string; actions: Record<string, string> }[] = [
+  {
+    label: "Classes",
+    actions: {
+      "class.created": "Created a class",
+      "class.published": "Opened a class",
+      "class.archived": "Archived a class",
+      "class.reopened": "Reopened a class",
+      "class.deleted": "Deleted a class",
+      "class.details_updated": "Updated a class's details",
+      "class.code_changed": "Changed a class code",
+      "class.joined": "Joined a class",
+      "class.left": "Left a class",
+      "class.student_added": "Added a student to a class",
+      "class.student_removed": "Removed a student from a class",
+      "class.teacher_added": "Added a teacher to a class",
+      "class.teacher_removed": "Removed a teacher from a class",
+      "class.update_posted": "Posted a class update",
+      "class.update_edited": "Edited a class update",
+      "class.update_pinned": "Pinned a class update",
+      "class.update_unpinned": "Unpinned a class update",
+      "class.update_deleted": "Deleted a class update",
+      "class.sessions_added": "Added class sessions",
+      "class.session_updated": "Changed a class session",
+      "class.session_plan_updated": "Updated a session plan",
+      "class.session_recap_updated": "Updated a session recap",
+      "class.session_cancelled": "Cancelled a class session",
+      "class.session_restored": "Restored a class session",
+      "class.session_deleted": "Deleted a class session",
+      "class.attendance_marked": "Marked class attendance",
+      "class.attendance_marked_all": "Marked everyone present in class",
+      "class.attendance_cleared": "Cleared a class attendance mark",
+      "class.assignment_created": "Created an assignment",
+      "class.assignment_updated": "Edited an assignment",
+      "class.assignment_published": "Published an assignment",
+      "class.assignment_closed": "Closed an assignment",
+      "class.assignment_reopened": "Reopened an assignment",
+      "class.assignment_deleted": "Deleted an assignment",
+      "class.work_turned_in": "Turned in an assignment",
+      "class.work_taken_back": "Took an assignment back",
+      "class.work_graded": "Graded an assignment (not returned yet)",
+      "class.work_returned": "Returned a graded assignment",
+      "class.work_updated": "Updated a returned grade",
+      "class.gradebook_exported": "Exported a gradebook",
+      "class.material_added": "Added class material",
+      "class.material_updated": "Edited class material",
+      "class.material_moved": "Reordered class material",
+      "class.material_deleted": "Deleted class material",
+    },
+  },
+  {
+    label: "Courses",
+    actions: {
+      "learn.course_created": "Created a course",
+      "learn.course_updated": "Edited a course",
+      "learn.course_published": "Published a course",
+      "learn.course_unpublished": "Unpublished a course",
+      "learn.course_listed": "Put a course on the public website",
+      "learn.course_unlisted": "Took a course off the public website",
+      "learn.lesson_created": "Created a lesson",
+      "learn.lesson_updated": "Edited a lesson",
+      "learn.lesson_published": "Published a lesson",
+      "learn.lesson_unpublished": "Unpublished a lesson",
+      "practice.quiz_created": "Created a quiz",
+      "practice.quiz_updated": "Edited a quiz",
+    },
+  },
+  {
+    label: "Announcements",
+    actions: {
+      "announcement.drafted": "Drafted an announcement",
+      "announcement.scheduled": "Scheduled an announcement",
+      "announcement.unscheduled": "Took an announcement off the schedule",
+      "announcement.published": "Published an announcement",
+      "announcement.edited": "Edited a published announcement",
+      "announcement.notified": "Sent the notification for a scheduled announcement",
+      "announcement.pinned": "Pinned an announcement",
+      "announcement.unpinned": "Unpinned an announcement",
+      "announcement.archived": "Took an announcement down",
+      "announcement.restored": "Restored an announcement",
+      "announcement.deleted": "Deleted an announcement",
+      "announcement.banner_shown": "Showed an announcement as the site banner",
+      "announcement.banner_removed": "Took an announcement's site banner down",
+    },
+  },
+  {
+    label: "Events",
+    actions: {
+      "event.created": "Created an event",
+      "event.updated": "Changed an event",
+      "event.published": "Published an event",
+      "event.cancelled": "Cancelled an event",
+      "event.restored": "Restored a cancelled event",
+      "event.duplicated": "Copied an event",
+      "event.deleted": "Deleted an event",
+      "event.spot_given": "Gave someone on the waitlist a spot",
+      "event.signup_removed": "Removed an event sign-up",
+      "event.signups_exported": "Exported event sign-ups",
+      "event.role_added": "Added a helper role",
+      "event.role_updated": "Changed a helper role",
+      "event.role_removed": "Removed a helper role",
+      "event.helper_assigned": "Assigned an event helper",
+      "event.helper_removed": "Removed an event helper",
+      "event.check_in_opened": "Opened event check-in",
+      "event.check_in_closed": "Closed event check-in",
+      "event.attendance_marked": "Marked event attendance",
+      "event.attendance_removed": "Removed an event attendance mark",
+      "event.reminder_sent": "Sent an event reminder",
+      "event.recap_saved": "Saved an event recap",
+      "event.idea_declined": "Declined an event idea",
+      "event.idea_reopened": "Reopened an event idea",
+      "event.idea_deleted": "Deleted an event idea",
+    },
+  },
+  {
+    label: "Resources",
+    actions: {
+      "resource.created": "Added a library resource",
+      "resource.updated": "Edited a library resource",
+      "resource.deleted": "Deleted a library resource",
+      "resource.featured": "Made a resource a staff pick",
+      "resource.unfeatured": "Removed a staff pick",
+      "resource.checked": "Checked that a resource still works",
+      "resource.collection_created": "Created a resource collection",
+      "resource.collection_updated": "Edited a resource collection",
+      "resource.collection_published": "Published a resource collection",
+      "resource.collection_unpublished": "Unpublished a resource collection",
+      "resource.collection_items_changed": "Changed what's in a resource collection",
+      "resource.collections_reordered": "Reordered the resource collections",
+      "resource.collection_deleted": "Deleted a resource collection",
+    },
+  },
+  {
+    label: "Writing Lab",
+    actions: {
+      "writing.shared": "Shared a draft for feedback",
+      "writing.taken_back": "Took a shared draft back",
+      "writing.draft_deleted": "Deleted a draft",
+      "writing.review_sent": "Gave feedback on a draft",
+      "writing.review_edited": "Edited feedback on a draft",
+      "writing.review_deleted": "Deleted feedback on a draft",
+      "writing.sent_to_blog": "Sent a draft to Blog Studio",
+    },
+  },
   {
     label: "Meetings",
     actions: {
@@ -361,6 +504,7 @@ const MODULE_ACTION_GROUPS: { label: string; actions: Record<string, string> }[]
       "feedback.update_deleted": "Deleted a site update",
     },
   },
+  { label: "Reports", actions: { "insights.report_exported": "Downloaded the member report" } },
 ];
 
 const MODULE_ACTION_SUMMARIES: Record<string, string> = Object.assign({}, ...MODULE_ACTION_GROUPS.map((group) => group.actions));
@@ -538,8 +682,8 @@ export function describeAuditEntry(entry: AuditLike, ctx: AuditDescribeContext =
       if (key === "announcement") {
         const text = value && typeof value === "object" ? str((value as Record<string, unknown>).text) : undefined;
         return text
-          ? { category: "settings", summary: "Updated the announcement banner", detail: quote(text) }
-          : { category: "settings", summary: "Removed the announcement banner" };
+          ? { category: "settings", summary: "Updated the site banner", detail: quote(text) }
+          : { category: "settings", summary: "Took the site banner down" };
       }
       return { category: "settings", summary: `Changed the “${humanizeType(key) || "site"}” setting` };
     }
@@ -559,6 +703,9 @@ export function describeAuditEntry(entry: AuditLike, ctx: AuditDescribeContext =
       const feedbackNumber = entry.action.startsWith("feedback.") ? num(meta.number) : undefined;
       const details = [
         feedbackNumber ? `Feedback #${feedbackNumber}` : null,
+        str(meta.class) ? quote(str(meta.class)!, 60) : null,
+        str(meta.title) ? quote(str(meta.title)!, 80) : null,
+        username ? `@${username}` : null,
         meta.by === "agent" ? "By the AI dev assistant" : null,
         note ? `Note: ${quote(note)}` : null,
       ].filter(Boolean);

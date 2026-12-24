@@ -83,7 +83,7 @@ export default async function MembersPage({ searchParams }: PageProps<"/admin/us
             <Hourglass aria-hidden className="mt-0.5 size-4 shrink-0 text-sun-ink" />
             <span>
               <strong className="font-semibold">{plural(summary.consentPending, "member is", "members are")} waiting for parent consent.</strong>{" "}
-              They can read, learn, and play, but can&apos;t post until you confirm it.
+              They can read and learn, but can&apos;t post until you confirm it.
             </span>
           </p>
           <Button asChild size="sm" variant="outline" className="shrink-0 bg-card">

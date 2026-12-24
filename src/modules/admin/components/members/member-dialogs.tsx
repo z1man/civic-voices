@@ -193,7 +193,7 @@ export function RoleDialog({ member, open, onOpenChange, returnFocusRef }: Dialo
 
 const CONSENT_OPTIONS: { value: ConsentStatus; description: string }[] = [
   { value: "granted", description: "Their parent or guardian said yes. They can post (posts are still moderated)." },
-  { value: "pending", description: "They can read, learn, and play, but can't post yet." },
+  { value: "pending", description: "They can read and learn, but can't post yet." },
   { value: "not_required", description: "Only for members who are 13 or older." },
 ];
 
@@ -389,7 +389,7 @@ function PauseForm({ member, onDone }: { member: MemberTarget; onDone: () => voi
       <Who
         member={member}
         title="Pause this account?"
-        description="They'll be signed out right away and can't sign in until the pause ends. Their posts and progress stay."
+        description="They'll be signed out right away and can't sign in until the pause ends. Their posts and progress stay. Their spots at events during the pause go to the next person in line."
       />
       <Field>
         <FieldLabel htmlFor={`${id}-days`}>How long?</FieldLabel>

@@ -4,11 +4,30 @@ import { RelativeTime } from "@/components/shared/relative-time";
 import { StatusBadge } from "@/components/shared/status-badge";
 import { TEXT_FLAG_LABELS, type TextFlag } from "@/lib/moderation/filter";
 import type { ModerationItem } from "@/lib/moderation/types";
+import { countWords, plural } from "@/lib/text";
 import { cn } from "@/lib/utils";
 import { humanizeType } from "../../service";
 
 export function flagLabel(flag: string): string {
   return flag in TEXT_FLAG_LABELS ? TEXT_FLAG_LABELS[flag as TextFlag] : humanizeType(flag);
+}
+
+/** Longer than this, the text starts folded with a clear way to read all of it before deciding. */
+const FOLD_AT = 420;
+
+export function PreviewText({ text }: { text: string }) {
+  const style = "text-sm break-words whitespace-pre-line text-foreground/85";
+  if (text.length <= FOLD_AT) return <p className={cn("mt-1", style)}>{text}</p>;
+  return (
+    <details className="group/text mt-1">
+      <summary className="cursor-pointer list-none rounded-md outline-none focus-visible:ring-3 focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden">
+        <span className={cn("line-clamp-4 group-open/text:hidden", style)}>{text}</span>
+        <span className="mt-1.5 inline-block text-sm font-semibold text-primary group-open/text:hidden">Read all of it before you decide ({plural(countWords(text), "word")})</span>
+        <span className="hidden text-sm font-semibold text-primary group-open/text:inline">Show less</span>
+      </summary>
+      <p className={cn("mt-1.5", style)}>{text}</p>
+    </details>
+  );
 }
 
 /** Read-only preview of a piece of member content (queue items and reported content). */
@@ -35,7 +54,7 @@ export function ContentPreview({
         <RelativeTime date={item.createdAt} />
       </div>
       <p className="mt-2 text-base leading-snug font-semibold break-words text-foreground">{item.title || "Untitled"}</p>
-      {item.excerpt && <p className="mt-1 line-clamp-4 text-sm break-words whitespace-pre-line text-muted-foreground">{item.excerpt}</p>}
+      {(item.fullText ?? item.excerpt) && <PreviewText text={item.fullText ?? item.excerpt} />}
       {item.flags && item.flags.length > 0 && (
         <ul aria-label="Automatic flags" className="mt-2.5 flex flex-wrap gap-1.5">
           {item.flags.map((flag) => (

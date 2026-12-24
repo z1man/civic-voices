@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Flag, UserRound } from "lucide-react";
+import { Flag, History, UserRound } from "lucide-react";
 import { RelativeTime } from "@/components/shared/relative-time";
 import { RoleBadge } from "@/components/shared/role-badge";
 import { UserAvatar } from "@/components/shared/user-avatar";
@@ -8,7 +8,7 @@ import { formatClub } from "@/lib/time";
 import { cn } from "@/lib/utils";
 import { humanizeType, plural } from "../../service";
 import type { UserBasics } from "../../queries";
-import { ContentPreview } from "../moderation/content-preview";
+import { ContentPreview, PreviewText } from "../moderation/content-preview";
 import { ReportActions } from "./report-actions";
 
 const STATUS: Record<ReportView["status"], { label: string; className: string }> = {
@@ -44,6 +44,23 @@ function ReportedMember({ member, canManageUsers }: { member: UserBasics; canMan
           Open in Members
         </Link>
       )}
+    </div>
+  );
+}
+
+/** The words that were reported, when the author changed or deleted them afterwards. */
+function OriginalContent({ original, deleted }: { original: NonNullable<ReportView["original"]>; deleted: boolean }) {
+  return (
+    <div>
+      <p className="flex items-start gap-2 text-sm font-medium text-coral-ink">
+        <History aria-hidden className="mt-0.5 size-4 shrink-0" />
+        {deleted ? "It was deleted after it was reported. This is what it said:" : "It was changed after it was reported. This is what it said:"}
+      </p>
+      <p className="mt-2 text-xs text-muted-foreground">
+        by <span className="font-medium text-foreground">{original.authorName || "a member"}</span>
+      </p>
+      <p className="mt-1 text-base leading-snug font-semibold break-words text-foreground">{original.title || "Untitled"}</p>
+      {original.text && <PreviewText text={original.text} />}
     </div>
   );
 }
@@ -101,11 +118,13 @@ export function ReportCard({
 
       <div className="mt-4 rounded-lg bg-muted/40 p-3.5 ring-1 ring-foreground/6">
         <p className={cn(EYEBROW, "mb-2")}>{isUserReport ? "Reported member" : "Reported content"}</p>
+        {report.original && <OriginalContent original={report.original} deleted={!report.item} />}
+        {report.original && report.item && <p className={cn(EYEBROW, "mt-4 mb-2 border-t border-border/70 pt-3")}>What it says now</p>}
         {report.item ? (
           <ContentPreview item={report.item} sourceLabel={report.sourceLabel ?? humanizeType(report.targetType)} showStatus />
         ) : isUserReport && reportedMember ? (
           <ReportedMember member={reportedMember} canManageUsers={canManageUsers} />
-        ) : (
+        ) : report.original ? null : (
           <p className="flex items-start gap-2 text-sm text-muted-foreground">
             <UserRound aria-hidden className="mt-0.5 size-4 shrink-0" />
             {isUserReport

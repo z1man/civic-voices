@@ -3,6 +3,7 @@
 import { useId, useOptimistic, useTransition } from "react";
 import { toast } from "sonner";
 import { Switch } from "@/components/ui/switch";
+import { tryAction } from "@/lib/actions";
 import { cn } from "@/lib/utils";
 import { updateSwitchAction } from "../../actions";
 
@@ -34,7 +35,7 @@ export function SettingSwitch({
   function toggle(next: boolean) {
     startTransition(async () => {
       setOptimistic(next);
-      const result = await updateSwitchAction({ key: settingKey, value: next });
+      const result = await tryAction(updateSwitchAction({ key: settingKey, value: next }));
       if (result.ok) toast.success(result.message ?? "Saved.");
       else toast.error(result.error);
     });

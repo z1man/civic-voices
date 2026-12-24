@@ -27,7 +27,7 @@ const DECISIONS: Record<Decision, { title: string; description: string; confirm:
 };
 
 /** Approve (one click), hide or don't approve (with an optional note) for one queued item. */
-export function ModerationActions({ type, id, title }: { type: string; id: string; title: string }) {
+export function ModerationActions({ type, id, title, version }: { type: string; id: string; title: string; version?: string }) {
   const approve = useActionRunner<undefined>();
   const decide = useActionRunner<undefined>();
   const [decision, setDecision] = useState<Decision | null>(null);
@@ -40,7 +40,7 @@ export function ModerationActions({ type, id, title }: { type: string; id: strin
         type="button"
         disabled={busy}
         aria-busy={approve.pending || undefined}
-        onClick={() => approve.run(() => moderateContentAction({ type, id, status: "published" }))}
+        onClick={() => approve.run(() => moderateContentAction({ type, id, status: "published", version }))}
         className="h-10 sm:h-9"
       >
         {approve.pending ? <Spinner aria-hidden data-icon="inline-start" /> : <CircleCheck aria-hidden data-icon="inline-start" />}

@@ -1,13 +1,16 @@
 import Link from "next/link";
 import {
   ArrowRight,
+  CircleCheckBig,
   CirclePause,
   EyeOff,
   Flag,
   HandHeart,
   Hourglass,
+  LibraryBig,
   MessageSquareHeart,
   Newspaper,
+  Presentation,
   ShieldCheck,
   Sparkles,
   Ticket,
@@ -15,7 +18,9 @@ import {
 } from "lucide-react";
 import type { Tone } from "@/lib/tones";
 import { tone } from "@/lib/tones";
+import { formatTimeRange } from "@/lib/dates";
 import { cn } from "@/lib/utils";
+import type { StaffClassList } from "@/modules/classes/staff/queries";
 import { hoursLabel } from "@/modules/volunteer/service";
 import type { AdminOverview } from "../../queries";
 import { plural } from "../../service";
@@ -44,6 +49,54 @@ export function feedbackAttentionItems(feedback: { new: number; needsReply: numb
       description: feedback.new > 0 ? `${feedback.new} new. Members get notified when you or the AI dev assistant answer.` : "Members are waiting to hear back.",
       href: "/admin/feedback?view=needs-reply",
       cta: "Reply",
+    },
+  ];
+}
+
+/** Teaching to-dos: today's sessions and work waiting for a grade, only in classes the viewer teaches. */
+export function teachingAttentionItems({ classes, today }: StaffClassList, now: Date = new Date()): AttentionItem[] {
+  const taught = classes.filter((card) => card.teaching && card.status === "active");
+  const items = today
+    .filter((session) => taught.some((card) => card.id === session.classId) && session.endsAt.getTime() > now.getTime())
+    .map(
+      (session): AttentionItem => ({
+        key: `session-${session.id}`,
+        icon: Presentation,
+        tone: "grape",
+        title: `You teach today: ${session.title}`,
+        description: [session.classTitle, formatTimeRange(session.startsAt, session.endsAt), session.room ? "Online" : session.place].filter(Boolean).join(" · "),
+        href: `/admin/classes/${session.classId}/sessions/${session.id}`,
+        cta: "Open",
+      }),
+    );
+  const waiting = taught.filter((card) => card.waiting > 0).sort((a, b) => b.waiting - a.waiting);
+  if (waiting.length > 0) {
+    const total = waiting.reduce((sum, card) => sum + card.waiting, 0);
+    items.push({
+      key: "grading",
+      icon: CircleCheckBig,
+      tone: "grape",
+      title: `${plural(total, "piece")} of class work to grade`,
+      description: waiting.length === 1 ? `Turned in for ${waiting[0].title}.` : `In ${waiting.map((card) => card.title).join(", ")}.`,
+      href: waiting.length === 1 ? `/admin/classes/${waiting[0].id}` : "/admin/classes",
+      cta: "Grade",
+    });
+  }
+  return items;
+}
+
+/** Library links nobody has checked for a long time. */
+export function libraryAttentionItems(library: { dueForCheck: number } | null): AttentionItem[] {
+  if (!library || library.dueForCheck === 0) return [];
+  return [
+    {
+      key: "library",
+      icon: LibraryBig,
+      tone: "leaf",
+      title: `${plural(library.dueForCheck, "library link")} to check`,
+      description: "Open them and confirm they still work and still fit our members.",
+      href: "/admin/resources?view=check",
+      cta: "Check",
     },
   ];
 }
