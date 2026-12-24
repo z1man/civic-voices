@@ -3,7 +3,8 @@
  * 1. bootstrap admin from SEED_ADMIN_USERNAME / SEED_ADMIN_PASSWORD (only if no admin exists)
  * 2. default site settings
  * 3. development only: a reusable invite code (printed below) and, when SEED_DEMO_USERS=true,
- *    demo accounts member_demo / leader_demo / alumni_demo (password SEED_DEMO_PASSWORD)
+ *    demo accounts member_demo / leader_demo / alumni_demo / guest_demo / waiting_demo (a member waiting for parent
+ *    consent), all with the password SEED_DEMO_PASSWORD
  * 4. a user_stats row for every user
  * 5. every module's seed() from src/modules/seeds.ts, in order — one failing module doesn't stop the rest
  *
@@ -107,6 +108,8 @@ const DEMO_USERS: DemoUser[] = [
   { key: "memberId", username: "member_demo", displayName: "Maya R.", role: "member", grade: 8, ageBand: "teen", avatar: { emoji: "otter", color: "sky" } },
   { key: "leaderId", username: "leader_demo", displayName: "Leo K.", role: "leader", grade: 10, ageBand: "teen", avatar: { emoji: "owl", color: "grape" } },
   { key: "alumniId", username: "alumni_demo", displayName: "Ava T.", role: "alumni", grade: null, ageBand: "adult", avatar: { emoji: "fox", color: "coral" } },
+  { key: "guestId", username: "guest_demo", displayName: "Rosa P.", role: "guest", grade: null, ageBand: "adult", avatar: { emoji: "owl", color: "leaf" } },
+  { key: "waitingId", username: "waiting_demo", displayName: "Ben S.", role: "member", grade: 6, ageBand: "under13", avatar: { emoji: "otter", color: "sun" } },
 ];
 
 async function ensureDemoUsers(): Promise<SeedContext["demo"]> {
@@ -130,7 +133,6 @@ async function ensureDemoUsers(): Promise<SeedContext["demo"]> {
       role: d.role,
       grade: d.grade,
       ageBand: d.ageBand,
-      consentStatus: "not_required",
       avatar: d.avatar,
     });
     demo[d.key] = id;

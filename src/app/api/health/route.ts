@@ -2,8 +2,8 @@ import { sql } from "drizzle-orm";
 import { db } from "@/db";
 
 /**
- * Liveness/readiness probe for the container platform. Pings the database; never returns secrets
- * or configuration details.
+ * Startup/readiness probe for the container platform. Pings the database; never returns secrets or
+ * configuration details. (Liveness is `/api/health/live`, which doesn't depend on the database.)
  */
 export async function GET(): Promise<Response> {
   const started = Date.now();

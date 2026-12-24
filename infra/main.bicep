@@ -218,18 +218,22 @@ resource app 'Microsoft.App/containerApps@2024-03-01' = {
                   httpGet: { path: '/api/health', port: targetPort }
                   initialDelaySeconds: 5
                   periodSeconds: 5
+                  timeoutSeconds: 5
                   failureThreshold: 36
                 }
                 {
+                  // No database check: a database blip must not restart the app.
                   type: 'Liveness'
-                  httpGet: { path: '/api/health', port: targetPort }
+                  httpGet: { path: '/api/health/live', port: targetPort }
                   periodSeconds: 30
+                  timeoutSeconds: 5
                   failureThreshold: 3
                 }
                 {
                   type: 'Readiness'
                   httpGet: { path: '/api/health', port: targetPort }
                   periodSeconds: 10
+                  timeoutSeconds: 5
                   failureThreshold: 3
                 }
               ]
