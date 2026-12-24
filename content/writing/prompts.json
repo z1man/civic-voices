@@ -1,0 +1,604 @@
+[
+  {
+    "id": "wp-001",
+    "title": "Make the Case for a Park Upgrade",
+    "genre": "persuasive",
+    "prompt": "Write an op-ed for a local newspaper arguing that a park in your community needs one specific improvement, such as more shade trees, benches, a water fountain or better lighting. Explain the problem, describe your solution and show who would benefit.",
+    "wordTarget": 400,
+    "tips": [
+      "Open with a short, vivid scene that shows the problem.",
+      "Support your argument with at least one fact you can verify, such as information from the city's parks website.",
+      "Respectfully answer one likely objection, such as cost.",
+      "End with a clear, polite call to action."
+    ]
+  },
+  {
+    "id": "wp-002",
+    "title": "Library Hours: Longer or Just Right?",
+    "genre": "persuasive",
+    "prompt": "Write a letter to a library advisory board arguing for or against longer weekend hours at a local library branch. Consider how the change would affect students, families, workers and library staff.",
+    "wordTarget": 350,
+    "tips": [
+      "Know your audience: board members care about both community needs and budgets.",
+      "Give concrete examples of who would use the extra hours, or why current hours work.",
+      "Acknowledge the trade-offs instead of ignoring them."
+    ]
+  },
+  {
+    "id": "wp-003",
+    "title": "Take the Bus",
+    "genre": "persuasive",
+    "prompt": "Write an op-ed encouraging middle and high school students to try public transit for at least one trip a week. Explain the benefits and how a first-time rider can get started safely.",
+    "wordTarget": 400,
+    "tips": [
+      "Use benefits your readers care about, such as independence or time to read.",
+      "Check route and fare details on the official transit agency website.",
+      "Include one or two practical safety tips, like riding with a friend the first time."
+    ]
+  },
+  {
+    "id": "wp-004",
+    "title": "A Break Outdoors",
+    "genre": "persuasive",
+    "prompt": "Should middle school students have a short daily break outdoors, like recess? Write a persuasive essay that takes a clear position and supports it with reasons and examples.",
+    "wordTarget": 350,
+    "tips": [
+      "State your position in the first paragraph.",
+      "Give each reason its own paragraph with an example.",
+      "Avoid exaggeration; a calm tone is more convincing."
+    ]
+  },
+  {
+    "id": "wp-005",
+    "title": "Fix One Thing at School",
+    "genre": "persuasive",
+    "prompt": "Write a letter to your principal proposing one practical improvement to school life, such as a water bottle refill station, a quiet study space or clearer hallway signs. Explain why it matters and how it could work.",
+    "wordTarget": 300,
+    "tips": [
+      "Keep the request specific and realistic.",
+      "Suggest how students could help make it happen.",
+      "Thank the reader for their time and offer to discuss the idea."
+    ]
+  },
+  {
+    "id": "wp-006",
+    "title": "Our Club Should Host an Event",
+    "genre": "persuasive",
+    "prompt": "Write a proposal persuading your club to host a community event, such as a read-aloud for younger kids, a speech showcase or a park cleanup. Describe the event, the goal and what members would need to do.",
+    "wordTarget": 300,
+    "tips": [
+      "Lead with the benefit to the community.",
+      "Include a simple timeline or list of roles.",
+      "Show that you thought about safety and permissions."
+    ]
+  },
+  {
+    "id": "wp-007",
+    "title": "Rethink the Lunchroom",
+    "genre": "persuasive",
+    "prompt": "Write an op-ed for your school newsletter persuading classmates to reduce lunchroom waste. Suggest two or three easy actions and explain why they make a difference.",
+    "wordTarget": 350,
+    "tips": [
+      "Make the actions easy and specific, such as bringing a reusable bottle.",
+      "If you use a statistic, name where it came from.",
+      "Use an encouraging tone instead of blaming readers."
+    ]
+  },
+  {
+    "id": "wp-008",
+    "title": "Everyone Should Learn Public Speaking",
+    "genre": "persuasive",
+    "prompt": "Write a persuasive essay arguing that every student should practice public speaking before high school graduation. Address the fact that many people feel nervous about speaking in front of others.",
+    "wordTarget": 500,
+    "tips": [
+      "Use a short personal or imagined anecdote to connect with readers.",
+      "Include a counterargument and a respectful rebuttal.",
+      "Finish by connecting public speaking to civic life, such as speaking at a public meeting."
+    ]
+  },
+  {
+    "id": "wp-009",
+    "title": "Safer Walks to School",
+    "genre": "persuasive",
+    "prompt": "Write an op-ed proposing one change that would make walking or biking to school safer, such as a crossing guard, a painted crosswalk, a bike rack or a walking group. Explain the problem and why your solution fits.",
+    "wordTarget": 400,
+    "tips": [
+      "Describe the location in general terms; do not share anyone's home address.",
+      "Explain who would decide on the change, such as the school or the city.",
+      "End with a specific, reasonable request."
+    ]
+  },
+  {
+    "id": "wp-010",
+    "title": "The Lost Library Card",
+    "genre": "narrative",
+    "prompt": "A character finds a library card tucked inside a returned book. Write a story about where that discovery leads.",
+    "wordTarget": 600,
+    "tips": [
+      "Start close to the moment of discovery.",
+      "Give your main character a clear goal and an obstacle.",
+      "Use sensory details to bring the library to life."
+    ]
+  },
+  {
+    "id": "wp-011",
+    "title": "The First Speech",
+    "genre": "narrative",
+    "prompt": "Write a story about a character preparing to give their very first speech. Include a problem that appears just before they speak and show how they handle it.",
+    "wordTarget": 700,
+    "tips": [
+      "Show nervousness through actions and thoughts rather than just saying 'they were nervous'.",
+      "Build tension as the speech gets closer.",
+      "Let the ending show how the character has changed."
+    ]
+  },
+  {
+    "id": "wp-012",
+    "title": "The Old Neighborhood Map",
+    "genre": "narrative",
+    "prompt": "Two friends discover an old hand-drawn map of their neighborhood. Write the story of what they learn as they follow it.",
+    "wordTarget": 600,
+    "tips": [
+      "Decide what the map reveals before you start writing.",
+      "Use dialogue to show the friends' different personalities.",
+      "Keep the adventure realistic and safe."
+    ]
+  },
+  {
+    "id": "wp-013",
+    "title": "A Day in Their Shoes",
+    "genre": "narrative",
+    "prompt": "Tell the story of one day from the point of view of a community worker, such as a bus driver, park ranger, librarian or crossing guard.",
+    "wordTarget": 500,
+    "tips": [
+      "Use first-person point of view to make the day feel personal.",
+      "Include one small moment where the worker makes a big difference.",
+      "Research the job a little so the details feel accurate."
+    ]
+  },
+  {
+    "id": "wp-014",
+    "title": "When the Lights Went Out",
+    "genre": "narrative",
+    "prompt": "A windstorm knocks out power on a street for an evening. Write a story about how the neighbors help one another.",
+    "wordTarget": 600,
+    "tips": [
+      "Introduce several neighbors with distinct personalities.",
+      "Show kindness through specific actions.",
+      "Keep the tone hopeful."
+    ]
+  },
+  {
+    "id": "wp-015",
+    "title": "Invention Fair Surprise",
+    "genre": "narrative",
+    "prompt": "A team's invention stops working minutes before the judges arrive at an invention fair. Write a story about how they respond.",
+    "wordTarget": 600,
+    "tips": [
+      "Give each team member a role that matters to the solution.",
+      "Use a ticking clock to build suspense.",
+      "Let the resolution be creative rather than lucky."
+    ]
+  },
+  {
+    "id": "wp-016",
+    "title": "A Letter from 2076",
+    "genre": "narrative",
+    "prompt": "Write a story told entirely through a letter written in the year 2076 by a student describing everyday life in their town.",
+    "wordTarget": 500,
+    "tips": [
+      "Mix familiar details with surprising future ones.",
+      "Let the letter writer's personality come through.",
+      "Hint at how the town changed over time."
+    ]
+  },
+  {
+    "id": "wp-017",
+    "title": "Two Plans, One Project",
+    "genre": "narrative",
+    "prompt": "Write a scene, told mostly through dialogue, in which two friends planning a community project disagree about how to do it and find a way forward together.",
+    "wordTarget": 500,
+    "tips": [
+      "Give each character a good reason for their view.",
+      "Punctuate dialogue correctly and start a new paragraph for each speaker.",
+      "End with a compromise that feels earned."
+    ]
+  },
+  {
+    "id": "wp-018",
+    "title": "How a Bill Becomes a Law in Washington",
+    "genre": "informative",
+    "prompt": "Research how a bill becomes a law in the Washington State Legislature and explain the main steps for readers your age. Use the Legislature's official website as your main source.",
+    "wordTarget": 500,
+    "tips": [
+      "Organize the steps in order with clear transitions.",
+      "Define terms like 'committee' and 'veto' the first time you use them.",
+      "List your sources at the end."
+    ]
+  },
+  {
+    "id": "wp-019",
+    "title": "Profile of a Community Helper",
+    "genre": "informative",
+    "prompt": "With a parent's or guardian's permission, interview an adult whose job serves the community, such as a librarian, coach or park staff member. Write a profile about what their work involves and why it matters.",
+    "wordTarget": 500,
+    "tips": [
+      "Prepare five open-ended questions before the interview.",
+      "Ask permission before quoting the person, and share only what they agree to.",
+      "Use direct quotes sparingly to highlight key ideas."
+    ]
+  },
+  {
+    "id": "wp-020",
+    "title": "Three Branches for a Fourth Grader",
+    "genre": "informative",
+    "prompt": "Explain the three branches of the United States government to a fourth grader. Describe what each branch does and give one example of how they check each other.",
+    "wordTarget": 400,
+    "tips": [
+      "Use simple words and short sentences.",
+      "Try a comparison, such as the roles on a sports team.",
+      "Check your facts against an official source such as usa.gov."
+    ]
+  },
+  {
+    "id": "wp-021",
+    "title": "Your Library, Explained",
+    "genre": "informative",
+    "prompt": "Write an informative article about the services a public library offers besides lending books, such as homework help, events, meeting rooms or digital resources.",
+    "wordTarget": 400,
+    "tips": [
+      "Use headings to group related services.",
+      "Confirm details on the library system's official website.",
+      "End with how readers can get a library card or learn more."
+    ]
+  },
+  {
+    "id": "wp-022",
+    "title": "Salmon in the City",
+    "genre": "informative",
+    "prompt": "Explain the life cycle of salmon and why healthy local streams matter for them. Include at least one action people can take to protect streams.",
+    "wordTarget": 500,
+    "tips": [
+      "Use reliable sources such as government or university websites.",
+      "Consider a numbered sequence for the life cycle stages.",
+      "Define scientific terms in plain language."
+    ]
+  },
+  {
+    "id": "wp-023",
+    "title": "What Does a City Council Do?",
+    "genre": "informative",
+    "prompt": "Research your city council and explain what it does, how members are chosen and how residents can share their views.",
+    "wordTarget": 450,
+    "tips": [
+      "Use the city's official website as your main source.",
+      "Explain at least two ways residents can take part, such as public comment or email.",
+      "Stay neutral and focus on how the process works."
+    ]
+  },
+  {
+    "id": "wp-024",
+    "title": "The Story of a Local Place",
+    "genre": "informative",
+    "prompt": "Research the history of a local park, building or landmark and write an informative article about how it came to be and how it is used today.",
+    "wordTarget": 600,
+    "tips": [
+      "Look for city websites, historical societies and library archives.",
+      "Put events in chronological order.",
+      "Cite every source you use."
+    ]
+  },
+  {
+    "id": "wp-025",
+    "title": "Myth or Fact?",
+    "genre": "informative",
+    "prompt": "Choose a common misconception about science, history or language. Explain what many people believe, what the evidence actually shows and how you checked.",
+    "wordTarget": 450,
+    "tips": [
+      "Use at least two independent, reliable sources.",
+      "Describe your fact-checking steps so readers can repeat them.",
+      "Avoid making fun of people who believed the myth."
+    ]
+  },
+  {
+    "id": "wp-026",
+    "title": "Instructions Without Pictures",
+    "genre": "technical",
+    "prompt": "Write step-by-step instructions for folding a simple paper airplane that someone could follow without any pictures.",
+    "wordTarget": 300,
+    "tips": [
+      "Number each step and give one action per step.",
+      "Start each step with a command verb, such as 'Fold' or 'Turn'.",
+      "Test your instructions on a friend and revise anything that confused them."
+    ]
+  },
+  {
+    "id": "wp-027",
+    "title": "Joining a Video Meeting",
+    "genre": "technical",
+    "prompt": "Write a short how-to guide that helps an older adult join a video meeting for the first time on a computer or tablet.",
+    "wordTarget": 300,
+    "tips": [
+      "List what the reader needs before they start.",
+      "Use the exact words shown on buttons, such as 'Join'.",
+      "Add a short troubleshooting section for sound or camera problems."
+    ]
+  },
+  {
+    "id": "wp-028",
+    "title": "No-Cook Recipe Card",
+    "genre": "technical",
+    "prompt": "Write a recipe card for a simple snack that does not require a stove or oven. Include an ingredient list, equipment and numbered steps.",
+    "wordTarget": 250,
+    "tips": [
+      "List ingredients in the order they are used, with amounts.",
+      "Include food-safety notes, such as washing hands and produce.",
+      "Mention common allergens so readers can adapt the recipe."
+    ]
+  },
+  {
+    "id": "wp-029",
+    "title": "Troubleshooting Guide",
+    "genre": "technical",
+    "prompt": "Write a troubleshooting guide for a common problem, such as a bike chain that slipped off or a printer that will not print. Organize it by symptom, likely cause and fix.",
+    "wordTarget": 400,
+    "tips": [
+      "Start with the easiest and most likely fixes.",
+      "Use a consistent format for every problem.",
+      "Include safety warnings before any risky step."
+    ]
+  },
+  {
+    "id": "wp-030",
+    "title": "Meeting Setup Checklist",
+    "genre": "technical",
+    "prompt": "Create a checklist that a club officer could use to set up and clean up a room for a club meeting.",
+    "wordTarget": 200,
+    "tips": [
+      "Group items into 'Before', 'During' and 'After'.",
+      "Keep each item short and checkable.",
+      "Include who to contact if something is missing or broken."
+    ]
+  },
+  {
+    "id": "wp-031",
+    "title": "Recycle, Compost or Garbage?",
+    "genre": "technical",
+    "prompt": "Write a short decision guide that helps readers figure out whether an item belongs in recycling, compost or garbage, written as a series of yes-or-no questions.",
+    "wordTarget": 300,
+    "tips": [
+      "Check your city's or hauler's official sorting rules first, since they vary by location.",
+      "Keep each question answerable with yes or no.",
+      "End with what to do when readers are still unsure."
+    ]
+  },
+  {
+    "id": "wp-032",
+    "title": "Write a Project README",
+    "genre": "technical",
+    "prompt": "Write a README for a school or personal project, such as a science fair experiment, a website or a club handbook. Explain what it is, how to use it and where to get help.",
+    "wordTarget": 350,
+    "tips": [
+      "Start with a one-sentence summary of the project.",
+      "Use headings such as 'What It Is', 'How to Use It' and 'Questions'.",
+      "Write for someone who has never seen your project."
+    ]
+  },
+  {
+    "id": "wp-033",
+    "title": "Build an Emergency Kit",
+    "genre": "technical",
+    "prompt": "Write a one-page guide that helps a family put together a basic home emergency kit. Use an official preparedness source, such as a government emergency management website.",
+    "wordTarget": 350,
+    "tips": [
+      "Use a bulleted list for supplies and numbered steps for actions.",
+      "Explain why each category of supplies matters.",
+      "Name the official source you used."
+    ]
+  },
+  {
+    "id": "wp-034",
+    "title": "Rewrite for Clarity",
+    "genre": "technical",
+    "prompt": "Rewrite these confusing directions as clear, numbered steps for shutting down a classroom projector: 'When you are done you should probably turn it off unless somebody needs it soon, in which case leave it, but make sure the other switch is not on and the cover goes back after it cools.'",
+    "wordTarget": 150,
+    "tips": [
+      "Put conditions first: 'If no one needs the projector next, ...'.",
+      "Replace vague words like 'it' and 'the other switch' with exact names.",
+      "Use one action per step."
+    ]
+  },
+  {
+    "id": "wp-035",
+    "title": "A Time I Spoke Up",
+    "genre": "reflective",
+    "prompt": "Reflect on a time you shared an idea or opinion with a group, such as in class, on a team or in a club. What happened, how did it feel and what did you learn?",
+    "wordTarget": 400,
+    "tips": [
+      "Describe the moment with specific details.",
+      "Explain your thinking before, during and after.",
+      "End with how this experience shapes what you will do next time."
+    ]
+  },
+  {
+    "id": "wp-036",
+    "title": "My Growth as a Communicator",
+    "genre": "reflective",
+    "prompt": "Reflect on how your writing or speaking has changed this year. What skills have improved, and what do you still want to work on?",
+    "wordTarget": 400,
+    "tips": [
+      "Compare an early piece of work with a recent one.",
+      "Be honest and specific about one area for growth.",
+      "Set one realistic goal."
+    ]
+  },
+  {
+    "id": "wp-037",
+    "title": "What Community Means to Me",
+    "genre": "reflective",
+    "prompt": "What does the word 'community' mean to you? Reflect using examples from places, groups or moments that have made you feel connected to others.",
+    "wordTarget": 400,
+    "tips": [
+      "Start with a moment rather than a dictionary definition.",
+      "Use two or three examples that show different sides of community.",
+      "Keep personal details general if you prefer."
+    ]
+  },
+  {
+    "id": "wp-038",
+    "title": "Learning from a Setback",
+    "genre": "reflective",
+    "prompt": "Reflect on a small setback, such as a missed goal in a game or a project that did not go as planned. What did you learn, and what did you do next?",
+    "wordTarget": 400,
+    "tips": [
+      "Choose a setback you are comfortable sharing.",
+      "Focus more on the learning than on the setback itself.",
+      "Show how your actions changed afterward."
+    ]
+  },
+  {
+    "id": "wp-039",
+    "title": "After the Service Project",
+    "genre": "reflective",
+    "prompt": "After volunteering or taking part in a service project, reflect on what you did, what you noticed about the community need and what you would do differently next time.",
+    "wordTarget": 450,
+    "tips": [
+      "Respect the privacy and dignity of anyone you served; do not use names.",
+      "Connect what you saw to a bigger question about your community.",
+      "Name one next step you could take."
+    ]
+  },
+  {
+    "id": "wp-040",
+    "title": "Letter to My Future Self",
+    "genre": "reflective",
+    "prompt": "Write a letter to yourself to open in five years. Describe what you care about now, what you hope to learn and one question you want your future self to answer.",
+    "wordTarget": 350,
+    "tips": [
+      "Write in a warm, honest voice.",
+      "Include one small detail about everyday life today.",
+      "End with encouragement."
+    ]
+  },
+  {
+    "id": "wp-041",
+    "title": "A Place That Matters",
+    "genre": "reflective",
+    "prompt": "Reflect on a public place that matters to you, such as a park, library, trail or community center. Why is it important, and what would be lost without it?",
+    "wordTarget": 350,
+    "tips": [
+      "Use sensory details to describe the place.",
+      "Explain what the place says about your community's values.",
+      "Consider how the place could serve even more people."
+    ]
+  },
+  {
+    "id": "wp-042",
+    "title": "Feedback That Helped",
+    "genre": "reflective",
+    "prompt": "Reflect on a piece of feedback you received on your writing, speaking or another skill. How did you feel at first, and how did you use it?",
+    "wordTarget": 350,
+    "tips": [
+      "Quote or paraphrase the feedback briefly.",
+      "Describe the change you made because of it.",
+      "Explain what you learned about giving feedback to others."
+    ]
+  },
+  {
+    "id": "wp-043",
+    "title": "Ice Breaker Speech",
+    "genre": "speech",
+    "prompt": "Write a four-to-six-minute speech that introduces you to the club through three interests, experiences or values. Do not include private details such as your address or phone number.",
+    "wordTarget": 650,
+    "tips": [
+      "Open with a hook, such as a question or a short story.",
+      "Organize the speech around three clear themes.",
+      "Read it aloud with a timer and adjust the length."
+    ]
+  },
+  {
+    "id": "wp-044",
+    "title": "One Small Change",
+    "genre": "speech",
+    "prompt": "Write a five-to-seven-minute persuasive speech asking your audience to adopt one small habit, such as reading for twenty minutes a day or carrying a reusable water bottle.",
+    "wordTarget": 800,
+    "tips": [
+      "Use a problem-solution-action structure.",
+      "Include a story, a fact with its source and a vivid image.",
+      "Make the call to action specific and easy to start."
+    ]
+  },
+  {
+    "id": "wp-045",
+    "title": "Toast to a Community Helper",
+    "genre": "speech",
+    "prompt": "Write a one-to-two-minute toast honoring a community helper, real or imagined, such as a coach, librarian or volunteer.",
+    "wordTarget": 200,
+    "tips": [
+      "Share one specific story that shows who they are.",
+      "Keep the tone warm and positive.",
+      "End with a clear line that invites everyone to celebrate."
+    ]
+  },
+  {
+    "id": "wp-046",
+    "title": "Elevator Pitch for a Club Project",
+    "genre": "speech",
+    "prompt": "Write a thirty-to-sixty-second elevator pitch for a club project that would help your school or community.",
+    "wordTarget": 120,
+    "tips": [
+      "Say what the project is in the first sentence.",
+      "Explain who it helps and why now.",
+      "Finish with a specific ask, such as joining a planning meeting."
+    ]
+  },
+  {
+    "id": "wp-047",
+    "title": "How Does It Work?",
+    "genre": "speech",
+    "prompt": "Write a five-to-seven-minute informative speech explaining how something in your community works, such as water treatment, recycling sorting or traffic signals.",
+    "wordTarget": 800,
+    "tips": [
+      "Start with why the audience should care.",
+      "Break the process into clear stages.",
+      "Plan one simple visual aid and say when you will show it."
+    ]
+  },
+  {
+    "id": "wp-048",
+    "title": "Three Minutes at the Microphone",
+    "genre": "speech",
+    "prompt": "Write a three-minute public comment you could give at a city council meeting about a local issue, such as a park improvement, library hours or a safer crosswalk. Practice it for a mock council meeting.",
+    "wordTarget": 380,
+    "tips": [
+      "Introduce yourself in general terms, such as 'a middle school student who uses the library'.",
+      "Make one clear point with one or two specific examples.",
+      "Close by thanking the council and stating your request.",
+      "Time yourself; many councils limit public comments to about three minutes."
+    ]
+  },
+  {
+    "id": "wp-049",
+    "title": "End-of-Year Celebration Speech",
+    "genre": "speech",
+    "prompt": "Write a three-minute speech for your club's end-of-year celebration that recognizes the group's accomplishments and looks ahead to next year.",
+    "wordTarget": 400,
+    "tips": [
+      "Highlight shared achievements rather than only individual ones.",
+      "Include a light moment of humor.",
+      "End with an inspiring goal for the future."
+    ]
+  },
+  {
+    "id": "wp-050",
+    "title": "Debate Constructive",
+    "genre": "speech",
+    "prompt": "Write a three-to-four-minute opening speech for or against the resolution: 'Our school should have a student-run newspaper.'",
+    "wordTarget": 450,
+    "tips": [
+      "Define key terms in the resolution.",
+      "Present two or three arguments, each with a reason and evidence.",
+      "Preview how you will answer the other side's strongest point."
+    ]
+  }
+]
