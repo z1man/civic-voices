@@ -8,6 +8,7 @@
 import { sql } from "drizzle-orm";
 import { boolean, index, integer, jsonb, pgTable, primaryKey, text, timestamp } from "drizzle-orm/pg-core";
 import type { Role } from "../../lib/auth/types";
+import type { ReportSnapshot } from "../../lib/moderation/types";
 import { user } from "./auth";
 
 const id = () =>
@@ -142,6 +143,8 @@ export const reports = pgTable(
     /** A ReportReason id from `@/lib/moderation/types`. */
     reason: text("reason").notNull(),
     details: text("details"),
+    /** What the item said when it was reported, so changing or deleting it doesn't hide it. Closing the report clears the words. */
+    snapshot: jsonb("snapshot").$type<ReportSnapshot>(),
     status: text("status").$type<"open" | "resolved" | "dismissed">().notNull().default("open"),
     resolvedBy: text("resolved_by").references(() => user.id, { onDelete: "set null" }),
     resolvedAt: timestamp("resolved_at", { withTimezone: true }),
