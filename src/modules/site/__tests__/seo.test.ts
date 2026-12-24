@@ -1,11 +1,16 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import robots from "@/app/robots";
 import sitemap from "@/app/sitemap";
+import { listPublicNewsEntries } from "@/modules/announcements/queries";
 import { listPublishedPosts, type PublicPostSummary } from "@/modules/blog/queries";
+import { listPublicEventPaths } from "@/modules/events/public";
 import { ADMIN_NAV, APP_NAV } from "@/modules/registry";
 import { absoluteUrl, PUBLIC_PAGES } from "../seo";
 
 vi.mock("@/modules/blog/queries", () => ({ listPublishedPosts: vi.fn(async () => []) }));
+vi.mock("@/modules/learn/public", () => ({ listPublicCourses: vi.fn(async () => []) }));
+vi.mock("@/modules/events/public", () => ({ listPublicEventPaths: vi.fn(async () => []) }));
+vi.mock("@/modules/announcements/queries", () => ({ listPublicNewsEntries: vi.fn(async () => []) }));
 
 const post: PublicPostSummary = {
   slug: "our-first-meeting",
@@ -30,21 +35,29 @@ describe("robots.txt", () => {
     for (const item of [...APP_NAV, ...ADMIN_NAV]) expect(blocked(item.href), item.href).toBe(true);
     expect(blocked("/u/maya_r")).toBe(true);
     for (const page of PUBLIC_PAGES) expect(blocked(page.path), page.path).toBe(false);
-    expect(blocked("/blog/our-first-meeting")).toBe(false);
-    expect(blocked("/calendar.ics")).toBe(false);
+    for (const path of ["/blog/our-first-meeting", "/courses/public-speaking-101", "/events/open-house", "/news/welcome", "/calendar.ics"]) {
+      expect(blocked(path), path).toBe(false);
+    }
+    expect(blocked("/search?q=budget")).toBe(true);
   });
 });
 
 describe("sitemap.xml", () => {
-  it("lists the public pages and published blog posts", async () => {
+  const updatedAt = new Date("2027-01-10T18:00:00Z");
+
+  it("lists the public pages and everything published on them", async () => {
     vi.mocked(listPublishedPosts).mockResolvedValue([post]);
+    vi.mocked(listPublicEventPaths).mockResolvedValueOnce([{ path: "/events/open-house", updatedAt }]);
     const urls = (await sitemap()).map((entry) => entry.url);
-    expect(urls).toEqual([...PUBLIC_PAGES.map((p) => absoluteUrl(p.path)), absoluteUrl("/blog/our-first-meeting")]);
+    expect(urls).toEqual([...PUBLIC_PAGES.map((p) => absoluteUrl(p.path)), absoluteUrl("/events/open-house"), absoluteUrl("/blog/our-first-meeting")]);
   });
 
-  it("still lists the public pages when the blog can't be read", async () => {
+  it("still lists everything else when one list can't be read", async () => {
     vi.mocked(listPublishedPosts).mockRejectedValue(new Error("database unavailable"));
+    vi.mocked(listPublicNewsEntries).mockResolvedValueOnce([{ slug: "welcome", updatedAt }]);
     vi.spyOn(console, "error").mockImplementation(() => {});
-    expect(await sitemap()).toHaveLength(PUBLIC_PAGES.length);
+    const urls = (await sitemap()).map((entry) => entry.url);
+    expect(urls).toHaveLength(PUBLIC_PAGES.length + 1);
+    expect(urls).toContain(absoluteUrl("/news/welcome"));
   });
 });

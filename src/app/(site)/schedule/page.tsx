@@ -70,19 +70,19 @@ export default function SchedulePage() {
               <div className="h-full rounded-full bg-coral" style={{ width: `${Math.max(percent, schedule.completed ? 4 : 0)}%` }} />
             </div>
             <dl className="mt-6 grid grid-cols-1 gap-4 border-t border-border/70 pt-6 text-sm sm:grid-cols-2">
-              <div className="flex gap-2.5">
-                <Clock aria-hidden className="mt-0.5 size-4 shrink-0 text-coral-ink" />
-                <div>
-                  <dt className="font-semibold">{s.weekdayLabel}</dt>
-                  <dd className="text-muted-foreground">{s.timeLabel} (Pacific Time)</dd>
-                </div>
+              <div className="relative pl-6.5">
+                <dt className="font-semibold">
+                  <Clock aria-hidden className="absolute top-0.5 left-0 size-4 text-coral-ink" />
+                  {s.weekdayLabel}
+                </dt>
+                <dd className="text-muted-foreground">{s.timeLabel} (Pacific Time)</dd>
               </div>
-              <div className="flex gap-2.5">
-                <MapPin aria-hidden className="mt-0.5 size-4 shrink-0 text-coral-ink" />
-                <div>
-                  <dt className="font-semibold">{s.location}</dt>
-                  <dd className="text-muted-foreground">{CLUB.city}</dd>
-                </div>
+              <div className="relative pl-6.5">
+                <dt className="font-semibold">
+                  <MapPin aria-hidden className="absolute top-0.5 left-0 size-4 text-coral-ink" />
+                  {s.location}
+                </dt>
+                <dd className="text-muted-foreground">{CLUB.city}</dd>
               </div>
             </dl>
           </section>

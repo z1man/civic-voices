@@ -39,13 +39,22 @@ const SHORT_VERSION = [
 ];
 
 const VISIBILITY: { what: string; who: string }[] = [
-  { what: "Club information, the meeting schedule, and published blog posts (with the author's display name)", who: "Everyone" },
+  { what: "Club information, courses, the meeting schedule, public events and news, and published blog posts (with the author's display name)", who: "Everyone" },
   { what: "Display name, @username, avatar, role, grade, and badges", who: "Signed-in members" },
-  { what: "Posts in members-only spaces like the forum and Q&A (after moderation)", who: "Signed-in members" },
+  { what: "Posts in members-only spaces: forum, Q&A, event ideas, and shared resources (after moderation)", who: "Signed-in members" },
   {
-    what: "Quiz scores, course progress, attendance, volunteer hours, and feedback on your work",
-    who: `You — plus ${advisor.name} and the student leaders who need it`,
+    what: "Class assignments, scores, feedback, and class attendance",
+    who: `You, the teachers of that class, and ${advisor.name}. Classmates only see that you're in the class`,
   },
+  { what: "Quiz scores and course progress", who: `Only you. ${advisor.name} sees totals, such as how many lessons you finished` },
+  { what: "Meeting attendance", who: `You, ${advisor.name}, and the student leaders` },
+  { what: "Volunteer hours", who: `You and ${advisor.name}` },
+  { what: "Speech logs and the feedback on them", who: "You, the classmates you invite, and the club's moderators" },
+  { what: "Drafts in the Writing Lab", who: "Only you, until you ask for feedback. Then members can read the version you share, once a moderator approves it" },
+  { what: "Notes you take in a lesson, and resources you save", who: "Only you" },
+  { what: "Event sign-ups", who: "You and the club's leaders. Everyone else sees only numbers, such as how many spots are left, never who is coming" },
+  { what: "Whether you've confirmed an announcement that asks for it", who: `You, ${advisor.name}, and the student leaders` },
+  { what: "A course certificate checked by its code", who: "Anyone who has the code sees the course and the date, never your name" },
   { what: "Leaderboard rankings", who: "Only if you opt in (members only)" },
   {
     what: "Feedback you send about the site, and the replies to it",
@@ -125,8 +134,12 @@ export default function PrivacyPage() {
                   <strong>Avatar</strong> — the 3D emoji and color you choose.
                 </>,
                 <>
-                  <strong>Activity in the members hub</strong> — such as posts and replies, quiz answers and scores, course progress,
-                  meeting RSVPs and attendance, speech and writing feedback, volunteer hours, XP, coins, badges, and game scores.
+                  <strong>Learning</strong> — course progress, lesson notes, quiz answers and scores, certificates, and for classes you
+                  join: the work you turn in, scores, feedback, and attendance.
+                </>,
+                <>
+                  <strong>Taking part</strong> — posts and replies, writing drafts, speech logs, shared and saved resources, sign-ups and
+                  attendance for meetings and events, announcements you&apos;ve read, volunteer hours, XP, and badges.
                 </>,
                 <>
                   <strong>Feedback about the site</strong> — your message and, unless you switch it off, the page you were on, your screen
@@ -190,7 +203,7 @@ export default function PrivacyPage() {
           <PolicySection id="under-13" number={4} title="Students under 13" emoji="people-hugging" tone="berry">
             <p>
               When a student tells us they&apos;re under 13, their account starts with parent permission <strong>pending</strong>. They
-              can read, learn, and play right away, but posting stays off until {advisor.name} confirms that a parent or guardian has
+              can read and learn right away, but posting stays off until {advisor.name} confirms that a parent or guardian has
               given permission.
             </p>
             <p>
@@ -203,7 +216,9 @@ export default function PrivacyPage() {
             <PolicyList
               items={[
                 "We only use the cookies needed to keep you signed in. Your light or dark theme choice is saved in your own browser.",
+                "So a lost connection doesn't cost you your work, text you're still writing can stay in your own browser until it's saved, for two days at most.",
                 "There are no advertising or tracking cookies, and no third-party analytics or scripts.",
+                "Online classes and events link to a meeting tool chosen by the teacher. It opens in a new tab and has its own privacy rules. We only show the link to people in the class or signed up for the event.",
                 "Connections are encrypted, passwords are hashed, and every action is checked on our server before it happens.",
               ]}
             />
@@ -230,6 +245,10 @@ export default function PrivacyPage() {
             <p>
               Accounts stay active while a student is part of the club. A parent, guardian, or member can ask {advisor.name} to delete
               an account at any time. Deleting an account permanently removes it, along with its posts, progress, and scores.
+            </p>
+            <p>
+              Members can delete their own posts, too. If someone reported a post, moderators keep a copy of what was reported until
+              they&apos;ve decided what to do; then the words are erased.
             </p>
             <p>
               <a href={advisorMailto("Account deletion request")}>Email {advisor.name} to request a deletion</a>.

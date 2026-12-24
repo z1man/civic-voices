@@ -101,7 +101,7 @@ export default function AboutPage() {
             </div>
 
             <Reveal delay={100}>
-              <aside aria-labelledby="glance-title" className="rounded-2xl bg-card p-6 shadow-xs ring-1 ring-foreground/8 sm:p-7">
+              <div className="rounded-2xl bg-card p-6 shadow-xs ring-1 ring-foreground/8 sm:p-7">
                 <div className="flex items-center justify-between gap-3">
                   <h2 id="glance-title" className="font-display text-xl font-semibold">
                     At a glance
@@ -122,7 +122,7 @@ export default function AboutPage() {
                     <ArrowRight aria-hidden data-icon="inline-end" />
                   </Link>
                 </Button>
-              </aside>
+              </div>
             </Reveal>
           </div>
         </Container>

@@ -1,7 +1,9 @@
 # site — public website
 
 The club's public face: an editorial landing page plus About, Schedule, Join, FAQ, Community guidelines,
-and Privacy pages, the Open Graph / Twitter brand card, `sitemap.xml`, and `robots.txt`.
+and Privacy pages, the Open Graph / Twitter brand card, `sitemap.xml`, and `robots.txt`. The public course catalog
+(`/courses`), events (`/events`), news (`/news`) and blog (`/blog`) belong to their modules and use this module's
+heading, header and SEO helpers. Menus and footer columns are in `src/components/site/site-links.ts`.
 
 **Facts come only from `CLUB` (`src/config/club.ts`).** Never add people, partners, dates, or statistics
 that aren't in the config — change the config instead and every page follows.
@@ -10,7 +12,7 @@ that aren't in the config — change the config instead and every page follows.
 
 | Route | File | Notes |
 | --- | --- | --- |
-| `/` | `src/app/(site)/page.tsx` | Hero + next-meeting pass, mission, pillars, "What we do" bento, meeting facts + term calendar, members-hub preview (`APP_NAV`), latest blog posts (hidden when empty), safety promise, FAQ teaser, join band. Organization JSON-LD. |
+| `/` | `src/app/(site)/page.tsx` | Hero + next-meeting pass, mission, pillars, courses, upcoming public events + latest news (each hidden when empty), meeting facts + term calendar, members-hub preview (`APP_NAV`, live modules only), latest blog posts (hidden when empty), safety promise, FAQ teaser, join band. Organization JSON-LD. |
 | `/about` | `src/app/(site)/about/` | Story (from `CLUB.description`), at-a-glance facts, pillars, leadership (advisor + student leader), connections, values, safety. |
 | `/schedule` | `src/app/(site)/schedule/` | Next meeting, term progress, every date grouped by month (done / now / next / upcoming), holiday note, add-to-calendar. |
 | `/join` | `src/app/(site)/join/` | Who can join, three steps, "Have a code?" GET form → `/signup?code=…`, families box, safety promise, joining FAQ. Shows a notice when `registrationOpen` is off. |
@@ -18,7 +20,7 @@ that aren't in the config — change the config instead and every page follows.
 | `/guidelines` | `src/app/(site)/guidelines/` | Community guidelines (kindness, privacy, no personal info, reporting, moderation, consequences). |
 | `/privacy` | `src/app/(site)/privacy/` | Plain-language privacy notice for families ("Last updated December 2026"). |
 | `/opengraph-image`, `/twitter-image` | `src/app/{opengraph,twitter}-image.tsx` | 1200×630 brand card (`og-image.tsx`). |
-| `/sitemap.xml`, `/robots.txt` | `src/app/{sitemap,robots}.ts` | Sitemap = public pages + published blog posts (revalidates hourly). Robots disallows every members/admin prefix derived from the registry. |
+| `/sitemap.xml`, `/robots.txt` | `src/app/{sitemap,robots}.ts` | Sitemap = public pages + published courses, public events, news and blog posts (revalidates hourly; a list that can't be read is left out). Robots disallows every members/admin prefix derived from the registry. |
 
 Every route folder has a `loading.tsx` (`SitePageSkeleton`). Public pages are dynamic because the shared
 header reads the session.
@@ -42,8 +44,9 @@ header reads the session.
 - **The advisor's email address is never printed** — only `mailto:` links labelled "Email Ms. Liu".
 - **"Add to calendar" links to `/calendar.ics`**, which the meetings module serves (plain `<a>`, not `Link`).
 - **Members-hub preview tiles are not links** — visitors get one clear CTA (sign in / open hub).
-- Blog posts come from `listPublishedPosts({ limit: 3 })` (`@/modules/blog/queries`); the section renders
-  nothing when empty, and blog errors never break the home page or the sitemap.
+- Courses, events, news and blog posts come from their modules' public queries (`listPublicCourses`,
+  `listPublicEvents`, `listPublicNews`, `listPublishedPosts`), which only select what the public may read. A section
+  renders nothing when it is empty, and an error in one list never breaks the home page or the sitemap.
 
 ## Tests
 

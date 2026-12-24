@@ -6,13 +6,13 @@ import { ArrowLeft, ArrowRight, ShieldCheck } from "lucide-react";
 import { Container } from "@/components/shared/container";
 import { Markdown } from "@/components/shared/markdown";
 import { ReportButton } from "@/components/shared/report-button";
+import { ShareButton } from "@/components/shared/share-button";
 import { Button } from "@/components/ui/button";
 import { CLUB } from "@/config/club";
 import { getCurrentUser } from "@/lib/auth/session";
 import { formatClub } from "@/lib/time";
 import { tone as toneClasses } from "@/lib/tones";
 import { cn } from "@/lib/utils";
-import { CopyLinkButton } from "@/modules/blog/components/copy-link-button";
 import { CoverArt } from "@/modules/blog/components/cover-art";
 import { PostCard, postHref } from "@/modules/blog/components/post-card";
 import { MorePostsSkeleton } from "@/modules/blog/components/skeletons";
@@ -165,7 +165,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
                 Written by a club member and reviewed by student leaders and {CLUB.advisor.name} before publishing.
               </p>
               <div className="flex shrink-0 items-center gap-1">
-                <CopyLinkButton />
+                <ShareButton title={post.title} />
                 {viewer && <ReportButton targetType="blog_post" targetId={post.id} noun="post" />}
               </div>
             </div>

@@ -44,8 +44,8 @@ export const PILLAR_ART: Record<string, PillarArt> = {
     detail: "Speeches and group discussions, in a supportive space.",
     hub: [
       { label: "Speech Studio", emoji: "microphone" },
+      { label: "Classes", emoji: "school" },
       { label: "Live Quiz", emoji: "high-voltage" },
-      { label: "Practice", emoji: "bullseye" },
     ],
   },
   engage: {
@@ -53,9 +53,9 @@ export const PILLAR_ART: Record<string, PillarArt> = {
     tone: "leaf",
     detail: `Volunteering opportunities in ${city} through connections with former ${city} Mayor Conrad Lee.`,
     hub: [
+      { label: "Events", emoji: "confetti-ball" },
       { label: "Volunteer", emoji: "handshake" },
       { label: "Forum", emoji: "speech-balloon" },
-      { label: "Q&A", emoji: "red-question-mark" },
     ],
   },
 };
@@ -92,7 +92,7 @@ export const SAFETY_PROMISES: SafetyPromise[] = [
   {
     id: "parent-permission",
     title: "Parent permission under 13",
-    text: `Members under 13 can learn and play right away, and can post once ${advisor.name} confirms a parent or guardian's permission.`,
+    text: `Members under 13 can learn right away, and can post once ${advisor.name} confirms a parent or guardian's permission.`,
   },
 ];
 
@@ -212,9 +212,9 @@ export const FAQ_GROUPS: FaqGroup[] = [
       },
       {
         id: "calendar",
-        question: "Can I add the meetings to my calendar?",
-        answer: "Yes. Use the “Add to calendar” link on the schedule page to add every meeting at once.",
-        links: [{ label: "Meeting schedule", href: "/schedule" }],
+        question: "Can I add the dates to my calendar?",
+        answer: "Yes. Use the “Add to calendar” link on the schedule page to add every meeting and public event at once.",
+        links: [{ label: "Meeting schedule", href: "/schedule" }, { label: "Upcoming events", href: "/events" }],
       },
     ],
   },
@@ -228,13 +228,19 @@ export const FAQ_GROUPS: FaqGroup[] = [
         id: "whats-inside",
         question: "What's in the members hub?",
         answer:
-          "Short lessons, practice quizzes, a live quiz for meetings, a speech studio, a writing lab, a moderated forum and Q&A, meeting tools, volunteering, a yearbook, and games like a farm, a kitchen, and an arcade.",
+          "Classes with live sessions and assignments, self-paced courses with certificates, practice quizzes, a speech studio, a writing lab, a moderated forum and Q&A, a resource library, events, meeting tools, and volunteering.",
+        links: [{ label: "Browse the courses", href: "/courses" }],
       },
       {
         id: "progress-private",
         question: "Can other members see my scores and progress?",
         answer:
-          `No. Quiz scores, course progress, attendance, and volunteer hours are private to you — and to ${advisor.name} and the club leaders who need them. Leaderboards are opt-in and off by default.`,
+          `No. Quiz scores, course progress, and volunteer hours stay between you and ${advisor.name}. Club leaders also see who came to meetings and events. Class work and grades are for you, that class's teachers, and ${advisor.name}. Leaderboards are opt-in and off by default.`,
+      },
+      {
+        id: "accessibility",
+        question: "Does the site work on phones, with a keyboard, or with a screen reader?",
+        answer: `Yes. We build it to work on small screens, with a keyboard and with screen readers, and it follows your device's settings for dark mode and reduced motion. If something gets in your way, tell ${advisor.name} or use the Feedback button in the members hub, and we'll fix it.`,
       },
     ],
   },
@@ -259,7 +265,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
       {
         id: "under-13",
         question: "What about students under 13?",
-        answer: `They can read, learn, and play right away. Posting turns on after ${advisor.name} confirms that a parent or guardian has given permission.`,
+        answer: `They can read and learn right away. Posting turns on after ${advisor.name} confirms that a parent or guardian has given permission.`,
       },
       {
         id: "report",

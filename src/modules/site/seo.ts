@@ -23,6 +23,9 @@ type SitemapEntry = MetadataRoute.Sitemap[number];
 /** Public pages, in sitemap order. */
 export const PUBLIC_PAGES: { path: string; priority: number; changeFrequency: SitemapEntry["changeFrequency"] }[] = [
   { path: "/", priority: 1, changeFrequency: "weekly" },
+  { path: "/courses", priority: 0.9, changeFrequency: "weekly" },
+  { path: "/events", priority: 0.8, changeFrequency: "weekly" },
+  { path: "/news", priority: 0.8, changeFrequency: "weekly" },
   { path: "/about", priority: 0.8, changeFrequency: "monthly" },
   { path: "/schedule", priority: 0.8, changeFrequency: "weekly" },
   { path: "/join", priority: 0.9, changeFrequency: "monthly" },
@@ -43,7 +46,7 @@ export function membersOnlyPaths(): string[] {
     const first = item.href.split("/")[1];
     if (first) prefixes.add(`/${first}`);
   }
-  for (const extra of ["/u/", "/change-password", "/api/"]) prefixes.add(extra);
+  for (const extra of ["/u/", "/search", "/change-password", "/api/"]) prefixes.add(extra);
   return [...prefixes].sort();
 }
 

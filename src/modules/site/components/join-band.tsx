@@ -73,7 +73,7 @@ export function JoinBand({ signedIn = false }: { signedIn?: boolean }) {
       ? {
           audience: "Members",
           title: "Back to your hub",
-          text: "Lessons, practice, discussions, and games between meetings.",
+          text: "Your classes, courses, events, and discussions in one place.",
           href: "/hub",
           cta: "Open My Hub",
           emoji: "house",
@@ -82,7 +82,7 @@ export function JoinBand({ signedIn = false }: { signedIn?: boolean }) {
       : {
           audience: "Members",
           title: "Sign in to your hub",
-          text: "Lessons, practice, discussions, and games between meetings.",
+          text: "Your classes, courses, events, and discussions in one place.",
           href: "/login",
           cta: "Member sign in",
           emoji: "key",

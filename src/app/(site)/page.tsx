@@ -1,13 +1,17 @@
 import type { Metadata } from "next";
 import { getCurrentUser } from "@/lib/auth/session";
-import { listPublishedPosts, type PublicPostSummary } from "@/modules/blog/queries";
+import { listPublicNews } from "@/modules/announcements/queries";
+import { listPublishedPosts } from "@/modules/blog/queries";
+import { listPublicEvents } from "@/modules/events/public";
+import { listPublicCourses } from "@/modules/learn/public";
+import { CoursesSection } from "@/modules/site/components/home/courses-section";
 import { FaqTeaser } from "@/modules/site/components/home/faq-teaser";
+import { HappeningSection } from "@/modules/site/components/home/happening-section";
 import { HomeHero } from "@/modules/site/components/home/hero";
 import { HubPreview } from "@/modules/site/components/home/hub-preview";
 import { LatestPosts } from "@/modules/site/components/home/latest-posts";
 import { MeetingFacts } from "@/modules/site/components/home/meeting-facts";
 import { MissionSection } from "@/modules/site/components/home/mission";
-import { WhatWeDo } from "@/modules/site/components/home/what-we-do";
 import { JoinBand } from "@/modules/site/components/join-band";
 import { JsonLd } from "@/modules/site/components/json-ld";
 import { PillarsSection } from "@/modules/site/components/pillars-section";
@@ -19,19 +23,25 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-/** The public face of the club must render even if the blog can't be reached. */
-async function latestPosts(): Promise<PublicPostSummary[]> {
+/** The public face of the club must render even when one of its lists can't be read. */
+async function orEmpty<T>(name: string, list: Promise<T[]>): Promise<T[]> {
   try {
-    return await listPublishedPosts({ limit: 3 });
+    return await list;
   } catch (error) {
-    console.error("[home] Could not load blog posts", error);
+    console.error(`[home] Could not load ${name}`, error);
     return [];
   }
 }
 
 export default async function HomePage() {
   const now = new Date();
-  const [viewer, posts] = await Promise.all([getCurrentUser(), latestPosts()]);
+  const [viewer, courses, events, news, posts] = await Promise.all([
+    getCurrentUser(),
+    orEmpty("courses", listPublicCourses()),
+    orEmpty("events", listPublicEvents({ limit: 3, now })),
+    orEmpty("news", listPublicNews({ limit: 3, now })),
+    orEmpty("blog posts", listPublishedPosts({ limit: 3 })),
+  ]);
   const schedule = getMeetingSchedule(now);
   const next = getNextMeeting(now);
   const signedIn = Boolean(viewer);
@@ -42,7 +52,8 @@ export default async function HomePage() {
       <HomeHero next={next} />
       <MissionSection schedule={schedule} />
       <PillarsSection />
-      <WhatWeDo />
+      <CoursesSection courses={courses.slice(0, 6)} />
+      <HappeningSection events={events} news={news} />
       <MeetingFacts schedule={schedule} />
       <HubPreview signedIn={signedIn} />
       <LatestPosts posts={posts} />

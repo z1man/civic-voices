@@ -42,15 +42,15 @@ export function MeetingFacts({ schedule }: { schedule: MeetingSchedule }) {
               <Emoji name="calendar" size={64} decorative className="absolute top-6 right-6 rotate-6 sm:top-8 sm:right-8" />
               <dl className="space-y-5 pr-16">
                 {facts.map(({ Icon, label, value, hint }) => (
-                  <div key={label} className="flex gap-3.5">
-                    <span aria-hidden className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-lg bg-teal-soft text-teal-ink">
-                      <Icon className="size-4" />
-                    </span>
-                    <div>
-                      <dt className="text-xs font-semibold tracking-[0.12em] text-muted-foreground uppercase">{label}</dt>
-                      <dd className="mt-0.5 text-[0.9375rem] font-semibold">{value}</dd>
-                      {hint && <dd className="text-sm text-muted-foreground">{hint}</dd>}
-                    </div>
+                  <div key={label} className="relative pl-[3.125rem]">
+                    <dt className="text-xs font-semibold tracking-[0.12em] text-muted-foreground uppercase">
+                      <span aria-hidden className="absolute top-0.5 left-0 grid size-9 place-items-center rounded-lg bg-teal-soft text-teal-ink">
+                        <Icon className="size-4" />
+                      </span>
+                      {label}
+                    </dt>
+                    <dd className="mt-0.5 text-[0.9375rem] font-semibold">{value}</dd>
+                    {hint && <dd className="text-sm text-muted-foreground">{hint}</dd>}
                   </div>
                 ))}
               </dl>
