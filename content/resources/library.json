@@ -1,0 +1,416 @@
+{
+  "resources": [
+    {
+      "key": "speech-outline",
+      "kind": "template",
+      "topic": "speaking",
+      "title": "Speech outline for a 3 to 5 minute talk",
+      "description": "Fill in one message, an opening, two or three points, and a closing. Includes a word count table, a rehearsal checklist, and a worked example.",
+      "audience": "Anyone giving a speech at a meeting or in class. Print it or copy it into a document.",
+      "file": "speech-outline.md",
+      "featured": true
+    },
+    {
+      "key": "op-ed-planner",
+      "kind": "template",
+      "topic": "writing",
+      "title": "Op-ed planner",
+      "description": "Find your argument, collect checked evidence, answer the other side, and lay out a short opinion piece before you draft it.",
+      "audience": "Members writing for the club blog, a school paper, or a local newspaper.",
+      "file": "op-ed-planner.md",
+      "featured": true
+    },
+    {
+      "key": "public-comment-planner",
+      "kind": "template",
+      "topic": "civics",
+      "title": "Public comment planner",
+      "description": "Plan what to say in up to three minutes at a city council or school board meeting, with timing for each part and a checklist for the day.",
+      "audience": "Anyone who wants to speak at a public meeting. Plan it with a parent or guardian.",
+      "file": "public-comment-planner.md"
+    },
+    {
+      "key": "source-checklist",
+      "kind": "guide",
+      "topic": "media",
+      "title": "Source checklist: can I use this?",
+      "description": "Five minutes of checking before you quote, share, or argue from something you found online, including pictures, videos, and AI answers.",
+      "audience": "Everyone doing research for a speech, a post, or a school project.",
+      "file": "source-checklist.md"
+    },
+    {
+      "key": "feedback-guide",
+      "kind": "guide",
+      "topic": "study",
+      "title": "Feedback guide: glow, grow, and one question",
+      "description": "How to give feedback people can use, for speeches and for drafts, with sentence starters and cards you can print and hand over.",
+      "audience": "Speakers, writers, and everyone who listens to them or reads their work.",
+      "file": "feedback-guide.md"
+    },
+    {
+      "key": "project-one-pager",
+      "kind": "template",
+      "topic": "service",
+      "title": "One-page project plan",
+      "description": "Get a community project onto a single page: the problem, the goal, who does what by when, what you need, and how you will know it worked.",
+      "audience": "Teams planning a service project or a club event.",
+      "file": "project-one-pager.md"
+    },
+    {
+      "key": "unc-argument",
+      "kind": "article",
+      "topic": "writing",
+      "title": "Argument: what it is and how to build one",
+      "description": "The writing center at UNC-Chapel Hill walks through claims, evidence, and counterarguments, with short examples at each step.",
+      "audience": "Grades 8 and up. It was written for college students, so take one section at a time.",
+      "url": "https://writingcenter.unc.edu/tips-and-tools/argument/",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "cfr-op-ed",
+      "kind": "guide",
+      "topic": "writing",
+      "title": "Instructions for writing an op-ed",
+      "description": "A one-page lesson from the Council on Foreign Relations: choose a topic, take a clear stance, and follow a simple structure. Ends with a published op-ed by a high school senior.",
+      "audience": "Grades 8 and up writing an opinion piece for the first time.",
+      "url": "https://www.cfr.org/education/teach/activities/instructions-writing-op-ed",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "ctb-letters-to-editor",
+      "kind": "guide",
+      "topic": "writing",
+      "title": "Writing letters to the editor",
+      "description": "When a letter is the right tool, how to lead with your point, and how to back it up, from the University of Kansas Community Tool Box. The Checklist and Examples tabs are the quickest way in.",
+      "audience": "Grades 9 and up who want to respond to local news.",
+      "url": "https://ctb.ku.edu/en/table-of-contents/advocacy/direct-action/letters-to-editor/main",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "digital-gov-plain-language",
+      "kind": "article",
+      "topic": "writing",
+      "title": "Plain language: writing for understanding",
+      "description": "The federal government's own advice on writing people understand the first time: active voice, present tense, and strong verbs, with before-and-after examples.",
+      "audience": "Anyone writing instructions, emails, or reports.",
+      "url": "https://digital.gov/guides/plain-language/writing",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "mla-works-cited",
+      "kind": "tool",
+      "topic": "writing",
+      "title": "Works Cited: a quick guide",
+      "description": "The MLA explains the core parts of a citation and the order they go in, with a practice template for building your own entries.",
+      "audience": "Anyone turning in a paper in MLA style.",
+      "url": "https://style.mla.org/works-cited/works-cited-a-quick-guide/",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "toastmasters-write-deliver",
+      "kind": "guide",
+      "topic": "speaking",
+      "title": "How to write and deliver a speech",
+      "description": "Toastmasters International, a nonprofit that teaches public speaking, breaks a speech into manageable steps: plan, outline, write, edit, and practice.",
+      "audience": "First-time speakers in any grade.",
+      "url": "https://www.toastmasters.org/resources/public-speaking-tips/How-to-Write-and-Deliver-a-Speech",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "hamilton-speech-anxiety",
+      "kind": "article",
+      "topic": "speaking",
+      "title": "Dealing with speech anxiety",
+      "description": "Short, practical ways to steady your nerves before and during a talk, from the Oral Communication Center at Hamilton College.",
+      "audience": "Anyone who gets nervous in front of people. A quick read.",
+      "url": "https://www.hamilton.edu/academics/centers/oralcommunication/guides/dealing-with-speech-anxiety",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "hamilton-debating",
+      "kind": "article",
+      "topic": "speaking",
+      "title": "Debating: claims, refutations, and rebuttals",
+      "description": "How to make a claim that holds up, find the gap in the other side's, and answer it in four steps. From Hamilton College's Oral Communication Center.",
+      "audience": "Grades 8 and up getting ready for a debate or tough questions.",
+      "url": "https://www.hamilton.edu/academics/centers/oralcommunication/guides/debating",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "voices-of-democracy",
+      "kind": "website",
+      "topic": "speaking",
+      "title": "Voices of Democracy: speeches from U.S. history",
+      "description": "Carefully checked texts of important American speeches, sorted by speaker, theme, and period, with background essays and lesson plans.",
+      "audience": "Grades 9 and up who want to see how strong speeches are built.",
+      "url": "https://voicesofdemocracy.umd.edu/",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "bellevue-council-comments",
+      "kind": "guide",
+      "topic": "civics",
+      "title": "Speaking at a Bellevue City Council meeting",
+      "description": "The City Clerk's page on oral communications: how to sign up, the three-minute limit, tips for speakers, and what the rules allow.",
+      "audience": "Anyone with something to say about Bellevue. Plan it with a parent or guardian.",
+      "url": "https://bellevuewa.gov/city-government/departments/city-clerks-office/public-meetings-speaker-registration/council-oral-communications",
+      "verifiedAt": "2026-12",
+      "featured": true
+    },
+    {
+      "key": "wa-bill-becomes-law",
+      "kind": "article",
+      "topic": "civics",
+      "title": "How a bill becomes a law in Washington State",
+      "description": "The Legislature explains its own process, from introduction to the governor's desk, and shows where the public can speak up along the way.",
+      "audience": "Grades 6 and up. Start here for state government.",
+      "url": "https://leg.wa.gov/learn-and-participate/how-a-bill-becomes-a-law/",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "tvw-civics-101",
+      "kind": "video",
+      "topic": "civics",
+      "title": "Civics 101 in 120 Seconds (ish)",
+      "description": "Very short videos about Washington State government from TVW: what a law is, how the Legislature works, and what lobbyists do.",
+      "audience": "Grades 6 to 9, or a quick refresher before a meeting.",
+      "url": "https://teachwithtvw.org/series/civics-101-in-120-seconds-ish/",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "wa-future-voter",
+      "kind": "article",
+      "topic": "civics",
+      "title": "Future Voter Program",
+      "description": "In Washington, 16- and 17-year-olds can sign up now and be registered to vote automatically when they become eligible. This page explains who qualifies and how to do it.",
+      "audience": "Washington residents who are 16 or 17 and U.S. citizens.",
+      "url": "https://www.sos.wa.gov/elections/voters/voter-eligibility-resources/future-voter-program",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "interactive-constitution",
+      "kind": "website",
+      "topic": "civics",
+      "title": "Interactive Constitution",
+      "description": "Read any article or amendment, then see where two scholars with different views agree and where they part ways. From the National Constitution Center.",
+      "audience": "Grades 8 and up preparing for a discussion where people disagree.",
+      "url": "https://constitutioncenter.org/the-constitution",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "constitution-transcript",
+      "kind": "article",
+      "topic": "civics",
+      "title": "The Constitution of the United States: full text",
+      "description": "The National Archives' transcription of the original parchment, with links that mark the parts later changed by amendments.",
+      "audience": "Everyone. Quote from this page instead of a summary.",
+      "url": "https://www.archives.gov/founding-docs/constitution-transcript",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "icivics-argument-wars",
+      "kind": "tool",
+      "topic": "civics",
+      "title": "Argument Wars",
+      "description": "A free browser game from iCivics: argue a real Supreme Court case, choose the strongest support, and find out how the justices ruled. You can play without an account.",
+      "audience": "Grades 6 and up. About 15 minutes.",
+      "url": "https://ed.icivics.org/resources/game/210/argument-wars",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "mediasmarts-whats-true",
+      "kind": "guide",
+      "topic": "media",
+      "title": "How to tell what's true online",
+      "description": "Four quick checks from MediaSmarts, a Canadian media literacy nonprofit: use a fact-checker, find the source, verify the source, and look for other coverage.",
+      "audience": "Grades 6 and up. Most of the checks take less than a minute.",
+      "url": "https://mediasmarts.ca/break-fake/how-tell-whats-true",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "cor-lateral-reading",
+      "kind": "video",
+      "topic": "media",
+      "title": "Sort fact from fiction with lateral reading",
+      "description": "A short video on the habit professional fact-checkers rely on: leave the page and see what other sources say about it.",
+      "audience": "Grades 6 and up. Watch it before you start your research.",
+      "url": "https://cor.inquirygroup.org/videos/lateral-reading-video/",
+      "verifiedAt": "2026-12",
+      "featured": true
+    },
+    {
+      "key": "rumorguard",
+      "kind": "website",
+      "topic": "media",
+      "title": "RumorGuard",
+      "description": "The News Literacy Project takes viral rumors apart and shows how five factors reveal whether a claim is credible.",
+      "audience": "Grades 7 and up. Good practice for five minutes at a time.",
+      "url": "https://www.rumorguard.org/",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "crash-course-digital-info",
+      "kind": "video",
+      "topic": "media",
+      "title": "Crash Course: Navigating Digital Information",
+      "description": "Ten videos on fact-checking, lateral reading, Wikipedia, photos and videos, and data and infographics.",
+      "audience": "Grades 7 and up. Watch one a week, or pick the topic you need.",
+      "url": "https://thecrashcourse.com/topic/navigatingdigitalinfo/",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "newslit-levels-of-evidence",
+      "kind": "article",
+      "topic": "media",
+      "title": "Levels of scientific evidence",
+      "description": "Not every \"new study\" carries the same weight. This guide from the News Literacy Project ranks eight kinds of evidence, from anecdotes up to reviews of many studies.",
+      "audience": "Grades 8 and up writing about health or science.",
+      "url": "https://newslit.org/news-and-research/levels-of-scientific-evidence/",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "ysa-toolkits",
+      "kind": "guide",
+      "topic": "service",
+      "title": "Youth service project toolkits",
+      "description": "Step-by-step planning guides from Youth Service America. Answer three questions and the page points you to the one that fits your age and experience.",
+      "audience": "Teams planning a service project. The guides open as PDFs in Google Drive.",
+      "url": "https://ysa.org/programs/resources/",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "ctb-action-plan",
+      "kind": "guide",
+      "topic": "service",
+      "title": "Developing an action plan",
+      "description": "Who will do what, by when, and with what: a clear explanation from the University of Kansas Community Tool Box, with a checklist, examples, and tools.",
+      "audience": "Project leads in grades 9 and up. Pairs well with our one-page project plan.",
+      "url": "https://ctb.ku.edu/en/table-of-contents/structure/strategic-planning/develop-action-plans/main",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "bellevue-youth-link",
+      "kind": "website",
+      "topic": "service",
+      "title": "Bellevue Youth Link",
+      "description": "The city's youth leadership and service program: action teams, the Bellevue Youth Council, and events led by students, with links to apply.",
+      "audience": "Middle and high school students in Bellevue.",
+      "url": "https://bellevuewa.gov/city-government/departments/parks/community-services/family-youth-and-teen-services/youth-link",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "epa-youth-award",
+      "kind": "website",
+      "topic": "service",
+      "title": "President's Environmental Youth Award",
+      "description": "A national award from the EPA for student projects that protect the environment. See who can enter, how entries are judged, and what past winners did.",
+      "audience": "Teams with an environmental project and an adult sponsor. Check this year's rules and deadline.",
+      "url": "https://www.epa.gov/education/presidents-environmental-youth-award",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "nasa-citizen-science",
+      "kind": "tool",
+      "topic": "service",
+      "title": "NASA citizen science projects",
+      "description": "Help with real research, such as sorting galaxy images or looking for planets around other stars. Many projects run in a web browser and are open to anyone.",
+      "audience": "Anyone who wants to help from home. Some projects ask for an account, so check with a parent or guardian.",
+      "url": "https://science.nasa.gov/citizen-science/",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "learning-scientists-strategies",
+      "kind": "guide",
+      "topic": "study",
+      "title": "Six strategies for effective learning",
+      "description": "Posters, slides, and bookmarks that explain six study habits backed by research, including spacing out your practice and quizzing yourself.",
+      "audience": "Anyone who studies by rereading their notes and wants something that works better.",
+      "url": "https://www.learningscientists.org/downloadable-materials",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "cornell-notes",
+      "kind": "guide",
+      "topic": "study",
+      "title": "The Cornell note taking system",
+      "description": "Cornell University's learning center explains its well-known method with two videos and a free self-paced module on taking better notes.",
+      "audience": "Grades 6 and up, especially for lectures and long readings.",
+      "url": "https://lsc.cornell.edu/how-to-study/taking-notes/cornell-note-taking-system/",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "loc-student-guide",
+      "kind": "guide",
+      "topic": "study",
+      "title": "Library of Congress guide for student researchers",
+      "description": "Where to find primary and secondary sources online, how to search well, and how to cite what you use.",
+      "audience": "Grades 8 and up starting a history or civics project.",
+      "url": "https://guides.loc.gov/student-resources",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "kcls-study-zone",
+      "kind": "website",
+      "topic": "study",
+      "title": "Study Zone: free tutoring from KCLS",
+      "description": "Volunteer tutors from the King County Library System help with homework online and at libraries, including Bellevue. Drop in during tutor hours.",
+      "audience": "Students in grades K-12. Check the page for this season's hours.",
+      "url": "https://kcls.org/studyzone/",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "archives-document-analysis",
+      "kind": "template",
+      "topic": "study",
+      "title": "Document analysis worksheets",
+      "description": "Printable worksheets from the National Archives for studying letters, photos, maps, cartoons, and more: meet the document, observe it, make sense of it, and use it as evidence.",
+      "audience": "Grades 6 and up working with primary sources.",
+      "url": "https://www.archives.gov/education/lessons/worksheets",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "historylink-bellevue",
+      "kind": "article",
+      "topic": "study",
+      "title": "Bellevue: a short history",
+      "description": "HistoryLink, the free encyclopedia of Washington history, tells how Bellevue grew from logging and farming into one of the largest cities in the state.",
+      "audience": "Anyone writing or speaking about Bellevue.",
+      "url": "https://www.historylink.org/File/313",
+      "verifiedAt": "2026-12"
+    }
+  ],
+  "collections": [
+    {
+      "slug": "give-your-first-speech",
+      "title": "Give your first speech",
+      "description": "Five stops from a blank page to a talk you are glad you gave. Work through them in order, or start with whatever worries you most.",
+      "emoji": "microphone",
+      "tone": "coral",
+      "items": ["toastmasters-write-deliver", "speech-outline", "hamilton-speech-anxiety", "feedback-guide", "voices-of-democracy"]
+    },
+    {
+      "slug": "write-an-op-ed",
+      "title": "Write an op-ed that gets read",
+      "description": "Plan an argument, back it up, answer the other side, and say it in plain words. By the end you will have a draft worth sending.",
+      "emoji": "writing-hand",
+      "tone": "berry",
+      "items": ["cfr-op-ed", "op-ed-planner", "unc-argument", "source-checklist", "digital-gov-plain-language", "ctb-letters-to-editor"]
+    },
+    {
+      "slug": "speak-up-at-city-hall",
+      "title": "Speak up at City Hall",
+      "description": "Learn how decisions get made in Bellevue and Washington State, then plan what you will say when it is your turn at the microphone.",
+      "emoji": "classical-building",
+      "tone": "teal",
+      "items": ["tvw-civics-101", "wa-bill-becomes-law", "bellevue-council-comments", "public-comment-planner", "bellevue-youth-link", "wa-future-voter"]
+    },
+    {
+      "slug": "check-before-you-share",
+      "title": "Check it before you share it",
+      "description": "Quick habits for telling solid information from shaky claims. Start with the video, then keep the checklist open while you research.",
+      "emoji": "newspaper",
+      "tone": "sky",
+      "items": ["cor-lateral-reading", "source-checklist", "mediasmarts-whats-true", "rumorguard", "newslit-levels-of-evidence", "crash-course-digital-info"]
+    }
+  ]
+}
