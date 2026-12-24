@@ -19,6 +19,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Spinner } from "@/components/ui/spinner";
+import { tryAction } from "@/lib/actions";
 import type { AvatarConfig, Role } from "@/lib/auth/types";
 import type { ContentStatus } from "@/lib/moderation/types";
 import {
@@ -66,7 +67,7 @@ export function ReplyForm({
     if (pending) return;
     const formData = new FormData(event.currentTarget);
     startTransition(async () => {
-      const next = await createReplyAction(null, formData);
+      const next = await tryAction(createReplyAction(null, formData));
       setResult(next);
       if (next?.ok) {
         setBody("");
@@ -128,6 +129,8 @@ export type ReplyFrameProps = {
   canEdit: boolean;
   canDelete: boolean;
   canModerate: boolean;
+  /** `contentVersion` of the reply on screen (moderators only). */
+  version?: string;
   reactions: { counts: Record<ReactionKey, number>; mine: ReactionKey[]; interactive: boolean };
   /** The server-rendered Markdown body. */
   children: React.ReactNode;
@@ -141,6 +144,7 @@ export function ReplyFrame({
   canEdit,
   canDelete,
   canModerate,
+  version,
   reactions,
   children,
 }: ReplyFrameProps) {
@@ -175,6 +179,7 @@ export function ReplyFrame({
             canEdit={canEdit && editableBody !== undefined && !editing}
             canDelete={canDelete}
             canModerate={canModerate}
+            version={version}
             onEdit={() => setEditing(true)}
             triggerRef={menuRef}
           />
@@ -200,7 +205,7 @@ function ReplyEditForm({ replyId, initial, onDone }: { replyId: string; initial:
     if (pending) return;
     const formData = new FormData(event.currentTarget);
     startTransition(async () => {
-      const next = await updateReplyAction(null, formData);
+      const next = await tryAction(updateReplyAction(null, formData));
       setResult(next);
       if (next?.ok) {
         toast.success(next.message ?? "Reply updated.");
@@ -250,6 +255,7 @@ function ReplyMenu({
   canEdit,
   canDelete,
   canModerate,
+  version,
   onEdit,
   triggerRef,
 }: {
@@ -258,6 +264,7 @@ function ReplyMenu({
   canEdit: boolean;
   canDelete: boolean;
   canModerate: boolean;
+  version?: string;
   onEdit: () => void;
   triggerRef: React.RefObject<HTMLButtonElement | null>;
 }) {
@@ -267,7 +274,7 @@ function ReplyMenu({
   if (!canEdit && !canDelete && !canModerate) return null;
 
   const moderate = (next: ContentStatus, note?: string) =>
-    run(() => moderateForumItemAction({ type: FORUM_POST_TYPE, id: replyId, status: next, note: note || undefined }), {
+    run(() => moderateForumItemAction({ type: FORUM_POST_TYPE, id: replyId, status: next, note: note || undefined, version }), {
       onSuccess: () => setDialog(null),
     });
 

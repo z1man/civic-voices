@@ -2,7 +2,7 @@
 
 import { useCallback, useTransition } from "react";
 import { toast } from "sonner";
-import type { ActionResult } from "@/lib/actions";
+import { tryAction, type ActionResult } from "@/lib/actions";
 
 /**
  * Run a forum Server Action in a transition: toasts the result (success message or error) and
@@ -13,18 +13,13 @@ export function useForumAction() {
   const run = useCallback(
     <T,>(action: () => Promise<ActionResult<T>>, opts: { onSuccess?: (data: T) => void } = {}) => {
       startTransition(async () => {
-        try {
-          const result = await action();
-          if (!result.ok) {
-            toast.error(result.error);
-            return;
-          }
-          if (result.message) toast.success(result.message);
-          opts.onSuccess?.(result.data);
-        } catch (error) {
-          if (error && typeof error === "object" && "digest" in error) throw error;
-          toast.error("Something went wrong. Please try again.");
+        const result = await tryAction(action());
+        if (!result.ok) {
+          toast.error(result.error);
+          return;
         }
+        if (result.message) toast.success(result.message);
+        opts.onSuccess?.(result.data);
       });
     },
     [],

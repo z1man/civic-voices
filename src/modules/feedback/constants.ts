@@ -7,8 +7,8 @@ export const FEEDBACK_KINDS = ["bug", "idea", "content", "other"] as const;
 export type FeedbackKind = (typeof FEEDBACK_KINDS)[number];
 
 export const FEEDBACK_KIND_META: Record<FeedbackKind, { label: string; short: string; emoji: string; tone: Tone; hint: string }> = {
-  bug: { label: "Something's broken", short: "Bug", emoji: "lady-beetle", tone: "coral", hint: "A page, button, or game didn't work the way you expected." },
-  idea: { label: "An idea", short: "Idea", emoji: "light-bulb", tone: "sun", hint: "A feature, game, or change you'd love to see." },
+  bug: { label: "Something's broken", short: "Bug", emoji: "lady-beetle", tone: "coral", hint: "A page, a button, or a form didn't work the way you expected." },
+  idea: { label: "An idea", short: "Idea", emoji: "light-bulb", tone: "sun", hint: "A feature or a change you'd love to see." },
   content: { label: "Content fix", short: "Content", emoji: "pencil", tone: "sky", hint: "A typo, a wrong fact, or a confusing lesson or question." },
   other: { label: "Something else", short: "Other", emoji: "speech-balloon", tone: "grape", hint: "A question, a thank-you, or anything else about the site." },
 };

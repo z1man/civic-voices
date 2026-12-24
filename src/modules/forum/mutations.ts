@@ -8,12 +8,14 @@ import type { SessionUser } from "@/lib/auth/types";
 import { awardBadge } from "@/lib/badges";
 import { award, REWARDS } from "@/lib/economy";
 import { canView, screenContent } from "@/lib/moderation";
-import { CONTENT_STATUSES, type ContentStatus } from "@/lib/moderation/types";
+import { CONTENT_STATUSES, statusAfterEdit, type ContentStatus } from "@/lib/moderation/types";
+import { assertSameVersion, contentVersion } from "@/lib/moderation/version";
 import { notify } from "@/lib/notifications";
 import { assertForumModerator, loadAccount, requireForumActor } from "./access";
 import { FORUM_POST_TYPE, FORUM_THREAD_TYPE } from "./constants";
+import { RETIRED_CATEGORIES } from "./content";
 import { forumCategories, forumPosts, forumReactions, forumThreads } from "./schema";
-import { canStartThreadIn, replyGate, replyHref, screenedStatus, truncate } from "./service";
+import { canStartThreadIn, replyGate, replyHref, truncate } from "./service";
 import {
   forumIdSchema,
   lockInputSchema,
@@ -130,7 +132,7 @@ export async function createThread(viewer: Actor, input: unknown) {
   return db.transaction(async (tx) => {
     const actor = await requireForumActor(viewer, tx, { posting: true });
     const [category] = await tx.select().from(forumCategories).where(eq(forumCategories.slug, data.category)).limit(1);
-    if (!category) throw new UserFacingError("Choose a category for your discussion.");
+    if (!category || RETIRED_CATEGORIES.includes(category.slug)) throw new UserFacingError("Choose a category for your discussion.");
     if (!canStartThreadIn(actor, category)) {
       throw new UserFacingError(`Only the advisor and student leaders start discussions in ${category.name}.`);
     }
@@ -146,7 +148,7 @@ export async function createThread(viewer: Actor, input: unknown) {
         body: data.body,
         status: screening.status,
         flags: screening.flags,
-        // Staff-only categories (Announcements) start locked; moderators can unlock.
+        // Staff-only categories start locked; moderators can unlock.
         locked: category.staffOnlyThreads,
         lastActivityAt: now,
         publishedAt: published ? now : null,
@@ -165,7 +167,7 @@ export async function updateThread(viewer: Actor, input: unknown) {
     if (thread.authorId !== actor.id || thread.deletedAt) throw unavailable();
     if (thread.title === data.title && thread.body === data.body) return { id: thread.id, status: thread.status };
     const screening = await screenContent(actor, `${data.title}\n${data.body}`, { db: tx });
-    const status = screenedStatus(thread.status, screening.status);
+    const status = statusAfterEdit(thread.status, screening.status);
     const now = new Date();
     const firstPublish = status === "published" && !thread.publishedAt;
     const [updated] = await tx
@@ -270,7 +272,7 @@ export async function updateReply(viewer: Actor, input: unknown) {
     if (thread.locked) throw new UserFacingError("This discussion is locked, so replies can't be edited.");
     if (post.body === data.body) return { id: post.id, status: post.status, threadId: thread.id };
     const screening = await screenContent(actor, data.body, { db: tx });
-    const status = screenedStatus(post.status, screening.status);
+    const status = statusAfterEdit(post.status, screening.status);
     const now = new Date();
     const firstPublish = status === "published" && !post.publishedAt;
     const [updated] = await tx
@@ -448,13 +450,14 @@ export async function setThreadLocked(viewer: Actor, input: unknown): Promise<{ 
  * `setContentStatus()` in `@/lib/moderation/queue` adds the audit entry and the author notification.
  * Re-checks the actor so a student leader can never moderate their own thread.
  */
-export async function moderateThread(id: string, status: ContentStatus, actorId: string): Promise<void> {
+export async function moderateThread(id: string, status: ContentStatus, actorId: string, _note?: string, expectedVersion?: string): Promise<void> {
   validated(forumIdSchema, id);
   validated(z.enum(CONTENT_STATUSES), status);
   await db.transaction(async (tx) => {
     const actor = await requireForumActor({ id: actorId }, tx);
     const thread = await lockedThread(tx, id);
     assertForumModerator(actor, thread.authorId);
+    assertSameVersion(expectedVersion, contentVersion(thread.title, thread.body));
     const now = new Date();
     const firstPublish = status === "published" && !thread.publishedAt && !thread.deletedAt;
     await tx
@@ -466,13 +469,14 @@ export async function moderateThread(id: string, status: ContentStatus, actorId:
 }
 
 /** `ModerationSource.setStatus` for replies (see `moderateThread`). Approving notifies the thread author once. */
-export async function moderatePost(id: string, status: ContentStatus, actorId: string): Promise<void> {
+export async function moderatePost(id: string, status: ContentStatus, actorId: string, _note?: string, expectedVersion?: string): Promise<void> {
   validated(forumIdSchema, id);
   validated(z.enum(CONTENT_STATUSES), status);
   await db.transaction(async (tx) => {
     const actor = await requireForumActor({ id: actorId }, tx);
     const { thread, post } = await lockedReply(tx, id);
     assertForumModerator(actor, post.authorId);
+    assertSameVersion(expectedVersion, contentVersion(post.body));
     const now = new Date();
     const firstPublish = status === "published" && !post.publishedAt && !post.deletedAt;
     await tx

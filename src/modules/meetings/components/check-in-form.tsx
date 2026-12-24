@@ -11,6 +11,8 @@ import { Button } from "@/components/ui/button";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
 import { Spinner } from "@/components/ui/spinner";
 import { BADGE_MAP } from "@/lib/badges/catalog";
+import { rewardText } from "@/lib/reward-text";
+import { SHOW_COINS } from "@/modules/registry";
 import { checkInAction, type CheckInState, type CheckInSuccess } from "../actions";
 import { CHECK_IN_CODE_LENGTH } from "../constants";
 import { normalizeCheckInCode } from "../service";
@@ -111,14 +113,14 @@ function CheckInDone({ data, onAgain }: { data: CheckInSuccess; onAgain: () => v
           {data.title} · {data.dateLabel}
         </p>
       </div>
-      {!data.alreadyCheckedIn && (data.xp > 0 || data.coins > 0) && (
+      {!data.alreadyCheckedIn && rewardText(data) && (
         <ul className="flex flex-wrap items-center justify-center gap-2" aria-label="Rewards">
           {data.xp > 0 && (
             <li className="inline-flex h-9 items-center gap-1.5 rounded-full bg-grape-soft pr-3.5 pl-1.5 text-sm font-semibold text-grape-ink ring-1 ring-grape/25 ring-inset">
               <Emoji name="glowing-star" size={24} decorative />+{data.xp} XP
             </li>
           )}
-          {data.coins > 0 && (
+          {SHOW_COINS && data.coins > 0 && (
             <li className="inline-flex h-9 items-center gap-1.5 rounded-full bg-sun-soft pr-3.5 pl-1.5 text-sm font-semibold text-sun-ink ring-1 ring-sun/45 ring-inset">
               <Emoji name="coin" size={24} decorative />+{data.coins} coins
             </li>

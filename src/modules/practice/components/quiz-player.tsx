@@ -12,6 +12,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { tryAction } from "@/lib/actions";
 import { cn } from "@/lib/utils";
 import { answerQuestionAction } from "../actions";
 import type { PracticeAttemptView, PublicQuestion, QuizAnswer } from "../types";
@@ -158,7 +159,7 @@ export function QuizPlayer({ initial }: { initial: PracticeAttemptView }) {
         }
         setError(null);
         startTransition(async () => {
-          const result = await answerQuestionAction({ attemptId: attempt.id, questionId: question.id, answer });
+          const result = await tryAction(answerQuestionAction({ attemptId: attempt.id, questionId: question.id, answer }));
           if (!result.ok) {
             setError(result.error);
             return;

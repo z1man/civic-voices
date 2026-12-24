@@ -9,6 +9,7 @@ import type { SessionUser } from "@/lib/auth/types";
 import { TEXT_FLAG_LABELS, type TextFlag } from "@/lib/moderation/filter";
 import { cn } from "@/lib/utils";
 import { FORUM_THREAD_TYPE, REMOVED_LABEL } from "../constants";
+import { contentVersion } from "@/lib/moderation/version";
 import type { ReplyView, ThreadDetail } from "../queries";
 import { canModerateItem } from "../service";
 import { ReactionBar } from "./reaction-bar";
@@ -137,6 +138,7 @@ export function ThreadArticle({ thread, viewer }: { thread: ThreadDetail; viewer
             canEdit={isAuthor && can(viewer, "content.post")}
             canDelete={isAuthor}
             canModerate={canModerateItem(viewer, thread.authorId)}
+            version={contentVersion(thread.title, thread.body)}
           />
         </div>
       </footer>
@@ -203,6 +205,7 @@ export function ReplyCard({
           canEdit={isAuthor && can(viewer, "content.post") && threadOpen && !thread.locked}
           canDelete={isAuthor}
           canModerate={canModerateItem(viewer, reply.authorId)}
+          version={contentVersion(reply.body)}
           reactions={{
             counts: reply.reactions.counts,
             mine: reply.reactions.mine,

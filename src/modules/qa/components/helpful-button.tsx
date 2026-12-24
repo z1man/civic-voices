@@ -4,6 +4,7 @@ import { useId, useOptimistic, useTransition } from "react";
 import { ThumbsUp } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { tryAction } from "@/lib/actions";
 import { cn } from "@/lib/utils";
 import { setHelpfulAction } from "../actions";
 
@@ -22,7 +23,7 @@ export function HelpfulButton({ answerId, count, pressed }: { answerId: string; 
     const next = !optimistic.pressed;
     startTransition(async () => {
       setOptimistic({ pressed: next, count: Math.max(0, optimistic.count + (next ? 1 : -1)) });
-      const result = await setHelpfulAction(answerId, next);
+      const result = await tryAction(setHelpfulAction(answerId, next));
       if (!result.ok) toast.error(result.error);
     });
   }

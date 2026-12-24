@@ -63,8 +63,9 @@ export const publishSchema = z.object({
   version: z.iso.datetime({ error: "Reload the page and try again." }).optional(),
 });
 
-/** The review console always says which version it publishes. */
-export const publishActionSchema = publishSchema.extend({ version: z.iso.datetime({ error: "Reload the page and try again." }) });
+/** The review console always says which version it publishes or restores. */
+export const restoreActionSchema = z.object({ id: postIdSchema, version: z.iso.datetime({ error: "Reload the page and try again." }) });
+export const publishActionSchema = publishSchema.extend(restoreActionSchema.shape);
 
 export const reviewDecisionSchema = z.object({
   id: postIdSchema,

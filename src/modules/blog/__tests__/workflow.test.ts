@@ -11,7 +11,6 @@ import {
   createBlogDraft,
   deletePost,
   FlaggedContentError,
-  POST_CHANGED,
   publishPost,
   requestTakedown,
   reviewPost,
@@ -78,7 +77,7 @@ describe("publishing what the reviewer read", () => {
     await withdrawPost(member, input.id);
     await new Promise((resolve) => setTimeout(resolve, 5)); // the resubmission lands in a later millisecond
     await submitPost(member, { ...input, body: `${BODY}\n\nA new ending the reviewer never read.` });
-    await expect(publishPost(leader, { id: input.id, version: seen })).rejects.toThrow(POST_CHANGED);
+    await expect(publishPost(leader, { id: input.id, version: seen })).rejects.toThrow("changed this after you opened it");
     expect(await listPublishedPosts()).toHaveLength(0);
 
     const latest = (await getReviewPost(leader, input.id))!.updatedAt.toISOString();
@@ -372,6 +371,21 @@ describe("moderation source and reports", () => {
     await setContentStatus(admin, "blog_post", live.id, "published", undefined, { ...sources, notifyAuthor: false });
     expect(await getPublishedPost(live.slug)).not.toBeNull();
     await expect(source.setStatus(live.id, "hidden", reader.id)).rejects.toThrow("Only moderators");
+  });
+
+  it("restores only the text the moderator read, and reports keep the whole post", async () => {
+    const member = await createTestUser(t.db);
+    const leader = await createTestUser(t.db, { role: "leader" });
+    const live = await publishedPost(member, leader, { excerpt: "What we talked about." });
+    const [source] = moderationSources;
+    await setContentStatus(leader, "blog_post", live.id, "hidden", undefined, sources);
+    const read = (await source.getItem(live.id))!;
+    expect(read.fullText).toBe(`What we talked about.\n\n${BODY.trim()}`);
+
+    await t.db.update(blogPosts).set({ body: `${BODY} More.`, updatedAt: new Date(Date.now() + 1000) }).where(eq(blogPosts.id, live.id));
+    await expect(setContentStatus(leader, "blog_post", live.id, "published", undefined, { ...sources, expectedVersion: read.version })).rejects.toThrow("changed this after");
+    await expect(source.setStatus(live.id, "published", leader.id, undefined, read.version)).rejects.toThrow("changed this after");
+    expect(await getPublishedPost(live.slug)).toBeNull();
   });
 
   it("never lets a student leader moderate their own post", async () => {

@@ -9,6 +9,7 @@ import { StatCard } from "@/components/shared/stat-card";
 import { Button } from "@/components/ui/button";
 import { can } from "@/lib/auth/permissions";
 import { requireUser } from "@/lib/auth/session";
+import { rewardPhrase } from "@/lib/reward-text";
 import { FilterChips } from "@/modules/admin/components/filter-chips";
 import { BadgeProgress } from "@/modules/volunteer/components/badge-progress";
 import { LogEntry } from "@/modules/volunteer/components/log-entry";
@@ -50,7 +51,7 @@ function ReviewedBanner({ log }: { log: LogView }) {
             Approved: {hoursLabel(log.hours)} with {log.organization}!
           </p>
           <p className="mt-1 text-sm text-muted-foreground">
-            {log.reward.xp > 0 ? `You earned ${log.reward.xp} XP and ${log.reward.coins} coins. ` : ""}It&apos;s on your service record now. Thank you
+            {log.reward.xp > 0 ? `You earned ${rewardPhrase(log.reward)}. ` : ""}It&apos;s on your service record now. Thank you
             for helping out!
           </p>
         </div>

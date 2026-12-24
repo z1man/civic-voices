@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { ArrowRight, LoaderCircle } from "lucide-react";
 import { FormMessage } from "@/components/shared/form-message";
 import { Button } from "@/components/ui/button";
+import { tryAction } from "@/lib/actions";
 import { startAttemptAction } from "../actions";
 
 export function StartQuizButton({
@@ -24,7 +25,7 @@ export function StartQuizButton({
       <Button size="lg" disabled={pending} aria-busy={pending} onClick={() => {
         setError(null);
         startTransition(async () => {
-          const result = await startAttemptAction({ quizId, mode });
+          const result = await tryAction(startAttemptAction({ quizId, mode }));
           if (!result.ok) {
             setError(result.error);
             return;

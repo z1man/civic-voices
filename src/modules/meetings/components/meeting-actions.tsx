@@ -10,7 +10,7 @@ import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, Di
 import { Label } from "@/components/ui/label";
 import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
-import type { ActionResult } from "@/lib/actions";
+import { tryAction, type ActionResult } from "@/lib/actions";
 import { formatClub } from "@/lib/time";
 import { cancelMeetingAction, deleteSpecialMeetingAction, restoreMeetingAction, sendReminderAction } from "../actions";
 import { MEETING_LIMITS } from "../constants";
@@ -80,7 +80,7 @@ function CancelMeetingDialog({ meetingId, dateLabel, attended }: { meetingId: st
   function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     startTransition(async () => {
-      const next = await cancelMeetingAction(meetingId, reason);
+      const next = await tryAction(cancelMeetingAction(meetingId, reason));
       setResult(next);
       if (next.ok) {
         toast.success(next.message ?? "Meeting cancelled.");

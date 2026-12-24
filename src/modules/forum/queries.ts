@@ -17,6 +17,7 @@ import {
   type ReactionKey,
   type ReactionTarget,
 } from "./constants";
+import { RETIRED_CATEGORIES } from "./content";
 import { forumCategories, forumPosts, forumReactions, forumThreads } from "./schema";
 import { canStartThreadIn, clampPage, escapeLike, excerpt, excerptAround, pageCount, plainText } from "./service";
 import { categorySlugSchema, forumIdSchema } from "./validation";
@@ -238,14 +239,16 @@ export async function listCategories(viewer: ForumViewer): Promise<CategorySumma
       .where(and(visible, isNull(forumThreads.deletedAt)))
       .orderBy(forumThreads.categoryId, ...newestActivity),
   ]);
-  return categories.map((category) => {
-    const newest = latest.find((row) => row.categoryId === category.id);
-    return {
-      ...category,
-      threadCount: Number(counts.find((row) => row.categoryId === category.id)?.value ?? 0),
-      latest: newest ? { id: newest.id, title: newest.title, lastActivityAt: newest.lastActivityAt } : null,
-    };
-  });
+  return categories
+    .map((category) => {
+      const newest = latest.find((row) => row.categoryId === category.id);
+      return {
+        ...category,
+        threadCount: Number(counts.find((row) => row.categoryId === category.id)?.value ?? 0),
+        latest: newest ? { id: newest.id, title: newest.title, lastActivityAt: newest.lastActivityAt } : null,
+      };
+    })
+    .filter((category) => category.threadCount > 0 || !RETIRED_CATEGORIES.includes(category.slug));
 }
 
 export async function getCategory(slug: string): Promise<ForumCategory | null> {
@@ -254,9 +257,10 @@ export async function getCategory(slug: string): Promise<ForumCategory | null> {
   return category ?? null;
 }
 
-/** Every category in display order (filters and pickers). */
+/** Every open category in display order (filters and pickers). */
 export async function listAllCategories(): Promise<ForumCategory[]> {
-  return db.select().from(forumCategories).orderBy(asc(forumCategories.sort), asc(forumCategories.name));
+  const categories = await db.select().from(forumCategories).orderBy(asc(forumCategories.sort), asc(forumCategories.name));
+  return categories.filter((category) => !RETIRED_CATEGORIES.includes(category.slug));
 }
 
 /** Categories the viewer may start a discussion in (staff-only categories need `content.moderate`). */

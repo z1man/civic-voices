@@ -11,6 +11,7 @@ import { Input } from "@/components/ui/input";
 import { NativeSelect, NativeSelectOptGroup, NativeSelectOption } from "@/components/ui/native-select";
 import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
+import { keepForm } from "@/lib/actions";
 import { cn } from "@/lib/utils";
 import { logHoursAction, updateLogAction, type LogFormState } from "../actions";
 import { CATEGORY_META, OPPORTUNITY_CATEGORIES, OTHER_ORGANIZATION, VOLUNTEER_LIMITS } from "../constants";
@@ -42,6 +43,8 @@ export type LogHoursFormProps = {
   className?: string;
 };
 
+const logHours = keepForm(logHoursAction);
+const updateLog = keepForm(updateLogAction);
 const INVALID = 'input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="true"]';
 
 /**
@@ -51,7 +54,7 @@ const INVALID = 'input[aria-invalid="true"], select[aria-invalid="true"], textar
 export function LogHoursForm({ options, today, earliest, initial, defaultOpportunityId, onDone, onCancel, className }: LogHoursFormProps) {
   const editing = !!initial;
   const id = useId();
-  const [state, formAction, pending] = useActionState<LogFormState, FormData>(editing ? updateLogAction : logHoursAction, null);
+  const [state, formAction, pending] = useActionState<LogFormState, FormData>(editing ? updateLog : logHours, null);
   const formRef = useRef<HTMLFormElement>(null);
   const successRef = useRef<HTMLDivElement>(null);
   const handled = useRef<LogFormState>(null);

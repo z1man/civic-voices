@@ -12,7 +12,6 @@ import {
   parsePage,
   plainText,
   replyGate,
-  screenedStatus,
   truncate,
 } from "../service";
 
@@ -51,13 +50,6 @@ describe("permissions", () => {
     expect(replyGate({ ...open, locked: true })).toMatchObject({ open: false, reason: expect.stringContaining("locked") });
     expect(replyGate({ ...open, status: "pending" })).toMatchObject({ open: false, reason: expect.stringContaining("approves") });
     expect(replyGate({ ...open, deletedAt: new Date() })).toMatchObject({ open: false, reason: expect.stringContaining("removed") });
-  });
-
-  it("sends edited hidden or rejected posts back to the queue", () => {
-    expect(screenedStatus("hidden", "published")).toBe("pending");
-    expect(screenedStatus("rejected", "published")).toBe("pending");
-    expect(screenedStatus("published", "published")).toBe("published");
-    expect(screenedStatus("published", "pending")).toBe("pending");
   });
 });
 

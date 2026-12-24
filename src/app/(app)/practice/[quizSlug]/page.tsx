@@ -30,7 +30,7 @@ export default async function Page({ params }: PageProps<"/practice/[quizSlug]">
           <li className="flex items-start gap-3"><Clock3 aria-hidden className="mt-0.5 size-5 shrink-0 text-sky-ink" /><span>No timer. Leave and return to finish the same run today.</span></li>
           <li className="flex items-start gap-3"><LockKeyhole aria-hidden className="mt-0.5 size-5 shrink-0" /><span>Your saved answers and scores stay in your private practice history.</span></li>
         </ul>
-        {!can(viewer, "rewards.earn") && <p className="mb-5 rounded-lg bg-muted p-3 text-sm">Guests are welcome to practice. XP, coins, and badges are reserved for members.</p>}
+        {!can(viewer, "rewards.earn") && <p className="mb-5 rounded-lg bg-muted p-3 text-sm">Guests are welcome to practice. XP and badges are reserved for members.</p>}
         <div className="flex flex-wrap items-start gap-3">
           <StartQuizButton quizId={quiz.id} />
           <Button asChild size="lg" variant="outline"><Link href="/practice">Back to the library</Link></Button>

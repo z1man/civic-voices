@@ -3,6 +3,7 @@ import { and, asc, count, eq, isNull } from "drizzle-orm";
 import { db } from "@/db";
 import { user } from "@/db/schema";
 import type { ModerationItem, ModerationSource } from "@/lib/moderation/types";
+import { contentVersion } from "@/lib/moderation/version";
 import { QA_ANSWER_TYPE, QA_QUESTION_TYPE } from "./constants";
 import { setAnswerStatus, setQuestionStatus } from "./mutations";
 import { qaAnswers, qaQuestions } from "./schema";
@@ -27,6 +28,8 @@ async function questionItems(id?: string, limit?: number): Promise<ModerationIte
     type: QA_QUESTION_TYPE,
     title: deletedAt ? REMOVED : row.title,
     excerpt: deletedAt ? "" : body.slice(0, 500),
+    fullText: deletedAt ? undefined : body,
+    version: contentVersion(row.title, body),
     href: `/qa/${row.id}`,
   }));
 }
@@ -47,6 +50,8 @@ async function answerItems(id?: string, limit?: number): Promise<ModerationItem[
     type: QA_ANSWER_TYPE,
     title: questionDeletedAt ? "Answer to a question its author removed" : `Answer to “${questionTitle}”`,
     excerpt: body.slice(0, 500),
+    fullText: body,
+    version: contentVersion(body),
     href: `/qa/${questionId}#answer-${row.id}`,
   }));
 }
@@ -66,7 +71,7 @@ export const moderationSources: ModerationSource[] = [
       return Number(row?.value ?? 0);
     },
     getItem: async (id) => (await questionItems(id))[0] ?? null,
-    setStatus: (id, status, actorId) => setQuestionStatus(id, status, actorId),
+    setStatus: setQuestionStatus,
   },
   {
     type: QA_ANSWER_TYPE,
@@ -77,6 +82,6 @@ export const moderationSources: ModerationSource[] = [
       return Number(row?.value ?? 0);
     },
     getItem: async (id) => (await answerItems(id))[0] ?? null,
-    setStatus: (id, status, actorId) => setAnswerStatus(id, status, actorId),
+    setStatus: setAnswerStatus,
   },
 ];

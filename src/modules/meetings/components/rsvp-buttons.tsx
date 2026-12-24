@@ -5,6 +5,7 @@ import { Check, CircleHelp, X } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
+import { noAnswerMessage } from "@/lib/actions";
 import { cn } from "@/lib/utils";
 import { setRsvpAction } from "../actions";
 import { RSVP_META, RSVP_RESPONSES, type RsvpResponse } from "../constants";
@@ -67,9 +68,8 @@ export function RsvpButtons({ meetingId, initialResponse, initialGoing, disabled
         setState({ response: result.data.response, going: result.data.goingCount });
         if (result.message) toast.success(result.message);
       } catch (error) {
-        if (error && typeof error === "object" && "digest" in error) throw error;
         setState(previous);
-        toast.error("Something went wrong. Please try again.");
+        toast.error(noAnswerMessage(error));
       } finally {
         setPendingChoice(null);
       }

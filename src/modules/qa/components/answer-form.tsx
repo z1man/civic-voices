@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Send } from "lucide-react";
 import { toast } from "sonner";
 import { useActionForm } from "@/components/auth/use-action-form";
@@ -20,6 +20,7 @@ export function AnswerForm(props: CreateProps | EditProps) {
   const editing = props.mode === "edit";
   const { state, pending, formProps } = useActionForm<AnswerFormState>(editing ? updateAnswerAction : createAnswerAction, null);
   const handled = useRef<AnswerFormState>(null);
+  const [posted, setPosted] = useState(0);
   const onDone = editing ? props.onDone : undefined;
 
   useEffect(() => {
@@ -27,6 +28,7 @@ export function AnswerForm(props: CreateProps | EditProps) {
     handled.current = state;
     if (state.data.status === "pending") toast.info(state.message ?? "Saved.");
     else toast.success(state.message ?? "Saved.");
+    setPosted((count) => count + 1);
     onDone?.();
   }, [state, onDone]);
 
@@ -48,7 +50,7 @@ export function AnswerForm(props: CreateProps | EditProps) {
       )}
       <FormMessage result={generalError} />
       <MarkdownEditor
-        key={editing ? props.answerId : `draft-${state?.round ?? 0}`}
+        key={editing ? props.answerId : `draft-${posted}`}
         id={`${fieldId}-body`}
         name="body"
         label={editing ? "Edit your answer" : "Your answer"}
@@ -58,7 +60,7 @@ export function AnswerForm(props: CreateProps | EditProps) {
         rows={editing ? 5 : 6}
         required
         disabled={pending}
-        autoFocus={editing || (state?.round ?? 0) > 0}
+        autoFocus={editing || posted > 0}
         error={bodyError}
         placeholder={placeholder}
       />

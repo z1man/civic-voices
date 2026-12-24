@@ -117,6 +117,8 @@ describe("practice player", () => {
     fireEvent.click(screen.getByRole("button", { name: "Check my answer" }));
     expect(await screen.findByRole("alert")).toHaveProperty("textContent", "This quiz is no longer available.");
     expect(screen.queryByText("Nice thinking!")).toBeNull();
-    expect(screen.getByRole("button", { name: "Check my answer" }).hasAttribute("disabled")).toBe(false);
+    // The alert can commit just before the transition ends, while the button still reads "Checking...".
+    const retry = await screen.findByRole("button", { name: "Check my answer" });
+    expect(retry.hasAttribute("disabled")).toBe(false);
   });
 });

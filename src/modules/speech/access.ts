@@ -1,5 +1,5 @@
 import "server-only";
-import { eq } from "drizzle-orm";
+import { eq, ne } from "drizzle-orm";
 import { db, type Database } from "@/db";
 import { user } from "@/db/schema";
 import { UserFacingError } from "@/lib/actions";
@@ -7,6 +7,7 @@ import { can } from "@/lib/auth/permissions";
 import { toSessionUser } from "@/lib/auth/session-user";
 import type { SessionUser } from "@/lib/auth/types";
 import { assertCanPost } from "@/lib/moderation";
+import { speechFeedback } from "./schema";
 
 export const accountColumns = {
   id: user.id, name: user.name, username: user.username, role: user.role, grade: user.grade,
@@ -29,9 +30,15 @@ export async function requireSpeechActor(viewer: Pick<SessionUser, "id">, databa
   return actor;
 }
 
-export function assertSpeechModerator(actor: SessionUser, authorId: string): void {
-  if (!can(actor, "content.moderate")) throw new UserFacingError("Only moderators can do that.");
-  if (actor.id === authorId && !can(actor, "users.manage")) {
-    throw new UserFacingError("You can't moderate your own posts — the advisor will review them.");
-  }
+/** Leaders moderate neither what `personId` (they themselves) wrote nor feedback about their own speech. */
+export function canModerateSpeech(actor: SessionUser, personId: string): boolean {
+  return can(actor, "content.moderate") && (actor.id !== personId || can(actor, "users.manage"));
 }
+
+export function assertSpeechModerator(actor: SessionUser, personId: string): void {
+  if (!can(actor, "content.moderate")) throw new UserFacingError("Only moderators can do that.");
+  if (!canModerateSpeech(actor, personId)) throw new UserFacingError("You can't moderate your own posts — the advisor will review them.");
+}
+
+/** SQL: real feedback, not the empty row that deleting feedback nobody approved leaves behind (`deleteSpeechFeedback`). */
+export const feedbackHasWords = ne(speechFeedback.glow, "");

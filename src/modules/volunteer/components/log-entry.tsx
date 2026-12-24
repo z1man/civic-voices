@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, MessageSquareQuote } from "lucide-react";
+import { rewardText } from "@/lib/reward-text";
 import { cn } from "@/lib/utils";
 import { LOG_STATUS_META } from "../constants";
 import type { LogView, OpportunityOption } from "../queries";
@@ -56,7 +57,7 @@ export function LogEntry({
           <LogStatusPill status={log.status} />
           {log.status === "approved" && rewarded && (
             <Pill tone="sun">
-              +{log.reward.xp} XP{log.reward.coins > 0 ? ` · +${log.reward.coins} coins` : ""}
+              {rewardText(log.reward)}
             </Pill>
           )}
           {log.opportunity?.active && (

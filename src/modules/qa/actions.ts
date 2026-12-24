@@ -17,8 +17,7 @@ import {
 } from "./validation";
 
 export type QuestionFormState = ActionResult<{ id: string; status: ContentStatus }> | null;
-/** `round` counts successful posts so the answer box can start fresh (it's only a UI key). */
-export type AnswerFormState = (ActionResult<{ id: string; questionId: string; status: ContentStatus }> & { round?: number }) | null;
+export type AnswerFormState = ActionResult<{ id: string; questionId: string; status: ContentStatus }> | null;
 
 function revalidateQa(questionId?: string): void {
   for (const path of ["/qa", "/hub", "/admin", "/admin/moderation"]) revalidatePath(path);
@@ -96,17 +95,15 @@ export async function deleteQuestionAction(id: string): Promise<ActionResult<{ r
   });
 }
 
-export async function createAnswerAction(previous: AnswerFormState, form: FormData): Promise<AnswerFormState> {
+export async function createAnswerAction(_previous: AnswerFormState, form: FormData): Promise<AnswerFormState> {
   const actor = await requireUser();
-  const round = typeof previous?.round === "number" && Number.isSafeInteger(previous.round) && previous.round >= 0 ? previous.round : 0;
   const parsed = parseForm(answerInputSchema, { id: value(form, "id"), questionId: value(form, "questionId") ?? "", body: value(form, "body") ?? "" });
-  if (!parsed.success) return { ...parsed.result, round };
-  const result = await guarded(actor, "answer", 10, true, async () => {
+  if (!parsed.success) return parsed.result;
+  return guarded(actor, "answer", 10, true, async () => {
     const saved = await createAnswer(actor, parsed.data);
     revalidateQa(saved.questionId);
     return ok(saved, saved.status === "pending" ? pendingAnswer : "Thanks for helping! Your answer is posted.");
   });
-  return { ...result, round: result.ok ? round + 1 : round };
 }
 
 export async function updateAnswerAction(_previous: AnswerFormState, form: FormData): Promise<AnswerFormState> {

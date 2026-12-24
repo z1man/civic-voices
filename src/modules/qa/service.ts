@@ -92,14 +92,6 @@ export function sortAnswers<T extends SortableAnswer>(answers: readonly T[], acc
   });
 }
 
-/**
- * Status after an author edit: hidden/rejected work goes back to the queue (never silently
- * republished); otherwise the fresh screening decides.
- */
-export function screenedStatus(previous: ContentStatus, next: ContentStatus): ContentStatus {
-  return previous === "hidden" || previous === "rejected" ? "pending" : next;
-}
-
 export function plural(count: number, one: string, many = `${one}s`): string {
   return `${count.toLocaleString("en-US")} ${count === 1 ? one : many}`;
 }

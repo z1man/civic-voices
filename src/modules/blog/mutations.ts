@@ -11,6 +11,7 @@ import { awardBadge } from "@/lib/badges";
 import { award, REWARDS } from "@/lib/economy";
 import { checkText } from "@/lib/moderation/filter";
 import { CONTENT_STATUSES, type ContentStatus } from "@/lib/moderation/types";
+import { assertSameVersion, ContentChangedError } from "@/lib/moderation/version";
 import { notify, notifyRoles } from "@/lib/notifications";
 import { assertCanReview, assertCanWrite, loadAccount, OWN_POST_MESSAGE, requireAccount } from "./access";
 import { BLOG_LIMITS, DEFAULT_COVER, flagLabel, WRITING_LAB_COVER, type BlogPostStatus } from "./constants";
@@ -49,7 +50,6 @@ const unavailable = () => new UserFacingError("That post isn't available.");
 export const SUBMIT_TOO_SHORT = `Write a little more before you submit — at least ${BLOG_LIMITS.submitMinChars} characters.`;
 
 /** The writer changed the post after the reviewer opened it (withdrew, edited and resubmitted). */
-export const POST_CHANGED = "This post changed since you opened it. Reload the page and read the latest version before publishing.";
 
 function validated<S extends z.ZodType>(schema: S, input: unknown): z.infer<S> {
   const parsed = schema.safeParse(input);
@@ -257,7 +257,7 @@ export async function publishPost(viewer: Pick<SessionUser, "id">, input: unknow
           throw new UserFacingError(post.status === "published" ? "This post is already published." : "Only posts waiting for review can be published.");
         }
         if (data.version && post.updatedAt.getTime() !== new Date(data.version).getTime()) {
-          throw new UserFacingError(POST_CHANGED);
+          throw new ContentChangedError();
         }
         if (post.flags.length > 0 && !data.acknowledgeFlags) {
           throw new FlaggedContentError(
@@ -445,7 +445,7 @@ export async function updatePublishedPost(viewer: Pick<SessionUser, "id">, input
  * Moderation-source adapter (`setStatus`): changes only the safety status. Called through
  * `setContentStatus()` (which audits and notifies); re-checks the actor and the no-self-moderation rule.
  */
-export async function setPostModerationStatus(id: string, status: ContentStatus, actorId: string): Promise<{ slug: string | null }> {
+export async function setPostModerationStatus(id: string, status: ContentStatus, actorId: string, expectedVersion?: string): Promise<{ slug: string | null }> {
   validated(postIdSchema, id);
   validated(z.enum(CONTENT_STATUSES), status);
   return db.transaction(async (tx) => {
@@ -454,6 +454,7 @@ export async function setPostModerationStatus(id: string, status: ContentStatus,
     const post = await lockPost(tx, id);
     if (!post) throw new UserFacingError("That item no longer exists.");
     if (actor.role !== "admin" && post.authorId === actor.id) throw new UserFacingError(OWN_POST_MESSAGE);
+    assertSameVersion(expectedVersion, post.updatedAt.toISOString());
     await tx.update(blogPosts).set({ moderationStatus: status, updatedAt: new Date() }).where(eq(blogPosts.id, id));
     return { slug: post.slug };
   });

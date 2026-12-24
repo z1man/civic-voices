@@ -13,7 +13,7 @@ import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, Di
 import { Label } from "@/components/ui/label";
 import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
-import type { ActionResult } from "@/lib/actions";
+import { fail, tryAction, type ActionResult } from "@/lib/actions";
 import { cn } from "@/lib/utils";
 import { publishPostAction, restorePostAction, reviewPostAction, unpublishPostAction } from "../actions";
 import { BLOG_LIMITS, flagLabel, type BlogPostStatus } from "../constants";
@@ -29,18 +29,23 @@ type DecisionDialogProps = {
   /** Automatic flags the reviewer must confirm they checked. */
   flags?: string[];
   destructive?: boolean;
+  /** The text the decision is about. If it changes while the dialog is open, they close it and read the new one first. */
+  version?: string;
   onConfirm: (input: { note: string; acknowledgeFlags: boolean }) => Promise<ActionResult<unknown>>;
   onSuccess?: () => void;
 };
 
 /** A review decision with an optional/required note to the writer and a flags checkbox. */
-function DecisionDialog({ trigger, emoji, title, description, confirmLabel, note, flags = [], destructive, onConfirm, onSuccess }: DecisionDialogProps) {
+function DecisionDialog({ trigger, emoji, title, description, confirmLabel, note, flags = [], destructive, version, onConfirm, onSuccess }: DecisionDialogProps) {
   const id = useId();
   const [open, setOpen] = useState(false);
   const [text, setText] = useState("");
   const [checked, setChecked] = useState(false);
   const [result, setResult] = useState<ActionResult<unknown> | null>(null);
   const [pending, startTransition] = useTransition();
+  const [openedVersion, setOpenedVersion] = useState(version);
+  const outdated = openedVersion !== version;
+  const problem = result && !result.ok ? result : outdated ? fail("This post changed while you were deciding. Close this and read the new version first.") : null;
   const tooShort = !!note?.required && text.trim().length < BLOG_LIMITS.noteMin;
   const needsAck = flags.length > 0 && !checked;
 
@@ -56,7 +61,7 @@ function DecisionDialog({ trigger, emoji, title, description, confirmLabel, note
       return;
     }
     startTransition(async () => {
-      const next = await onConfirm({ note: text.trim(), acknowledgeFlags: checked });
+      const next = await tryAction(onConfirm({ note: text.trim(), acknowledgeFlags: checked }));
       setResult(next);
       if (!next.ok) return;
       setOpen(false);
@@ -74,6 +79,8 @@ function DecisionDialog({ trigger, emoji, title, description, confirmLabel, note
       onOpenChange={(next) => {
         if (pending) return;
         setOpen(next);
+        setOpenedVersion(version);
+        if (outdated) setChecked(false);
         if (!next) setResult(null);
       }}
     >
@@ -131,7 +138,7 @@ function DecisionDialog({ trigger, emoji, title, description, confirmLabel, note
             </label>
           )}
 
-          <FormMessage result={result && !result.ok ? result : null} />
+          <FormMessage result={problem} />
 
           <DialogFooter>
             <DialogClose asChild>
@@ -142,7 +149,7 @@ function DecisionDialog({ trigger, emoji, title, description, confirmLabel, note
             <Button
               type="submit"
               variant={destructive ? "destructive" : "default"}
-              disabled={pending}
+              disabled={pending || outdated}
               aria-busy={pending || undefined}
               className={destructive ? "bg-destructive text-white hover:bg-destructive/90 dark:text-background" : undefined}
             >
@@ -188,6 +195,7 @@ export function ReviewActions({ post, canModerate }: { post: ReviewPanelPost; ca
         }
         confirmLabel="Publish"
         flags={post.flags}
+        version={post.version}
         trigger={
           <Button size="lg" className="w-full">
             <Rocket aria-hidden data-icon="inline-start" />
@@ -288,7 +296,8 @@ export function ReviewActions({ post, canModerate }: { post: ReviewPanelPost; ca
   if (hidden && canModerate && post.canReview) {
     actions.push(
       <ConfirmDialog
-        key="restore"
+        // Closes when the text changed, so it is read before anyone clicks again.
+        key={`restore-${post.version}`}
         emoji="sparkles"
         title="Restore this post?"
         description="Moderators no longer hide it. If it's published, it shows on the public blog again."
@@ -298,7 +307,7 @@ export function ReviewActions({ post, canModerate }: { post: ReviewPanelPost; ca
             Restore
           </Button>
         }
-        onConfirm={() => restorePostAction(post.id)}
+        onConfirm={() => restorePostAction({ id: post.id, version: post.version })}
       />,
     );
   }

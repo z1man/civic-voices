@@ -3,6 +3,7 @@ import { and, asc, count, eq, isNull } from "drizzle-orm";
 import { db } from "@/db";
 import { user } from "@/db/schema";
 import type { ModerationItem, ModerationSource } from "@/lib/moderation/types";
+import { contentVersion } from "@/lib/moderation/version";
 import { FORUM_POST_TYPE, FORUM_THREAD_TYPE, REMOVED_LABEL } from "./constants";
 import { moderatePost, moderateThread } from "./mutations";
 import { forumPosts, forumThreads } from "./schema";
@@ -35,6 +36,8 @@ async function threadItems(id?: string, limit?: number): Promise<ModerationItem[
     type: FORUM_THREAD_TYPE,
     title: deletedAt ? REMOVED_LABEL : row.title,
     excerpt: deletedAt ? "" : body.slice(0, 500),
+    fullText: deletedAt ? undefined : body,
+    version: contentVersion(row.title, body),
     href: threadHref(row.id),
   }));
 }
@@ -65,6 +68,8 @@ async function postItems(id?: string, limit?: number): Promise<ModerationItem[]>
     type: FORUM_POST_TYPE,
     title: threadDeletedAt ? "Reply in a removed discussion" : `Reply in “${truncate(threadTitle, 90)}”`,
     excerpt: deletedAt ? REMOVED_LABEL : body.slice(0, 500),
+    fullText: deletedAt ? undefined : body,
+    version: contentVersion(body),
     href: replyHref(threadId, row.id),
   }));
 }

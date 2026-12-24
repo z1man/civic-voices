@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
+import { tryAction } from "@/lib/actions";
 import type { ContentStatus } from "@/lib/moderation/types";
 import type { QaContentType } from "../constants";
 import { moderateQaAction } from "../moderation-actions";
@@ -14,7 +15,14 @@ import { moderateQaAction } from "../moderation-actions";
  * Inline moderator tools: Hide a published item, or Approve / Restore one that isn't. Decisions go
  * through the shared moderation queue (audited; the author is notified).
  */
-export function ModerateButtons({ type, id, status, noun }: { type: QaContentType; id: string; status: ContentStatus; noun: string }) {
+export function ModerateButtons({ type, id, status, noun, version }: {
+  type: QaContentType;
+  id: string;
+  status: ContentStatus;
+  noun: string;
+  /** `contentVersion` of the text on screen, so approving never publishes an edit nobody read. */
+  version: string;
+}) {
   const [pending, startTransition] = useTransition();
 
   if (status === "published") {
@@ -38,7 +46,7 @@ export function ModerateButtons({ type, id, status, noun }: { type: QaContentTyp
   function publish() {
     if (pending) return;
     startTransition(async () => {
-      const result = await moderateQaAction({ type, id, status: "published" });
+      const result = await tryAction(moderateQaAction({ type, id, status: "published", version }));
       if (result.ok) toast.success(result.message ?? "Published.");
       else toast.error(result.error);
     });

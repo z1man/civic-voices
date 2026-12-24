@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { useTransition } from "react";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
+import { tryAction } from "@/lib/actions";
 import { setReplyHiddenAction } from "../actions";
 
 /** Admin control to hide a reply from the member (or restore it). */
@@ -21,7 +22,7 @@ export function ReplyVisibilityButton({ replyId, hidden, compact = false }: { re
       className="h-7 gap-1 px-2 text-xs text-muted-foreground hover:text-foreground"
       onClick={() =>
         startTransition(async () => {
-          const result = await setReplyHiddenAction(replyId, !hidden);
+          const result = await tryAction(setReplyHiddenAction(replyId, !hidden));
           if (result.ok) toast.success(result.message ?? "Saved.");
           else toast.error(result.error);
         })

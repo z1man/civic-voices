@@ -5,7 +5,7 @@ import { user } from "@/db/schema";
 import { can, rolesWith } from "@/lib/auth/permissions";
 import { toSessionUser } from "@/lib/auth/session-user";
 import type { SessionUser } from "@/lib/auth/types";
-import { accountColumns, activeAccount } from "./access";
+import { accountColumns, activeAccount, canModerateSpeech, feedbackHasWords } from "./access";
 import { speechFeedback, speechFeedbackRequests, speechLogs } from "./schema";
 import { speechIdSchema } from "./validation";
 
@@ -44,11 +44,12 @@ export async function getSpeechLog(viewer: SessionUser, id: string): Promise<Spe
   return request ? log : null;
 }
 
+/** A speaker reads approved feedback, also when they are a student leader: held feedback about them is for someone else. */
 export async function listSpeechFeedback(viewer: SessionUser, logId: string): Promise<FeedbackView[]> {
   const actor = await activeAccount(viewer.id);
   if (!actor || !await getSpeechLog(actor, logId)) return [];
   const [log] = await db.select({ speakerId: speechLogs.speakerId }).from(speechLogs).where(eq(speechLogs.id, logId));
-  const visibility = can(actor, "content.moderate") ? undefined : or(
+  const visibility = canModerateSpeech(actor, log.speakerId) ? undefined : or(
     eq(speechFeedback.authorId, actor.id),
     log.speakerId === actor.id ? eq(speechFeedback.status, "published") : undefined,
   );
@@ -57,7 +58,7 @@ export async function listSpeechFeedback(viewer: SessionUser, logId: string): Pr
   }).from(speechFeedback)
     .innerJoin(speechFeedbackRequests, eq(speechFeedbackRequests.id, speechFeedback.requestId))
     .innerJoin(user, eq(user.id, speechFeedback.authorId))
-    .where(and(eq(speechFeedbackRequests.logId, logId), visibility))
+    .where(and(eq(speechFeedbackRequests.logId, logId), feedbackHasWords, visibility))
     .orderBy(desc(speechFeedback.createdAt));
 }
 
@@ -110,7 +111,7 @@ export async function listReviewInvitations(viewer: SessionUser) {
   }).from(speechFeedbackRequests)
     .innerJoin(speechLogs, eq(speechLogs.id, speechFeedbackRequests.logId))
     .innerJoin(user, eq(user.id, speechLogs.speakerId))
-    .leftJoin(speechFeedback, eq(speechFeedback.requestId, speechFeedbackRequests.id))
+    .leftJoin(speechFeedback, and(eq(speechFeedback.requestId, speechFeedbackRequests.id), feedbackHasWords))
     .where(and(eq(speechFeedbackRequests.reviewerId, actor.id), isNull(speechFeedbackRequests.revokedAt), eq(speechLogs.status, "published")))
     .orderBy(desc(speechFeedbackRequests.updatedAt)).limit(100);
 }
@@ -140,7 +141,7 @@ export async function getSpeechSummary(userId: string): Promise<SpeechSummary> {
       .where(and(eq(speechLogs.speakerId, userId), eq(speechFeedback.status, "published"))),
     db.select({ value: count() }).from(speechFeedbackRequests)
       .innerJoin(speechLogs, eq(speechLogs.id, speechFeedbackRequests.logId))
-      .leftJoin(speechFeedback, eq(speechFeedback.requestId, speechFeedbackRequests.id))
+      .leftJoin(speechFeedback, and(eq(speechFeedback.requestId, speechFeedbackRequests.id), feedbackHasWords))
       .where(and(eq(speechFeedbackRequests.reviewerId, userId), isNull(speechFeedbackRequests.revokedAt),
         eq(speechLogs.status, "published"), isNull(speechFeedback.id))),
     db.select({ id: speechLogs.id, title: speechLogs.title, spokenAt: speechLogs.spokenAt })

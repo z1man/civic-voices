@@ -1,5 +1,11 @@
 import type { Tone } from "@/lib/tones";
 
+/**
+ * Boards that closed: official news moved to the announcements module in M6. Discussions already there stay
+ * readable, nothing new can be posted, and an empty board isn't listed.
+ */
+export const RETIRED_CATEGORIES: readonly string[] = ["announcements"];
+
 /** The forum's categories (seeded by slug in every environment; descriptions are original). */
 export const FORUM_CATEGORIES: readonly {
   slug: string;
@@ -10,15 +16,6 @@ export const FORUM_CATEGORIES: readonly {
   sort: number;
   staffOnlyThreads: boolean;
 }[] = [
-  {
-    slug: "announcements",
-    name: "Announcements",
-    description: "News and reminders from the advisor and student leaders.",
-    emoji: "megaphone",
-    tone: "coral",
-    sort: 10,
-    staffOnlyThreads: true,
-  },
   {
     slug: "introductions",
     name: "Introductions",

@@ -12,6 +12,7 @@ import type { BadgeId } from "@/lib/badges/catalog";
 import { award, REWARDS } from "@/lib/economy";
 import { checkText, type TextFlag } from "@/lib/moderation";
 import { notify, notifyRoles } from "@/lib/notifications";
+import { rewardText } from "@/lib/reward-text";
 import { clubDayKey } from "@/lib/time";
 import { requireApprover, requireVolunteer } from "./access";
 import { HOUR_BADGES, VOLUNTEER_LIMITS, type LogStatus } from "./constants";
@@ -217,7 +218,7 @@ export async function reviewLog(viewer: Pick<SessionUser, "id">, input: unknown,
       for (const badge of HOUR_BADGES) {
         if (approvedHours >= badge.hours && (await awardBadge(log.userId, badge.badgeId, { db: tx }))) badges.push(badge.badgeId);
       }
-      const earned = reward.xp > 0 ? ` +${reward.xp} XP${reward.coins > 0 ? `, +${reward.coins} coins` : ""}.` : "";
+      const earned = rewardText(reward) ? ` ${rewardText(reward)}.` : "";
       await notify(log.userId, {
         type: "volunteer_approved",
         title: `${hoursLabel(hours)} of service approved!`,

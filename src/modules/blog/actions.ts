@@ -7,6 +7,7 @@ import { can } from "@/lib/auth/permissions";
 import { requireUser } from "@/lib/auth/session";
 import type { SessionUser } from "@/lib/auth/types";
 import { setContentStatus } from "@/lib/moderation/queue";
+import { failFrom } from "@/lib/moderation/version";
 import { rateLimit } from "@/lib/rate-limit";
 import { writeDeniedReason } from "./access";
 import {
@@ -24,8 +25,8 @@ import {
   type SavedPost,
 } from "./mutations";
 import { revalidateBlog } from "./revalidate";
-import { hasEnoughToSubmit, isUuid } from "./service";
-import { postIdSchema, publishActionSchema, reviewDecisionSchema, savePostSchema, staffEditSchema, unpublishSchema } from "./validation";
+import { hasEnoughToSubmit } from "./service";
+import { postIdSchema, publishActionSchema, restoreActionSchema, reviewDecisionSchema, savePostSchema, staffEditSchema, unpublishSchema } from "./validation";
 
 export type SavePostState = ActionResult<SavedPost> | null;
 export type StaffEditState = ActionResult<{ id: string }> | null;
@@ -52,7 +53,7 @@ async function perform<T>(
     return await task(user);
   } catch (error) {
     if (error instanceof FlaggedContentError) return fail(error.message, { acknowledgeFlags: [error.message] });
-    if (error instanceof UserFacingError) return fail(error.message);
+    if (error instanceof UserFacingError) return failFrom(error);
     throw error;
   }
 }
@@ -176,10 +177,12 @@ export async function unpublishPostAction(input: { id: string; note?: string }):
 }
 
 /** Restore a post a moderator hid (e.g. after a report). Goes through the shared queue (audited, no self-moderation). */
-export async function restorePostAction(id: string): Promise<ActionResult> {
-  if (!isUuid(id)) return fail("That post could not be found.");
+export async function restorePostAction(input: { id: string; version: string }): Promise<ActionResult> {
+  const parsed = parseForm(restoreActionSchema, input);
+  if (!parsed.success) return parsed.result;
   return perform(REVIEW_RATE, moderators, async (user) => {
-    await setContentStatus(user, "blog_post", id, "published", "Restored from Blog review", { notifyAuthor: false });
+    const { id, version } = parsed.data;
+    await setContentStatus(user, "blog_post", id, "published", "Restored from Blog review", { notifyAuthor: false, expectedVersion: version });
     revalidateBlog({ id });
     return ok(undefined, "Restored — moderators no longer hide this post.");
   });

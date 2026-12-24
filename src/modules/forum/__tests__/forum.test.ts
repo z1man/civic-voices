@@ -39,7 +39,7 @@ beforeEach(async () => {
   await setTestSetting(t.db, "premoderation", false);
   await t.db.insert(forumCategories).values([
     { slug: "lounge", name: "Lounge", description: "Friendly chat", emoji: "hot-beverage", tone: "teal", sort: 10 },
-    { slug: "announcements", name: "Announcements", description: "News", emoji: "megaphone", tone: "coral", sort: 1, staffOnlyThreads: true },
+    { slug: "club-desk", name: "Club desk", description: "From the leaders", emoji: "megaphone", tone: "coral", sort: 1, staffOnlyThreads: true },
   ]);
 });
 
@@ -155,17 +155,29 @@ describe("permissions", () => {
   it("lets only staff start threads in staff-only categories, which start locked", async () => {
     const member = await createTestUser(t.db);
     const leader = await createTestUser(t.db, { role: "leader" });
-    await expect(createThread(member, threadInput({ category: "announcements" }))).rejects.toThrow("Only the advisor");
+    await expect(createThread(member, threadInput({ category: "club-desk" }))).rejects.toThrow("Only the advisor");
     expect((await listPostableCategories(member)).map((category) => category.slug)).toEqual(["lounge"]);
-    expect((await listPostableCategories(leader)).map((category) => category.slug)).toEqual(["announcements", "lounge"]);
+    expect((await listPostableCategories(leader)).map((category) => category.slug)).toEqual(["club-desk", "lounge"]);
 
-    const announcement = await createThread(leader, threadInput({ category: "announcements", title: "Meeting moved to the library" }));
+    const announcement = await createThread(leader, threadInput({ category: "club-desk", title: "Meeting moved to the library" }));
     const detail = await getThread(member, announcement.id);
     expect(detail).toMatchObject({ status: "published", locked: true });
     await expect(createReply(member, { threadId: announcement.id, body: "Thanks!" })).rejects.toThrow("locked");
     // Reactions still work on locked threads.
     const reaction = await setReaction(member, { targetType: "thread", targetId: announcement.id, emoji: "party-popper", active: true });
     expect(reaction).toMatchObject({ active: true, count: 1 });
+  });
+
+  it("keeps the retired Announcements board readable but takes no new threads there", async () => {
+    const leader = await createTestUser(t.db, { role: "leader" });
+    const [board] = await t.db.insert(forumCategories).values({ slug: "announcements", name: "Announcements", sort: 0, staffOnlyThreads: true }).returning();
+    const slugs = async () => (await listCategories(leader)).map((category) => category.slug);
+    expect(await slugs()).toEqual(["club-desk", "lounge"]);
+    await expect(createThread(leader, threadInput({ category: "announcements" }))).rejects.toThrow("Choose a category");
+
+    await t.db.insert(forumThreads).values({ categoryId: board.id, authorId: leader.id, title: "Old news", body: "Still here.", status: "published" });
+    expect(await slugs()).toEqual(["announcements", "club-desk", "lounge"]);
+    expect((await listPostableCategories(leader)).map((category) => category.slug)).toEqual(["club-desk", "lounge"]);
   });
 
   it("closes replies on locked, pending and removed threads", async () => {
@@ -229,6 +241,24 @@ describe("permissions", () => {
 });
 
 describe("moderation sources", () => {
+  it("brings hidden text back only after a moderator read it, whatever its author edits meanwhile", async () => {
+    const author = await createTestUser(t.db);
+    const leader = await createTestUser(t.db, { role: "leader" });
+    const thread = await publishedThread(author);
+    const [threads] = moderationSources;
+    const { title } = threadInput();
+    await setContentStatus(leader, "forum_thread", thread.id, "hidden", undefined, sources);
+    expect(await updateThread(author, { id: thread.id, title, body: "A first rewrite of my question about nerves." })).toMatchObject({ status: "pending" });
+    const read = (await threads.getItem(thread.id))!.version;
+    expect(await updateThread(author, { id: thread.id, title, body: "A second rewrite of my question about nerves." })).toMatchObject({ status: "pending" });
+
+    // The edit landed between the queue's first check and the lock on the row.
+    await expect(threads.setStatus(thread.id, "published", leader.id, undefined, read)).rejects.toThrow("changed this after you opened it");
+    const latest = (await threads.getItem(thread.id))!.version;
+    await threads.setStatus(thread.id, "published", leader.id, undefined, latest);
+    expect((await getThread(author, thread.id))?.status).toBe("published");
+  });
+
   it("lists pending threads and replies with their real authors and context links", async () => {
     const author = await createTestUser(t.db, { displayName: "Maya R." });
     const thread = await publishedThread(author);
@@ -423,7 +453,7 @@ describe("search", () => {
     expect((await searchThreads(replier, "%")).total).toBe(1);
     expect((await searchThreads(replier, "_")).total).toBe(0);
     expect((await searchThreads(replier, "boxes")).results[0]).toMatchObject({ snippetSource: "discussion" });
-    expect((await searchThreads(replier, "food", { categoryId: await categoryId("announcements") })).total).toBe(0);
+    expect((await searchThreads(replier, "food", { categoryId: await categoryId("club-desk") })).total).toBe(0);
   });
 });
 
@@ -444,7 +474,7 @@ describe("seed", () => {
     await seed(context);
     const categories = await t.db.select().from(forumCategories);
     expect(categories).toHaveLength(FORUM_CATEGORIES.length);
-    expect(categories.find((category) => category.slug === "announcements")?.staffOnlyThreads).toBe(true);
+    expect(categories.map((category) => category.slug)).not.toContain("announcements");
     const threads = await t.db.select().from(forumThreads);
     expect(threads).toHaveLength(1);
     expect(threads[0]).toMatchObject({ id: DEMO_WELCOME.threadId, authorId: leader.id, status: "published", replyCount: 1 });

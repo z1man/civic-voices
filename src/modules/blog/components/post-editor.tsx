@@ -23,7 +23,7 @@ import { Label } from "@/components/ui/label";
 import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
 import { CLUB } from "@/config/club";
-import type { ActionResult } from "@/lib/actions";
+import { keepForm, type ActionResult } from "@/lib/actions";
 import type { Tone } from "@/lib/tones";
 import { cn } from "@/lib/utils";
 import { savePostAction, staffEditPostAction, type SavePostState, type StaffEditState } from "../actions";
@@ -43,6 +43,8 @@ export type EditorValues = {
   tags: BlogTagId[];
 };
 
+const savePost = keepForm(savePostAction);
+const saveStaffEdit = keepForm(staffEditPostAction);
 const INVALID = 'input[aria-invalid="true"], textarea[aria-invalid="true"]';
 
 /** Warn before leaving the page with unsaved changes (reloads, closing the tab). */
@@ -251,7 +253,7 @@ function PostFormFields({
 /** A sticky bottom bar for the save status and the main buttons. */
 function ActionBar({ status, children }: { status: React.ReactNode; children: React.ReactNode }) {
   return (
-    <div className="sticky bottom-0 z-20 -mx-4 mt-8 border-t border-border/80 bg-background/90 px-4 py-3 backdrop-blur-md supports-[backdrop-filter]:bg-background/75 sm:-mx-6 sm:px-6 lg:-mx-10 lg:px-10">
+    <div data-action-bar className="sticky bottom-0 z-20 -mx-4 mt-8 border-t border-border/80 bg-background/90 px-4 py-3 backdrop-blur-md supports-[backdrop-filter]:bg-background/75 sm:-mx-6 sm:px-6 lg:-mx-10 lg:px-10">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p aria-live="polite" className="flex min-h-5 items-center gap-1.5 text-sm text-muted-foreground">
           {status}
@@ -306,7 +308,7 @@ export function AuthorPostEditor({
   resubmitting?: boolean;
 }) {
   const formRef = useRef<HTMLFormElement>(null);
-  const [state, formAction, pending] = useActionState<SavePostState, FormData>(savePostAction, null);
+  const [state, formAction, pending] = useActionState<SavePostState, FormData>(savePost, null);
   const { values, onChange, dirty, markSent } = useEditorState(initial, !!state?.ok);
   const [confirming, setConfirming] = useState(false);
   useFailureFocus(state, formRef);
@@ -443,7 +445,7 @@ export function StaffPostEditor({
   cancelHref: string;
 }) {
   const formRef = useRef<HTMLFormElement>(null);
-  const [state, formAction, pending] = useActionState<StaffEditState, FormData>(staffEditPostAction, null);
+  const [state, formAction, pending] = useActionState<StaffEditState, FormData>(saveStaffEdit, null);
   const { values, onChange, dirty, markSent } = useEditorState(initial, !!state?.ok);
   useFailureFocus(state, formRef);
   const ackError = getFieldError(state, "acknowledgeFlags");

@@ -23,6 +23,7 @@ async function getItem(id: string): Promise<ModerationItem | null> {
       flags: blogPosts.flags,
       submittedAt: blogPosts.submittedAt,
       createdAt: blogPosts.createdAt,
+      updatedAt: blogPosts.updatedAt,
     })
     .from(blogPosts)
     .innerJoin(user, eq(user.id, blogPosts.authorId))
@@ -34,6 +35,8 @@ async function getItem(id: string): Promise<ModerationItem | null> {
     type: "blog_post",
     title: row.title,
     excerpt: effectiveExcerpt(row.excerpt, row.body).slice(0, 500),
+    fullText: [row.excerpt?.trim(), row.body].filter(Boolean).join("\n\n"),
+    version: row.updatedAt.toISOString(),
     authorId: row.authorId,
     authorName: row.authorName,
     createdAt: row.submittedAt ?? row.createdAt,
@@ -57,8 +60,8 @@ export const moderationSources: ModerationSource[] = [
     listPending: async () => [],
     countPending: async () => 0,
     getItem,
-    setStatus: async (id, status, actorId) => {
-      const { slug } = await setPostModerationStatus(id, status, actorId);
+    setStatus: async (id, status, actorId, _note, expectedVersion) => {
+      const { slug } = await setPostModerationStatus(id, status, actorId, expectedVersion);
       tryRevalidateBlog({ id, slug });
     },
   },

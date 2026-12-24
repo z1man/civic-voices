@@ -1,6 +1,6 @@
 import { and, eq } from "drizzle-orm";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { auditLog, ledger, notifications, user, userBadges } from "@/db/schema";
+import { auditLog, ledger, notifications, user, userBadges, writingDrafts, writingReviews } from "@/db/schema";
 import type { SessionUser } from "@/lib/auth/types";
 import * as economy from "@/lib/economy";
 import { listQueue, setContentStatus } from "@/lib/moderation/queue";
@@ -223,6 +223,42 @@ describe("moderation and visibility", () => {
   });
 });
 
+it("leaves feedback about a leader's own speech to someone else", async () => {
+  const leader = await createTestUser(t.db, { role: "leader" });
+  const otherLeader = await createTestUser(t.db, { role: "leader" });
+  const reviewer = await createTestUser(t.db);
+  const log = await makeLog(leader);
+  await invite(leader, reviewer, log.id);
+  const review = await saveSpeechFeedback(reviewer, feedbackInput(log.id, { example: "Contact me at hello@example.com for more information." }));
+  expect(review.status).toBe("pending");
+  expect(await listQueue(leader, { sources: moderationSources })).toHaveLength(0);
+  await expect(moderateSpeechFeedback(review.id, "published", leader.id)).rejects.toThrow("own");
+  expect(await listSpeechFeedback(leader, log.id)).toEqual([]);
+  expect(await listSpeechFeedback(otherLeader, log.id)).toHaveLength(1);
+  expect(await listQueue(otherLeader, { sources: moderationSources })).toMatchObject([{ id: review.id, subjectId: leader.id }]);
+});
+
+it("doesn't let hidden feedback through by deleting it and sending it again", async () => {
+  const speaker = await createTestUser(t.db);
+  const reviewer = await createTestUser(t.db);
+  const admin = await createTestUser(t.db, { role: "admin" });
+  const log = await makeLog(speaker);
+  await invite(speaker, reviewer, log.id);
+  const review = await saveSpeechFeedback(reviewer, feedbackInput(log.id));
+  expect(review.status).toBe("published");
+  await moderateSpeechFeedback(review.id, "hidden", admin.id);
+  await deleteSpeechFeedback(reviewer, review.id);
+  // Gone for everyone, and the invitation is open again.
+  expect(await listSpeechFeedback(admin, log.id)).toEqual([]);
+  expect(await moderationSources.find((source) => source.type === "speech_feedback")!.getItem(review.id)).toBeNull();
+  expect((await listReviewInvitations(reviewer))[0].feedbackStatus).toBeNull();
+  await expect(deleteSpeechFeedback(reviewer, review.id)).rejects.toThrow("isn't available");
+
+  expect((await saveSpeechFeedback(reviewer, feedbackInput(log.id))).status).toBe("pending");
+  expect(await listSpeechFeedback(speaker, log.id)).toEqual([]);
+  expect(await listQueue(admin, { sources: moderationSources })).toHaveLength(1);
+});
+
 describe("transactional, one-time progress", () => {
   it("does not duplicate log or review rewards on retries, edits, revocation, or recreation", async () => {
     const speaker = await createTestUser(t.db);
@@ -282,6 +318,19 @@ describe("transactional, one-time progress", () => {
     expect(summary.totalDurationSec).toBe(450);
     expect(summary.publishedFeedbackReceived).toBe(5);
     expect((await getSpeechSummary(reviewer.id)).totalSpeeches).toBe(0);
+  });
+
+  it("counts feedback in the Writing Lab toward the feedback badge", async () => {
+    const speaker = await createTestUser(t.db);
+    const reviewer = await createTestUser(t.db);
+    const drafts = await t.db.insert(writingDrafts).values(["One", "Two", "Three", "Four"].map((title) => ({ authorId: speaker.id, title, genre: "persuasive" as const }))).returning();
+    await t.db.insert(writingReviews).values(drafts.map((draft) => ({
+      draftId: draft.id, version: 1, reviewerId: reviewer.id, glow: "Clear", grow: "Add a fact", question: "Why now?", status: "published" as const, firstPublishedAt: new Date(),
+    })));
+    const log = await makeLog(speaker);
+    await invite(speaker, reviewer, log.id);
+    await saveSpeechFeedback(reviewer, feedbackInput(log.id));
+    expect(await t.db.select().from(userBadges).where(and(eq(userBadges.userId, reviewer.id), eq(userBadges.badgeId, "feedback-giver")))).toHaveLength(1);
   });
 
   it("rolls back content and audit when the reward service fails", async () => {

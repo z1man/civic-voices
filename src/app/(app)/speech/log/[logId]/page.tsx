@@ -55,7 +55,7 @@ export default async function Page({ params }: PageProps<"/speech/log/[logId]">)
       <InvitationManager logId={log.id} status={log.status} reviewers={reviewers} requests={requests} canPost={can(user, "content.post")} />
     </Section>}
     <Section title={owner ? "Feedback for your next step" : "Feedback in this context"}
-      description={owner ? "Only approved feedback appears here, unless you have moderator access." : "You can see your own review, not other reviewers’ work. Moderators have safety access."} className="mt-10">
+      description={owner ? "Feedback appears here once it's approved." : "You can see your own review, not other reviewers’ work. Moderators have safety access."} className="mt-10">
       {feedback.length ? <div className="space-y-5">{feedback.map((item) => <FeedbackCard key={item.id} feedback={item} viewerId={user.id} />)}</div>
         : <EmptyState icon={MessageSquareText} title={owner ? "Growth sounds like a kind conversation" : "Start with something that worked"}
           description={owner ? "When invited reviewers' feedback is approved, you will find their encouragement and ideas here." : "Your own feedback will appear here. No one else's review is shared with you."} size="sm" />}

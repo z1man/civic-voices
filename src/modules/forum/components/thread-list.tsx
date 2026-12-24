@@ -1,7 +1,7 @@
-import { Fragment } from "react";
 import Link from "next/link";
 import { Lock, MessageSquare, MessageSquareDashed, Pin, type LucideIcon } from "lucide-react";
 import { Emoji } from "@/components/shared/emoji";
+import { HighlightText } from "@/components/shared/highlight-text";
 import { RelativeTime } from "@/components/shared/relative-time";
 import { StatusBadge } from "@/components/shared/status-badge";
 import { UserAvatar } from "@/components/shared/user-avatar";
@@ -10,24 +10,7 @@ import { tone } from "@/lib/tones";
 import { cn } from "@/lib/utils";
 import { REMOVED_LABEL } from "../constants";
 import type { ThreadSummary } from "../queries";
-import { categoryHref, highlightSegments, threadHref } from "../service";
-
-/** Highlights every case-insensitive match of `query` with a sun-colored `<mark>`. */
-export function HighlightText({ text, query }: { text: string; query: string }) {
-  return (
-    <>
-      {highlightSegments(text, query).map((segment, index) =>
-        segment.match ? (
-          <mark key={index} className="rounded-[3px] bg-sun/45 text-foreground [box-decoration-break:clone] dark:bg-sun/30">
-            {segment.text}
-          </mark>
-        ) : (
-          <Fragment key={index}>{segment.text}</Fragment>
-        ),
-      )}
-    </>
-  );
-}
+import { categoryHref, threadHref } from "../service";
 
 /** Small icon + text pill for thread states (never color alone). */
 export function ThreadFlag({ icon: Icon, label, className }: { icon: LucideIcon; label: string; className?: string }) {

@@ -12,7 +12,7 @@ import { postHref } from "./post-card";
 const plural = (count: number, word: string) => `${count} ${word}${count === 1 ? "" : "s"}`;
 
 /**
- * Hub dashboard widget: "Your drafts" (count + continue link) for writers with unpublished posts,
+ * Hub dashboard widget: "Your blog posts" (count + continue link) for writers with unpublished posts,
  * otherwise the newest public post. Renders nothing when there is neither.
  */
 export async function BlogHubWidget({ user }: HubWidgetProps) {
@@ -24,29 +24,31 @@ export async function BlogHubWidget({ user }: HubWidgetProps) {
       .filter(Boolean)
       .join(" · ");
     return (
-      <HubSection id="blog-drafts" eyebrow="Blog Studio" emoji="newspaper" tone="ink" title="Your drafts" href="/studio/blog" linkLabel="All my posts">
-        <HubCard className="flex flex-col gap-4 sm:flex-row sm:items-center">
-          {draft && <CoverArt emoji={draft.coverEmoji} tone={draft.tone} size="tile" />}
-          <div className="min-w-0 flex-1">
-            <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">{counts}</p>
-            {draft ? (
-              <>
-                <h3 className="mt-1 truncate font-display text-lg font-semibold">{draft.title}</h3>
-                {draft.status === "changes_requested" ? (
-                  <p className="mt-1 text-sm font-medium text-coral-ink">A reviewer left you a note.</p>
-                ) : (
-                  <p className="mt-1 flex items-center gap-1.5 text-sm text-muted-foreground">
-                    <Clock3 aria-hidden className="size-3.5" />
-                    Edited <RelativeTime date={draft.updatedAt} />
-                  </p>
-                )}
-              </>
-            ) : (
-              <p className="mt-1 text-sm text-muted-foreground">A student leader or the advisor is reading your post. We&apos;ll let you know.</p>
-            )}
+      <HubSection id="blog-drafts" eyebrow="Blog Studio" emoji="newspaper" tone="ink" title="Your blog posts" href="/studio/blog" linkLabel="All my posts">
+        <HubCard className="grid gap-4">
+          <div className="flex items-start gap-4">
+            {draft && <CoverArt emoji={draft.coverEmoji} tone={draft.tone} size="tile" />}
+            <div className="min-w-0 flex-1">
+              <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">{counts}</p>
+              {draft ? (
+                <>
+                  <h3 className="mt-1 line-clamp-2 font-display text-lg leading-snug font-semibold">{draft.title}</h3>
+                  {draft.status === "changes_requested" ? (
+                    <p className="mt-1 text-sm font-medium text-coral-ink">A reviewer left you a note.</p>
+                  ) : (
+                    <p className="mt-1 flex items-center gap-1.5 text-sm text-muted-foreground">
+                      <Clock3 aria-hidden className="size-3.5" />
+                      Edited <RelativeTime date={draft.updatedAt} />
+                    </p>
+                  )}
+                </>
+              ) : (
+                <p className="mt-1 text-sm text-muted-foreground">A student leader or the advisor is reading your post. We&apos;ll let you know.</p>
+              )}
+            </div>
           </div>
           {draft && (
-            <Button asChild className="shrink-0">
+            <Button asChild size="sm" className="w-fit">
               <Link href={`/studio/blog/${draft.id}`}>
                 {draft.status === "changes_requested" ? "Read the note" : "Continue writing"}
                 <ArrowRight aria-hidden data-icon="inline-end" />

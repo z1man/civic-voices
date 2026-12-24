@@ -5,6 +5,7 @@ import { ReportButton } from "@/components/shared/report-button";
 import { StatusBadge } from "@/components/shared/status-badge";
 import { UserChip } from "@/components/shared/user-chip";
 import { TEXT_FLAG_LABELS, type TextFlag } from "@/lib/moderation/filter";
+import { contentVersion } from "@/lib/moderation/version";
 import { cn } from "@/lib/utils";
 import { QA_ANSWER_TYPE } from "../constants";
 import type { AnswerView } from "../queries";
@@ -36,7 +37,7 @@ export function AnswerCard({ answer, questionId, canPost }: { answer: AnswerView
       )}
       {answer.canAccept && <AcceptButton questionId={questionId} answerId={answer.id} accepted={answer.isAccepted} />}
       {!answer.isOwn && <ReportButton targetType={QA_ANSWER_TYPE} targetId={answer.id} noun="answer" />}
-      {answer.canModerate && <ModerateButtons type={QA_ANSWER_TYPE} id={answer.id} status={answer.status} noun="answer" />}
+      {answer.canModerate && <ModerateButtons type={QA_ANSWER_TYPE} id={answer.id} status={answer.status} noun="answer" version={contentVersion(answer.body)} />}
     </>
   );
   return (

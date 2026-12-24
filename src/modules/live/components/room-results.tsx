@@ -2,6 +2,7 @@ import Link from "next/link";
 import { CheckCircle2, LockKeyhole, Medal, ShieldCheck, Sparkles, Trophy } from "lucide-react";
 import { EmptyState } from "@/components/shared/empty-state";
 import { Button } from "@/components/ui/button";
+import { rewardText } from "@/lib/reward-text";
 import type { HostParticipant, LiveSessionView, OwnProgress, PodiumEntry } from "../types";
 
 export function PrivateProgress({ own, total, finished }: { own: OwnProgress; total: number; finished: boolean }) {
@@ -19,7 +20,7 @@ export function PrivateProgress({ own, total, finished }: { own: OwnProgress; to
       {finished && own.reward && (
         <div className="mt-4 space-y-2 border-t border-border pt-4 text-sm">
           {own.reward.xp > 0 || own.reward.coins > 0 ? (
-            <p className="flex items-center gap-2 text-teal-ink"><Sparkles aria-hidden className="size-4" /> Participation: +{own.reward.xp} XP · +{own.reward.coins} coins</p>
+            <p className="flex items-center gap-2 text-teal-ink"><Sparkles aria-hidden className="size-4" /> Participation: {rewardText(own.reward)}</p>
           ) : <p className="text-muted-foreground">Thanks for taking part. Rewards follow account eligibility and daily limits.</p>}
           {own.reward.badgeAwarded && <p className="flex items-center gap-2"><Medal aria-hidden className="size-4 text-grape-ink" /> Your Live Quiz participation badge is ready.</p>}
           <Link href="/hub/achievements" className="inline-block rounded-sm font-medium text-primary underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50">View your achievements</Link>

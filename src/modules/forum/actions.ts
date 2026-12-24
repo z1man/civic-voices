@@ -8,6 +8,7 @@ import { requireUser } from "@/lib/auth/session";
 import type { SessionUser } from "@/lib/auth/types";
 import { assertCanPost } from "@/lib/moderation";
 import type { ContentStatus } from "@/lib/moderation/types";
+import { failFrom } from "@/lib/moderation/version";
 import { rateLimit } from "@/lib/rate-limit";
 import { moderationSources } from "./moderation";
 import {
@@ -60,7 +61,7 @@ async function perform<T>(
     if (!rate.ok) return fail(`You're going a little fast — please try again in ${rate.retryAfterSec}s.`);
     return await task(actor);
   } catch (error) {
-    if (error instanceof UserFacingError) return fail(error.message);
+    if (error instanceof UserFacingError) return failFrom(error);
     throw error;
   }
 }
@@ -196,6 +197,7 @@ export async function moderateForumItemAction(input: ModerateInput): Promise<Act
     const { setContentStatus } = await import("@/lib/moderation/queue");
     await setContentStatus(actor, parsed.data.type, parsed.data.id, parsed.data.status, parsed.data.note, {
       sources: moderationSources,
+      expectedVersion: parsed.data.version ?? "",
     });
     revalidateForum();
     return ok(undefined, MODERATION_MESSAGES[parsed.data.status]);

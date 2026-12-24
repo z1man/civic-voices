@@ -62,6 +62,7 @@ export const moderateInputSchema = z
     id: forumIdSchema,
     status: z.enum(CONTENT_STATUSES),
     note: z.string().trim().max(500, { error: "Keep the note under 500 characters." }).optional(),
+    version: z.string().max(100).optional(),
   })
   .strict();
 

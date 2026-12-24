@@ -44,7 +44,11 @@ and stored as its UTC instant, not as an exact claimed start time. Duration is a
   Owners can still delete their text or revoke sharing when posting permission is lost.
 - An invited reviewer can open only a published log and only their own review. They never see other
   reviewers' published or pending work. The speaker sees **published** feedback only; pending, hidden,
-  and rejected feedback stays with its author and moderators. A speaker cannot review their own speech.
+  and rejected feedback stays with its author and moderators, also when the speaker is a student leader
+  (`canModerateSpeech`). A speaker cannot review their own speech.
+- Reviewers can always delete their feedback. A published review is removed. One that wasn't approved leaves an
+  empty, hidden row, so writing it again goes to a moderator instead of straight to the speaker (`feedbackHasWords`
+  keeps that row out of every list).
 - Revocation removes invitation-based read/write access immediately. Existing feedback remains for the
   speaker and moderators. Reinviting reuses the request; moderators retain independent safety access.
 - Editing re-screens all text. Editing hidden/rejected content resubmits it as pending, never silently

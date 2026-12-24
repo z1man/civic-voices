@@ -16,6 +16,7 @@ import { Button } from "@/components/ui/button";
 import { CLUB } from "@/config/club";
 import { can } from "@/lib/auth/permissions";
 import { requireUser } from "@/lib/auth/session";
+import { contentVersion } from "@/lib/moderation/version";
 import { formatClub } from "@/lib/time";
 import { cn } from "@/lib/utils";
 import { QA_QUESTION_TYPE } from "@/modules/qa/constants";
@@ -188,7 +189,7 @@ export default async function Page({ params }: PageProps<"/qa/[questionId]">) {
               {hasFooter && (
                 <div className="mt-5 flex flex-wrap items-center gap-1.5 border-t border-border/60 pt-3">
                   {!question.isOwn && <ReportButton targetType={QA_QUESTION_TYPE} targetId={question.id} noun="question" />}
-                  {question.canModerate && <ModerateButtons type={QA_QUESTION_TYPE} id={question.id} status={question.status} noun="question" />}
+                  {question.canModerate && <ModerateButtons type={QA_QUESTION_TYPE} id={question.id} status={question.status} noun="question" version={contentVersion(question.title, question.body)} />}
                 </div>
               )}
             </article>

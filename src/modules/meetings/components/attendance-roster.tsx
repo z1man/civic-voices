@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { UserChip } from "@/components/shared/user-chip";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { noAnswerMessage } from "@/lib/actions";
 import type { AvatarConfig, Role } from "@/lib/auth/types";
 import { formatClub } from "@/lib/time";
 import { cn } from "@/lib/utils";
@@ -105,8 +106,7 @@ export function AttendanceRoster({
           if (result.data.changed && result.message) toast.success(result.message);
         }
       } catch (error) {
-        if (error && typeof error === "object" && "digest" in error) throw error;
-        toast.error("Something went wrong. Please try again.");
+        toast.error(noAnswerMessage(error));
       } finally {
         setBusy((current) => {
           const next = new Set(current);

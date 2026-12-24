@@ -76,12 +76,8 @@ export function calendarEvents(meetings: readonly CalendarMeeting[], site: strin
   });
 }
 
-function render(events: EventAttributes[]): string | null {
-  const { error, value } = createEvents(events, {
-    productId: "civic-voices/meetings",
-    method: "PUBLISH",
-    calName: `${CLUB.name} meetings`,
-  });
+function render(events: EventAttributes[], calName: string): string | null {
+  const { error, value } = createEvents(events, { productId: "civic-voices/meetings", method: "PUBLISH", calName });
   return error || !value ? null : value;
 }
 
@@ -97,10 +93,11 @@ export function feedOrigin(): string {
 }
 
 /**
- * The whole feed, or one meeting when `date` is given ("Add to calendar" for a single meeting). Falls back
- * to the configured schedule when the database can't be read or has no meetings yet.
+ * The whole feed (meetings plus `extra`, the public events), or one meeting when `date` is given ("Add to
+ * calendar" for a single meeting). Falls back to the configured schedule when the database can't be read or has
+ * no meetings yet.
  */
-export async function buildCalendarFeed(opts: { date?: string | null; site?: string } = {}): Promise<CalendarFeed> {
+export async function buildCalendarFeed(opts: { date?: string | null; site?: string; extra?: readonly EventAttributes[] } = {}): Promise<CalendarFeed> {
   const site = opts.site ?? feedOrigin();
   const date = opts.date ?? null;
   if (date !== null && !isDateKey(date)) return { ok: false, status: 404, message: "No meeting on that date." };
@@ -121,7 +118,8 @@ export async function buildCalendarFeed(opts: { date?: string | null; site?: str
   if (date) meetings = meetings.filter((meeting) => meeting.date === date);
 
   if (date && meetings.length === 0) return { ok: false, status: 404, message: "No meeting on that date." };
-  const body = render(calendarEvents(meetings, site));
+  const events = calendarEvents(meetings, site);
+  const body = date ? render(events, `${CLUB.name} meetings`) : render([...events, ...(opts.extra ?? [])], `${CLUB.name} calendar`);
   if (!body) return { ok: false, status: 500, message: "Calendar unavailable." };
-  return { ok: true, body, source, filename: date ? `civic-voices-meeting-${date}.ics` : "civic-voices-meetings.ics" };
+  return { ok: true, body, source, filename: date ? `civic-voices-meeting-${date}.ics` : "civic-voices-calendar.ics" };
 }

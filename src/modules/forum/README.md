@@ -36,8 +36,9 @@ contains a member's username.
   **published content only**, even to the author.
 - **Posting** needs `content.post` (guests, banned and consent-pending accounts read only and see a friendly
   notice). Every write reloads the account from the database, so a stale session can't post after a ban or
-  consent change. Staff-only categories (Announcements) take new threads only from `content.moderate`, and
-  those threads start **locked**.
+  consent change. Staff-only categories take new threads only from `content.moderate`, and those threads
+  start **locked**. The old Announcements board is retired (`RETIRED_CATEGORIES`): official news lives in the
+  announcements module, so the board takes no new threads and is listed only while it still has some.
 - **Replies** need a published, unlocked, not-removed thread. Locked threads still take reactions.
 - **Screening.** `screenContent()` on create and edit (title + body). Editing re-screens; a hidden or
   rejected item goes back to `pending` instead of reappearing.
@@ -63,7 +64,7 @@ contains a member's username.
 | File | Role |
 | --- | --- |
 | `constants.ts` | Client-safe constants (reactions, page sizes, limits). Import-free (loaded by drizzle-kit). |
-| `content.ts` | The seven categories and the dev welcome thread. |
+| `content.ts` | The six categories, the retired board and the dev welcome thread. |
 | `service.ts` | Pure helpers: permissions without the DB, reply gate, Markdown → plain text, excerpts, highlight segments, LIKE escaping, paging, links. |
 | `validation.ts` | zod schemas for every input. |
 | `access.ts` | Account reload + moderator check (server-only). |
@@ -82,7 +83,7 @@ contains a member's username.
 
 ## Seed
 
-All environments: the seven categories by slug (existing rows are never overwritten). Development with demo
+All environments: the six categories by slug (existing rows are never overwritten). Development with demo
 accounts: "Welcome! Introduce yourself here" in Introductions by leader_demo, one reply from member_demo
 and a 🎉 reaction (fixed ids, created once).
 

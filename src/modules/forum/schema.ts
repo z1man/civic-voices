@@ -27,7 +27,7 @@ export const forumCategories = pgTable(
     emoji: text("emoji").notNull().default("speech-balloon"),
     tone: text("tone").$type<Tone>().notNull().default("teal"),
     sort: integer("sort").notNull().default(0),
-    /** Only `content.moderate` may start threads here (e.g. Announcements); those threads start locked. */
+    /** Only `content.moderate` may start threads here ; those threads start locked. */
     staffOnlyThreads: boolean("staff_only_threads").notNull().default(false),
     createdAt: createdAt(),
     updatedAt: updatedAt(),

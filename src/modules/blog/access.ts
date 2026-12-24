@@ -45,7 +45,7 @@ export function writeDeniedReason(user: Pick<SessionUser, "role" | "banned" | "c
   if (!user) return "Please sign in to write for the blog.";
   if (user.banned) return `Your account can't post right now. Please talk to ${CLUB.advisor.name}.`;
   if (user.consentStatus === "pending") {
-    return `You can write for the blog once ${CLUB.advisor.name} confirms your parent's permission. You can still read, learn, and play in the meantime!`;
+    return `You can write for the blog once ${CLUB.advisor.name} confirms your parent's permission. You can still read and learn in the meantime.`;
   }
   return "Your account can read the blog, but can't write posts.";
 }

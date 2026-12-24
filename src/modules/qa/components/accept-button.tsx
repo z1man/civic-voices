@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { celebrate } from "@/components/shared/celebrate";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
+import { tryAction } from "@/lib/actions";
 import { cn } from "@/lib/utils";
 import { setAcceptedAnswerAction } from "../actions";
 
@@ -27,7 +28,7 @@ export function AcceptButton({ questionId, answerId, accepted }: { questionId: s
   function run() {
     if (pending) return;
     startTransition(async () => {
-      const result = await setAcceptedAnswerAction(questionId, accepted ? null : answerId);
+      const result = await tryAction(setAcceptedAnswerAction(questionId, accepted ? null : answerId));
       if (!result.ok) {
         toast.error(result.error);
         return;

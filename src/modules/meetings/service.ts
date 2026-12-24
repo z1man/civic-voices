@@ -3,6 +3,7 @@
  * time, readable dates/times, countdown text, month grouping, CSV export and the perfect-month rule.
  * No database or request access here — see `queries.ts` (reads) and `mutations.ts` (writes).
  */
+import { daysBetween, monthLabel } from "@/lib/dates";
 import { clubDateTime, clubDayKey, formatClub } from "@/lib/time";
 import {
   ADMIN_VIEWS,
@@ -17,79 +18,22 @@ import {
 // Dates & times
 // ---------------------------------------------------------------------------------------------
 
-const DATE_KEY = /^(\d{4})-(\d{2})-(\d{2})$/;
-const TIME_OF_DAY = /^([01]\d|2[0-3]):([0-5]\d)$/;
-
-/** True for a real calendar date written as `YYYY-MM-DD` (e.g. "2027-01-05"; not "2027-02-30"). */
-export function isDateKey(value: unknown): value is string {
-  if (typeof value !== "string") return false;
-  const match = DATE_KEY.exec(value);
-  if (!match) return false;
-  const [y, m, d] = [Number(match[1]), Number(match[2]), Number(match[3])];
-  if (y < 2000 || y > 2200) return false;
-  const date = new Date(Date.UTC(y, m - 1, d));
-  return date.getUTCFullYear() === y && date.getUTCMonth() === m - 1 && date.getUTCDate() === d;
-}
-
-/** True for a 24-hour wall-clock time like "16:20". */
-export function isTimeOfDay(value: unknown): value is string {
-  return typeof value === "string" && TIME_OF_DAY.test(value);
-}
-
-/** Minutes after midnight for "16:20" (NaN when malformed). */
-export function minutesOfDay(time: string): number {
-  const match = TIME_OF_DAY.exec(time);
-  return match ? Number(match[1]) * 60 + Number(match[2]) : Number.NaN;
-}
-
-/** Whole calendar days from one date key to another (positive when `to` is later). */
-export function daysBetween(fromKey: string, toKey: string): number {
-  const toUtc = (key: string) => {
-    const [y, m, d] = key.split("-").map(Number);
-    return Date.UTC(y, m - 1, d);
-  };
-  return Math.round((toUtc(toKey) - toUtc(fromKey)) / 86_400_000);
-}
-
-/** The date key `days` after `key` (negative goes back). */
-export function addDays(key: string, days: number): string {
-  const [y, m, d] = key.split("-").map(Number);
-  return new Date(Date.UTC(y, m - 1, d + days)).toISOString().slice(0, 10);
-}
-
-/** Club-local "16:20" for an instant (for edit forms). */
-export function clubTimeOfDay(date: Date): string {
-  return formatClub(date, "HH:mm");
-}
+export {
+  addDays,
+  clubMonthKey,
+  clubTimeOfDay,
+  daysBetween,
+  formatDay as formatMeetingDate,
+  formatTimeRange,
+  isDateKey,
+  isTimeOfDay,
+  minutesOfDay,
+  monthLabel,
+} from "@/lib/dates";
 
 /** The UTC start/end instants for a club day and two wall-clock times. */
 export function meetingTimes(date: string, startTime: string, endTime: string): { startsAt: Date; endsAt: Date } {
   return { startsAt: clubDateTime(date, startTime), endsAt: clubDateTime(date, endTime) };
-}
-
-/** "Tue, Jan 5" · "Tuesday, January 5" · "Tuesday, January 5, 2027" */
-export function formatMeetingDate(start: Date, style: "short" | "long" | "full" = "short"): string {
-  const pattern = style === "short" ? "EEE, MMM d" : style === "long" ? "EEEE, MMMM d" : "EEEE, MMMM d, yyyy";
-  return formatClub(start, pattern);
-}
-
-/** "4:20–5:20 PM" (shared meridiem) or "11:30 AM–1:00 PM", in club time. */
-export function formatTimeRange(start: Date, end: Date): string {
-  const startMeridiem = formatClub(start, "a");
-  const endMeridiem = formatClub(end, "a");
-  const startText = formatClub(start, "h:mm");
-  const endText = formatClub(end, "h:mm a");
-  return startMeridiem === endMeridiem ? `${startText}–${endText}` : `${startText} ${startMeridiem}–${endText}`;
-}
-
-/** "January 2027" for a date key. */
-export function monthLabel(key: string): string {
-  return formatClub(clubDateTime(`${key.slice(0, 7)}-15`, "12:00"), "MMMM yyyy");
-}
-
-/** Club month key ("2027-01") of an instant. */
-export function clubMonthKey(date: Date = new Date()): string {
-  return clubDayKey(date).slice(0, 7);
 }
 
 export type MonthGroup<T> = { key: string; label: string; items: T[] };
@@ -231,24 +175,7 @@ export function isPerfectMonth(heldMeetingIds: readonly string[], attendedMeetin
   return heldMeetingIds.every((id) => attended.has(id));
 }
 
-// ---------------------------------------------------------------------------------------------
-// CSV
-// ---------------------------------------------------------------------------------------------
-
-/**
- * One CSV cell: quoted when needed, and cells that a spreadsheet would run as a formula (= + - @, tab,
- * carriage return) are prefixed with an apostrophe.
- */
-export function csvCell(value: string | number | null | undefined): string {
-  let text = value === null || value === undefined ? "" : String(value);
-  if (/^[=+\-@\t\r]/.test(text)) text = `'${text}`;
-  return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
-}
-
-/** Rows → CSV text (CRLF line endings, as spreadsheets expect). */
-export function toCsv(rows: readonly (readonly (string | number | null | undefined)[])[]): string {
-  return rows.map((row) => row.map(csvCell).join(",")).join("\r\n") + "\r\n";
-}
+export { csvCell, toCsv } from "@/lib/csv";
 
 // ---------------------------------------------------------------------------------------------
 // URL params
@@ -259,7 +186,4 @@ export function parseAdminView(value: string | string[] | undefined): AdminView 
   return (ADMIN_VIEWS as readonly string[]).includes(raw ?? "") ? (raw as AdminView) : "upcoming";
 }
 
-/** "1 member" / "12 members" */
-export function plural(count: number, one: string, many = `${one}s`): string {
-  return `${count.toLocaleString("en-US")} ${count === 1 ? one : many}`;
-}
+export { plural } from "@/lib/text";

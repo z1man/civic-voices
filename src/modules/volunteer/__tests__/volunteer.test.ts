@@ -259,7 +259,7 @@ describe("reviewing hours", () => {
     expect(mine).toMatchObject({ status: "approved", reviewNote: "Great job!", reviewerName: "Ms. Liu", reward: { xp: 25, coins: 13 } });
     const [approvedNote] = await notificationsFor(member.id, "volunteer_approved");
     expect(approvedNote).toMatchObject({ title: "2.5 hours of service approved!", href: `/volunteer/hours?log=${id}` });
-    expect(approvedNote.body).toContain("+25 XP, +13 coins");
+    expect(approvedNote.body).toContain("+25 XP.");
 
     await expect(reviewLog(admin, { id, decision: "approve" }, clock)).rejects.toThrow("already approved");
     await reviewLog(admin, { id, decision: "reject", note: "This was a family errand, not service." }, clock);

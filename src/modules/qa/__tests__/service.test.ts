@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { questionInputSchema } from "../validation";
-import { escapeLike, highlightParts, parseQaParams, plainExcerpt, qaListHref, screenedStatus, sortAnswers } from "../service";
+import { escapeLike, highlightParts, parseQaParams, plainExcerpt, qaListHref, sortAnswers } from "../service";
 
 describe("list params", () => {
   it("falls back to defaults for unknown or hostile values", () => {
@@ -54,13 +54,6 @@ describe("answers and statuses", () => {
     ];
     expect(sortAnswers(answers, "a").map((a) => a.id)).toEqual(["a", "d", "c", "b"]);
     expect(sortAnswers(answers, "d").map((a) => a.id)).toEqual(["d", "c", "b", "a"]);
-  });
-
-  it("sends hidden or rejected work back to the queue after an edit", () => {
-    expect(screenedStatus("hidden", "published")).toBe("pending");
-    expect(screenedStatus("rejected", "published")).toBe("pending");
-    expect(screenedStatus("published", "published")).toBe("published");
-    expect(screenedStatus("published", "pending")).toBe("pending");
   });
 
   it("requires one to three known topics and reads the advisor switch", () => {

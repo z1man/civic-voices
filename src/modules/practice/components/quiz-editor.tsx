@@ -10,7 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import { Textarea } from "@/components/ui/textarea";
-import type { ActionResult } from "@/lib/actions";
+import { tryAction, type ActionResult } from "@/lib/actions";
 import { saveQuizAction } from "../actions";
 import { CATEGORY_LABELS, DIFFICULTY_LABELS, QUESTION_TYPES, QUIZ_CATEGORIES, QUIZ_DIFFICULTIES, type HostQuiz, type QuestionContent, type QuestionType } from "../types";
 import { quizDefinitionSchema } from "../validation";
@@ -182,7 +182,7 @@ export function QuizEditor({ initial, allowed = true }: { initial?: HostQuiz & {
       }
       setResult(null);
       startTransition(async () => {
-        const saved = await saveQuizAction(parsed.data);
+        const saved = await tryAction(saveQuizAction(parsed.data));
         setResult(saved);
         if (saved.ok) {
           router.replace(`/admin/quizzes/${saved.data.id}`);

@@ -13,7 +13,7 @@ projector view, attendance, agendas and minutes, reminders, and the public `/cal
 | `/admin/meetings` (`?view=upcoming\|past\|all`) | `meetings.manage` | Today banner, stat cards, term list with going / maybe / present counts, **Add a special meeting**, **Calendar feed** |
 | `/admin/meetings/[date]` | `meetings.manage` | Check-in panel (open 15/30/60 min, big code, **Copy check-in link**, **Projector view**, **Close check-in**), attendance roster (filters, search, mark present/absent), agenda and minutes editors, details form, **Send reminder**, calendar + CSV links, cancel / restore / delete (special only) |
 | `/admin/meetings/[date]/attendance.csv` | `meetings.manage` | Route handler: CSV export (private, `no-store`, rate-limited 30/10 min, audited) |
-| `/calendar.ics` (`?date=YYYY-MM-DD`) | public | iCalendar feed, or one meeting for "Add to calendar" |
+| `/calendar.ics` (`?date=YYYY-MM-DD`) | public | iCalendar feed of meetings and public events, or one meeting for "Add to calendar" |
 
 The projector view is a fullscreen dialog with the code, a QR of `<site>/meetings/check-in?code=…`
 (`qrMatrix()` from `src/modules/admin/qr.ts`), a live countdown and progress bar, and the checked-in count. It

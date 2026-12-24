@@ -34,13 +34,15 @@ export type ThreadMenuProps = {
   canDelete: boolean;
   /** Moderator tools — never for a student leader's own thread. */
   canModerate: boolean;
+  /** `contentVersion` of the text on screen, so approving never publishes an edit nobody read. */
+  version?: string;
 };
 
 type Dialog = "delete" | "hide" | null;
 
 /** "More actions" for a discussion: edit/delete for its author, pin/lock/hide/approve for moderators. */
 export function ThreadMenu(props: ThreadMenuProps) {
-  const { threadId, title, status, pinned, locked, canEdit, canDelete, canModerate } = props;
+  const { threadId, title, status, pinned, locked, canEdit, canDelete, canModerate, version } = props;
   const router = useRouter();
   const triggerRef = useRef<HTMLButtonElement>(null);
   const [dialog, setDialog] = useState<Dialog>(null);
@@ -48,7 +50,7 @@ export function ThreadMenu(props: ThreadMenuProps) {
   if (!canEdit && !canDelete && !canModerate) return null;
 
   const moderate = (next: ContentStatus, note?: string) =>
-    run(() => moderateForumItemAction({ type: FORUM_THREAD_TYPE, id: threadId, status: next, note: note || undefined }), {
+    run(() => moderateForumItemAction({ type: FORUM_THREAD_TYPE, id: threadId, status: next, note: note || undefined, version }), {
       onSuccess: () => setDialog(null),
     });
 

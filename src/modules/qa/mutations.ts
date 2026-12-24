@@ -10,12 +10,12 @@ import type { SessionUser } from "@/lib/auth/types";
 import { awardBadge } from "@/lib/badges";
 import { award, REWARDS } from "@/lib/economy";
 import { canView, screenContent } from "@/lib/moderation";
-import { CONTENT_STATUSES, type ContentStatus } from "@/lib/moderation/types";
+import { CONTENT_STATUSES, statusAfterEdit, type ContentStatus } from "@/lib/moderation/types";
+import { assertSameVersion, contentVersion } from "@/lib/moderation/version";
 import { notify, notifyRoles } from "@/lib/notifications";
 import { assertCanModerateItem, reloadActor } from "./access";
 import { QA_ANSWER_TYPE, QA_QUESTION_TYPE } from "./constants";
 import { qaAnswers, qaQuestions, qaVotes } from "./schema";
-import { screenedStatus } from "./service";
 import {
   acceptInputSchema, answerInputSchema, answerUpdateSchema, helpfulInputSchema, qaIdSchema,
   questionInputSchema, questionUpdateSchema,
@@ -143,7 +143,7 @@ export async function updateQuestion(viewer: Pick<SessionUser, "id">, input: unk
     const now = new Date();
     const [updated] = await tx.update(qaQuestions).set({
       title: data.title, body: data.body, tags: data.tags, askAdvisor: data.askAdvisor, updatedAt: now,
-      ...(screening ? { status: screenedStatus(previous.status, screening.status), flags: screening.flags, editedAt: now } : {}),
+      ...(screening ? { status: statusAfterEdit(previous.status, screening.status), flags: screening.flags, editedAt: now } : {}),
     }).where(eq(qaQuestions.id, previous.id)).returning();
     await onQuestionPublished(tx, updated);
     await notifyAdvisor(tx, updated, actor);
@@ -210,7 +210,7 @@ export async function updateAnswer(viewer: Pick<SessionUser, "id">, input: unkno
     const screening = await screenContent(actor, data.body, { db: tx });
     const now = new Date();
     const [updated] = await tx.update(qaAnswers).set({
-      body: data.body, status: screenedStatus(previous.status, screening.status), flags: screening.flags, editedAt: now, updatedAt: now,
+      body: data.body, status: statusAfterEdit(previous.status, screening.status), flags: screening.flags, editedAt: now, updatedAt: now,
     }).where(eq(qaAnswers.id, previous.id)).returning();
     await onAnswerPublished(tx, updated, question, actor.id);
     await recountAnswers(tx, question.id);
@@ -327,25 +327,27 @@ export async function setAcceptedAnswer(
  * Moderation-source adapters (called by `setContentStatus`, which audits and notifies the author).
  * They re-check the actor, including the no-self-moderation rule for student leaders.
  */
-export async function setQuestionStatus(id: string, status: ContentStatus, actorId: string): Promise<void> {
+export async function setQuestionStatus(id: string, status: ContentStatus, actorId: string, _note?: string, expectedVersion?: string): Promise<void> {
   const questionId = validated(qaIdSchema, id);
   const next = validated(z.enum(CONTENT_STATUSES), status);
   await db.transaction(async (tx) => {
     const actor = await reloadActor({ id: actorId }, tx);
     const question = await lockQuestion(tx, questionId);
     assertCanModerateItem(actor, question.authorId);
+    assertSameVersion(expectedVersion, contentVersion(question.title, question.body));
     const [updated] = await tx.update(qaQuestions).set({ status: next, updatedAt: new Date() }).where(eq(qaQuestions.id, questionId)).returning();
     await onQuestionPublished(tx, updated);
   });
 }
 
-export async function setAnswerStatus(id: string, status: ContentStatus, actorId: string): Promise<void> {
+export async function setAnswerStatus(id: string, status: ContentStatus, actorId: string, _note?: string, expectedVersion?: string): Promise<void> {
   const answerId = validated(qaIdSchema, id);
   const next = validated(z.enum(CONTENT_STATUSES), status);
   await db.transaction(async (tx) => {
     const actor = await reloadActor({ id: actorId }, tx);
     const { answer, question } = await lockAnswerWithQuestion(tx, answerId);
     assertCanModerateItem(actor, answer.authorId);
+    assertSameVersion(expectedVersion, contentVersion(answer.body));
     const [updated] = await tx.update(qaAnswers).set({ status: next, updatedAt: new Date() }).where(eq(qaAnswers.id, answerId)).returning();
     await onAnswerPublished(tx, updated, question, actor.id);
     await recountAnswers(tx, question.id);

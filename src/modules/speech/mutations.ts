@@ -9,11 +9,13 @@ import type { SessionUser } from "@/lib/auth/types";
 import { awardBadge } from "@/lib/badges";
 import { award, REWARDS } from "@/lib/economy";
 import { screenContent } from "@/lib/moderation";
-import { CONTENT_STATUSES, type ContentStatus } from "@/lib/moderation/types";
+import { CONTENT_STATUSES, statusAfterEdit, type ContentStatus } from "@/lib/moderation/types";
+import { assertSameVersion, contentVersion } from "@/lib/moderation/version";
 import { notify } from "@/lib/notifications";
 import { clubDateTime, clubDayKey } from "@/lib/time";
-import { activeAccount, assertSpeechModerator, requireSpeechActor } from "./access";
-import { CRITERION_IDS } from "./content";
+import { countDraftsReviewed } from "../writing/mutations";
+import { activeAccount, assertSpeechModerator, feedbackHasWords, requireSpeechActor } from "./access";
+import { CRITERION_IDS, type RubricRatings } from "./content";
 import { speechFeedback, speechFeedbackRequests, speechLogs } from "./schema";
 import { feedbackInputSchema, logInputSchema, requestIdSchema, requestInputSchema, speechIdSchema } from "./validation";
 
@@ -57,7 +59,9 @@ async function rewardFeedback(database: Database, feedback: typeof speechFeedbac
   await database.update(speechFeedbackRequests).set({ rewardedAt: new Date() }).where(eq(speechFeedbackRequests.id, request.id));
   const [total] = await database.select({ value: count() }).from(speechFeedbackRequests)
     .where(and(eq(speechFeedbackRequests.reviewerId, feedback.authorId), isNotNull(speechFeedbackRequests.rewardedAt)));
-  if (total.value >= 5) await awardBadge(feedback.authorId, "feedback-giver", { db: database });
+  // Feedback in the Writing Lab counts toward the same badge.
+  const drafts = await countDraftsReviewed(feedback.authorId, database);
+  if (total.value + drafts >= 5) await awardBadge(feedback.authorId, "feedback-giver", { db: database });
 }
 
 async function notifyFeedback(database: Database, logId: string) {
@@ -66,10 +70,6 @@ async function notifyFeedback(database: Database, logId: string) {
     type: "speech_feedback", title: "Kind feedback is ready",
     body: "Open your private speech log to read a review.", href: `/speech/log/${logId}`, emoji: "speech-balloon",
   }, { db: database });
-}
-
-function screenedStatus(previous: ContentStatus, next: ContentStatus): ContentStatus {
-  return previous === "hidden" || previous === "rejected" ? "pending" : next;
 }
 
 export async function createSpeechLog(viewer: SessionUser, input: unknown) {
@@ -102,7 +102,7 @@ export async function updateSpeechLog(viewer: SessionUser, input: unknown) {
     const [updated] = await tx.update(speechLogs).set({
       title: data.title, speechTypeId: data.speechTypeId, spokenAt: clubDateTime(data.spokenOn, "12:00"),
       durationSec: data.durationSec, reflection: data.reflection, ...screening,
-      status: screenedStatus(previous.status, screening.status), updatedAt: new Date(),
+      status: statusAfterEdit(previous.status, screening.status), updatedAt: new Date(),
     }).where(eq(speechLogs.id, data.id)).returning();
     await rewardLog(tx, updated);
     await audit(actor.id, "speech.log_updated", { targetType: "speech_log", targetId: data.id, meta: { status: updated.status } }, { db: tx });
@@ -182,50 +182,61 @@ export async function saveSpeechFeedback(viewer: SessionUser, input: unknown) {
     const screening = await screenContent(actor, `${data.glow}\n${data.grow}\n${data.example}`, { db: tx });
     const values = {
       ratings: data.ratings, glow: data.glow, grow: data.grow, example: data.example, ...screening,
-      status: existing ? screenedStatus(existing.status, screening.status) : screening.status,
+      status: statusAfterEdit(existing?.status, screening.status),
     };
+    const now = new Date();
+    const deleted = existing?.glow === "";
     const [feedback] = existing
-      ? await tx.update(speechFeedback).set({ ...values, updatedAt: new Date() }).where(eq(speechFeedback.id, existing.id)).returning()
+      ? await tx.update(speechFeedback).set({ ...values, updatedAt: now, ...(deleted && { createdAt: now }) }).where(eq(speechFeedback.id, existing.id)).returning()
       : await tx.insert(speechFeedback).values({ requestId: request.id, authorId: actor.id, ...values }).returning();
     await rewardFeedback(tx, feedback);
     if (feedback.status === "published" && (!existing || existing.status !== "published")) await notifyFeedback(tx, log.id);
-    await audit(actor.id, existing ? "speech.feedback_updated" : "speech.feedback_created", {
+    await audit(actor.id, existing && !deleted ? "speech.feedback_updated" : "speech.feedback_created", {
       targetType: "speech_feedback", targetId: feedback.id, meta: { status: feedback.status },
     }, { db: tx });
     return { id: feedback.id, status: feedback.status };
   });
 }
 
+/**
+ * Reviewers can always take their own words back. Feedback that wasn't approved leaves an empty, hidden row: otherwise
+ * deleting it and sending it again would bring it to the speaker without a moderator.
+ */
 export async function deleteSpeechFeedback(viewer: SessionUser, input: unknown): Promise<{ logId: string }> {
   const id = validated(speechIdSchema, input);
   return db.transaction(async (tx) => {
     const actor = await requireSpeechActor(viewer, tx);
     const [context] = await tx.select({ logId: speechFeedbackRequests.logId }).from(speechFeedback)
       .innerJoin(speechFeedbackRequests, eq(speechFeedbackRequests.id, speechFeedback.requestId))
-      .where(and(eq(speechFeedback.id, id), eq(speechFeedback.authorId, actor.id)));
+      .where(and(eq(speechFeedback.id, id), eq(speechFeedback.authorId, actor.id), feedbackHasWords));
     if (!context) throw unavailable();
     await lockedLog(tx, context.logId);
-    await tx.delete(speechFeedback).where(and(eq(speechFeedback.id, id), eq(speechFeedback.authorId, actor.id)));
+    const mine = eq(speechFeedback.id, id);
+    const [current] = await tx.select({ status: speechFeedback.status }).from(speechFeedback).where(mine).for("update");
+    if (current?.status === "published") await tx.delete(speechFeedback).where(mine);
+    else await tx.update(speechFeedback).set({ glow: "", grow: "", example: "", ratings: {} as RubricRatings, flags: [], status: "hidden", updatedAt: new Date() }).where(mine);
     await audit(actor.id, "speech.feedback_deleted", { targetType: "speech_feedback", targetId: id }, { db: tx });
     return context;
   });
 }
 
 /** Queue adapters recheck the current actor, including the no-self-moderation rule. */
-export async function moderateSpeechLog(id: string, status: ContentStatus, actorId: string): Promise<void> {
+export async function moderateSpeechLog(id: string, status: ContentStatus, actorId: string, _note?: string, expectedVersion?: string): Promise<void> {
   validated(speechIdSchema, id);
   validated(z.enum(CONTENT_STATUSES), status);
   await db.transaction(async (tx) => {
     const actor = await requireSpeechActor({ id: actorId }, tx);
     const log = await lockedLog(tx, id);
     assertSpeechModerator(actor, log.speakerId);
+    assertSameVersion(expectedVersion, contentVersion(log.title, log.reflection));
     await tx.update(speechLogs).set({ status, updatedAt: new Date() }).where(eq(speechLogs.id, id));
     await rewardLog(tx, { ...log, status });
     await audit(actor.id, "speech.log_moderated", { targetType: "speech_log", targetId: id, meta: { from: log.status, to: status } }, { db: tx });
   });
 }
 
-export async function moderateSpeechFeedback(id: string, status: ContentStatus, actorId: string): Promise<void> {
+/** Leaders decide neither about their own feedback nor about feedback on their own speech. */
+export async function moderateSpeechFeedback(id: string, status: ContentStatus, actorId: string, _note?: string, expectedVersion?: string): Promise<void> {
   validated(speechIdSchema, id);
   validated(z.enum(CONTENT_STATUSES), status);
   await db.transaction(async (tx) => {
@@ -233,10 +244,12 @@ export async function moderateSpeechFeedback(id: string, status: ContentStatus, 
     const [context] = await tx.select({ logId: speechFeedbackRequests.logId }).from(speechFeedback)
       .innerJoin(speechFeedbackRequests, eq(speechFeedbackRequests.id, speechFeedback.requestId)).where(eq(speechFeedback.id, id));
     if (!context) throw unavailable();
-    await lockedLog(tx, context.logId);
+    const log = await lockedLog(tx, context.logId);
     const [feedback] = await tx.select().from(speechFeedback).where(eq(speechFeedback.id, id)).for("update");
-    if (!feedback) throw unavailable();
+    if (!feedback || feedback.glow === "") throw unavailable();
     assertSpeechModerator(actor, feedback.authorId);
+    assertSpeechModerator(actor, log.speakerId);
+    assertSameVersion(expectedVersion, contentVersion(feedback.glow, feedback.grow, feedback.example));
     await tx.update(speechFeedback).set({ status, updatedAt: new Date() }).where(eq(speechFeedback.id, id));
     await rewardFeedback(tx, { ...feedback, status });
     if (status === "published" && feedback.status !== "published") await notifyFeedback(tx, context.logId);

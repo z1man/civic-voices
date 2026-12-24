@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
+import { tryAction } from "@/lib/actions";
 import { formatClub } from "@/lib/time";
 import { cn } from "@/lib/utils";
 import { CopyButton } from "@/modules/admin/components/copy-button";
@@ -51,7 +52,7 @@ export function CheckInPanel(props: CheckInPanelProps) {
 
   function openNow() {
     startTransition(async () => {
-      const result = await openCheckInAction(meetingId, minutes);
+      const result = await tryAction(openCheckInAction(meetingId, minutes));
       if (!result.ok) {
         toast.error(result.error);
         return;

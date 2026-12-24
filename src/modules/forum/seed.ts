@@ -4,7 +4,7 @@ import { DEMO_WELCOME, FORUM_CATEGORIES } from "./content";
 import { forumCategories, forumPosts, forumReactions, forumThreads } from "./schema";
 
 /**
- * Idempotent forum seed. Every environment: the seven categories (by slug — existing rows are never
+ * Idempotent forum seed. Every environment: the six categories (by slug — existing rows are never
  * overwritten). Development with demo accounts: a welcome thread in Introductions by leader_demo with
  * one reply from member_demo.
  */

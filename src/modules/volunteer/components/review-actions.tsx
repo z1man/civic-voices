@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { CircleCheck, CircleX, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { rewardPhrase } from "@/lib/reward-text";
 import { NoteDialog } from "@/modules/admin/components/note-dialog";
 import { useActionRunner } from "@/modules/admin/components/use-action-runner";
 import { reviewLogAction } from "../actions";
@@ -44,7 +45,7 @@ export function ReviewActions({
   const copy = decision ? COPY[decision] : null;
   const description = decision === "approve"
     ? reward.xp > 0 || reward.coins > 0
-      ? `${summary}. They earn ${reward.xp} XP and ${reward.coins} coins (once per entry) and get a notification.`
+      ? `${summary}. They earn ${rewardPhrase(reward)} (once per entry) and get a notification.`
       : `${summary}. They were already rewarded for this entry, so no new XP — they still get a notification.`
     : status === "approved"
       ? `${summary}. The hours leave their service record. XP already earned stays — rewards are never taken back.`

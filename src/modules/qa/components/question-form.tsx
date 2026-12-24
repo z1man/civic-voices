@@ -28,10 +28,17 @@ export type QuestionFormProps = {
   defaultValues?: { title: string; body: string; tags: QaTag[]; askAdvisor: boolean };
   /** Pre-selected topic for new questions (from `?tag=`). */
   defaultTag?: QaTag | null;
+  /** In-app page the question is about: the details start with a link to it (from `?about=`). */
+  about?: string | null;
   cancelHref: string;
 };
 
-export function QuestionForm({ mode, id, defaultValues, defaultTag, cancelHref }: QuestionFormProps) {
+/** "About this page: …" with a Markdown link that survives parentheses in the path. */
+function aboutLine(path: string): string {
+  return `About [this page](${path.replace(/\(/g, "%28").replace(/\)/g, "%29")}):\n\n`;
+}
+
+export function QuestionForm({ mode, id, defaultValues, defaultTag, about, cancelHref }: QuestionFormProps) {
   const fieldId = useId();
   const router = useRouter();
   const { state, pending, formProps } = useActionForm<QuestionFormState>(mode === "edit" ? updateQuestionAction : createQuestionAction, null);
@@ -97,7 +104,7 @@ export function QuestionForm({ mode, id, defaultValues, defaultTag, cancelHref }
       <MarkdownEditor
         name="body"
         label={<>Details <span className="font-normal text-muted-foreground">(optional)</span></>}
-        defaultValue={defaultValues?.body ?? ""}
+        defaultValue={defaultValues?.body ?? (about ? aboutLine(about) : "")}
         maxLength={QA_LIMITS.bodyMax}
         rows={6}
         disabled={pending}

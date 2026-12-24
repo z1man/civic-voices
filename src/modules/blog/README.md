@@ -106,7 +106,7 @@ authorization again inside transactions.
 - `createBlogDraft({ authorId, title, body, tags?, source, sourceRef? }, { db? })` → `{ id, href }`:
   the Writing Lab's hand-off. It checks the writer's `blog.write` and the draft limit. The caller
   authorizes and rate-limits, and the writer still submits it in Blog Studio.
-- `BlogHubWidget` (`components/hub-widget.tsx`, `HubWidgetProps`): "Your drafts" for writers with work in
+- `BlogHubWidget` (`components/hub-widget.tsx`, `HubWidgetProps`): "Your blog posts" for writers with work in
   progress, otherwise "Fresh from the blog". Renders nothing if neither applies.
 - `countPostsAwaitingReview(viewer)`: the number of posts this viewer may review (0 without
   `blog.publish`, and own posts are excluded for leaders). Use it for nav or overview badges.
