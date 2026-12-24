@@ -1,6 +1,6 @@
 # Civic Voices — Owner & Advisor Quick Guide
 
-> Updated 2026-12-06, after M3 (production build `2b25b56`). Update this file whenever features change.
+> Updated 2026-12-24, for milestone M6 (the learning platform). Update this file whenever features change.
 > ⚠️ This repository is **public**, so this guide **never contains passwords**. It only says where they are stored and
 > how to view them.
 > The site's UI is in English. **Bold text** below is the exact label of a button, field or title on screen.
@@ -30,12 +30,13 @@ Contents:
 | Members home | `<website>/hub` |
 | Admin console | `<website>/admin` |
 | Health check | `<website>/api/health` (healthy when it shows `"status":"ok"` and `"db":"up"`) |
-| Public blog / RSS / calendar subscription | `/blog`, `/blog/feed.xml`, `/calendar.ics` |
+| Public feeds | Blog `/blog/feed.xml` · news `/news/feed.xml` · calendar subscription `/calendar.ics` |
 | Code repository (public) | https://github.com/z1man/civic-voices |
 | Azure portal (resource group) | https://portal.azure.com/#resource/subscriptions/efae4e59-e2a1-4f9c-8427-b8bde9dbdf6e/resourceGroups/rg-civic-voices/overview |
 
-Public pages (no sign-in needed): home `/`, `/about`, `/schedule` (the term's meeting calendar), `/join`, `/faq`,
-`/guidelines` (community guidelines), `/privacy` (privacy notice), `/blog`.
+Public pages (no sign-in needed): home `/`, `/courses` (course catalog with a free first lesson), `/events`, `/schedule` (the
+term's meeting calendar), `/news`, `/blog`, `/about`, `/join`, `/faq`, `/guidelines` (community guidelines), `/privacy` (privacy
+notice) and `/certificates` (check a course certificate).
 
 Azure resources (subscription `efae4e59-e2a1-4f9c-8427-b8bde9dbdf6e`, Visual Studio Enterprise; resource group
 `rg-civic-voices`):
@@ -85,10 +86,10 @@ There are 5 roles (the label on screen is in parentheses):
 | Role | For | In short |
 | --- | --- | --- |
 | `admin` (**Advisor / Admin**) | The advisor and other trusted adults | Every permission |
-| `leader` (**Student Leader**) | Student officers | Everything a member can do, plus: moderate content, run meetings, host Live Quiz, review and publish blog posts, edit courses and quizzes |
-| `member` (**Member**) | Students | Learn, practice, post (moderated), submit blog posts, check in at meetings, log volunteer hours, earn XP and badges |
+| `leader` (**Student Leader**) | Student officers | Everything a member can do, plus: teach classes, post announcements to members, plan events, look after the resource library, moderate content, run meetings, host Live Quiz, review and publish blog posts, edit courses and quizzes |
+| `member` (**Member**) | Students | Attend classes and turn in assignments, learn, practice, write, post and share (moderated), sign up for events, check in at meetings, log volunteer hours, earn XP and badges |
 | `alumni` (**Alumni**) | Graduates | Same as a member (the future Yearbook will add an alumni section) |
-| `guest` (**Guest**) | Parents, guest speakers | Read-only: courses, practice, Live Quiz. Can't post and earns no rewards |
+| `guest` (**Guest**) | Parents, guest speakers | Courses, practice, Live Quiz, and reading announcements, events and the library. Can't join classes, sign up, post or earn rewards |
 
 The invite code someone signs up with decides their role. The advisor can change it later in `/admin/users`. Invite
 codes can't create an admin.
@@ -96,8 +97,8 @@ codes can't create an admin.
 Account states (on top of the role):
 
 - **Waiting for parent**: the student signed up as 12 or younger, and the advisor hasn't confirmed a parent's
-  permission yet. They can't post, write blog posts or send feedback. They can still learn, practice, RSVP, check in at
-  meetings, log volunteer hours and earn XP. The restriction is lifted as soon as the advisor confirms (see 4.5).
+  permission yet. They can't post, turn in class work, share, write blog posts or send feedback. They can still learn,
+  practice, join classes, sign up for events, RSVP, check in at meetings, log volunteer hours and earn XP. The restriction is lifted as soon as the advisor confirms (see 4.5).
 - **Paused**: the account can't sign in, and every permission is off.
 
 Permission table:
@@ -106,22 +107,30 @@ Permission table:
 | --- | --- | --- | --- | --- |
 | Courses, practice, daily challenge, speech timer and Table Topics | ✓ | ✓ | ✓ | ✓ |
 | Join a Live Quiz | ✓ | ✓ | ✓ | ✓ |
+| Search, calendar, announcements, resource library, help center | ✓ | ✓ | ✓ | ✓ |
+| Join a class and turn in assignments | — ⁴ | ✓ | ✓ ¹ | — |
+| Sign up for events, vote on event ideas | ✓ | ✓ | ✓ | — |
 | Read the forum, Q&A, meeting schedule, volunteer listings, public blog | ✓ | ✓ | ✓ | ✓ |
-| Post, reply, ask, answer, react, keep a speech log | ✓ | ✓ | ✓ ¹ | — |
+| Post, reply, ask, answer, react, keep a speech log, share resources, event ideas and drafts | ✓ | ✓ | ✓ ¹ | — |
 | Write and submit posts in Blog Studio | ✓ | ✓ | ✓ ¹ | — |
-| RSVP and check in at meetings, log volunteer hours, earn XP/coins/badges | ✓ | ✓ | ✓ | — |
+| RSVP and check in at meetings, log volunteer hours, earn XP and badges | ✓ | ✓ | ✓ | — |
 | Send feedback (the top-bar **Feedback** button) | ✓ | ✓ | ✓ ¹ | ✓ |
 | Host a Live Quiz | ✓ | ✓ | — | — |
+| Create classes and run them (students, sessions, assignments, grades) | ✓ every class | ✓ the ones they teach | — | — |
+| Post announcements to members or leaders | ✓ | ✓ | — | — |
+| Public news, public events, courses on the public website, site banner | ✓ | — | — | — |
+| Plan events; look after the resource library | ✓ | ✓ ² | — | — |
 | Moderation and reports | ✓ | ✓ ² | — | — |
 | Review and publish blog posts (Blog review) | ✓ | ✓ ² | — | — |
 | Manage meetings (check-in, attendance roster, CSV, cancel, agenda and minutes) | ✓ | ✓ | — | — |
 | Edit courses and quizzes | ✓ | ✓ | — | — |
 | Approve volunteer hours, manage volunteer listings | ✓ ³ | — | — | — |
-| Members, invite codes, site settings, audit log, feedback inbox | ✓ | — | — | — |
+| Members, invite codes, site settings, insights, audit log, feedback inbox | ✓ | — | — | — |
 
 ¹ Not while **Waiting for parent**.
 ² Student Leaders can't review, publish or hide their **own** content, and can't see who filed a report.
 ³ An admin can't approve their own volunteer hours; another admin has to.
+⁴ The advisor runs every class, so there's no need to join one.
 
 ## 4. Getting started as the advisor: bringing students in
 
@@ -135,15 +144,16 @@ Permission table:
 
 Changes take effect immediately and are recorded in the audit log.
 
-### 4.2 Post an announcement (same page, **Announcement banner**)
+### 4.2 Tell everyone something
 
-1. Fill in **Message** (required).
+**News to read or confirm** goes in an announcement (`/admin/announcements`, see section 5). Everyone gets one notification.
+
+**One short line at the top of every members page** is the site banner (`/admin/settings` → **Site banner**). It notifies nobody:
+
+1. Fill in **Message** (required, up to 280 characters).
 2. Optionally add a link, using a path inside the site such as `/meetings`. The banner then gets a "Details" link.
-3. Pick a **Style**:
-   - **News**, for meeting reminders;
-   - **Celebration**, for good news;
-   - **Important**, for cancellations and urgent changes.
-4. Save. The banner appears at the top of every page in the members area. Use **Remove** to take it down.
+3. Pick a **Style**: **News**, **Celebration** or **Important** (cancellations and urgent changes).
+4. Click **Show banner**. **Take it down** removes it. A published announcement can also be shown as the banner from its own page.
 
 ### 4.3 Create invite codes (`/admin/invites`)
 
@@ -184,12 +194,14 @@ trusted adults only; students should be Student Leaders.
 
 ## 5. The Admin console, page by page (`/admin`)
 
-The left menu depends on permissions. Student Leaders see only Overview, Moderation, Reports, Meetings, Courses, Quizzes
-and Blog review. Admins see everything.
+The left menu depends on permissions. Student Leaders see Overview, Announcements, Classes, Courses, Quizzes, Moderation, Reports,
+Blog review, Resources, Meetings and Events. Admins also see Insights, Feedback, Volunteer hours, Members, Invites, Settings and
+Audit log. **Search** (Ctrl+K) finds any page.
 
 ### Overview (`/admin`)
 
 **Needs your attention** is your to-do list. Click an item to go straight to it. Items appear when there is:
+- a class session you teach today, or class work to grade;
 - feedback waiting for a reply;
 - a post waiting for approval;
 - an open report;
@@ -198,13 +210,62 @@ and Blog review. Admins see everything.
 - a blog post to review;
 - volunteer hours to approve;
 - a paused sign-up switch;
-- no active invite code.
+- no active invite code;
+- a library link nobody has checked for six months.
 
 The page also shows:
 - **Next club meeting**, with going and checked-in counts;
 - **At a glance**: members, active invites, posts to review, open reports;
-- **Quick actions**, member search and the role breakdown;
+- **Quick actions** (post an announcement, start a class, plan an event, create an invite), member search and the role
+  breakdown;
 - **Recent activity**: latest actions, described in plain words.
+
+### Announcements (`/admin/announcements`)
+
+Official club news. Tabs: Published, Scheduled, Drafts, Archived.
+
+1. **New announcement** → fill in **Title** and **Announcement**, and pick a **Category**.
+2. **Who can see it:** **Members**, **Leaders** or **Public** (advisor only: it also appears on `/news`, the home page and RSS).
+3. Optional: **Ask readers to confirm** (you see who hasn't yet), an end date, a button with a link.
+4. **Publish now**, or choose **At a set time** and **Schedule**. Everyone who can see it gets one notification.
+
+On a live announcement you can **Edit**, **Pin to the top**, **Show as site banner** (advisor) or **Take it down** (and
+**Restore** it later).
+
+### Classes (`/admin/classes`)
+
+Teacher-led classes with sessions, materials, assignments and grades. Student Leaders see only the classes they teach.
+
+1. **New class** → title, summary, how students join (open, with a code, or added by a teacher), usual time, place and online
+   room. It can follow one of the courses. **Create draft class**.
+2. **Sessions** → **Add sessions**: one, or a weekly series. **Materials**: handouts, links, courses, quizzes, library items.
+3. **Publish class**, then share the class code or its QR code.
+4. **During a session:** open it and mark attendance (**Mark everyone present**, then fix exceptions). Students see **Join class**
+   for an online session from 15 minutes before the start. Add a recap afterward.
+5. **Assignments** → **New assignment** → **Publish assignment**. **Start grading** opens each student's work: **Save** keeps the
+   score and feedback private, **Return to student** shows them.
+6. **Gradebook** shows everything at a glance and downloads as CSV. **Archive class** when it's over.
+
+### Events (`/admin/events`)
+
+Workshops, talks, trips and projects.
+
+1. **New event** (or **Plan this event** on a member's idea) → date, place, online room, **Spots**, waitlist, note for families.
+   **Save draft**, then **Publish**.
+2. **Who can see it:** members, or the public website too (advisor only).
+3. **Sign-ups** lists people and the waitlist (also as CSV). **Helpers** adds roles such as "Set up chairs". **Send reminder** once.
+4. **Check-in** on the day works like a club meeting: code, QR and **Projector view**, or **Mark present**. Then write the **Recap**.
+5. **Cancel event** needs a reason and tells everyone who signed up; **Restore event** undoes it.
+
+### Resources (`/admin/resources`)
+
+The library of links, guides and templates (38 starter items). Approve what members share, **Add a club pick**, choose staff
+picks, build collections, and open **Links to check** now and then.
+
+### Insights (`/admin/insights`, admins only)
+
+Trends without student names: active members, attendance, lessons, quizzes, classes, events, community. **Member report (CSV)**
+downloads one row per member (attendance, courses, service hours; no scores, no emails). Every download is in the audit log.
 
 ### Feedback (`/admin/feedback`, admins only)
 
@@ -220,17 +281,18 @@ Only the author, admins and the AI assistant can see a piece of feedback, and th
 
 ### Moderation (`/admin/moderation`)
 
-Content waiting for review: forum posts, Q&A, speech logs and speech feedback, and so on. Each item has:
-- **Approve**: publishes it with one click.
+Content waiting for review: forum posts, Q&A, shared resources, event ideas, shared drafts, speech logs, and the feedback members
+give each other. Resources always wait here, even with pre-moderation off. Each item shows its full text and has:
+- **Approve**: publishes exactly the text you read. If the author changed it meanwhile, you're asked to read it again.
 - **Hide**: hides it. You can add a note, and approve it later.
-- **Don't approve**: the author gets a gentle private notice and doesn't see your note.
+- **Don't approve**: the author gets a gentle private notice with a link to change it, and doesn't see your note.
 
 Blog posts aren't reviewed here; they're reviewed in Blog review.
 
 ### Reports (`/admin/reports`)
 
-Reports members file with the report button. They're confidential: Student Leaders don't see who reported. Ways to
-handle one:
+Reports members file with the report button. They're confidential: Student Leaders don't see who reported. The report keeps what
+the post said when it was reported, even if the author changes or deletes it, until you close the report. Ways to handle one:
 - **Hide & resolve**: hide the content and close the report.
 - **Dismiss report**: the content is fine.
 - **Mark resolved**: you handled it another way, e.g. by talking with the student.
@@ -265,7 +327,9 @@ special meeting** for an extra meeting, and **Calendar feed** for the subscripti
 2. **Add lesson** adds lessons, each with short checks.
 3. Publish the lessons and the course.
 
-**Preview course** and **Preview lesson** show them as members will. 6 courses and 30 lessons are already published.
+**Preview course** and **Preview lesson** show them as members will. 6 courses and 30 lessons are already published. The advisor's
+switch **Show on the public website** decides which courses anyone can see at `/courses` (outline and first lesson). While a
+course is public, only the advisor can change what visitors read; leaders can still write draft lessons and take things down.
 
 ### Quizzes (`/admin/quizzes`)
 
@@ -291,8 +355,8 @@ A banner at the top flags writers' takedown requests. Student Leaders can't revi
 ### Volunteer hours (`/admin/volunteer`, admins only)
 
 - **The queue.** It opens on entries waiting for review, oldest first. You can also view Approved, Not approved and All.
-- **Approve.** Click **Approve** (the note is optional), then **Approve hours**. The member gets 10 XP and 5 coins per
-  hour, plus a badge at 5 and at 20 total hours.
+- **Approve.** Click **Approve** (the note is optional), then **Approve hours**. The member gets 10 XP per hour, plus a
+  badge at 5 and at 20 total hours.
 - **Don't approve.** You must write a note.
 - **Change your mind.** You can change a decision later; XP already given is never taken back.
 - **Listings.** `/admin/volunteer/opportunities` manages the volunteer listings (18 verified Bellevue/Eastside
@@ -323,22 +387,26 @@ See 4.1 and 4.2.
 
 ### Audit log (`/admin/audit`, admins only)
 
-Who did what, and when: members, invites, moderation, settings, meetings, blog, volunteer hours, feedback and more.
+Who did what, and when: members, invites, moderation, settings, announcements, classes, courses, events, resources, meetings,
+blog, volunteer hours, feedback and more.
 Filter by person and by action type.
 
 ## 6. The members area (what students use)
 
-The left menu has 5 groups: Home, Learn, Community, Club and Play.
+The left menu has 4 groups: Home, Learn, Community and Club. **Search** (Ctrl+K) in the top bar finds lessons, classes, events,
+posts and pages. **Help** (`/hub/help`, in the avatar menu) answers common questions for each role.
 
 ### Home
 
-- **My Hub** (`/hub`):
-  - A greeting and a tip for the day; on meeting days it reminds you of the time.
-  - Private stats: XP, coins, weekly streak.
-  - The **Next club meeting** card: RSVP directly, and use **Check in now** while check-in is open.
-  - Widgets from each module: continue learning, questions you could help with, recent discussions, volunteer hours,
-    attendance, blog drafts, and so on.
-  - Notifications, badges and a once-a-day check-in reward.
+- **My Hub** (`/hub`), in the order of "what do I do next?":
+  - **Happening now**, while a class, meeting or event is in progress.
+  - **Next club meeting**: RSVP directly, and use **Check in now** while check-in is open. **Your week** lists the next seven days.
+  - **Announcements** that are new, pinned or need a confirmation.
+  - Your classes and due work, events, the next lesson, your draft, the daily challenge and recent discussions.
+  - Private progress: level, XP, weekly streak, badges and service hours. The first visit of the day earns a little XP.
+- **Calendar** (`/hub/calendar`): meetings, own classes, due dates and events by month or as a list. **Subscribe** adds the club's
+  public dates to Google, Apple or Outlook Calendar.
+- **Announcements** (`/announcements`): official club news. Some ask for **I've read this**.
 - **Achievements** (`/hub/achievements`): badges, levels, XP history, and **Ways to earn XP** (how much XP each action
   gives).
 - **Feedback** (`/feedback`): your own feedback and the replies to it. The **Feedback** button is in the top bar on
@@ -353,8 +421,12 @@ The left menu has 5 groups: Home, Learn, Community, Club and Play.
 
 ### Learn
 
-- **Courses** (`/learn`): 6 short courses (writing, speaking, civics). Each lesson ends with 3 short checks, and
-  progress saves automatically.
+- **Classes** (`/classes`): join with the teacher's code under **Join a class**, or join an open class. A class has its sessions (with
+  **Join class** for online ones), materials, assignments and grades. Work saves by itself; **Turn in** hands it in, and **Take it
+  back** undoes that before it's graded. Scores and feedback appear once the teacher returns the work.
+- **Courses** (`/learn`): 6 short courses (writing, speaking, civics). Each lesson has private notes and ends with 3 short checks;
+  progress saves automatically. Finishing a course gives a printable certificate. Anyone can check its code at `/certificates`,
+  which confirms the course and date but never shows the name. **My learning** collects progress, notes and certificates.
 - **Practice** (`/practice`): 10 quizzes. You can reload in the middle of a quiz and pick up where you left off. The
   daily challenge is at `/practice/daily`, and your history at `/practice/history` (only you can see it).
 - **Live Quiz** (`/live`): a Kahoot-style quiz played together at meetings.
@@ -374,13 +446,14 @@ The left menu has 5 groups: Home, Learn, Community, Club and Play.
   - **Reviewers**: on a log, **Choose your reviewers** lets you invite up to 5 classmates to give feedback. **Revoke**
     removes one at any time. Invited reviewers write their feedback at `/speech/feedback`.
   - Logs and feedback are both moderated.
-- **Writing Lab:** not open yet (M5). It shows a "coming soon" page.
+- **Writing Lab** (`/writing`): start from a prompt or a blank page. Drafts are private and save by themselves, with versions to go back
+  to. **Ask for feedback** shares one version with members after a moderator approves it; classmates answer with a glow, a grow and a
+  question. A finished piece can go to Blog Studio.
 
 ### Community
 
 - **Forum** (`/forum`):
-  - **Categories** (7): Announcements (only Student Leaders and the advisor can start threads), Introductions, Speech
-    Practice, Writing Workshop, Civic Ideas, Volunteering & Projects, Lounge.
+  - **Categories** (6): Introductions, Speech Practice, Writing Workshop, Civic Ideas, Volunteering & Projects, Lounge.
   - **Start a thread:** click **Start a discussion**, pick a category, fill in **Title** and **Your post** (Markdown
     works), then click **Post discussion**. With pre-moderation on, it shows **Awaiting approval**.
   - **Reply:** **Your reply** → **Post reply**.
@@ -396,7 +469,8 @@ The left menu has 5 groups: Home, Learn, Community, Club and Play.
   - **Answer:** **Your answer** → **Post answer**.
   - Anyone can mark an answer **Helpful**. The asker can pick one with **Accept answer** (and **Unaccept** it).
   - Filters: All, Unanswered, Answered, Mine.
-- **Yearbook:** not open yet (M5).
+- **Resources** (`/resources`): links, guides and templates by topic, with collections and staff picks. Members can **Save** them, mark
+  them helpful, and **Share a resource**; shared ones appear after a moderator approves them.
 - **Blog Studio** (`/studio/blog`):
   - **Write:** click **New post**, fill in **Title**, **Summary (optional)** and **Your post** (Markdown), and pick a
     cover emoji, a color and up to 3 topics.
@@ -418,6 +492,8 @@ The left menu has 5 groups: Home, Learn, Community, Club and Play.
   - **Checking in:** at the meeting, open `/meetings/check-in`, type the 6-character code from the screen (or scan the
     QR code), and click **Check in**. "You're checked in!" means it worked and you earned XP. Your first meeting and a
     perfect month earn badges.
+- **Events** (`/hub/events`): **Sign up**, or **Join the waitlist** when it's full; **Cancel my spot** if plans change. Take a helper role,
+  check in with the code on the day, read recaps. Under **Ideas**, suggest an event and vote for others.
 - **Volunteer** (`/volunteer`):
   - **Browsing:** 18 verified opportunities. Filter by category (Environment, Community, Education, Civic, Arts,
     Health) and by age. Each listing links to the organization's website (opens in a new tab) and has **Log hours
@@ -427,11 +503,6 @@ The left menu has 5 groups: Home, Learn, Community, Club and Play.
     (optional)**, then click **Log hours**.
   - **After logging:** you can edit or delete an entry while it waits for review. Approved entries appear in your
     service record (`/volunteer/summary`), grouped by school year, with **Print or save as PDF**.
-
-### Play
-
-Farm, Kitchen and Arcade are part of M4, which is **on hold**. They still appear in the menu and open a "coming soon"
-page.
 
 ## 7. Common tasks
 
@@ -454,7 +525,7 @@ meeting** for today, then delete it afterward.
    it as cancelled.
 3. To undo it, click **Restore meeting**.
 
-You can also post an **Important** announcement in Settings.
+You can also show an **Important** site banner in Settings.
 
 **7.3 Host a Live Quiz:** see section 6 → Learn → Live Quiz.
 
@@ -485,7 +556,8 @@ They will be asked to choose a new password when they sign in.
 
 **7.9 Pause or delete an account:** if someone breaks the guidelines, choose **Pause account…**. You can set a number of
 days, and the reason is visible to advisors only. **Unpause account…** restores access. **Delete account…** can't be
-undone; a pause is usually enough.
+undone; a pause is usually enough. Either way, their event spots go to the next person in line (a pause that ends before the
+event keeps the spot), and announcements they had scheduled go back to **Drafts**.
 
 **7.10 Add a second admin (recommended)**
 
@@ -503,19 +575,36 @@ Open when the new term starts.
 **7.13 Answer member feedback:** open the feedback in `/admin/feedback`, reply and update the status. You can also ask
 the integrator Copilot session to "check feedback"; the AI will help reply, and its replies are labeled AI.
 
+**7.14 Start a class:** `/admin/classes` → **New class** → **Create draft class** → add sessions → **Publish class** → give students
+the code (or print its QR). See section 5 → Classes.
+
+**7.15 Announce something important and know who read it:** `/admin/announcements` → **New announcement** → turn on **Ask readers to
+confirm** → **Publish now**. Its page then lists who hasn't confirmed yet.
+
+**7.16 Plan an event:** `/admin/events` → **New event** → **Save draft** → **Publish**. For families and visitors, choose **Public**
+(advisor only); the public page shows spots left, never names.
+
+**7.17 See how the club is doing:** `/admin/insights`, or the **Member report (CSV)** for service or attendance records.
+
 ## 8. Safety and privacy rules (built into the design)
 
 - **No private messages and no uploads.** Students can't upload images or files (blog covers are emoji). Emails are
   never shown anywhere.
 - **Private progress.**
   - Learning progress, scores and volunteer hours are private: only the member and admins can see them.
-  - Meeting attendance is visible to the member, Student Leaders and admins.
+  - Class work, grades and class attendance are visible to the student, that class's teachers and admins.
+  - Lesson notes and writing drafts are visible only to the student (a draft: until they share a version).
+  - Meeting and event attendance is visible to the member, Student Leaders and admins.
   - Other members see only anonymous counts.
 - **Opt-in leaderboards.** Each member turns them on in their own settings.
 - **Parental consent.** Students 12 or younger can post only after the advisor confirms a parent's permission.
 - **Moderation.** Everything students publish has a moderation status and a report button. The word and
   personal-information filter automatically holds suspicious content for review.
-- **The public blog and RSS show display names only.** Students can ask for their posts to be taken down.
+- **Public pages name no student**, except the display name on a blog post. Students can ask for their posts to be taken down.
+  Public news is signed by the club, public events show only the spots left, and the certificate check shows no name.
+- **No video in the app.** Online classes and events open the teacher's own meeting tool. Only the class, or people who signed up, see
+  the link, from 15 minutes before the start.
+- **Reports keep their evidence.** Changing or deleting a reported post doesn't hide it from moderators.
 - **Student Leaders** can't moderate their own content, and can't see who filed a report.
 - **No email.** The site sends no emails; all reminders are notifications in the site (the bell, top right).
 
@@ -523,7 +612,7 @@ the integrator Copilot session to "check feedback"; the AI will help reply, and 
 
 - **M4 Play** (Farm, Kitchen, Arcade, leaderboard games, club goals): on hold by the owner's decision on 2026-12-06; not
   started until the owner asks.
-- **M5:** Writing Lab, Yearbook, a custom domain, monitoring alerts and more.
+- **M5:** Yearbook, a custom domain, monitoring alerts and more.
 - Open items and known issues: `docs/PROJECT_PLAN.md`, section 3 (Backlog).
 
 ## 10. Operations quick reference

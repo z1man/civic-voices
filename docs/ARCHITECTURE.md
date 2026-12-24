@@ -1,8 +1,9 @@
 # Civic Voices — Architecture
 
 Civic Voices is the web platform for the Civic Voices student club (grades 6–11) at BASIS Independent
-Bellevue. It combines a public website with a members-only area for learning, community, club operations,
-and games. Many members are minors (some under 13), so **safety and privacy rules below are requirements**.
+Bellevue. It combines a public website (courses, events, news, blog) with a members-only area for classes, self-paced
+learning, sharing, community and club operations; games are planned. Many members are minors (some under 13), so
+**safety and privacy rules below are requirements**.
 
 ## Stack
 
@@ -20,11 +21,12 @@ and games. Many members are minors (some under 13), so **safety and privacy rule
 ```
 src/
   app/
-    (site)/            public marketing pages + public blog        (layout: SiteHeader/SiteFooter)
+    (site)/            public pages: club info, courses, events, news, blog, certificate check  (layout: SiteHeader/SiteFooter)
     (auth)/            /login, /signup, /change-password            (layout: centered card)
     (app)/             members-only area; layout calls requireUser() (layout: AppShell with sidebar)
     admin/             admin console; layout calls requireRole("admin","leader")
-    api/               route handlers (auth, live polling, feeds, AI agent API under api/agent)
+    api/               route handlers (auth, health, search, live polling, AI agent API under api/agent)
+    manifest.ts        web app manifest (installable; icons in public/icons)
   components/
     ui/                shadcn/ui primitives (do not edit casually)
     shared/            app-wide building blocks (PageHeader, EmptyState, UserAvatar, Markdown, ...)
@@ -37,9 +39,11 @@ src/
     schema/core.ts     shared tables (stats, ledger, badges, inventory, notifications, reports, audit, settings, invites, rate limits)
   lib/                 shared server services (auth, economy, badges, items, notifications, moderation, audit, settings, rate-limit, time, codes)
   modules/
-    registry.ts        navigation metadata for every module (members + admin nav)
+    registry.ts        LIVE_MODULES (what every menu may show) + navigation metadata (members + admin nav)
     seeds.ts           runs every module's seed()
     moderation-sources.ts  collects every module's moderation sources
+    search/sources.ts      collects every module's search sources (site search)
+    calendar/sources.ts    collects every module's calendar sources (members' calendar, "Your week")
     <module>/          one folder per feature module (see "Module contract")
   test/                test helpers (setupTestDb, factories)
 content/               static content files (prompts, etc.) if a module prefers files over DB seeds
@@ -67,7 +71,13 @@ UI checks are cosmetic only.
 | `live.host` | ✓ | ✓ | – | – | – |
 | `courses.manage`, `quizzes.manage` | ✓ | ✓ | – | – | – |
 | `volunteer.approve` | ✓ | – | – | – | – |
-| `users.manage`, `invites.manage`, `settings.manage`, `audit.view` | ✓ | – | – | – | – |
+| `classes.manage` (create classes, run the ones you teach) | ✓ | ✓ | – | – | – |
+| `classes.manage_all` (run every class, see all grades) | ✓ | – | – | – | – |
+| `events.manage` (events, sign-ups, check-in, recaps) | ✓ | ✓ | – | – | – |
+| `announcements.publish` (to members or leaders) | ✓ | ✓ | – | – | – |
+| `announcements.publish_public` (public news and public events) | ✓ | – | – | – | – |
+| `resources.manage` (club picks, featured, collections) | ✓ | ✓ | – | – | – |
+| `users.manage`, `invites.manage`, `settings.manage`, `audit.view`, `insights.view` | ✓ | – | – | – | – |
 | `games.play`, `learn.use` | ✓ | ✓ | ✓ | ✓ | ✓ |
 | `rewards.earn` (XP, coins, badges) | ✓ | ✓ | ✓ | ✓ | – |
 | `feedback.submit` (send site feedback, follow up on your own) | ✓ | ✓ | ✓ | ✓ | ✓ |
@@ -90,13 +100,30 @@ learn and play, but `content.post`, `blog.write` and `feedback.submit` are denie
    Use `initialStatusFor(user, text)` when creating content; it applies the word filter, pre-moderation setting,
    and role trust. Authors see their own pending items with an "Awaiting approval" badge; other members see only
    `published`; moderators see everything. Each UGC module exports `moderationSources` so the admin queue can list,
-   approve, hide and reject its items. Every UGC item shows a `ReportButton`.
+   approve, hide and reject its items. Every UGC item shows a `ReportButton`; a report keeps a copy of the reported
+   words until it is closed, so editing or deleting them doesn't hide them from moderators.
+   - **Nobody approves text they haven't read.** Items carry a `version` (`contentVersion()`). An approval is refused
+     when the author changed the text after the moderator opened it: `setStatus` compares again (`assertSameVersion`)
+     after locking the row, and the action answers with `failFrom(error)`, which also loads the new text.
+   - **Only a moderator publishes what isn't published.** After an author's edit use `statusAfterEdit(previous, screened)`:
+     hidden, rejected and waiting text goes (or stays) in the queue, however often it is edited. Where people can delete
+     their text and write in the same place again (feedback), a deleted item that wasn't approved leaves an empty hidden row.
+   - **Student leaders never decide about themselves:** not about what they wrote, not about reports on it, and not about
+     feedback on their own work (`subjectId` on the item).
+   - Resources shared by members always wait for approval, because a link can lead anywhere.
 7. **Private progress.** Quiz scores, course progress, attendance, feedback and volunteer hours are visible only to the
-   member and to admins/leaders who need them. Leaderboards are **opt-in** (`user_stats.leaderboard_opt_in`, default
-   false) and only show opted-in members. Prefer cooperative "club goals" over rankings.
+   member and to admins/leaders who need them. Class work, grades and class attendance go to that class's teachers and
+   the advisor, never to classmates or other leaders. Writing drafts and lesson notes are private to the student.
+   Leaderboards are **opt-in** (`user_stats.leaderboard_opt_in`, default false) and only show opted-in members. Prefer
+   cooperative "club goals" over rankings.
 8. **Healthy gamification.** XP/coins/badges are encouraging and never punitive. Streaks are weekly and forgiving.
-9. **Members-only community.** Forum, Q&A, yearbook, meeting links and minutes require sign-in. Public pages only show
-   club info, schedule, approved blog posts and policies.
+9. **Members-only community.** Forum, Q&A, yearbook, classes, resources, meeting links and minutes require sign-in. Public
+   pages only show club info, the schedule, public courses, public events and news (signed by the club), approved blog
+   posts and policies. Whatever visitors can read about a public course, event or news post is the advisor's decision
+   (`announcements.publish_public`), later changes included. A public event never shows who signed up, and shows its place only when staff chose to. The public
+   certificate check confirms a code without a name.
+   **No in-app video or chat rooms:** live sessions link to a meeting room the staff member set up; the link is shown only
+   to people in the class or signed up, shortly before the start.
 10. **Audit.** Admin/moderation actions call `audit()`.
 11. Content written for the site must be original, age-appropriate, factual, and in English. Do not invent facts
     about real people. Club facts live in `src/config/club.ts`.
@@ -116,18 +143,25 @@ learn and play, but `content.post`, `blog.write` and `feedback.submit` are denie
 | `@/lib/auth/permissions` | `can(user, permission)`, `hasRole(user, ...roles)`, `rolesWith(permission)` (client-safe) |
 | `@/lib/auth/actions` | `signInAction`, `signUpWithInviteAction`, `signOutAction`, `changePasswordAction` (Server Actions) |
 | `@/lib/auth/admin` | admin console services: `listUsers`, `setUserRole`, `setConsentStatus`, `updateUserProfile`, `resetPasswordToTemporary`, `banUser`, `unbanUser`, `deleteUser`, `createInvite`, `revokeInvite`, `listInvites` |
+| `@/lib/auth/account-hooks` | `type AccountHook`: what a module does after a change of role or parental consent, a pause or a deletion (free an event spot, take back a scheduled post). Export `accountHook` from `account-hook.ts`, register it in `src/modules/account-hooks.ts` |
 | `@/lib/auth/accounts` | `updateOwnProfile(user, { displayName?, avatar? })` (self-service profile edits) |
-| `@/lib/actions` | `type ActionResult<T>`, `ok(data)`, `fail(error, fieldErrors?)`, `parseForm(schema, formData)`, `UserFacingError` (client-safe) |
+| `@/lib/actions` | `type ActionResult<T>`, `ok(data)`, `fail(error, fieldErrors?)`, `parseForm(schema, formData)`, `UserFacingError`; for calls from the browser `tryAction(action())`, `keepForm(action)`, `noAnswerMessage(error)` (client-safe) |
 | `@/lib/economy` | `award(userId, { xp, coins }, reason, opts?)`, `REWARDS`, `quizCompleteXp()`, `spendCoins(userId, amount, reason, opts?)`, `getStats(userId)`, `getLedger(userId)`, `setLeaderboardOptIn()`, `getXpLeaderboard()`, `levelForXp(xp)` (client-safe copy in `@/lib/levels`) |
 | `@/lib/badges` | `awardBadge(userId, badgeId)`, `getUserBadges(userId)`, `hasBadge()`; catalog `BADGES` in `@/lib/badges/catalog` (client-safe) |
 | `@/lib/items` | `addItems(userId, itemId, qty)`, `removeItems(userId, itemId, qty)`, `removeManyItems(userId, { id: qty })`, `getInventory(userId)`, `getItemQty()`; catalog `ITEMS` / `getItemDef` in `@/lib/items/catalog` (client-safe; farm/kitchen items live in `src/modules/{farm,kitchen}/items.ts`) |
 | `@/lib/notifications` | `notify(userId, n)`, `notifyMany(ids, n)`, `notifyRoles(roles, n)`, `listNotifications`, `getUnreadCount`, `markRead`, `markAllRead` |
-| `@/lib/moderation` | `checkText(text)`, `initialStatusFor(user, text)`, `screenContent(user, text)`, `assertCanPost(user)`, `createReport(...)`, `visibleStatuses(user, authorId)`, `visibilityWhere(user, cols)`, `canView()`; types in `@/lib/moderation/types`; admin queue/reports in `@/lib/moderation/queue` (student leaders never see or act on their own content or on reports about themselves/their content, and never see who reported — the advisor handles those) |
+| `@/lib/moderation` | `checkText(text)`, `initialStatusFor(user, text)`, `screenContent(user, text)`, `assertCanPost(user)`, `visibleStatuses(user, authorId)`, `visibilityWhere(user, cols)`, `canView()`; types and `statusAfterEdit()` in `@/lib/moderation/types`; `contentVersion()`, `assertSameVersion()`, `failFrom()` in `@/lib/moderation/version`; admin queue/reports in `@/lib/moderation/queue` (`fileReport`, `listQueue`, `setContentStatus`, `listReports`, `resolveReport`; student leaders never see or act on their own content or on reports about themselves/their content, and never see who reported — the advisor handles those) |
 | `@/lib/audit` | `audit(actorId, action, { targetType, targetId, meta })`, `listAuditLog(filters)` |
 | `@/lib/settings` | `getSettings()`, `getSetting(key)`, `setSetting(key, value, actorId)` — keys: `announcement`, `premoderation`, `leaderboardsEnabled`, `registrationOpen` |
 | `@/lib/rate-limit` | `rateLimit(key, { limit, windowSec })` → `{ ok, retryAfterSec, remaining }` (DB-backed, counts every call), `checkRateLimit(key, opts)` (read-only) + `recordRateLimitHit(key, opts)` to count only failures, `rateLimitIp(scope, opts)`, `clientIp()`; sign-in/sign-up abuse limits live in `@/lib/auth/throttle` |
 | `@/lib/time` | `CLUB_TZ`, `clubNow()`, `clubDayKey(date)`, `clubWeekKey(date)`, `clubDayStart(date)`, `clubDateTime(day, "16:20")`, `formatClub(date, pattern)`, `nextMeetingFrom(dates, now)`, `weeksBetween()` (client-safe) |
-| `@/lib/codes` | `inviteCode()`, `normalizeInviteCode()`, `shortCode(len)`, `numericPin(len)` (client-safe) |
+| `@/lib/dates` | day keys and readable dates in club time: `isDateKey`, `addDays`, `formatDay`, `formatTimeRange`, `formatSpan`, `relativeDay`, `dueLabel`, `startsLabel`, `groupByMonthOf`… (client-safe) |
+| `@/lib/text` | `limitNesting` (part of `markdownOptions` in `components/shared/markdown-options.ts`, which `<Markdown>` and everything else that parses members' Markdown must use), `plainText`, `excerpt`, `countWords`, `extractHeadings`, `highlightSegments`, `escapeLike` (SQL `LIKE`), `plural`, `parsePage`/`pageCount`/`clampPage`, `slugify`, **`safeHttpsUrl`** (every link people type), `safeAppPath` (in-app paths) (client-safe) |
+| `@/lib/codes` | `inviteCode()`, `normalizeInviteCode()`, `shortCode(len)`, `normalizeShortCode()`, `numericPin(len)` (client-safe) |
+| `@/lib/csv` | `toCsv(rows)` (escapes formulas), `csvResponse(csv, filename)`. Never export emails |
+| `@/lib/reward-text` | `rewardText({ xp, coins })` → "+20 XP", `rewardPhrase()` → "20 XP" inside a sentence; coins only when `SHOW_COINS` is on (client-safe) |
+| `@/lib/search/types`, `@/lib/search/match` | site-search contract + SQL helpers (`matchesAll`, `titleRank`, `matchExcerpt`); see `src/modules/search/README.md` |
+| `@/lib/calendar/types` | calendar contract (`CalendarSource`, `CalendarItem`); see `src/modules/calendar/README.md` |
 
 Arcade scores: the Server Action is `submitScoreAction(gameId, result: GameResult)` in
 `@/modules/arcade/actions` (validates bounds, rate-limits, awards daily-capped XP, returns
@@ -150,9 +184,16 @@ src/modules/<id>/
   components/        UI (Server Components by default; "use client" only where needed)
   seed.ts            export async function seed(ctx: SeedContext) — idempotent; real content + dev demo data
   moderation.ts      export const moderationSources: ModerationSource[] (UGC modules only)
+  search.ts          export const searchSources: SearchSource[] (findable content, same visibility as the pages)
+  calendar-source.ts export const calendarSource: CalendarSource (dated things only)
+  account-hook.ts    export const accountHook: AccountHook (only when a paused or deleted account must change something)
   __tests__/         *.test.ts(x)
 src/app/(app)/<route>/page.tsx  thin route files that compose module components
 ```
+
+A module becomes visible when its id is in `LIVE_MODULES` (`src/modules/registry.ts`): sidebar, hub, home page, search
+palette and achievements all follow it, so unfinished modules never show up as dead ends. Hub widgets are registered in
+`src/modules/hub/widgets.tsx`.
 
 Conventions:
 - IDs: `text("id").primaryKey().$defaultFn(() => crypto.randomUUID())`. Timestamps: `timestamp("created_at", { withTimezone: true }).defaultNow().notNull()`.
@@ -161,6 +202,13 @@ Conventions:
 - Add indexes for foreign keys and common filters.
 - Markdown is the only rich-text format. Render with `<Markdown source={...} />` (sanitized, no raw HTML).
 - Dates are stored in UTC and displayed in `America/Los_Angeles` via `@/lib/time`.
+- Call Server Actions from the browser through `useActionForm`, `useServerAction`, `<ConfirmDialog>`, or `tryAction` /
+  `keepForm`. A bare `await action()` inside a transition turns a lost connection into the error page, together with
+  everything that was typed. The same helpers tell people when their session ended (the proxy answers actions with the
+  reason instead of a redirect) or when the page is older than the last release.
+- Two people, tabs or devices can edit the same text. A save names the version it started from; when that isn't the
+  stored one anymore, nothing is written and the typed text stays on screen. Autosaved text (class work, writing, lesson
+  notes) also names the account the page was opened for, because school computers are shared.
 - Never trust client-supplied scores blindly: validate ranges, rate-limit, and keep server-authoritative timers
   (farm growth, live quiz timing).
 
@@ -186,6 +234,10 @@ Confident, welcoming and student-led — not childish, not corporate.
 - Pages under `(app)` and `admin` are dynamic (they read the session).
 - Public pages should stay static where possible (blog may use `export const revalidate = 300`).
 - Real-time features (live quiz) use short-polling Route Handlers backed by the database (multi-replica safe).
+- There is no job runner. Scheduled things (announcements) become visible by time in the query, and their one-time
+  notifications are sent by the next page view that calls `dispatchDueAnnouncements(now)` (hub, announcements, admin).
+- `/api/health` checks the database (readiness, smoke tests); `/api/health/live` only answers that the server runs
+  (liveness), so a database blip can't restart the app.
 
 ## Environment variables
 
@@ -195,7 +247,7 @@ Confident, welcoming and student-led — not childish, not corporate.
 | `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL` | Better Auth |
 | `NEXT_PUBLIC_SITE_URL` | canonical site URL (OG/sitemap) |
 | `SEED_ADMIN_USERNAME`, `SEED_ADMIN_PASSWORD` | bootstrap admin (created only if no admin exists) |
-| `SEED_DEMO_USERS`, `SEED_DEMO_PASSWORD` | dev-only demo accounts (`member_demo`, `leader_demo`, `alumni_demo`) |
+| `SEED_DEMO_USERS`, `SEED_DEMO_PASSWORD` | dev-only demo accounts (`member_demo`, `leader_demo`, `alumni_demo`, `guest_demo`, `waiting_demo` = waiting for parent consent) |
 | `SEED_ADMIN_DISPLAY_NAME`, `SEED_DEV_INVITE_CODE` | optional: admin display name (default "Club Advisor"); fixed dev invite code |
 | `BETTER_AUTH_TRUSTED_ORIGINS` | optional comma-separated extra origins (e.g. a staging host) |
 | `DATABASE_POOL_MAX`, `MIGRATIONS_DIR` | optional: pg pool size (default 10); migrations folder for `db:migrate` (default `./drizzle`) |
@@ -296,7 +348,9 @@ export async function listThreads(viewer: SessionUser, categoryId: string) {
 
 Every UGC module also exports `moderationSources` (see `ModerationSource` in `@/lib/moderation/types`);
 `setStatus` only updates your table — `setContentStatus()` in `@/lib/moderation/queue` adds the audit entry
-and the author notification. Always return the real `authorId` from `listPending`/`getItem`: the queue uses it
+and the author notification. Return `fullText` (so moderators can read all of it) and
+`version: contentVersion(title, body)` (`@/lib/moderation/version`), and pass the version of the text on screen from any
+approve button of your own as `expectedVersion`. Set `approvedNotice` when "Your post is live" would be wrong (private content). Always return the real `authorId` from `listPending`/`getItem`: the queue uses it
 so student leaders can't moderate their own posts (any module-specific moderator tool should follow the same
 rule — only the advisor may act on a leader's own content). Render `<ReportButton targetType="forum_thread" targetId={id} />` on every item.
 

@@ -316,9 +316,265 @@ Own: `src/modules/volunteer/**`, `src/app/(app)/volunteer/**`, `src/app/admin/vo
   (`content/arcade/civicle-*.txt|json`).
 - **arcade-action**: games snake, blocks, breakout, typing (`content/arcade/typing-passages.json`), gomoku.
 
-## M5 — writing · yearbook · polish
+## M5 — yearbook · polish
 
-- **writing**: prompts (`content/writing/prompts.json`), drafts + versions, peer review rubric, advisor feedback,
-  submit to blog via `createBlogDraft()`.
+- **writing**: moved to M6 (below).
 - **yearbook** (class pages and alumni book): class-year pages, member entries, moderated signatures, alumni section.
 - Hub widgets for all modules, security review, accessibility & performance passes.
+
+## M6 — the learning platform (classes · events · announcements · resources · writing · courses)
+
+Owner request (2026-12-24): turn the site into a mature, professional place to learn online, attend class, publish
+information, organize activities and share. Seven agents build these parts **in parallel**; the integrator builds
+search, the calendar, the hub, the public home page, insights and the shared foundation.
+
+**Shared rules for every M6 agent (in addition to the Common brief).**
+
+- **Everything shared already exists.** Read these before writing code, and use them instead of your own copies:
+  - `@/lib/text` (plainText, excerpt, truncate, countWords, extractHeadings, highlightSegments, escapeLike, normalizeSearch,
+    plural, parsePage/pageCount/clampPage, slugify, **safeHttpsUrl** for every link people type, safeAppPath, urlHost).
+  - `@/lib/dates` (isDateKey, isTimeOfDay, clubTimeOfDay, formatDay, formatTimeRange, formatSpan, relativeDay, dueLabel,
+    startsLabel, addDays, groupByMonthOf…) and `@/lib/time` (clubDateTime to turn a form's date + time into an instant).
+  - `@/lib/csv` (toCsv, csvResponse), `@/lib/codes` (shortCode, normalizeShortCode, SHORT_CODE_PATTERN).
+  - `@/hooks/use-server-action` (run an action from a click, with toasts), `@/components/auth/use-action-form` (forms).
+  - `@/components/shared/*`: TabNav (sub-page tabs), FilterChips, SearchForm, ShareButton, CopyButton, DateTile (takes a
+    `tone`), ConfirmDialog, MarkdownEditor, Markdown (`headingIds`), StatusBadge, UserChip, EmptyState, StatCard, DataList.
+- **Already registered for you** (don't edit these files): nav entries and `LIVE_MODULES` in `src/modules/registry.ts`;
+  permissions `classes.manage`, `classes.manage_all`, `events.manage`, `announcements.publish`,
+  `announcements.publish_public`, `resources.manage`; `REWARDS` `class_attend`, `assignment_submitted`,
+  `event_register`, `event_attend`, `resource_shared`, `writing_submitted`, `peer_review`; badges `first-class`,
+  `first-assignment`, `first-event`, `events-5`, `resource-sharer`, `first-draft`, `feedback-giver`; the
+  `schema.ts`/`seed.ts`/`moderation.ts`/`search.ts`/`calendar-source.ts` stubs in your module (fill them in and keep the
+  export names). Contracts: `@/lib/search/types` + `@/lib/search/match` (copy `src/modules/forum/search.ts`) and
+  `@/lib/calendar/types` (copy `src/modules/meetings/calendar-source.ts`).
+- **Patterns to copy:** `src/modules/meetings` (schema checks, `access.ts` that reloads the account, zod in services,
+  transactions + row locks, audit, notifications, check-in, roster, CSV), `src/modules/blog` (versioned review, public
+  pages, revalidation), `src/modules/volunteer` (staff listings, private records), `src/modules/forum` (UGC).
+- **Tone of the product:** a calm, professional learning platform for grades 6–11 and their families. Clear labels, real
+  information density, no filler copy, no jokes in staff screens. One emoji per header or card at most. Say **XP**;
+  don't mention coins (hidden in the UI until the games ship).
+- **Never invent facts.** Production seeds must not contain made-up classes, events, people, dates or partners. Demo
+  data goes behind `env === "development"` and uses the demo accounts only.
+- **Staff-written text** that members or the public read goes through `checkText` and is refused when flagged (copy
+  `assertCleanText` in `src/modules/meetings/mutations.ts`). **Student-written text** others can see is UGC
+  (`screenContent`, status, flags, ReportButton, moderation source).
+- **Dev database:** `npm run db:sync` pushes everyone's schema from the shared working tree. If it fails because another
+  agent's schema is half-written, wait a minute and retry. Never drop or reset the database.
+- **Do not edit** `src/modules/registry.ts`, `src/modules/hub/**`, `src/modules/admin/**`, `src/modules/{search,calendar}/**`,
+  `src/modules/site/**`, `src/components/**`, `src/lib/**`, `src/app/sitemap.ts`, `src/proxy.ts`, `e2e/**`, `drizzle/**`,
+  `docs/**`. Write `src/modules/<id>/components/hub-widget.tsx` (an async Server Component taking `{ user, now }`, null when
+  there is nothing useful) and the integrator registers it.
+- **Tests:** focused DB tests for privacy, permissions (guest, consent-pending, paused, leader outside their own class or
+  content), state rules, races and one-time rewards. Don't test trivial getters or labels.
+- **Final report** (concise): routes; tables; exports for others; audit actions as `"x.y": "Plain-words summary"` lines;
+  notification types; public-page query functions for the sitemap; browser journeys for e2e with the exact button and
+  label text; tests and results; known gaps; shared changes you need.
+
+### classes (two agents share this module)
+
+Read `src/modules/classes/{constants,schema,access,service}.ts` first: the integrator wrote the tables, access rules and
+state logic, and both agents build on them. Don't change them; ask for changes in your report. Start every read and write
+with `getClassAccess` / `requireClassManager` / `requireClassStudent`.
+
+**Privacy.** Submissions, scores, feedback and attendance are visible to the student and that class's teachers (and the
+advisor), never to classmates. Online rooms, places, plans and materials are for members of the class. A score or
+feedback the teacher hasn't returned yet is never sent to the student.
+
+#### classes-teacher
+
+Own: `src/modules/classes/staff/**`, `src/app/admin/classes/**`, `src/modules/classes/seed.ts`,
+`src/modules/classes/__tests__/staff*.test.ts`.
+
+- `/admin/classes`: the classes you teach (the advisor sees all), filter Active / Draft / Archived, cards with next
+  session, student count and "N to grade"; `/admin/classes/new`: title, summary, description, emoji + tone, enrollment,
+  size limit, schedule note, place, online room, and **Follow a course** (a published course from `learn`): creates a
+  course material plus one lesson material per published lesson, in order.
+- `/admin/classes/[classId]` with `TabNav` (Overview, People, Sessions, Assignments, Gradebook, Materials, Settings):
+  - **Overview**: status control with plain-language consequences (publish draft → active, archive, reopen), join card
+    (big code, copy link `<origin>/classes/join?code=…`, QR from `qrMatrix()` in `src/modules/admin/qr.ts`, "New code"),
+    next session, work waiting to be graded, post/edit/pin/delete class updates.
+  - **People**: roster with attendance and average, add a student or co-teacher by name/username search (staff only;
+    co-teachers must hold `classes.manage`; never remove the last teacher), remove.
+  - **Sessions**: list (upcoming/past); add one session or a weekly series (first date, start/end time, number of weeks up
+    to 20); `sessions/[sessionId]`: details, plan, recap, cancel with a reason / restore / delete, and the attendance
+    roster (Present / Late / Excused / Absent, "Mark everyone present"), from 30 minutes before the start.
+  - **Assignments**: list with turned-in / returned / missing counts; create and edit (draft → published → closed);
+    `assignments/[assignmentId]`: every student with their state; `…/grade/[userId]`: the work beside score + feedback,
+    **Save** (private) and **Return to student**, previous/next student. Grading carries the `attempt` it was based on and
+    is refused if the student turned in a newer one. Show filter flags on the work.
+  - **Gradebook**: students × assignments with a sticky name column, averages, and `gradebook.csv` (route handler:
+    display name, username, scores; never emails).
+  - **Materials**: handout (Markdown), external link (https only), or a course / lesson / quiz / library resource picked
+    from what is published; attach to a session or the whole class; move up/down; edit; delete.
+  - **Settings**: edit details; delete only while no student has turned anything in (type the title to confirm).
+- **Rules.** Leaders manage only the classes they teach. Marking present/late awards `class_attend` once per session
+  (`refType: "class_session"`) and `first-class`; correcting it later keeps the reward. Publishing an assignment,
+  returning work, cancelling or moving a session and posting an update notify the class's active students (never the
+  actor). Audit every change (`class.*`). An archived class is read-only for everything except reopening and grading.
+- **Seed** (dev only): one active class "Speak Up: Public Speaking Lab" taught by leader_demo with member_demo enrolled,
+  following `public-speaking-101`: a past session with attendance, two upcoming sessions, one returned and one open
+  assignment, a class update. Idempotent.
+
+#### classes-student
+
+Own: `src/modules/classes/student/**`, `src/app/(app)/classes/**`, `src/modules/classes/{search,calendar-source}.ts`,
+`src/modules/classes/components/**`, `src/modules/classes/__tests__/student*.test.ts`, `src/modules/classes/README.md`.
+
+- `/classes`: your classes (next session, **Join class** while the room is open, "N to do"), classes you teach (link to
+  **Manage**), a join-with-code box, open classes you can join, past classes. Helpful empty state for a new member.
+- `/classes/join?code=`: shows the class (title, summary, teachers, schedule) before **Join this class**. Wrong codes are
+  rate-limited (10 per 10 minutes) and never reveal whether a class exists.
+- `/classes/[classId]` with `TabNav` (Overview, Sessions, Assignments, Materials, People, Grades). Someone who isn't
+  enrolled sees an "About this class" page if enrollment is open (with a join button) and "not found" otherwise.
+  - **Overview**: next session with the room button or place, to-do list (missing first, then by due date), pinned and
+    recent updates, about, **Leave class** (confirm).
+  - **sessions/[sessionId]** is the classroom: status (starts in… / live now / ended / cancelled), **Join class** (opens
+    the online room in a new tab with the host name shown; only while `isRoomOpen`), plan, materials, linked assignments,
+    recap, your attendance.
+  - **assignments/[assignmentId]**: instructions, due date, points, state; Markdown editor with debounced autosave and a
+    visible "Saved" state, optional https link to the work, **Turn in** (confirm; says when it will be late), **Take it
+    back** before it is returned, returned score + feedback, **Revise and turn in again** when allowed. First turn-in awards
+    `assignment_submitted` once and `first-assignment`, and notifies the teachers. Screen the text with `checkText` and store
+    the flags; don't block it (only teachers read it). Members waiting for parent consent see why they can't turn work in.
+  - **materials/[materialId]** renders handouts; other kinds link out (external links in a new tab, with the host name).
+  - **People**: teachers and classmates (`UserChip`). **Grades**: your returned scores, average and attendance. Private.
+- **Contracts:** calendar items for sessions (kind `class`) and due dates (kind `deadline`, badge = work state) in your own
+  classes only; search over your classes, sessions, materials and assignments; hub widget "Your classes" (next session +
+  work due in the next 7 days or missing); export `getClassTodos(viewer, { now, days })` for the hub.
+
+### events
+
+Own: `src/modules/events/**`, `src/app/(app)/hub/events/**`, `src/app/(site)/events/**`, `src/app/admin/events/**`.
+
+- **Tables**: `events_events` (slug unique, title, summary, description md, `kind` workshop|talk|competition|service|
+  social|field_trip|showcase|other, emoji, tone, `audience` members|public, `status` draft|published|cancelled,
+  starts/ends_at, location, `location_public` default false, `online_url`, capacity, `waitlist`, registration_closes_at,
+  `family_note` (what families should know, e.g. a permission slip), cancel_reason, recap md, check-in code + window,
+  reminder_sent_at, created_by, edited_by, version/updated_at), `events_registrations` (event, user, status
+  registered|waitlisted|cancelled, position by created_at, unique), `events_roles` (event, title, description, slots) +
+  `events_role_signups` (role, user, unique), `events_attendance` (event, user, method code|staff, marked_by, unique),
+  `events_ideas` (author, title, details, ContentStatus + flags, `outcome` open|planned|declined, staff note, event_id)
+  + `events_idea_votes` (idea, user, unique).
+- **Members** `/hub/events`: upcoming (featured next event, then a list by month), "You're signed up", past events with
+  recaps, kind filter; `/hub/events/[slug]`: date, place, online room (only for people signed up, and only from 15 minutes
+  before), what to expect, family note, spots left, **Sign up** / **Join the waitlist** / **Cancel my spot**, helper roles
+  with open slots, check-in, recap, add to calendar (.ics for one event), ShareButton for public events;
+  `/hub/events/check-in`; `/hub/events/ideas`: suggest an event, vote, see what was planned (UGC, moderated).
+- **Public** `/events` and `/events/[slug]` (site shell, `pageMetadata`, Event JSON-LD, no cookies needed): only published
+  public events. Show the exact place only when `location_public`; otherwise "Location shared with members". Never show who
+  signed up, only spots left. Also list the weekly Tuesday meetings card linking to `/schedule`. Signed-in members get a link
+  to sign up in the hub. Good empty state when nothing is planned.
+- **Staff** `/admin/events` (upcoming / drafts / past / ideas), `new`, `[eventId]` with tabs (Details, Sign-ups, Helpers,
+  Check-in, Recap): publish, cancel with a reason, restore, duplicate, delete drafts, move people off the waitlist, mark
+  attendance, CSV, one reminder, open check-in for 15/30/60 minutes with a projector view (code + QR), turn an idea into a
+  draft event.
+- **Rules.** Sign-ups need `rewards.earn` (guests can look). Capacity and waitlist promotion are exact under concurrency
+  (lock the event row): when someone cancels, the first person waiting is promoted and notified. Time, place or status
+  changes notify everyone signed up or waiting. Check-in follows the meetings rules. Rewards `event_register` and
+  `event_attend` once per event; badges `first-event`, `events-5`. Audit `event.*`. A leader can't publish a **public**
+  event without the advisor: `announcements.publish_public` is required to set or publish `audience: "public"`.
+- **Seed**: nothing in production. Dev: one upcoming public workshop with 12 spots and two helper roles, one past event
+  with a recap, one idea.
+- **Exports**: `listPublicEvents({ limit })`, `getPublicEvent(slug)`, `listEventCalendarEntries()` for `/calendar.ics` (public
+  events only, same privacy as the public page), calendar source (kind `event`), search, hub widget "Coming up".
+
+### announcements
+
+Own: `src/modules/announcements/**`, `src/app/(app)/announcements/**`, `src/app/(site)/news/**`,
+`src/app/admin/announcements/**`.
+
+- **Tables**: `announcements_posts` (slug unique, title, summary, body md, `category` news|reminder|deadline|celebration|
+  safety, `audience` public|members|leaders, `status` draft|published|archived, `publish_at`, `expires_at`, pinned,
+  `needs_ack`, link_url/link_label (https or in-app path), author_id, edited_by, `notified_at`, timestamps),
+  `announcements_reads` (post, user, read_at, acknowledged_at, unique).
+- **Members** `/announcements`: pinned first, then newest, category filter, unread dots, "Mark all as read";
+  `/announcements/[slug]`: marks itself read, **I've read this** when `needs_ack`, link button, previous/next.
+- **Public** `/news` and `/news/[slug]`: the club's news desk: public announcements first, then the latest blog posts
+  (`listPublishedPosts`) as "Stories from members". `pageMetadata`, NewsArticle JSON-LD, RSS at `/news/feed.xml`. Never show
+  reader counts or names; sign with the club name, not a person.
+- **Staff** `/admin/announcements` (published / scheduled / drafts / archived with read counts), editor with live preview,
+  audience, schedule date + time (club time), expiry, pin, acknowledgment, **Publish now** / **Schedule** / **Save draft**;
+  detail shows how many of the audience read or acknowledged it and who hasn't acknowledged yet (staff only). The advisor
+  can also **Show as site banner** (`setSetting("announcement", …)`, needs `settings.manage`) and take it down.
+- **Rules.** `audience: "public"` needs `announcements.publish_public`. A post is live when `status = published`,
+  `publish_at <= now` and it hasn't expired. There is no job runner: `dispatchDueAnnouncements(now)` sends the one-time
+  notification for posts that became live (claim them with `update … where notified_at is null returning`), and the hub,
+  `/announcements` and admin pages call it. Notify the audience once, never again on edits. Members never see drafts,
+  scheduled or leaders-only posts, by list, direct link, search or notification. Audit `announcement.*`.
+- **Seed**: nothing in production. Dev: one pinned members post with acknowledgment, one public post, one scheduled.
+- **Exports**: `listPublicNews({ limit })`, `getPublicNews(slug)`, `getHubAnnouncements(viewer, now)` (up to 3: unread or
+  pinned), `countUnreadAnnouncements(viewer, now)`, search, hub widget "Announcements".
+
+### resources
+
+Own: `src/modules/resources/**`, `src/app/(app)/resources/**`, `src/app/admin/resources/**`, `content/resources/**`.
+
+- **Tables**: `resources_items` (author_id nullable for club picks, `kind` article|video|tool|template|guide|website,
+  `topic` writing|speaking|civics|media|service|study, title, description, url https nullable, body md for guides and
+  templates, `status` ContentStatus, flags, `featured`, `source` content|staff|member, seed_key, verified_at, helpful_count,
+  save_count, edited_at, timestamps), `resources_marks` (item, user, kind save|helpful, unique), `resources_collections`
+  (slug, title, description, emoji, tone, position, published) + `resources_collection_items` (collection, item, position).
+- **Members** `/resources`: search, topic + kind filters, sort newest / most helpful, staff picks, collections;
+  `/resources/[id]`: what it is, who it's for, external link with host name and "opens in a new tab", **Save**, **Helpful**,
+  ShareButton hidden (members only), "Ask about this" → `/qa/ask?about=`; `/resources/saved`; `/resources/new` and edit
+  (share a link or write a guide/template), `/resources/collections/[slug]`.
+- **Rules.** Everything members share waits for approval, **always**, even when pre-moderation is off: a link can lead
+  anywhere. Links must pass `safeHttpsUrl`; reject duplicates kindly (link to the existing one). `resource_shared` XP and
+  `resource-sharer` on first approval. Leaders can't approve or feature their own. Report button on member items.
+- **Staff** `/admin/resources` (`resources.manage`): add club picks, feature/unfeature, edit, archive (hidden), manage
+  collections (create, order, publish). Member submissions are approved in `/admin/moderation`.
+- **Seed** (all environments, from `content/resources/library.json`, upsert by `seed_key`, never overwrite staff edits):
+  24–32 real, free, ad-light, age-appropriate resources across all six topics from public institutions and respected
+  nonprofits (for example the National Archives, Library of Congress, Congress.gov, USAGov, Washington Secretary of State,
+  the City of Bellevue, King County Library System, university writing centers, established media-literacy projects), plus
+  6 original club-written templates or guides (speech outline, op-ed planner, meeting public-comment planner, source
+  checklist, feedback guide, project one-pager) and 4 collections. **Open every URL** with web_fetch before including it,
+  write your own descriptions, record `verifiedAt`, and list anything you couldn't verify in your report instead of adding it.
+- **Contracts**: search; hub widget "Fresh in the library" (rail: 3 newest approved or featured).
+
+### writing (Writing Lab)
+
+Own: `src/modules/writing/**`, `src/app/(app)/writing/**`, `src/app/admin/writing/**` (only if you need a staff page),
+`content/writing/**`. Copy the privacy model of `src/modules/speech` and the editor quality of `src/modules/blog`.
+
+- **Tables**: `writing_prompts` (from `content/writing/prompts.json`, 50 prompts, six genres), `writing_drafts` (author,
+  prompt nullable, title, genre, body md, word_count, word_target, `stage` drafting|sharing|finished, share status
+  ContentStatus + flags, shared_version, `blog_post_id`, timestamps), `writing_versions` (draft, number, title, body,
+  word_count, note, created_at; keep the latest 20), `writing_reviews` (draft, version number, reviewer, glow, grow,
+  question, ContentStatus + flags, unique per draft + version + reviewer).
+- **Pages**: `/writing` (your drafts with progress, prompt of the week by club week, drafts looking for readers, reviews
+  you received), `/writing/prompts` (genre filter, search), `/writing/new` (`?prompt=`), `/writing/[draftId]` (focused editor:
+  autosave with a visible state, word goal ring, prompt + tips panel, **Save a version**, compare/restore versions,
+  **Ask for feedback**, **Finish**, **Send to Blog Studio** via `createBlogDraft()`), `/writing/review` and
+  `/writing/review/[draftId]` (read a shared draft, give glow / grow / one question).
+- **Rules.** Drafts are private to the author. Asking for feedback freezes a version and makes it UGC visible to members
+  (screened, moderated, ReportButton); taking it back hides it again. Reviews are visible to the author, the reviewer and
+  moderators once published; authors never review themselves; no public scores. `content.post` to share or review.
+  Rewards `writing_submitted` (first published share of a draft), `peer_review`, badge `first-draft`, and `feedback-giver` at
+  five reviews (count speech feedback too, as speech does).
+- **Contracts**: moderation sources, search (your own drafts + published shared drafts + prompts), hub widget "On your
+  desk" (rail).
+
+### learn upgrade (courses for everyone)
+
+Own: `src/modules/learn/**`, `src/app/(app)/learn/**`, `src/app/(site)/courses/**`, `src/app/(site)/certificates/**`.
+Existing behavior, tests and `e2e/m2.spec.ts` must keep passing (don't rename existing buttons or headings).
+
+- **Public catalog** `/courses` (site shell): every published course with pillar filter, level, lessons, minutes;
+  `/courses/[courseSlug]`: what you'll learn, lesson outline, who it's for, sources, Course JSON-LD, sign-in / how-to-join
+  buttons (members get "Open the course"); `/courses/[courseSlug]/preview`: the first lesson, reading only (no checks, no
+  answers in the HTML). Never any member data.
+- **Certificates**: when a course is complete, `/learn/[courseSlug]/certificate` shows a printable landscape certificate
+  (display name, course, date, club, advisor name from `CLUB`, certificate code). Add a nullable unique `certificate_code`
+  to `learn_course_completions` (`shortCode(8)` shown as `CV-XXXX-XXXX`), filled in on completion or on first view for older
+  rows. `/certificates/[code]` (public) confirms only "valid, <course>, <date>": no name. Unknown codes get a kind
+  not-found page; rate-limit lookups by IP.
+- **Notes**: `learn_notes` (user, lesson, body ≤ 5000, updated_at, unique): a notes panel on the lesson page with debounced
+  autosave; `/learn/notes` lists them by course with search. Only the member can ever read them (no staff view).
+- **My learning** `/learn/progress`: totals (lessons, minutes, courses, certificates), per-course progress, the last 8
+  weeks of lessons (accessible bar chart), recent notes. TabNav on `/learn`: Courses, My learning, Notes.
+- **Lesson page**: "On this page" table of contents (`extractHeadings` + `<Markdown headingIds>`), reading progress bar,
+  previous/next lesson, "Ask about this lesson" → `/qa/ask?about=…&tag=…`, "Practice this topic" → the matching published
+  quiz (a small map from course seed key to quiz slug), and after the last lesson a "Course complete" card with the
+  certificate. Print-friendly lesson.
+- **Exports**: `listPublicCourses()`, `getPublicCourse(slug)`, `getLearningProgress(userId)` (private; used by the hub).

@@ -11,7 +11,7 @@
 > 4. Rules for parallel agents are in `AGENTS.md`: each module edits only its own folder, and the integrator changes
 >    shared files.
 > 5. After each phase, update the status tables and the session log in this file.
-> 6. Work milestone by milestone (M1→M5, section 0). When a milestone is finished and deployed, **stop** and give the
+> 6. Work milestone by milestone (section 0; M6 came before M4 and M5). When a milestone is finished and deployed, **stop** and give the
 >    owner a test checklist. Start the next one only after the owner confirms.
 >    **M4 (farm, kitchen, games) has been on hold since 2026-12-06:** don't start it until the owner asks.
 > 7. The integrator is the owner's main Copilot session (confirmed by the owner on 2026-12-05). It starts and restarts
@@ -31,7 +31,7 @@
 >     2026-12-06).
 
 **Owner:** z1man (GitHub) · **Repo:** https://github.com/z1man/civic-voices · **Local:** `D:\Source\Test\civic-voices`
-**Last updated:** 2026-12-06
+**Last updated:** 2026-12-24
 
 ---
 
@@ -46,9 +46,10 @@ after the owner has tested and given feedback.
 | **M1** | Foundation + public site + accounts + admin + hub core | Design system & shells; public pages (home, about, schedule, join, FAQ, guidelines, privacy); invite-code sign-up, sign-in, password change; admin console (members, invites with QR cards, moderation queue, reports, settings, audit); hub core (dashboard v1, settings with avatar, profile, notifications, achievements); first Azure deploy | ✅ Deployed 2026-12-04; owner approved proceeding to M2 on 2026-12-05 |
 | **M2** | Learning | Courses (6 courses, 30 lessons) with progress; Practice quizzes + daily challenge + quiz builder; Speech Studio (timer, Table Topics, log, rubric feedback); Live Quiz (Kahoot-style) | ✅ Deployed 2026-12-05 (commit `8274aeb`); owner accepted 2026-12-06 |
 | **M2.5** | Feedback & AI dev loop | Topbar feedback (bug/idea/content/other + page/device details, on by default and easy to switch off); private threads; advisor inbox (blog-style), internal notes, statuses, hide replies; "You said, we did" updates; AI dev assistant API + `npm run feedback` CLI | ✅ Deployed 2026-12-06 (commit `69a52c7`, CI run 47685716107); production agent token set (revision `0000006`) |
-| **M3** | Community & club | Meetings (21 dates, RSVP, code/QR check-in, agenda/minutes, .ics); Forum; Q&A; Blog (public + studio + review); Volunteer hub | ✅ Deployed 2026-12-06 (commit `2b25b56`, CI run 47700739931, revision `0000007`); waiting for owner acceptance |
+| **M3** | Community & club | Meetings (21 dates, RSVP, code/QR check-in, agenda/minutes, .ics); Forum; Q&A; Blog (public + studio + review); Volunteer hub | ✅ Deployed 2026-12-06 (commit `2b25b56`, CI run 47700739931, revision `0000007`); owner went on to M6 on 2026-12-24 |
+| **M6** | Learning platform | The owner asked for "a mature, professional site for online learning, attending class, publishing information, organizing activities and sharing". Classes (teacher-led, live sessions, assignments, grades); events with sign-up and check-in; announcements and public news; resource library; Writing Lab; course notes, certificates and a public catalog; search, calendar, help center, insights; hub, home page and admin overview redesigned around "what's next" | 🧪 Built and tested; release in progress |
 | **M4** | Play | Farm (growing crops), Kitchen (cooking), Arcade (10 games), opt-in leaderboards, club goals | ⏸️ On hold — owner decision 2026-12-06: don't start farm, kitchen or games until the owner asks |
-| **M5** | More & polish | Writing Lab, Yearbook (class pages and alumni), hub widgets for every module, security/a11y/performance review, launch prep (domain, alerts) | ⏳ |
+| **M5** | More & polish | Yearbook (class pages and alumni), launch prep (domain, alerts, school review). Writing Lab, hub widgets and the accessibility review moved into M6 | ⏳ |
 
 ---
 
@@ -77,6 +78,13 @@ after the owner has tested and given feedback.
 | M3 automated checks | ✅ Passed | full lint, typecheck, 437 unit/DB tests (51 files). `e2e/m3.spec.ts` adds 7 browser journeys: special-meeting RSVP + code check-in + private roster/CSV, moderated forum thread (reply, reaction, pin, lock, search), Q&A helpful + accept, blog review → publish → unpublish (signed-out pages and RSS show the display name only), volunteer hours approval, hub widgets, `/qa` phone layout |
 | M3 release rehearsal | ✅ Passed | fresh `civic_ci`: bundled migrate (4 recorded) + production seed ×2 (21 meetings, 7 forum categories, 18 volunteer listings; the second run adds nothing); schema identical to dev (`pg_dump`); production build on `next start -p 3100`: 23/23 Playwright (4 smoke + 5 M2 + 7 feedback + 7 M3) with 2 workers |
 | M3 deploy | ✅ Live | commit `2b25b56`, CI run 47700739931 (verify 5m28s incl. e2e 23/23, deploy 3m01s). Revision `0000007` Running/Healthy, 100% traffic; logs: 4 migrations recorded, 21 meetings + 7 forum categories + 18 volunteer listings seeded, all module seeds OK. Smoke: `/calendar.ics` 21 events from the DB, `/blog` + RSS + sitemap 200, signed-out M3 routes → `/login`, attendance CSV 401 |
+| M6 implementation | ✅ Done | Foundation by the integrator, then 7 module agents in parallel (`docs/AGENT_PROMPTS.md`): announcements, classes (teacher console, student side), events, resources, writing, learn. The integrator built search, calendar, help center, insights, hub, home page, versioned moderation approvals and report snapshots |
+| M6 release migration | ✅ Generated | `drizzle/0004_m6_learning_platform.sql`: 26 new tables; new nullable columns on `reports` and `learn_course_completions`; `learn_courses.public_listed` (default false; true for the seeded courses, except those someone other than the advisor has changed since). Nothing is dropped or rewritten |
+| M6 accessibility | ✅ Passed | axe: 0 violations on every member, staff, admin and public page, light and dark, desktop and phone |
+| M6 independent reviews | ✅ Fixed | One security review (12 findings: 2 medium, the rest low) and three correctness reviews that ran the services against PGlite (about 50 findings), each repeated on the fixes. All fixed, with tests. The important ones: hidden text could come back after two edits (also on the live site), an old tab could overwrite newer class work, a private "Save" could show a student their grade, and leaders could change public courses. The live site was also open to one-post attacks that are closed now: thousands of blank lines, nested quotes, lists, footnotes or asterisks could freeze the server or crash a page (`markdownOptions`) |
+| M6 resilience | ✅ Built | A lost connection, an ended session or a page from before a release is now a message in the form instead of the error page, and typed text stays (`tryAction`, `keepForm`, `useActionForm`) |
+| M6 automated checks | ✅ Passed | full lint, typecheck, 914 unit/DB tests (90 files). `e2e/m6.spec.ts` adds 10 browser journeys: search, calendar, a class from the first session to the returned grade, an announcement to confirm, an event with one spot and a waitlist, a course certificate, a shared link, a Writing Lab draft with feedback, insights, the public site |
+| M6 release rehearsal | ✅ Passed | Fresh `civic_ci` and an upgrade of a database made by the live version (`origin/main`): bundled migrate (5 recorded) + production seed ×2, both schemas identical to dev (`pg_dump`). Production build on `next start -p 3100`: 33/33 Playwright (4 smoke + 5 M2 + 7 feedback + 7 M3 + 10 M6) with 2 workers, a crawl of about 120 pages as every role, and the attack texts above at 30,000 characters |
 
 ### M1 test checklist (for the owner)
 
@@ -101,24 +109,29 @@ Status legend: ⏳ not started · 🔄 in progress · ✅ done · 🧪 needs QA 
 | foundation-design (F2) | M1 | ✅ | shells, `/styleguide`, `/shell-preview` (dev only) | tokens, layouts, shared components, GameShell, docs/DESIGN.md |
 | site | M1 | ✅ | `/`, `/about`, `/schedule`, `/join`, `/faq`, `/guidelines`, `/privacy`, OG, sitemap, robots | the interim `/blog` and config-based `/calendar.ics` were replaced by the blog and meetings modules in M3 |
 | admin | M1 | ✅ | `/admin`, users, invites (+printable QR cards), moderation, reports, settings, audit | leaders can't see reporter identity |
-| hub | M1 | ✅ | `/hub`, achievements, notifications, settings, `/u/[username]` | daily visit reward; `HUB_WIDGETS` registry for later modules |
+| hub | M1, M6 | ✅ | `/hub`, achievements, notifications, settings, `/hub/help`, `/u/[username]` | daily visit reward; happening now, your week, `HUB_WIDGETS` per module; help center by role |
 | content-courses | M2 | ✅ | `content/courses/**` | 6 courses × 5 lessons, sources for factual claims |
-| content-practice-data | M2–M4 | ✅ | `content/{quizzes,speech,writing,arcade,volunteer}` | quizzes/speech copied from `content/m2-data` (543dbe9) into `main` with M2, volunteer with M3 (no merge commits); writing/arcade data stays on that branch until M4–M5 |
-| learn | M2 | ✅ | `/learn/**`, `/admin/courses/**` | 6 seeded courses, 30 lessons, 90 checks; private progress; staff course/lesson studio; hub "continue learning" widget |
+| content-practice-data | M2–M6 | ✅ | `content/{quizzes,speech,writing,resources,volunteer}` | quizzes/speech copied from `content/m2-data` (543dbe9) into `main` with M2, volunteer with M3, writing prompts with M6 (no merge commits); arcade data stays on that branch until M4 |
+| learn | M2 | ✅ | `/learn/**`, `/admin/courses/**` | 6 seeded courses, 30 lessons, 90 checks; private progress; staff course/lesson studio; hub "continue learning" widget. M6: private notes, certificates with a public check (no name), My learning, public catalog (`/courses`) controlled by the advisor |
 | practice | M2 | ✅ | `/practice/**`, `/admin/quizzes/**` | 10 seeded quizzes, 120 questions; four question types; frozen attempts; daily challenge; private history; quiz builder |
 | speech | M2 | ✅ | `/speech/**` | timing lights, 150 Table Topics, private logs, invitation-scoped moderated rubric feedback, hub summary |
 | live | M2 | ✅ | `/live/**`, `/api/live/**` | DB-backed rooms, 6-digit PIN, host controls, polling, server-timed scoring, role-specific payloads, opt-in podium |
 | feedback | M2.5 | ✅ | `/feedback/**`, `/admin/feedback/**`, `/api/agent/**` | private threads, AI dev assistant API (token hash, pseudonymous authors, redacted paths), updates feed; see `src/modules/feedback/README.md` |
 | meetings | M3 | ✅ | `/meetings/**`, `/admin/meetings/**`, `/calendar.ics` | 21 seeded dates (staff edits kept), RSVP with anonymous counts, 6-character code + QR projector check-in, staff roster/CSV, agenda/minutes, cancel/restore, reminders, hub next-meeting card + greeting; see `src/modules/meetings/README.md` |
-| forum | M3 | ✅ | `/forum/**` | 7 seeded categories (Announcements staff-only), moderated threads/replies, 4 reactions, pin/lock/hide, literal search, hub "recent discussions" |
+| forum | M3 | ✅ | `/forum/**` | 6 categories (the old staff-only Announcements board retired in M6), moderated threads/replies, 4 reactions, pin/lock/hide, literal search, hub "recent discussions" |
 | qa | M3 | ✅ | `/qa/**` | moderated questions/answers, helpful marks, accepted answers, "Ask the advisor", hub "questions you could help with" |
 | blog | M3 | ✅ | `/blog/**`, `/blog/feed.xml`, `/studio/blog/**`, `/admin/blog/**` | editorial review (leaders never review their own), display name only, no comments, takedown requests, RSS + sitemap |
 | volunteer | M3 | ✅ | `/volunteer/**`, `/admin/volunteer/**` | 18 verified Bellevue/Eastside listings from `content/volunteer`, private hour logs, advisor approval (XP × hours, 5/20-hour badges), printable service record |
+| announcements | M6 | ✅ | `/announcements/**`, `/news/**` + RSS, `/admin/announcements/**` | audiences, schedule and expiry, pin, "I've read this", site banner; public news by the advisor only; notifications for scheduled posts go out on the next page view |
+| classes | M6 | ✅ | `/classes/**`, `/admin/classes/**` | code/QR or open enrollment, weekly series, live sessions with an online room, attendance, materials, assignments with autosave, private grading then return, revisions, gradebook + CSV, archive |
+| events | M6 | ✅ | `/hub/events/**`, `/events/**`, `/admin/events/**` | capacity + waitlist, helper roles, reminder, code/QR check-in, recap, ideas with votes; public pages by the advisor only |
+| resources | M6 | ✅ | `/resources/**`, `/admin/resources/**` | 38 starter items, collections, staff picks, member shares (always approved first), link checks |
+| writing | M6 | ✅ | `/writing/**` | prompts, private drafts with autosave and versions, moderated feedback on a frozen version, copy to Blog Studio |
+| search, calendar, insights | M6 | ✅ | Ctrl+K, `/search`, `/hub/calendar`, `/admin/insights` | per-module sources that apply their own visibility; club trends without names, audited member CSV |
 | farm | M4 | ⏳ | `/farm/**` | owns `src/modules/farm/items.ts` |
 | kitchen | M4 | ⏳ | `/kitchen/**` | owns `src/modules/kitchen/items.ts` |
 | arcade (puzzle) | M4 | ⏳ | `/arcade`, `/arcade/[game]` | 2048, minesweeper, sudoku, memory, civicle |
 | arcade (action) | M4 | ⏳ | game components only | snake, blocks, breakout, typing, gomoku |
-| writing | M5 | ⏳ | `/writing/**` | can create blog drafts |
 | yearbook | M5 | ⏳ | `/yearbook/**` | moderated signatures |
 
 ### Azure environment
@@ -150,11 +163,41 @@ move to a paid subscription for long-term production use.
 
 ## 2. Next steps
 
-1. **Owner acceptance of M3 (current step)**: test with the M3 checklist below and send feedback (the Feedback button
-   works too). **M4 (farm, kitchen, arcade) is on hold** (owner, 2026-12-06): don't start it until the owner asks —
-   ask the owner what comes next after M3 is accepted.
+1. **Owner acceptance of M6 (current step)**: test with the checklist below and send feedback (the Feedback button works too).
+   **M4 (farm, kitchen, arcade) stays on hold** until the owner asks. Ask the owner what comes next.
 2. Every session (integrator): check member feedback first — AGENTS.md → "Member feedback loop".
-3. Small items between milestones (integrator): backlog P1 probe hardening; P2 moderation approvals by version.
+3. Before inviting students widely: the school's review of the privacy notice, consent and moderation plan (backlog P1).
+
+### M6 test checklist (for the owner)
+
+Site: https://civicvoices.azurewebsites.net (short link) or the Container App URL above. Production has no demo accounts: as
+`admin`, create one **leader** and two **member** invites in `/admin/invites`, sign up in private windows, and delete the test
+accounts in `/admin/users` afterward.
+
+1. **Public site** (signed out): the home page with "Start learning today"; `/courses` → open a course and read its first lesson;
+   `/events`, `/news`; phone menu and dark mode.
+2. **Hub and search**: sign in as a member. `/hub` shows what's next; press Ctrl+K and search "speaking"; open **Calendar** and
+   **Help** (avatar menu).
+3. **Class**: as the leader, `/admin/classes` → **New class** → **Create draft class** → **Sessions** → **Add sessions** (today, starting
+   in a few minutes, with any https link as the online room) → **Publish class**. As a member, join with the code at `/classes`, use
+   **Join class**, then write and **Turn in** an assignment the leader published. The leader marks attendance and grades it: after
+   **Save** the member sees nothing; after **Return to student** they see the score and feedback. The other member can't open the class.
+4. **Announcement**: as the leader, post one to **Members** with **Ask readers to confirm**; a member confirms; the leader sees who
+   hasn't. As `admin`, post a **Public** one and check `/news`, then take both down.
+5. **Event**: as `admin`, plan a public event for today with 1 spot. Member A signs up, member B joins the waitlist, A cancels and B
+   gets the spot. Open check-in, B enters the code. The public page never shows a name.
+6. **Library**: a member shares a link; it waits for approval; approve it in `/admin/moderation`; the other member finds and saves it.
+7. **Writing Lab**: a member writes a draft (reload: it's still there), chooses **Ask for feedback**; approve it; the other member
+   gives a glow, a grow and a question.
+8. **Certificate**: finish a course as a member → **Certificate** → print it, then check its code at `/certificates` signed out: it
+   confirms the course without a name.
+9. **Insights**: `/admin/insights` and **Member report (CSV)** as `admin`; a leader can't open it.
+10. **Who decides what is public**: as the leader, open a course in `/admin/courses`: a note says only Ms. Liu can change it, and
+    the form is switched off. As `admin`, the switch **Show on the public website** is on the same page.
+11. **Bad Wi-Fi**: as a member, write a forum post, turn Wi-Fi off and press **Post discussion**: a message appears and the text is
+    still there. Turn it on again and post.
+
+`e2e/m6.spec.ts` (run by CI on every push) automates 2–9 against a fresh database.
 
 ### M3 test checklist (for the owner)
 
@@ -235,16 +278,13 @@ and deletes its test speech log.
 | P1 | Custom domain + managed certificate on Container Apps (interim: free short link https://civicvoices.azurewebsites.net, `infra/short-link/`) |
 | P1 | School review: privacy notice, consent workflow, moderation plan |
 | P1 | Azure Monitor alert on health-check failures; budget alert on the subscription |
-| P1 | Probe hardening: Container Apps probes use the default 1 s timeout while `/api/health` waits up to 3 s for the DB, and liveness depends on the DB (4 isolated timeouts on 12/5–12/6, no restarts). Set `timeoutSeconds` ≥ 5 and give liveness a DB-free check so a DB blip can't restart the app |
 | P1 | Database backups policy review (7-day PITR now); export script for advisor |
 | P2 | Azure AI Content Safety (F0) as a second moderation signal |
-| P2 | **Moderation approvals by version** (M3 code review): the shared queue and inline Approve buttons approve pending UGC by id, so if an author edits a pending forum/Q&A post between the moderator loading it and clicking Approve, the unseen edit goes live (members-only; still screened by the word/PII filter). Pass the rendered `updatedAt`/`editedAt` through `setContentStatus` and each moderation source's `getItem`. The public blog and volunteer approvals already check the version |
 | P2 | Microsoft/Google sign-in for adults (advisor, guests) |
-| P2 | Global search (Postgres full-text across forum, Q&A, blog, lessons) |
-| P2 | PWA/offline support for the speech timer and games |
+| P2 | Offline support for the speech timer and games (the site can already be added to a phone's home screen) |
+| P2 | Tell students when a class's usual place or online room changes in its settings (today only a single session's change notifies them) |
+| P2 | Run the browser journeys in Firefox and WebKit too (today Chrome/Edge only) |
 | P2 | Spanish/Chinese UI (i18n) for families |
-| P3 | Certificates for course completion and service hours |
-| P3 | Approving a private speech log or speech feedback sends the generic "Your post is live" notice, which can suggest the log is now public. Use content-type-aware approval copy in `src/lib/moderation/queue.ts` (`AUTHOR_MESSAGES`) |
 | P3 | `npm audit --omit=dev` flags `cross-spawn` (critical, Windows-only command injection) via the `shadcn` CLI package; not used at runtime in the Linux image — update with the next dependency refresh |
 
 ---

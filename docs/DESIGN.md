@@ -25,7 +25,7 @@ Always use tokens (`bg-card`, `text-muted-foreground`, `bg-sun-soft`…). Never 
 | `primary` (+ `-foreground`) | `#146A6D` teal / white | `#63C7C4` / `#0B2A2E` | main actions, links, focus |
 | `accent` (+ `-foreground`) | `#E86C55` coral / ink | `#E86C55` / `#10202D` | small brand highlights: counts, "new", dots |
 | `secondary` | `#E3EFEC` | `#1D3A42` | quiet teal-tinted buttons/chips |
-| `muted` / `muted-foreground` | `#EFEBE2` / `#55657A` | `#182B38` / `#9FB2BF` | subtle fills / secondary text |
+| `muted` / `muted-foreground` | `#EFEBE2` / `#55657A` | `#182B38` / `#A7B9C6` | subtle fills / secondary text |
 | `border` / `input` | `#E3DDD0` / `#D3CBBB` | `#2A4152` / `#35505F` | hairlines / field outlines |
 | `ring` | teal | light teal | focus rings |
 | `destructive` | `#C8372D` | `#F2766B` | irreversible actions, errors |
@@ -55,7 +55,8 @@ teal `#146A6D`, ink `#10283F` (lighter tints in dark mode). Opacity modifiers wo
 ### Contrast (WCAG 2.2 AA, verified)
 
 Ink on paper 13.8:1 · muted text on paper 5.5:1 · white on teal 6.3:1 · ink on coral 4.8:1 · ink on sun 9.7:1 ·
-dark text 14.9:1 · dark muted on card 6.2:1 · every `text-{tone}-ink` on its soft surface ≥ 4.5:1.
+dark text 14.9:1 · dark muted on card 6.7:1 · muted text and every `text-{tone}-ink` on soft surfaces ≥ 4.5:1 in both themes.
+Don't fade text with an opacity (`text-muted-foreground/70`): it drops below 4.5:1. Fade icons only.
 Coral, leaf and sky **base** colors are *not* AA for small text on white — use the `-ink` variants for text.
 
 ### Shape, spacing, elevation
@@ -105,7 +106,7 @@ Use Fraunces *italic* (`<em>` inside a display heading) for editorial emphasis. 
 | --- | --- | --- | --- |
 | Public site | `src/app/(site)` | `SiteHeader` (sticky glass, nav, sign-in / "Open My Hub") + `SiteFooter` | use `<Container>` yourself |
 | Auth | `src/app/(auth)` | split layout: brand panel + centered slot (`max-w-lg`) | — |
-| Members | `src/app/(app)` | `AppShell` (sidebar, topbar with level/XP, coins, notifications, account menu; announcement + consent banners) | **provided**: `max-w-6xl` + padding |
+| Members | `src/app/(app)` | `AppShell` (sidebar, topbar with search (Ctrl/⌘ K), level/XP, notifications, account menu; site banner + consent banner) | **provided**: `max-w-6xl` + padding |
 | Admin | `src/app/admin` | `AdminShell` (ink sidebar from `ADMIN_NAV` filtered by `can()`, "Back to My Hub") | **provided** |
 
 - `(app)/layout.tsx` calls `requireUser()`; `admin/layout.tsx` calls `requireRole("admin","leader")`. Pages must still
@@ -151,6 +152,10 @@ Server = usable in Server Components (no hooks). Client = `"use client"` (usable
 | `page-header` → `PageHeader` | Server | `title, description?, eyebrow?, chapter?: {number,label}, emoji?, icon?, tone?, actions?, breadcrumb?: {label,href?}[], size?: "compact"\|"default"\|"hero", rule? = true, children?` |
 | `section` → `Section` | Server | `<section>` with `title?, description?, eyebrow?, chapter?, actions?, level? 2\|3, id?, contentClassName?` |
 | `container` → `Container` | Server | `size?: "sm"\|"md"\|"lg"\|"xl"\|"full", as?` — public pages only |
+| `tab-nav` → `TabNav` | Client | `label, items: {label, href, count?, attention?}[]` — tabs for a page with sub-pages (a class, an event); every tab is a real URL |
+| `filter-chips` → `FilterChips` | Server | `label, chips: {label, href, active, count?, attention?}[]` — link-based filters that keep state in the URL |
+| `search-form` → `SearchForm` | Server | `action, label, defaultValue?, keep? (other params), maxLength?` — GET form with `?q=` and a clear button |
+| `date-tile` → `DateTile` | Server | `date, size? sm\|md\|lg, tone?, muted?` — decorative calendar page; put the readable date next to it |
 | `empty-state` → `EmptyState` | Server | `title, description?, emoji?\|icon?, tone?, action?, secondaryAction?, size? sm\|md\|lg, variant? dashed\|card\|plain, level? 1\|2\|3` |
 
 ### People
@@ -171,6 +176,9 @@ Server = usable in Server Components (no hooks). Client = `"use client"` (usable
 | `relative-time` → `RelativeTime` | Client | `date` — live "5 minutes ago", exact club-time date in `title` |
 | `data-list` → `DataList`, `DataListItem` | Server | item: `title, href? (whole row clickable), description?, meta?, leading? \| emoji?+tone?, trailing?, active?` |
 | `pagination-links` → `PaginationLinks` | Server | `page, totalPages, basePath + query? (or href(page)), param? = "page"` |
+| `highlight-text` → `HighlightText` | Server | `text, query` — marks the matching words in plain text |
+| `copy-button` → `CopyButton` | Client | `value, label?, srLabel?, iconOnly?, toastMessage?` |
+| `share-button` → `ShareButton` | Client | `title, path?, label?` — copy link, email, device share sheet; public pages only, no third-party widgets |
 
 ### Forms & feedback
 | Component | Kind | API |
@@ -178,6 +186,7 @@ Server = usable in Server Components (no hooks). Client = `"use client"` (usable
 | `submit-button` → `SubmitButton` | Client | Button props + `pendingLabel?` (uses `useFormStatus`; place inside the form) |
 | `form-message` → `FormMessage`, `getFieldError` | Server | `result?: ActionResult \| null, success?` · `getFieldError(result, "field")` |
 | `confirm-dialog` → `ConfirmDialog` | Client | `trigger, title, description?, confirmLabel?, destructive?, emoji?, onConfirm (may be a Server Action; ActionResult errors are toasted), successMessage?` |
+| `unsaved-guard` → `UnsavedGuard`, `askBeforeLeaving(leave)` | Client | `dirty, off?`: asks before links, Back and closing the tab lose unsaved text. Code that navigates without a link calls `askBeforeLeaving` first |
 | `celebrate` → `celebrate(kind?, opts?)` | Client fn | `"burst"\|"stars"\|"cannons"\|"rain"`; no-op with reduced motion; CSP-safe (no worker) |
 | `theme-toggle` → `ThemeToggle`, `ThemeSwitcher` | Client | icon menu / segmented Light-Dark-System |
 | Toasts | Client | `import { toast } from "sonner"` — `toast.success/error/info/warning` (brand-toned) |
@@ -189,8 +198,9 @@ Server = usable in Server Components (no hooks). Client = `"use client"` (usable
 | `level-badge` → `LevelBadge` | **Server only** | `xp? \| level?, size? xs\|sm\|md\|lg, withLabel?` |
 | `xp-progress` → `XpProgress`, `LevelMedallion` | Server/Client | presentational versions taking `level, xpIntoLevel, xpForNextLevel` — use these in client components |
 | `progress-ring` → `ProgressRing` | Server/Client | `value, max? = 100, size?, thickness?, tone?, label (a11y), decorative?, animate?, children (center)` |
-| `coin-pill` → `CoinPill` | Server/Client | `amount, delta?, size? sm\|md\|lg, compact?, srPrefix?` |
+| `coin-pill` → `CoinPill` | Server/Client | `amount, delta?, size? sm\|md\|lg, compact?, srPrefix?` — only for the games; coins stay hidden while `SHOW_COINS` is off. Write reward text with `rewardText()` |
 | `stat-card` → `StatCard` | Server | `label, value, emoji?\|icon?, tone?, hint?, href?, children?` |
+| `bar-chart` → `BarChart` | Server | `points: {label, value, title?, compare?}[], caption, unit, compareLabel?, tone?` — no chart library; the numbers are also in a table for screen readers |
 
 ### Editorial & launchers
 | Component | Kind | API |

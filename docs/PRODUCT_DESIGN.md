@@ -1,11 +1,11 @@
 # Civic Voices — Product & System Design
 
 > **Summary:** Civic Voices is the website platform for a student club at BASIS Independent Bellevue (grades 6–11).
-> The public site introduces the club, its meeting schedule and its blog. The members area (sign-up by invite code)
-> offers courses, practice quizzes and a daily challenge, live quizzes (Kahoot-style), a Speech Studio (timing lights,
-> impromptu topic cards, feedback), a Writing Lab, a forum, Q&A, meetings (RSVP, check-in, minutes), volunteering
-> (opportunities and verified hours), a yearbook with class and alumni pages, and farming, cooking and arcade mini-games.
-> Because most members are minors, sign-up is by invite code only. The site:
+> The public site introduces the club, its courses, events, news, meeting schedule and blog. The members area (sign-up by
+> invite code) is where students attend classes (live sessions, materials, assignments, grades), take self-paced courses
+> with certificates, practice (quizzes, daily challenge, live quizzes, Speech Studio, Writing Lab), share (forum, Q&A,
+> resource library) and take part (announcements, calendar, meetings, events, volunteering). A yearbook and farming,
+> cooking and arcade mini-games are planned. Because most members are minors, sign-up is by invite code only. The site:
 > - collects no student emails or photos;
 > - has no private messages;
 > - moderates content;
@@ -27,22 +27,24 @@ Related docs: [`ARCHITECTURE.md`](./ARCHITECTURE.md) (technical contracts & serv
 
 Civic Voices helps students build confidence in **writing, public speaking, and community engagement**.
 The platform extends the weekly club meeting (Tuesdays 4:20–5:20 PM, Jan 5 – May 25, 2027, BASIS Independent
-Bellevue) into a safe, joyful online home where members **learn, practice, discuss, serve, and play** together.
+Bellevue) into a safe, professional online home where members **learn, attend class, share, organize and serve** together.
 
 ### Goals
 
 1. Give the public (students, parents, guests) a clear, inviting picture of the club and how to join.
 2. Give members a single hub for everything the club does between meetings.
-3. Make practice fun: short lessons, quizzes, speech tools, and games with healthy rewards.
+3. Teach well online: classes with live sessions and assignments, short self-paced lessons, quizzes, speech and writing
+   tools, with healthy rewards (and games later).
 4. Keep minors safe and their data minimal by design.
-5. Let the advisor and student leaders run the club easily (meetings, attendance, moderation, invites).
+5. Let the advisor and student leaders run the club easily (classes, announcements, events, meetings, attendance,
+   moderation, invites) and see how it is going.
 6. Be maintainable by a small team: conventional stack, documented modules, CI/CD, low cost.
 
 ### Non-goals (deliberately excluded)
 
 - Direct messages between users · student photo/audio/video uploads · collecting student emails
 - Public rankings of minors (leaderboards are opt-in and members-only) · ads, tracking, third-party scripts
-- Live video meetings (link to the school's approved tool instead)
+- Live video in the app (classes and events link to the school's approved meeting tool instead)
 
 ---
 
@@ -50,12 +52,12 @@ Bellevue) into a safe, joyful online home where members **learn, practice, discu
 
 | Role | Who | Can do |
 | --- | --- | --- |
-| Visitor | Students, parents, guests | Read public pages and the blog |
+| Visitor | Students, parents, guests | Read public pages: courses (with a free first lesson), events, news, blog; check a certificate |
 | `guest` | Parents, guest speakers (invite) | Read-only members area, learn, play (no rewards, no posting) |
-| `member` | Students | Learn, practice, post (moderated), RSVP/check in, log speeches & volunteer hours, play |
+| `member` | Students | Attend classes, learn, practice, write, post and share (moderated), sign up for events, RSVP/check in, log speeches & volunteer hours |
 | `alumni` | Graduated members | Like members; yearbook alumni section |
-| `leader` | Student leaders | + moderate, manage meetings & attendance, host live quizzes, publish blog, edit courses/quizzes |
-| `admin` | Advisor / site owner | Everything: users, invites, consent, settings, audit, volunteer-hour approval |
+| `leader` | Student leaders | + run the classes they teach, announce to members, plan members' events, curate resources, moderate, manage meetings & attendance, host live quizzes, publish blog, edit courses/quizzes |
+| `admin` | Advisor / site owner | Everything: every class, public news and events, insights, users, invites, consent, settings, audit, volunteer-hour approval |
 
 Under-13 members start with `consentStatus = pending`: they can read, learn, and play, but cannot post until the
 advisor confirms parent/guardian permission.
@@ -69,21 +71,28 @@ advisor confirms parent/guardian permission.
 | Public | `site` | `/`, `/about`, `/schedule`, `/join`, `/faq`, `/guidelines`, `/privacy` | P0 | Premium editorial landing, club facts, schedule, safety promise, how to join |
 | Public | `blog` | `/blog`, `/blog/[slug]`, `/studio/blog`, `/admin/blog` | P0 | Club news; members draft → leader/advisor review → publish |
 | Accounts | foundation | `/signup?code=`, `/login`, `/change-password` | P0 | Invite-code sign-up, username login, advisor-assisted resets |
-| Home | `hub` | `/hub`, `/hub/achievements`, `/hub/notifications`, `/hub/settings`, `/u/[username]` | P0 | Personal dashboard, badges, notifications, profile & avatar |
-| Learn | `learn` | `/learn/**`, `/admin/courses` | P0 | 6 courses (speaking, persuasive & technical writing, local government, media literacy, service) with progress |
+| Home | `hub` | `/hub`, `/hub/achievements`, `/hub/notifications`, `/hub/settings`, `/hub/help`, `/u/[username]` | P0 | Personal dashboard (what's next first), badges, notifications, profile & avatar, help center by role |
+| Home | `calendar` | `/hub/calendar` | P0 | Meetings, own classes, due dates and events in one calendar; feeds "Your week" on the hub |
+| Home | `announcements` | `/announcements/**`, `/news/**`, `/admin/announcements/**` | P0 | Official club news: audiences, scheduling, expiry, pin, "I've read this", site banner; public news desk with RSS |
+| Home | `search` | `/search`, Ctrl/⌘ K | P0 | One search over everything the member may open, plus pages, help and quick actions |
+| Learn | `classes` | `/classes/**`, `/admin/classes/**` | P0 | Teacher-led classes: enrollment by code, live sessions with an online room, attendance, materials, assignments, grading, gradebook |
+| Learn | `learn` | `/learn/**`, `/courses/**`, `/certificates/**`, `/admin/courses` | P0 | 6 self-paced courses with progress, notes and printable certificates; public catalog with a free first lesson; certificate check by code |
 | Learn | `practice` | `/practice/**`, `/admin/quizzes` | P0 | Quiz library, instant feedback, daily challenge, history, quiz builder |
 | Learn | `live` | `/live/**` | P1 | Kahoot-style live quiz for meetings (PIN join, speed scoring, podium) |
 | Learn | `speech` | `/speech/**` | P0 | Timing-light timer, Table Topics deck, speech log, rubric peer feedback |
-| Learn | `writing` | `/writing/**` | P1 | Prompts, drafts with versions, peer review, submit to blog |
+| Learn | `writing` | `/writing/**` | P1 | Prompts, private drafts with versions, moderated peer feedback on a shared version, send to the blog |
 | Community | `forum` | `/forum/**` | P1 | Categories, threads, replies, reactions, pin/lock, moderation |
 | Community | `qa` | `/qa/**` | P0 | Questions, answers, helpful votes, accepted answer, "ask the advisor" |
-| Community | `yearbook` | `/yearbook/**` | P2 | Yearbook: class pages, member entries, moderated signatures, alumni |
+| Community | `resources` | `/resources/**`, `/admin/resources/**` | P1 | Library of checked links, guides and templates: collections, club picks, member shares (always approved first), save and helpful marks |
+| Community | `yearbook` | `/yearbook/**` | P2 | Planned. Yearbook: class pages, member entries, moderated signatures, alumni |
 | Club | `meetings` | `/meetings/**`, `/admin/meetings`, `/calendar.ics` | P0 | 21 scheduled meetings, agenda/minutes, RSVP, code/QR check-in, attendance export |
+| Club | `events` | `/hub/events/**`, `/events/**`, `/admin/events/**` | P0 | Workshops, talks, projects and trips: sign-up with waitlist, helper roles, check-in, reminders, recaps, event ideas with votes; public pages for open events |
 | Club | `volunteer` | `/volunteer/**`, `/admin/volunteer` | P1 | Verified Bellevue opportunities, hours log, advisor approval, service summary |
-| Play | `farm` | `/farm/**` | P1 | Farming: real-time crops, watering, harvest, shop, help classmates' farms |
-| Play | `kitchen` | `/kitchen/**` | P1 | Cooking: recipes from harvest + pantry, cooking mini-game, orders board |
-| Play | `arcade` | `/arcade/**` | P1 | 10 games: 2048, Minesweeper, Sudoku, Memory, Civicle, Snake, Blocks, Breakout, Typing Sprint, Gomoku |
-| Admin | `admin` | `/admin/**` | P0 | Overview, members (roles/consent/resets/bans), invites (+QR cards), moderation queue, reports, settings, audit |
+| Play | `farm` | `/farm/**` | On hold | Farming: real-time crops, watering, harvest, shop, help classmates' farms |
+| Play | `kitchen` | `/kitchen/**` | On hold | Cooking: recipes from harvest + pantry, cooking mini-game, orders board |
+| Play | `arcade` | `/arcade/**` | On hold | 10 games: 2048, Minesweeper, Sudoku, Memory, Civicle, Snake, Blocks, Breakout, Typing Sprint, Gomoku |
+| Admin | `admin` | `/admin/**` | P0 | Overview with to-dos, members (roles/consent/resets/bans), invites (+QR cards), moderation queue, reports, settings, audit |
+| Admin | `insights` | `/admin/insights` | P1 | Participation, attendance, learning and class trends without naming students; audited member report (CSV) |
 | Home | `feedback` | `/feedback/**`, `/admin/feedback/**`, `/api/agent/**` | P0 | Private member feedback (topbar button), advisor + AI dev assistant replies, blog-style "You said, we did" updates |
 
 ---
@@ -96,17 +105,30 @@ advisor confirms parent/guardian permission.
 2. **Meeting day** — Hub shows the next meeting with RSVP → leader opens check-in on `/admin/meetings`
    (big code + QR on the projector) → members check in at `/meetings/check-in` → XP + attendance recorded →
    leader runs a **Live Quiz** and the **speech timer** in fullscreen → minutes posted afterwards.
-3. **Learn & practice** — `/learn` path → lesson with "check your understanding" → mark complete (XP, coins) →
-   related quiz in `/practice` → daily challenge streak (weekly, forgiving).
-4. **Speak** — Draw a Table Topic → timer with green/yellow/red lights → log the speech → classmates leave
+3. **Attend class** — A leader creates a class (optionally following a course), shares its code or QR → students join →
+   the calendar and hub show the next session and due dates → **Join class** opens the teacher's room 15 minutes before
+   the start → the teacher marks attendance and posts a recap → students turn in assignments (autosaved) → the teacher
+   grades privately and returns the work → grades stay between the student and that class's teachers.
+4. **Learn & practice** — `/courses` (public) or `/learn` → lesson with "check your understanding" and private notes →
+   mark complete (XP) → certificate at the end → related quiz in `/practice` → daily challenge streak (weekly, forgiving).
+5. **Publish information** — A leader writes an announcement, picks the audience, publishes or schedules it → members see it
+   on the hub, get one notification, and confirm "I've read this" when asked → the advisor can also publish it on the
+   public news page or as a site banner.
+6. **Organize an activity** — A member suggests an event, others vote → a leader plans it (time, place, spots, helper
+   roles) and publishes → members sign up or join the waitlist → reminder → check-in with a code or QR → recap.
+7. **Speak** — Draw a Table Topic → timer with green/yellow/red lights → log the speech → classmates leave
    rubric feedback (glow / grow), visible only to speaker, reviewer, and moderators.
-5. **Discuss** — Ask in `/qa` or start a forum thread → word filter + pre-moderation → moderators approve in
-   `/admin/moderation` → replies notify the author → helpful answers earn XP and badges.
-6. **Serve** — Browse verified opportunities → log hours → advisor approves → service summary page for records.
-7. **Play** — Plant crops (real-time growth) → water/help classmates → harvest → cook dishes in the kitchen →
+8. **Write** — Pick a prompt or start free → private draft with autosave and versions → **Ask for feedback** shares one
+   frozen version after approval → classmates leave a glow, a grow and a question → revise → send it to the blog.
+9. **Discuss and share** — Ask in `/qa` or start a forum thread → word filter + pre-moderation → moderators approve in
+   `/admin/moderation` → replies notify the author → helpful answers earn XP and badges. Useful links and guides go into
+   the resource library after a moderator has checked them.
+10. **Serve** — Browse verified opportunities → log hours → advisor approves → service summary page for records.
+11. **Play** (on hold) — Plant crops (real-time growth) → water/help classmates → harvest → cook dishes in the kitchen →
    fill orders for coins → spend coins on seeds and pantry items. Arcade games award small capped XP.
-8. **Moderate** — Reports and pending items appear in one queue; every action is audited.
-9. **Give feedback** — Press **Feedback** on any members page → pick bug / idea / content / other, write a message
+12. **Moderate** — Reports and pending items appear in one queue with the full text; an approval only counts for the text the
+   moderator read; every action is audited.
+13. **Give feedback** — Press **Feedback** on any members page → pick bug / idea / content / other, write a message
    (page and device details attached unless the member switches them off) → the advisor and the AI dev assistant read it in
    `/admin/feedback` (the assistant via its API), reply, and move it through Seen → Planned → In progress → Done →
    the member is notified at each step → when it ships, an update on `/feedback/updates` thanks them privately.
@@ -115,7 +137,8 @@ advisor confirms parent/guardian permission.
 
 ## 5. Engagement economy (healthy gamification)
 
-- **XP** → levels (L1 0, L2 100, L3 300, L4 600, L5 1000 … `50·n·(n−1)`). **Coins** → farm seeds, pantry, kitchen.
+- **XP** → levels (L1 0, L2 100, L3 300, L4 600, L5 1000 … `50·n·(n−1)`). **Coins** → farm seeds, pantry, kitchen; they
+  accrue in the ledger but stay hidden in the UI until those games ship.
 - Rewards are defined centrally (`REWARDS` in `src/lib/economy.ts`) with **daily caps** to prevent grinding.
 - **Badges** (~30) celebrate milestones across every module; notifications on award.
 - **Streaks are weekly and forgiving** (one missed week does not reset). No punishments, no loss mechanics.
@@ -131,9 +154,12 @@ advisor confirms parent/guardian permission.
 | --- | --- |
 | Unknown adults joining | Invite-only codes (role, max uses, expiry, revocable); registration switch |
 | Personal data | No student email (placeholder addresses), no photos/uploads, display names, generated avatars |
-| Harmful content | Word filter + PII detection, pre-moderation for members (setting), report button on all UGC, moderator queue, audit log |
+| Harmful content | Word filter + PII detection, pre-moderation for members (setting), report button on all UGC (a report keeps the reported words until it is closed), moderator queue, audit log. A moderator approves exactly the text they read, and an edit never brings hidden text back |
 | Private contact | **No direct messages**; all discussion is in moderated, members-only spaces. Feedback threads are member ↔ club team only: every admin sees them, members never see each other's, and team actions are audited |
 | AI assistance | The AI dev assistant reads feedback through a token API with authors pseudonymized (no names/usernames); its replies are labeled and admins can hide them; the form and privacy notice say an AI reads feedback |
+| Links to other sites | Only https links; the host is shown and they open in a new tab; links shared by members always wait for approval; online rooms are shown only to the class or to people signed up, shortly before the start |
+| Grades and class work | Only the student, that class's teachers and the advisor; other leaders and classmates never see them; a grade can't be saved over a newer version of the work |
+| Public pages | Courses, public events and news name no student: events show spots left (never who signed up) and the place only when staff chose to, news is signed by the club, and the certificate check shows no name |
 | Under-13 users | Age question at sign-up; posting gated until advisor confirms parent consent |
 | Pressure/competition | Private progress, opt-in leaderboards, weekly forgiving streaks |
 | Account recovery | Advisor resets to a temporary password; user must change it on next sign-in |
@@ -184,6 +210,9 @@ flowchart LR
   drizzle-kit and applied at container start under an advisory lock.
 - **Auth**: Better Auth (username + admin plugins), invite-code sign-up, 30-day sessions.
 - **Real-time**: short polling backed by the DB (live quiz) — works with multiple replicas.
+- **Cross-module features** read small per-module contracts: `searchSources` (site search), `calendarSource` (calendar and
+  "Your week"), `moderationSources` (queue and reports), hub widgets. Each source applies its module's own visibility rules.
+- **No job runner**: scheduled announcements go live by time in the query; the next page view sends their notification once.
 - **Delivery**: GitHub Actions (lint, typecheck, unit/DB tests, migrate+seed, build, Playwright e2e) → Docker
   image → ACR → Container Apps revision → health smoke test.
 - **Infra as code**: [`infra/main.bicep`](../infra/main.bicep).
@@ -198,8 +227,8 @@ Details and service APIs: [`ARCHITECTURE.md`](./ARCHITECTURE.md).
 
 All learning and game content lives in [`content/`](../content) as Markdown/JSON and is loaded by module seeds:
 courses & lessons, quiz banks (with sources for factual questions), speech timing presets, 150 Table Topics,
-evaluation rubric, 50 writing prompts, Civicle words, public-domain typing passages, and verified Bellevue
-volunteer opportunities. Content must be original, accurate, age-appropriate, non-partisan, and English.
+evaluation rubric, writing prompts, a resource library of checked links plus original club guides, and verified Bellevue
+volunteer opportunities (Civicle words and typing passages wait on a branch for the games). Content must be original, accurate, age-appropriate, non-partisan, and English.
 Club facts (schedule, advisor, leader) live only in [`src/config/club.ts`](../src/config/club.ts).
 
 ---
@@ -234,6 +263,27 @@ Club facts (schedule, advisor, leader) live only in [`src/config/club.ts`](../sr
 | 24 | Blog posts need editorial review (`/admin/blog`) before going public, show the display name only, have no comments, and writers can ask for a takedown; student leaders never review their own posts | The blog is the only public student writing; minors' names stay minimal and they keep control of what's online | 2026-12-06 |
 | 25 | Volunteer hours are self-logged, private to the member and the advisor (leaders don't see them), approved by an admin who isn't the logger; the only shared number is the anonymous club total | Service records matter for school/awards, so a trusted adult verifies them; no comparison between students | 2026-12-06 |
 | 26 | M4 "Play" (farm, kitchen, arcade games, leaderboards, club goals) is on hold; nothing starts until the owner asks | Owner choice after M3 shipped | 2026-12-06 |
+| 27 | M6 "learning platform" comes next: classes, events, announcements/news, resources, Writing Lab, public courses with certificates, search, calendar, insights, help | Owner asked for a mature, professional site for online learning, attending class, publishing information, organizing activities and sharing | 2026-12-24 |
+| 28 | Menus, hub, home page and achievements only show modules in `LIVE_MODULES`; coins are hidden until the games ship | "Coming soon" tiles and a currency without a use made the site look unfinished | 2026-12-24 |
+| 29 | A class is a teacher-led layer on top of courses; leaders manage only the classes they teach; grading is tied to the attempt the teacher read | Student leaders teach peers, so grades need tighter limits than the rest of the console | 2026-12-24 |
+| 30 | Online sessions link to an external meeting room (https), shown only to the class or to people signed up, from 15 minutes before the start | No video of minors in the app; the school's approved tool handles calls | 2026-12-24 |
+| 31 | Public news and public events need the advisor (`announcements.publish_public`); leaders publish to members | Public posts are official statements of the club | 2026-12-24 |
+| 32 | Scheduled announcements go live by time; the next page view claims and sends the one-time notification | No job runner to operate for a small club | 2026-12-24 |
+| 33 | Resources shared by members always wait for approval, even when pre-moderation is off | A link can lead anywhere and can change | 2026-12-24 |
+| 34 | Moderation approvals carry the version of the text that was read | An edit between reading and approving could go live unseen | 2026-12-24 |
+| 35 | Certificates have a public check page that confirms course and date but never shows the name | Proof for schools without publishing a minor's achievements | 2026-12-24 |
+| 36 | Search, calendar and "Your week" read per-module sources that apply their own visibility | One place to look without copying data or access rules | 2026-12-24 |
+| 37 | Insights show club totals without naming students; the per-member report is a separate, audited download | The advisor needs trends and records, not a ranking of children | 2026-12-24 |
+| 38 | Liveness probe without the database (`/api/health/live`); readiness keeps checking it | A database blip shouldn't restart the app | 2026-12-24 |
+| 39 | Leaders publish courses to members; only the advisor puts a course on the public website (`learn_courses.public_listed`) | A public course is club publicity like news and events, and its first lesson is readable by anyone | 2026-12-24 |
+| 40 | A report keeps a copy of what was reported until it is closed; authors can always delete their own posts | Deleting or editing can't hide harm from moderators, and nobody learns from a refused deletion that they were reported | 2026-12-24 |
+| 41 | The due date is for the first version of class work; returned work can be revised afterwards | Teachers usually return work after the due date, and revising is the point of feedback | 2026-12-24 |
+| 42 | Neither an edit nor deleting and writing again publishes text that was hidden, not approved or waiting; only a moderator does | Editing twice used to bring hidden text back without anyone reading it | 2026-12-24 |
+| 43 | Student leaders don't decide about feedback on their own work or reports about it | Otherwise a leader could read or remove criticism of their own speech or draft | 2026-12-24 |
+| 44 | When the advisor pauses or deletes an account or changes its role or parental consent, modules react through account hooks after the change is saved | Event spots are freed and scheduled posts stop, and a failing module never blocks a pause or a deletion | 2026-12-24 |
+| 45 | On a public course, only the advisor changes what visitors read (details, published lessons). Leaders can still work on drafts and take things down; without its first lesson the course leaves the website | Otherwise an edit would put text on the internet that no second person has read | 2026-12-24 |
+| 46 | Text is never overwritten by an older tab, another device or another person: the later save is refused and both versions stay available | Losing an essay costs more than one extra question | 2026-12-24 |
+| 47 | A lost connection, an ended session or a page from before a release is a message in the form, never the error page | School Wi-Fi drops, computers are shared, and releases happen while tabs are open | 2026-12-24 |
 
 ---
 

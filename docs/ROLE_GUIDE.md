@@ -1,6 +1,6 @@
 # Civic Voices — Role Guide: who can do what, and exactly how
 
-Updated 2026-12-06, after milestone M3 (production build `2b25b56`). This guide lists every action each role can take in
+Updated 2026-12-24 for milestone M6 (the learning platform). This guide lists every action each role can take in
 the site and the exact steps in the UI. The owner's quick guide (site addresses, Azure, operations) is
 [`USER_GUIDE.md`](USER_GUIDE.md). When a feature or a screen changes, update both guides.
 
@@ -13,21 +13,22 @@ the site and the exact steps in the UI. The owner's quick guide (site addresses,
   https://ca-civic-voices.happypond-efb65f80.centralus.azurecontainerapps.io (short link:
   https://civicvoices.azurewebsites.net, which redirects there).
 - The site has two areas:
-  - **The members area** has a left sidebar grouped as Home, Learn, Community, Club and Play.
+  - **The members area** has a left sidebar grouped as Home, Learn, Community and Club.
   - **The Admin console** (`/admin`) is only for Student Leaders and the Advisor. Open it with **Admin console** in the
     left sidebar or in the avatar menu (top right).
-- Everything is on the website; there is nothing to install. It works on phones, tablets and computers, in light or
-  dark mode.
+- Everything is on the website; there is nothing to install (a phone can add it to its home screen like an app). It works
+  on phones, tablets and computers, in light or dark mode.
+- Short answers for members are also inside the site: avatar menu → **Help** (`/hub/help`).
 
 ## Roles at a glance
 
 | Role (label on screen) | Who it's for | What they can do | Read |
 | --- | --- | --- | --- |
 | **Advisor / Admin** | The club advisor and other trusted adults | Everything, including members, invites, settings, the audit log, feedback, volunteer approvals | Parts 1–4 |
-| **Student Leader** | Student officers | Everything a Member can, plus moderation, reports, blog review, meetings, hosting Live Quiz, editing courses and quizzes | Parts 1–3 |
-| **Member** | Students | Learn, practice, post (moderated), write for the blog, RSVP and check in, log volunteer hours, earn XP and badges | Parts 1–2 |
+| **Student Leader** | Student officers | Everything a Member can, plus the classes they teach, announcements for members, events, the resource library, moderation, reports, blog review, meetings, hosting Live Quiz, editing courses and quizzes | Parts 1–3 |
+| **Member** | Students | Attend classes, learn, practice, write, post and share (moderated), sign up for events, RSVP and check in, log volunteer hours, earn XP and badges | Parts 1–2 |
 | **Alumni** | Graduates | Same as Member (a Yearbook alumni section is planned) | Parts 1–2 |
-| **Guest** | Parents, guest speakers | Read and learn: courses, practice, Live Quiz, reading the forum and Q&A. No posting, no rewards | Part 1 and Part 5 |
+| **Guest** | Parents, guest speakers | Read and learn: courses, practice, Live Quiz, announcements, events, the library, the forum and Q&A. No classes, sign-ups, posting or rewards | Part 1 and Part 5 |
 
 A person's role comes from the invite code they sign up with. The Advisor can change it later in **Members**
 (`/admin/users`). Invite codes can't create an Advisor/Admin: an admin is made by changing an existing account's role.
@@ -47,21 +48,29 @@ Account states that change what a role can do:
 | --- | --- | --- | --- | --- |
 | Courses, practice, daily challenge, speech timer and Table Topics | ✓ | ✓ | ✓ | ✓ |
 | Join a Live Quiz | ✓ | ✓ | ✓ | ✓ |
+| Search, calendar, announcements, resource library, help | ✓ | ✓ | ✓ | ✓ |
+| Join a class and turn in assignments | — ⁴ | ✓ | ✓ ¹ | — |
+| Sign up for events, vote on event ideas | ✓ | ✓ | ✓ | — |
 | Read the forum, Q&A, meeting schedule, volunteer listings, public blog | ✓ | ✓ | ✓ | ✓ |
-| Post, reply, ask, answer, react; keep a speech log | ✓ | ✓ | ✓ ¹ | — |
+| Post, reply, ask, answer, react; keep a speech log; share resources, event ideas and drafts | ✓ | ✓ | ✓ ¹ | — |
 | Write and submit blog posts in Blog Studio | ✓ | ✓ | ✓ ¹ | — |
-| RSVP and check in at meetings, log volunteer hours, earn XP, coins and badges | ✓ | ✓ | ✓ | — |
+| RSVP and check in at meetings, log volunteer hours, earn XP and badges | ✓ | ✓ | ✓ | — |
 | Send feedback with the **Feedback** button | ✓ | ✓ | ✓ ¹ | ✓ |
 | Host a Live Quiz | ✓ | ✓ | — | — |
+| Create classes and run them (roster, sessions, assignments, grades) | ✓ every class | ✓ classes they teach | — | — |
+| Post announcements to members or leaders | ✓ | ✓ | — | — |
+| Post public news, make an event public, show the site banner | ✓ | — | — | — |
+| Plan events (sign-ups, helpers, check-in, recap) | ✓ | ✓ | — | — |
+| Run the resource library (club picks, staff picks, collections) | ✓ | ✓ ² | — | — |
 | Moderation queue, reports, inline moderation | ✓ | ✓ ² | — | — |
 | Review and publish blog posts | ✓ | ✓ ² | — | — |
 | Manage meetings (check-in, roster, CSV, agenda, minutes, cancel) | ✓ | ✓ | — | — |
 | Edit courses and quizzes | ✓ | ✓ | — | — |
 | Approve volunteer hours, manage volunteer listings | ✓ ³ | — | — | — |
-| Members, invites, settings, audit log, feedback inbox | ✓ | — | — | — |
+| Members, invites, settings, insights, audit log, feedback inbox | ✓ | — | — | — |
 
 ¹ Not while **Waiting for parent**. ² Never on their own content; leaders also can't see who filed a report. ³ Not
-their own hours: another admin has to approve them.
+their own hours: another admin has to approve them. ⁴ The Advisor runs every class, so there's no need to join one.
 
 ## Contents
 
@@ -70,7 +79,7 @@ their own hours: another admin has to approve them.
 - Part 3 — Staff tools: Student Leaders and the Advisor
 - Part 4 — Advisor / Admin: admin-only tools
 - Part 5 — Guests and members waiting for parent consent
-- Appendix A — Rewards: XP, coins and badges
+- Appendix A — Rewards: XP and badges
 - Appendix B — Safety rules everyone should know
 - Appendix C — Not built yet
 
@@ -78,33 +87,82 @@ their own hours: another admin has to approve them.
 
 ## Part 1 — Members: getting started, home and learning
 
-This part covers what everyone does first (the public site, the account), the member's home base (My Hub, achievements, notifications, settings, profile, site feedback) and the four learning tools that have shipped: Courses, Practice, Live Quiz and Speech Studio. It is written for the **Member** and **Alumni** roles, which have the same permissions. Labels in bold are the exact words on screen; "quoted" text is a heading or message.
+This part covers what everyone does first (the public site, the account), the member's home base (My Hub, search, calendar, achievements, notifications, settings, profile, site feedback) and the learning tools: Classes, Courses, Practice, Live Quiz, Speech Studio and Writing Lab. It is written for the **Member** and **Alumni** roles, which have the same permissions. Labels in bold are the exact words on screen; "quoted" text is a heading or message.
 
 Role notes used throughout:
 - **Student Leader** and **Advisor / Admin** can do everything a Member can. Their extra tools (hosting, editing courses and quizzes, moderation) are in their own sections. An admin's role badge in the app reads "Advisor".
-- **Guest** (parents, guest speakers): can learn, practice, join live quizzes, use the speech timer and topics, and send site feedback. Guests can't post and never earn XP, coins or badges.
-- Consent-pending members (signed up as 12 or younger; the advisor hasn't confirmed a parent's permission yet) can read, learn, practice, play and earn rewards, but can't post, write blog drafts, send site feedback, save speech logs or give speech feedback.
+- **Guest** (parents, guest speakers): can learn, practice, join live quizzes, use the speech timer and topics, and send site feedback. Guests can't join classes, sign up for events or post, and never earn XP or badges.
+- Consent-pending members (signed up as 12 or younger; the advisor hasn't confirmed a parent's permission yet) can read, learn, practice, join classes, sign up for events and earn rewards, but can't turn in class work, post, share, write blog drafts, send site feedback, save speech logs or give feedback.
 - Paused accounts can't sign in at all.
 
 ### Visitors: the public site
 
-Anyone can read the public pages without an account. They show club facts, the schedule, published blog posts and the club's policies; everything else is members-only.
+Anyone can read the public pages without an account: club facts, courses, public events, news, the schedule, published blog posts and the club's policies. Everything else is members-only.
 
 #### Browse the public pages
 **Who:** Anyone, signed in or not · **Where:** `/`, `/about`, `/faq`, `/guidelines`, `/privacy`
-1. Use the top navigation: **About**, **Schedule**, **Blog**, **FAQ**, **Join**. On a phone, open the menu button (screen readers: "Open menu"); it also holds the theme switch and **Member sign in**.
-2. Home page (`/`): **Join the club** → `/join`, **Meeting details** → `/schedule`, **See how we keep members safe** → `/privacy`. Further down: **About the club**, **Take a look inside** (jumps to the "Inside the members hub" preview), **Add to calendar**, **All 21 dates**, **All posts**, **Read the privacy notice**, **Community guidelines**, **All questions** and **Email Ms. Liu**.
+1. Use the top navigation: **Courses**, **Events**, **Schedule**, **News**, **About**, **Join**. On a phone, open the menu button (screen readers: "Open menu"); it also holds the theme switch and **Member sign in**.
+2. Home page (`/`): **Join the club** → `/join`, **Meeting details** → `/schedule`, **See how we keep members safe** → `/privacy`. Further down: "Start learning today" with the courses (**All courses**), "Events and news" when there are any (**All events**, **All news**), **Add to calendar**, **All 21 dates**, "Inside the members hub", the latest blog posts (**All posts**), the safety promise and **All questions**.
 3. The closing band offers one path per audience: Students (**How to join**), Parents & guardians (**Read the privacy notice**) and Members (**Member sign in**, or **Open My Hub** when you're signed in).
-4. `/about`: mission, "At a glance" facts with **Meeting schedule**, "The people behind the club" (**Email Ms. Liu**), connections, values and the safety promise (**Privacy notice**, **Community guidelines**).
+4. `/about`: mission, "At a glance" facts with **Meeting schedule**, "The people behind the club" (**Email Ms. Liu**), connections, values and the safety promise.
 5. `/faq`: questions grouped under About the club, Joining, Meetings, The members hub, Safety & privacy. Click a question to open its answer; "Still have a question?" has **Email Ms. Liu**.
-6. `/guidelines` (seven sections, from "Be kind" to "If guidelines are broken") and `/privacy` ("The short version", then nine sections including the "Who can see what" table).
-7. Footer: **Member sign in**, **My Hub**, **Meeting calendar**, **Community guidelines**, **Privacy** and **Contact Ms. Liu (Advisor)**.
+6. `/guidelines` (community guidelines) and `/privacy` ("The short version", then nine sections including the "Who can see what" table).
+7. Footer: everything public in columns (Learn, Club, Members, Policies & contact), including **Check a certificate** and **Contact Ms. Liu**.
 
 **What happens:** Nothing is saved. Email links open your email app with a subject already filled in.
 
 **Rules & limits:**
 - The sun/moon button (screen readers: "Change theme") offers **Light**, **Dark** and **System**; the choice is stored in your browser only.
 - Signed-in visitors see **Open My Hub** instead of **Member sign in** in the header.
+
+#### Browse the course catalog
+**Who:** Anyone · **Where:** **Courses** in the top navigation (`/courses`, `/courses/[courseSlug]`)
+1. Filter with **All**, **Write**, **Speak** or **Engage**, then click a course (**See what's inside**).
+2. The course page shows "What you'll learn", every lesson with a summary and its length, the "Sources" and "Who it's for".
+3. Click **How to join**, or **Member sign in**, which opens the course after you sign in. When you're already signed in, you see **Open the course** instead.
+4. **Share this course** offers **Copy link**, **Email a link** and, on devices that support it, **More options…**.
+
+**Rules & limits:** Read-only. Only the courses that Ms. Liu has put on the public website appear, and lessons after the first are for members. These pages never show the questions, the answers or anything about a member.
+
+#### Read a sample lesson
+**Who:** Anyone · **Where:** **Read a sample lesson** on `/courses`, or **Read the first lesson** on a course page (`/courses/[courseSlug]/preview`)
+1. Read the lesson and try its activity. "On this page" jumps to a section.
+2. The end ("That was lesson 1 of …") says what comes next and what the full course includes, with **How to join** and **Member sign in**.
+
+**Rules & limits:** The first lesson of every course on `/courses` is open in full. The questions, notes and progress need an account. When you're signed in, `/courses` shows **Open my courses** instead of the sample lesson button.
+
+#### Check a certificate
+**Who:** Anyone with a certificate or its code · **Where:** `/certificates`, or the QR code on the certificate
+1. Scan the QR code. Or open `/certificates`, type the code printed next to the QR code (like `CV-7KQ2-M9XP`) into **Certificate code** and click **Check certificate**.
+2. Compare the course and the date with the certificate in front of you. The page never shows who earned it.
+
+**What happens:** A real certificate shows "Valid certificate", the course, the date and the club's name. **See what the course covers** opens the public course page, if the course has one; **Check another code** starts again.
+
+**Rules & limits:** Small letters and missing dashes are fine. "That doesn't look like a certificate code…" means a character is missing or wrong. "We couldn't find that certificate" means no certificate has this code: there's a typo, or the account was deleted. Up to 40 checks per 10 minutes from one network, then "Please wait a moment".
+
+#### See public events
+**Who:** Anyone · **Where:** **Events** in the top navigation (`/events`, `/events/<slug>`)
+1. Select **Events**. Each card shows the date, the kind of event, how many spots are left, the time and the place. The last card, "Tuesday club meetings", opens the meeting schedule. "Recent events" lists up to six that are over.
+2. Select an event to read "What to expect" and, when the organizers added them, the closing time for sign-ups and a note "For families".
+3. **Add to calendar** downloads the event as a calendar file. **Share** offers **Copy link** and **Email a link**.
+4. Members select **Member sign-up**, or **Sign up in the hub** when they're already signed in. For everyone else there is **How to join the club**.
+
+**What happens:** Nothing is saved, and visitors can't sign up. If an event is cancelled, its page stays and says "This event is cancelled." without the reason.
+
+**Rules & limits:** Only events the Advisor made public are here; any other link says "We couldn't find that event". The place reads "Location shared with members" unless the organizers chose to show it. These pages never show who signed up, who helps, the online link or the recap.
+
+#### Read club news and follow the RSS feed
+**Who:** Anyone · **Where:** **News** (`/news`, `/news/<slug>`, `/news/feed.xml`)
+1. Select **News** in the top navigation. "Announcements" shows one announcement large (a pinned one, or else the newest), then the others by date. **Previous** and **Next** appear when there are more than nine.
+2. Select an announcement to read it. **Share** offers **Copy link** and **Email a link**. **All news** goes back to the list.
+3. "Stories from members" shows the three newest blog posts. **All stories** opens the blog.
+4. To follow the news, select **RSS feed**, or **Copy feed address** under "Follow the feed", and add the address to a news reader.
+
+**What happens:** Nothing is saved. The feed lists the 20 newest public announcements: title, link, date, category and summary.
+
+**Rules & limits:**
+- Announcements are signed "Civic Voices", never with a person's name. Stories show the writer's display name, as on the blog.
+- When an announcement ends or is taken down, it leaves the page and the feed, and its link says "This announcement isn't available". A news reader may keep the copy it already has.
 
 #### Check the meeting schedule
 **Who:** Anyone · **Where:** **Schedule** (`/schedule`) and the home page
@@ -120,15 +178,15 @@ Anyone can read the public pages without an account. They show club facts, the s
 - Meetings are Tuesdays, 4:20–5:20 PM Pacific, at BASIS Independent Bellevue, from January 5 to May 25, 2027.
 - These public pages follow the term plan. Special meetings and cancellations show up in the calendar feed and on the members-only Meetings pages.
 
-#### Add club meetings to your calendar
-**Who:** Anyone · **Where:** **Add to calendar** on `/schedule`, the home page and every meeting ticket (`/calendar.ics`)
-1. Click **Add to calendar**. Your browser downloads `civic-voices-meetings.ics` with every meeting of the term.
+#### Add club dates to your calendar
+**Who:** Anyone · **Where:** **Add to calendar** on `/schedule` and the home page, or **Subscribe** on the members' **Calendar** page (`/calendar.ics`)
+1. Click **Add to calendar**. Your browser downloads `civic-voices-calendar.ics` with every meeting of the term and every public event.
 2. Open it with your calendar app, or subscribe to the full address of `/calendar.ics` in the app so later changes and cancellations reach your calendar.
 
-**What happens:** Meetings appear as "Civic Voices club meeting" (special meetings use their own title). Cancelled meetings become "Cancelled: …" and stop blocking your time.
+**What happens:** Meetings appear as "Civic Voices club meeting" (special meetings use their own title), events as "Civic Voices: <title>". Cancelled ones become "Cancelled: …" and stop blocking your time.
 
 **Rules & limits:**
-- The feed has titles, times, the club's regular location and a link. It never contains agendas, minutes, cancellation reasons or any member details.
+- The feed has titles, times, public places and a link. It never contains members-only events, classes, agendas, minutes, reasons or any member details.
 - `/calendar.ics?date=YYYY-MM-DD` returns one meeting; a date without a meeting answers "No meeting on that date."
 
 #### Read the public blog
@@ -171,7 +229,7 @@ Anyone can read the public pages without an account. They show club facts, the s
 
 **What happens:** You're sent to `/login?next=<that page>` ("Welcome back"). After you sign in, you land on the page you asked for.
 
-**Rules & limits:** Members-only areas are `/hub`, `/learn`, `/practice`, `/live`, `/speech`, `/writing`, `/forum`, `/qa`, `/yearbook`, `/meetings`, `/volunteer`, `/farm`, `/kitchen`, `/arcade`, `/feedback`, `/studio`, `/u`, `/admin` and `/change-password`.
+**Rules & limits:** Members-only areas are `/hub`, `/search`, `/announcements`, `/classes`, `/learn`, `/practice`, `/live`, `/speech`, `/writing`, `/forum`, `/qa`, `/resources`, `/meetings`, `/volunteer`, `/feedback`, `/studio`, `/u`, `/admin` and `/change-password`.
 
 ### Your account
 
@@ -194,7 +252,7 @@ Accounts use a username and password: no email, phone number or photo. Sign-up n
 **What happens:**
 - Your role comes from the invite: Member, Student Leader, Alumni or Guest. An invite never creates an admin.
 - You're signed in and land on `/hub?welcome=1`, which opens the welcome tour. If automatic sign-in fails, you go to `/login` with "Your account is ready — sign in to get started."
-- Everyone except guests gets the **Welcome Aboard** badge (+20 coins). The advisor gets a "… joined Civic Voices" notification.
+- Everyone except guests gets the **Welcome Aboard** badge. The advisor gets a "… joined Civic Voices" notification.
 
 **Rules & limits:**
 - Invite code: required, up to 40 characters. Case, spaces and dashes are fixed for you (`civic 7kq2 m9xp` works). Problems: "We couldn't find that invite code…", "…is no longer active…", "…has expired…", "…has already been used…".
@@ -214,7 +272,7 @@ Accounts use a username and password: no email, phone number or photo. Sign-up n
 **What happens:** Until then, every members page shows "Posting unlocks after your advisor confirms parent permission." and My Hub shows the "Almost ready to post" card listing what works now and what unlocks later.
 
 **Rules & limits:**
-- You can already read everything, take lessons, quizzes and challenges, join live quizzes, use the speech timer and topics, and earn XP, coins and badges.
+- You can already read everything, take lessons, quizzes and challenges, join live quizzes, use the speech timer and topics, and earn XP and badges.
 - Locked until confirmed: posting in the forum and Q&A, blog drafts, site feedback, saving speech logs, and inviting or giving speech feedback. The **Feedback** and **Blog Studio** links are hidden from the sidebar.
 
 #### Take the welcome tour
@@ -276,33 +334,63 @@ My Hub is each member's home base: what's next, private progress, notifications 
 
 #### Find your way around the members area
 **Who:** Every signed-in role · **Where:** every members page
-1. Sidebar groups: Home (**My Hub**, **Achievements**, **Feedback**), Learn (**Courses**, **Practice**, **Live Quiz**, **Speech Studio**, **Writing Lab**), Community (**Forum**, **Q&A**, **Yearbook**, **Blog Studio**), Club (**Meetings**, **Volunteer**) and Play (**Farm**, **Kitchen**, **Arcade**). Leaders and admins also get **Admin console** under "Leaders".
-2. Collapse or expand the sidebar with the button at the top left (screen readers: "Toggle Sidebar") or Ctrl+B / Cmd+B. On a phone the same button slides the menu in.
-3. The top bar shows where you are (e.g. "Learn / Courses"), your level and coins, **Feedback**, the bell and your avatar.
-4. Under the top bar: the advisor's announcement (with **Details** when it links somewhere) and, for consent-pending members, the posting banner.
+1. Sidebar groups: Home (**My Hub**, **Calendar**, **Announcements**, **Achievements**, **Feedback**), Learn (**Classes**, **Courses**, **Practice**, **Speech Studio**, **Writing Lab**, **Live Quiz**), Community (**Forum**, **Q&A**, **Resources**, **Blog Studio**) and Club (**Meetings**, **Events**, **Volunteer**). Leaders and admins also get **Admin console** under "Leaders".
+2. A number next to **Announcements** counts the ones you haven't read.
+3. Collapse or expand the sidebar with the button at the top left (screen readers: "Toggle Sidebar") or Ctrl+B / Cmd+B. On a phone the same button slides the menu in.
+4. The top bar shows where you are (e.g. "Learn / Courses"), **Search**, your level, **Feedback**, the bell and your avatar. The avatar menu has **My profile**, **Settings**, **Help** and **Appearance**.
+5. Under the top bar: the site banner, when the advisor shows one (with **Details** when it links somewhere), and, for consent-pending members, the posting banner.
 
-**Rules & limits:**
-- Hidden when you can't use them: **Blog Studio** for guests and consent-pending members, **Feedback** for consent-pending members, the level and coin pills for guests.
-- **Writing Lab**, **Yearbook**, **Farm**, **Kitchen** and **Arcade** aren't built yet. They open "This space is still growing" with **Back to My Hub**.
+**Rules & limits:** Hidden when you can't use them: **Blog Studio** for guests and consent-pending members, **Feedback** for consent-pending members, the level pill for guests.
 
 #### Read your hub
 **Who:** Every signed-in role · **Where:** Home → **My Hub** (`/hub`)
-1. The greeting uses the time of day in club time ("Good morning", "Good afternoon", "Good evening", or "Hello" late at night) and your first name (guests and the advisor see their full display name). The line under it says "Club meets today at 4:20 PM — see you there!" on meeting days, "Club is meeting right now — come on in!" during a meeting, and otherwise a short encouragement.
-2. Private stats row: "Level" (XP still needed for the next level; links to Achievements), "Coins", "Streak" (weeks in a row) and "Badges" ("of 33 earned · see them all").
-3. Main column: "Next club meeting", then the learning and community widgets, then "Notifications" (your 5 newest; **See all** or "See all · N new"). Opening one marks it read.
-4. Side column: "How classmates see you" (alumni, guests and admins see "How members see you") with **My profile** and **Edit profile** (or **Pick avatar** while you still have the default fox on teal), "Recent badges" (your 3 newest, plus a "Next up" level or streak goal with a progress bar; **All badges**), then the side widgets.
-5. "Everything in the club" at the bottom: every Learn, Community, Club and Play space. Open ones are links; Writing Lab, Yearbook, Farm, Kitchen and Arcade show **Coming soon**.
+1. The greeting uses the time of day in club time ("Good morning", "Good afternoon", "Good evening", or "Hello" late at night) and your first name (guests and the advisor see their full display name).
+2. **Happening now** appears at the top while a class, meeting or event you can attend is in progress, with a button that opens it.
+3. "Next club meeting" is next to **Your week**: your classes, due dates, meetings and events of the next seven days (**Calendar** opens the full view).
+4. "Announcements" shows up to three that are unread, pinned or waiting for your confirmation.
+5. Below that, the main column has things to continue and the side column has "Your progress" (level, XP to the next level, weekly streak, badges and the next badge goal) and what's new. See "Use the hub widgets".
+6. "Everything in the club" at the bottom links to every space.
 
 **Rules & limits:**
-- Guests see "You're exploring as a guest" (**How rewards work**) instead of the stats row, and no "Recent badges".
+- Guests see "You're exploring as a guest" instead of "Your progress".
 - The weekly streak is forgiving: one quiet week doesn't break it; it resets after two or more weeks without earning anything.
 - `/hub?denied=1` (after opening a staff-only page) shows the toast "You don't have access to that page".
+
+#### Search the whole site
+**Who:** Every signed-in role · **Where:** **Search** in the top bar, or Ctrl+K (⌘ K on a Mac) on any members or admin page
+1. Press the shortcut or click **Search**. Before you type, you see quick actions (such as **Ask a question**) and every page you can open. Typing an action's name finds it, too.
+2. Type at least two letters. Results appear as you type, grouped by kind: courses and lessons, your classes, announcements, events, resources, quizzes, Q&A, forum, blog, meetings, volunteering and help.
+3. Use the arrow keys and Enter, or click a result. **See all results for “…”** opens the results page (`/search`), where you can filter by kind and select **Show more**.
+
+**Rules & limits:** Every word you type must match. You only find what you may open: never drafts, other people's class work, or posts waiting for approval. Searches aren't saved.
+
+#### Use the calendar
+**Who:** Every signed-in role · **Where:** Home → **Calendar** (`/hub/calendar`)
+1. Read the month, or switch to **List**. Phones always show the list. **Today** and the arrows change the month.
+2. Filter with **Everything**, **Classes**, **Meetings**, **Events** or **Due dates**.
+3. Select an item to open it. A tag shows where you stand, for example "Going", "Signed up", "To do" or "Turned in". Cancelled items stay visible, crossed out.
+4. "Add club dates to your own calendar" has **Subscribe** and **Copy link** for the public feed.
+
+**Rules & limits:** You see club meetings, published events, and only your own classes and assignments. Classes and due dates aren't in the public feed.
+
+#### Get help
+**Who:** Every signed-in role · **Where:** avatar menu → **Help** (`/hub/help`)
+1. Type what you want to do in **Search help**, or open a question. Leaders and the advisor also see topics about their tools.
+2. "Still stuck?" links to Q&A and **Send feedback**.
+
+#### When something doesn't go through
+**Who:** Everyone signed in · **Where:** any form or button
+1. "That didn't go through. Check your connection, then try again.": what you typed is still there. Check the Wi-Fi, then press the button again.
+2. "You're signed out. Sign in again in another tab, then try again. What you typed is still here.": do that with your own account, come back to this tab and press the button again.
+3. "The site was updated while this page was open. Copy anything you want to keep, then reload the page.": the page works again after that.
+
+**Rules & limits:** Class work, Writing Lab drafts and lesson notes save by themselves and say so when they can't. If you leave a page with unsaved text, most editors ask first.
 
 #### Collect the daily check-in reward
 **Who:** Member, Alumni, Leader, Admin, consent-pending included (Guest: no rewards) · **Where:** `/hub`
 1. Open My Hub. Nothing to click.
 
-**What happens:** The first hub visit of each club day (Pacific time) gives +5 XP and +5 coins and the toast "Thanks for checking in today!". It also keeps your weekly streak going. If you level up, you see "You reached level N!".
+**What happens:** The first hub visit of each club day (Pacific time) gives +5 XP and the toast "Thanks for checking in today!". It also keeps your weekly streak going. If you level up, you see "You reached level N!".
 
 **Rules & limits:** Once per club day; the reward can't be repeated by refreshing.
 
@@ -318,36 +406,43 @@ My Hub is each member's home base: what's next, private progress, notifications 
 **Rules & limits:** Guests see "Guests can follow the schedule — RSVPs are for club members." After the last meeting the card reads "That's a wrap for this term".
 
 #### Use the hub widgets
-**Who:** Depends on the widget (below) · **Where:** `/hub`, between the meeting card and Notifications, and in the side column
-1. "Pick up where you left off" / "Your next chapter" (everyone): the next lesson, "Lesson N of M", minutes, your progress; **Continue** or **Start learning**; **All courses**. Hidden once you've finished every course.
-2. "A little practice, every day" (everyone): today's challenge, or "Today's challenge is in the books."; your totals; **Today's challenge** or **Review my answers**; **Quiz library**.
-3. "Questions you could help with" (can post): up to 3 unanswered Q&A questions from others, each with **Answer**; **All unanswered**. Hidden when none are waiting.
-4. "Recent discussions" (everyone): the 4 newest published forum threads; **Open the forum**.
-5. Side column "Your attendance" (members, not guests): "N of M meetings attended so far", this month, last check-in; **All meetings**. Appears after the first meeting has been held.
-6. Side column "Your voice is growing" (everyone): speeches practiced, feedback received, review requests waiting for you; **View feedback requests** or **My speech log**. Hidden until you have a speech or a request.
-7. Side column "Your drafts" (blog writers with a draft or a post in review): **Continue writing** or **Read the note**; **All my posts**. Otherwise "Fresh from the blog" shows the newest post (**All posts**, and **Start a post** for writers).
-8. Side column "Your service hours" (members, not guests): approved hours, entries waiting for review, the next hours badge; **Log hours**, **Service record**; **My log** or **Opportunities**.
+**Who:** Depends on the widget (below) · **Where:** `/hub`, under the announcements
+1. Main column:
+   - "Your classes" (class members and teachers): the next session, work that is due soon or missing, and returned work; **All classes**.
+   - "Coming up" (everyone): up to three events, the ones you signed up for first; **All events**.
+   - "Pick up where you left off" / "Your next chapter" (everyone): the next lesson with **Continue** or **Start learning**; **All courses**.
+   - "On your desk" (when you have something to write or read): your latest draft with its word goal, new feedback, and drafts
+     looking for a reader; **My desk**.
+   - "Daily challenge" (everyone): **Today's challenge** or **Review my answers**; **Quiz library**.
+   - "Questions you could help with" (can post): up to 3 unanswered Q&A questions, each with **Answer**; **All unanswered**.
+   - "Recent discussions" (everyone): the newest forum threads; **Open the forum**.
+2. Side column:
+   - "Your attendance" (members, not guests): meetings attended so far. Appears after the first meeting has been held.
+   - "Your voice is growing" (everyone): speeches practiced, feedback received, review requests waiting for you.
+   - "Your blog posts" (blog writers with a draft or a post in review): **Continue writing** or **Read the note**. Otherwise "Fresh from the blog" shows the newest post.
+   - "Your service hours" (members, not guests): approved hours, entries waiting for review, the next hours badge; **Log hours**, **Service record**.
+   - "Fresh in the library" (everyone): the newest resources; **Library**.
+   - "Notifications": your three newest; **See all**.
 
 **What happens:** Widgets show only your own progress (plus published club content) and hide themselves when they have nothing useful to show.
 
-#### Check your level, coins and streak from the top bar
-**Who:** Member, Alumni, Leader, Admin (Guest: hidden) · **Where:** the level pill and coin pill in the top bar
+#### Check your level and streak from the top bar
+**Who:** Member, Alumni, Leader, Admin (Guest: hidden) · **Where:** the level pill in the top bar
 1. Click the level pill.
 
-**What happens:** A panel shows "Level N", total XP, the XP left to the next level, "Coins", "Weekly streak" ("N wk" or "Start one!") and **Badges & achievements**.
+**What happens:** A panel shows "Level N", total XP, the XP left to the next level, "Weekly streak" ("N wk" or "Start one!") and **Badges & achievements**.
 
 #### View your achievements
 **Who:** Every signed-in role (Guest: no summary or XP history) · **Where:** Home → **Achievements** (`/hub/achievements`)
-1. Summary card: your level, total XP, progress bar, "N of 33 badges", streak and coins.
-2. "Badge collection": every badge, grouped as Milestones, Learning, Community, Club life and Play ("N of M" each). Earned badges show "Earned <date>" and their coin bonus; locked ones explain how to earn them, show a progress bar for level and streak badges, or **Opens soon** when their space isn't built yet.
+1. Summary card: your level, total XP, progress bar, badges and streak.
+2. "Badge collection": every badge you can earn today, grouped as Milestones, Learning, Community and Club life. Earned badges show "Earned <date>"; locked ones explain how to earn them, with a progress bar for level and streak badges.
 3. "How levels work": levels 1–10 (further once you get close) with the XP each starts at, "You are here", "Reached" or "N XP to go".
-4. "Ways to earn XP", with live amounts: visit your hub 5 XP, check in at a meeting 30 XP, finish a lesson 20 XP, finish a practice quiz 5–30 XP, daily challenge 15 XP, log a practice speech 15 XP, have your answer accepted 20 XP, get a blog post published 50 XP, volunteer 10 XP per approved hour.
-5. "Your XP history" ("Only you can see this."): every award grouped by day ("Today", "Yesterday", dates) with the reason, time and "+N XP · +N coins".
-6. "Club goals": "Club goals are coming" (not built yet).
+4. "Ways to earn XP", with live amounts. Appendix A has the same list.
+5. "Your XP history" ("Only you can see this."): every award grouped by day ("Today", "Yesterday", dates) with the reason, time and XP.
 
 **Rules & limits:**
 - Level n starts at 50 × n × (n − 1) XP (level 2 at 100, level 3 at 300, level 5 at 1,000). Levels 5, 10 and 20 each earn a badge; so do 4- and 12-week streaks.
-- Daily limits cap most rewards; badges add bonus coins. Nothing is ever taken away.
+- Daily limits cap most rewards. Nothing is ever taken away.
 - History shows your most recent activity ("Showing your most recent activity." when older entries are cut off).
 - Guests see "Here's what members can earn" and no XP history.
 
@@ -388,7 +483,7 @@ My Hub is each member's home base: what's next, private progress, notifications 
 **Who:** Member, Alumni, Leader, Admin (Guest: can't opt in) · **Where:** Settings → **Privacy**
 1. Turn **Show me on club leaderboards** on or off. It saves immediately.
 
-**What happens:** When on, members can see your display name, avatar and level or scores on club leaderboards. Today that means the Live Quiz podium. Coins and history always stay private.
+**What happens:** When on, members can see your display name, avatar and level or scores on club leaderboards. Today that means the Live Quiz podium. Your XP history always stays private.
 
 **Rules & limits:**
 - Off by default. 20 switches per 10 minutes.
@@ -411,12 +506,12 @@ My Hub is each member's home base: what's next, private progress, notifications 
 #### View your profile and other members' profiles
 **Who:** Every signed-in role · **Where:** avatar menu → **My profile**, or click anyone's name chip (`/u/[username]`)
 1. Everyone who's signed in sees: avatar, display name, @username, role badge, grade, "Joined <month year>" and "Badges" with earn dates.
-2. On your own profile you also see "This is how members see your profile…", **Edit profile**, a "Progress" card ("Only you can see this": level bar, coins, streak, recent XP, **Full XP history**) and "Meeting attendance".
+2. On your own profile you also see "This is how members see your profile…", **Edit profile**, a "Progress" card ("Only you can see this": level bar, streak, recent XP, **Full XP history**) and "Meeting attendance".
 
 **What happens:** Read-only.
 
 **Rules & limits:**
-- Other members, including student leaders, never see your level, XP, coins, streak, history or attendance.
+- Other members, including student leaders, never see your level, XP, streak, history or attendance.
 - The advisor sees them, labeled "Advisor view — private to this member and admins", and has **Manage member**.
 - Paused members' profiles show "We couldn't find that member" to everyone but admins. Emails are never shown.
 
@@ -504,76 +599,235 @@ Tell the club team about bugs, ideas and content mistakes. Each item is a privat
 - The AI assistant sees your message, the attached details and your role. It's never given your name or username; you appear to it as a code like `member-1a2b3c`. Everything it writes is labeled AI, and the advisor can hide its replies.
 - Every team action is recorded in the audit log.
 
+### Classes
+
+A class has teachers, live sessions (online, in person or both), materials, and assignments with due dates. The teachers are Student Leaders or the Advisor; how they run a class is in Part 3. **Courses** are something else: lessons you take on your own, whenever you like.
+
+- Members, Alumni and Student Leaders can join classes. The Advisor runs every class, so there is nothing for them to join.
+- *Guests* can read what an open class is about, but can't join. Their page says "Classes are for club members".
+- *Members waiting for parent consent* can join, read everything and attend sessions. They can't write or turn in work: assignments say "You can't turn in work yet" until the Advisor confirms a parent's permission.
+
+#### Find your classes
+**Who:** Member, Alumni, Leader (Guest: open classes only) · **Where:** Learn → **Classes** (`/classes`)
+1. A session that is on, or about to start, is at the top, marked **Live now** or **Starting soon**.
+2. "Your classes" has a card for each class with its teachers, the next session, "N to do" and "N returned". Click a card to open the class.
+3. "To do" lists what you can still turn in: missing work first, then by due date. "Returned to you" has work that came back in the last two weeks, with your score.
+4. "Open classes" are the ones any member can join. "Past classes" have ended, but you can still look back at them.
+
+**What happens:** Sessions and due dates are also in your **Calendar**. **My Hub** shows your next session, work that is missing or due in the next 7 days, and what came back.
+
+**Rules & limits:** Classes you lead are under "Classes you teach". **Manage** opens the teacher console; **Student view** shows what your students see.
+
+#### Join a class
+**Who:** Member, Alumni, Leader (also Waiting for parent) · **Where:** **Classes** → "Have a class code?" or "Open classes"; also **Join with a code** (`/classes/join`)
+1. With a code: type the six letters and numbers from your teacher under **Class code** and click **Continue**. Scanning your teacher's QR code does this step for you.
+2. Without a code: click a class under "Open classes" to read "About this class".
+3. Check that it's the right class: you see its title, teachers, schedule and size. If a code opened the wrong one, click **Enter another code**.
+4. Click **Join this class**.
+
+**What happens:** The class opens with a message that starts "You're in!" Your teachers and classmates can see that you joined.
+
+**Rules & limits:**
+- "That code doesn't match a class you can join. Check it with your teacher and try again.": the code is mistyped, or the class isn't taking new students. After 10 wrong codes in 10 minutes you have to wait.
+- A full class says "This class is full. Ask the teacher if a spot opens up."
+- "We can't find that class": the link is wrong, or the class is only for people in it. Ask its teacher for a code.
+- A teacher can also add you. You then get the notification "You're in <class>".
+
+#### Find your way around a class
+**Who:** Everyone in the class · **Where:** **Classes** → a class (`/classes/[classId]`)
+1. **Overview**: the next session, your to-dos, "Class updates" from your teachers, "Your progress" and "About this class".
+2. **Sessions**: "Coming up" and "Past sessions".
+3. **Assignments**: "To do", "Turned in", "Returned" and "Not turned in". The number on the tab is how many you can still turn in; it's highlighted when one is missing.
+4. **Materials**: handouts, courses, lessons, quizzes and library resources open on this site. Links to other sites show the site's name and open in a new tab. "Not available" means the link is broken: tell your teacher.
+5. **People** and **Grades**: see "See your classmates and your grades" below.
+
+**What happens:** You get a notification when a teacher posts an update or an assignment, changes a due date, moves or cancels a session, or returns your work.
+
+**Rules & limits:** You can't reply to class updates. Ask in class or in **Q&A**.
+
+#### Attend a live session
+**Who:** Everyone in the class · **Where:** the class → **Sessions** → a session
+1. Before class, read "The plan" and the "Materials".
+2. Online: click **Join class**. It opens your teacher's meeting room in a new tab. The button works from 15 minutes before the start until the end, and is then on every page of the class. In the last 24 hours before class, the page says when the room opens.
+3. In person: the page shows the place.
+4. Afterwards, "Recap" says what happened, if your teacher wrote one. "Your attendance" shows **Present**, **Late**, **Excused** or **Absent** once your teacher has marked it.
+
+**What happens:** Being marked present or late earns 25 XP per session (up to 50 XP a day), and the first time also the **In Class** badge.
+
+**Rules & limits:**
+- Clicking **Join class** doesn't mark you present. Your teacher takes attendance.
+- A cancelled session is marked **Cancelled**, with the reason if your teacher gave one.
+
+#### Write your work
+**Who:** Everyone in the class, except Waiting for parent · **Where:** the class → **Assignments** → an assignment
+1. Read "Instructions". "Details" says when it's due, whether late work is accepted, and whether you can revise it.
+2. Write under "Your work". **Preview** shows how it will look.
+3. If your work is somewhere else, paste its address in **Link to your work**. It has to start with https://, and your teacher must be able to open it.
+4. There is no save button. Next to "Your work" you see "Saving…", then "Saved at" and the time.
+
+**What happens:** Your teacher can see that you've started, but not what you wrote.
+
+**Rules & limits:**
+- Up to 20,000 characters. You can't upload files; link to them instead.
+- "Couldn't save. Retrying…": keep writing. It saves by itself when the connection is back.
+- Text that isn't saved yet stays in that browser for 48 hours, and only your account gets it back. On a shared computer, wait for "Saved at" before you leave.
+- "You're signed out": click **Sign in again**. You come back to the assignment and your text is saved.
+- "There are two versions of your work": you also changed it in another tab or on another device. Saving is paused, and nothing is replaced until you choose. Click **Compare and choose**, then **Keep the text in this editor** or **Use the other version**. If you leave first, the text in this editor stays in that browser for 48 hours and you're asked again.
+- Stuck? **Ask in Q&A** starts a question. Other members can read it, so don't paste your work.
+
+#### Turn in your work, or take it back
+**Who:** Everyone in the class, except Waiting for parent · **Where:** the assignment
+1. Click **Turn in** and confirm with **Turn in**, or go back with **Keep working**. After the due date the question is "Turn it in late?" and the button **Turn in late**.
+2. Spotted a mistake? Click **Take it back** and confirm with **Take it back**. Change your text, then turn it in again.
+
+**What happens:** You see "Turned in!" and your teachers get a notification. Each assignment earns 20 XP the first time (up to 60 XP a day), and your very first one the **Turned In** badge. While you have work back, your teacher can't read or grade it.
+
+**Rules & limits:**
+- The due minute still counts: "Due 11:59 PM" means before midnight. Later work is marked **Turned in late**. When an assignment is closed, or past due and not taking late work, you see "This can't be turned in anymore".
+- If you also changed the work somewhere else, nothing is turned in until you've checked or chosen the right version.
+- You can't take work back once it's returned, once your teacher has started grading a revision, or when you couldn't turn it in again. After the due date, turning it in again marks it late.
+
+#### Read returned work and revise it
+**Who:** Everyone in the class · **Where:** the notification "Returned: <assignment>", "Returned to you", or **Grades**
+1. Open the assignment. Your score (or "Feedback only") is at the top, with your teacher's feedback below it.
+2. To improve it, click **Revise and turn in again** and change your text. **Not now** closes the editor if you haven't changed anything.
+3. Click **Turn in again** and confirm with **Turn in**.
+
+**What happens:** Your score stays while you revise. Your teacher sees the new version when you turn it in; your score and feedback are then hidden until it's returned again.
+
+**Rules & limits:**
+- "Details" says "You can revise it after it's returned", also after the due date, or "One version only". Closed assignments can't be revised: text you hadn't turned in stays there as "Unfinished revision (not turned in)".
+- Revising on-time work never marks it late, and doesn't earn XP again.
+- "Updated feedback: <assignment>" means your teacher changed something they had already returned.
+
+#### See your classmates and your grades
+**Who:** Everyone in the class · **Where:** the class → **People** or **Grades**
+1. **People** lists teachers and students. Click a name to open the profile.
+2. **Grades** shows your average, the sessions you attended, and the status and score of every assignment.
+
+**Rules & limits:** The average uses returned scores only, weighted by points. Excused sessions don't count. If something looks wrong, talk to your teacher; they can correct it.
+
+#### Leave a class
+**Who:** Everyone in the class · **Where:** the class → **Overview** → "About this class"
+1. Click **Leave class** and confirm with **Leave class**. **Stay** cancels.
+
+**What happens:** You no longer see its sessions, materials or online room. Your teachers keep your turned-in work and attendance, and you get them back if you return. The question says how: join again, use the code, or ask a teacher to add you.
+
+**Rules & limits:** A class that has ended can't be left. It stays under "Past classes".
+
+#### Know who can see what
+**Who:** Everyone · **Where:** Classes
+
+| What | Who can see it |
+| --- | --- |
+| Drafts, work you took back, and revisions you haven't turned in | Only you. Your teachers see that there is one, not what it says. |
+| Turned-in work, scores, feedback and attendance | You, the teachers of that class and the Advisor. Never classmates. |
+| Your name in the class, and its online room, place, plans, recaps, materials and updates | Everyone in the class |
+| Title, summary, schedule, teachers and size of a class | Everyone signed in, if it's an open class; otherwise only people in it or with its code |
+
+**Rules & limits:** A safety filter checks turned-in work for strong language and personal details. It doesn't block anything, but your teacher sees what it found.
+
 ### Courses
 
-Short lessons on writing, speaking and civics, each ending with three knowledge checks. Progress is private. Everyone, including guests and consent-pending members, can learn; guests don't earn rewards. Leaders and admins also edit courses (covered elsewhere).
+Short lessons on writing, speaking and civics. Each lesson ends with three knowledge checks, and finishing a course earns a certificate. Everyone who can sign in can learn, including guests and consent-pending members; guests don't earn XP or badges. Leaders and admins also edit courses (Part 3).
 
 #### Browse the course library
 **Who:** Every signed-in role · **Where:** Learn → **Courses** (`/learn`)
-1. The header shows "Your private notebook · N of M lessons complete".
-2. At the top, "Pick up where you left off" (or "Your next chapter" before you start) shows the next lesson with **Continue** or **Start learning**.
+1. The header shows "Your private notebook · N of M lessons complete" and three tabs: **Courses** (the library), **My learning** (your progress and certificates) and **Notes** (everything you wrote next to lessons).
+2. "Pick up where you left off" (or "Your next chapter" before your first lesson) shows the next lesson. Click **Continue** or **Start learning**. When every lesson is done, you see "Every chapter, explored." instead.
 3. Under "Find your next idea", filter with **All courses**, **Write**, **Speak** or **Engage**.
-4. Each card shows the pillar, level (beginner or intermediate), title, summary, lesson count, minutes, a progress ring and "Explore this course", "Keep going" or "Completed · revisit anytime". Click a card to open the course.
+4. Each card shows the topic, level, title, summary, number of lessons, minutes and a progress ring, with "Explore this course", "Keep going" or "Completed". Click a card to open the course.
 
-**What happens:** When you finish the whole library: "Every chapter, explored."
-
-**Rules & limits:** Only published courses appear. Leaders and admins also see **Manage courses**.
+**Rules & limits:** Only published courses appear. **Search** in the top bar also finds courses, lessons and your own notes. Leaders and admins see **Manage courses**.
 
 #### Open a course
 **Who:** Every signed-in role · **Where:** `/learn/[courseSlug]`
-1. Read "What you’ll take with you".
-2. "Your lesson path" lists the lessons in order with minutes and "Completed" ticks; click any lesson.
-3. The side card shows "Your progress" (or "Course complete"), "N published lessons" and "About N minutes", with **Start course**, **Continue course** or **Revisit a lesson**.
-4. Open **Sources & further reading** for the course's references (links open in a new tab).
+1. Read "What you’ll take with you". "Your lesson path" lists the lessons in order, with minutes and "Completed" on the ones you've done; click any lesson.
+2. The side card shows "Your progress" (or "Course complete"), the number of lessons and the total time. Click **Start course**, **Continue course** or **Revisit a lesson**. Once you finish the course, **View your certificate** is below it.
+3. Under "Go further", **Practice this topic** opens a quiz on the same topic (if there is one), and **Ask about this course** starts a Q&A question that links back to the course.
+4. Open **Sources & further reading** for the references (links open in a new tab).
 
-**Rules & limits:** You can open lessons in any order. Draft courses are invisible to members ("This chapter isn’t available"). Staff see **Edit course** and draft previews.
+**Rules & limits:** You can open lessons in any order. Draft courses are invisible to members ("This chapter isn’t available"). Guests and consent-pending members don't see **Ask about this course**, because they can't post. Leaders and admins see **Edit course** and draft previews.
 
 #### Read a lesson
 **Who:** Every signed-in role · **Where:** `/learn/[courseSlug]/[lessonSlug]`
-1. The header shows "N of M · <course>", "About N minutes, including the activity" and **Jump to knowledge checks**.
-2. Read the lesson and try its activity.
-3. "In this course" on the side lists every lesson; **Back to the course** returns.
+1. The header shows the lesson's number, "About N minutes, including the activity", **Jump to knowledge checks** and **Print lesson** (prints the reading only, without questions or notes).
+2. Read the lesson and try its activity. The thin line at the top of the window shows how far you've read.
+3. Use "On this page" to jump to a section. On a wide screen it stays next to the text and marks where you are; on a smaller one it's a fold-out above the text.
+4. Around the checks are **Previous lesson** and **Next lesson**, **Practice this topic**, **Ask about this lesson**, every lesson "In this course" and **Back to the course**.
+
+**Rules & limits:** Reading alone doesn't complete a lesson; answering the three checks does. Leaders and admins see **Edit lesson**.
+
+#### Take notes in a lesson
+**Who:** Every signed-in role · **Where:** "My notes" on every lesson page
+1. Type in the box next to the text. On a smaller screen, click **Notes** at the bottom right first.
+2. There's no save button. The note saves about a second after you stop typing, and when you leave the box or the lesson. Under the box you see "Saving…", then "Saved" with the date and time.
+3. To remove the note, clear the text. All your notes are together in the **Notes** tab, on any device you sign in on.
+
+**Rules & limits:**
+- One note per lesson: plain text, up to 5,000 characters. A longer text isn't cut off, but it saves only once you shorten it ("Shorten it by N characters to save it").
+- "Couldn't save, retrying…": keep the page open. The text stays in the box and saves when the connection is back.
+- "Not saved: you're signed out." or "Not saved: this page was opened with another account.": your text stays in the box. Sign in with your own account in another tab, then come back to this page. On a shared computer, a note is never saved to someone else's account.
+- "You also changed this note somewhere else" (another tab or device): choose **Keep the text above** or **Use the other version**.
 
 #### Answer the lesson checks
 **Who:** Every signed-in role (Guest: no rewards) · **Where:** the end of the lesson ("Check your understanding")
-1. Choose one answer for each of the three questions (each has 3–4 choices).
-2. Click **Complete lesson & see feedback** ("Saving your learning…").
+1. Choose one answer for each of the three questions and click **Complete lesson & see feedback**.
+2. Read the feedback: "You’ve got it" or "An idea to take with you", your answer, "A helpful correction" if it was wrong, and an explanation.
+3. Click **Next lesson** or **See your course progress**. After the last lesson it's **Back to the course**, or "Still to do: …" if you skipped one.
 
-**What happens:**
-- "Lesson complete. Nicely done." and "You matched N of 3 answers on your first try."
-- Each check then shows "You’ve got it" or "An idea to take with you", "You chose: …", "A helpful correction: …" (when wrong) and the explanation.
-- First completion: +20 XP and +10 coins, the **First Steps** badge for your first lesson, and any new badges listed.
-- Buttons: **Next lesson** (or **Back to the course** after the last one), plus **See your course progress** when there is a next lesson.
+**What happens:** "Lesson complete. Nicely done." and how many answers you matched on your first try. The first completion earns 20 XP ("+20 XP for learning"); your very first lesson also earns the **First Steps** badge.
 
 **Rules & limits:**
-- Trying all three completes the lesson, even with wrong answers; it isn't a pass/fail test.
-- No retries: your first answers and feedback stay saved, and revisiting never changes them or pays again.
-- All three need an answer ("Choose an answer for all three checks.").
-- If the lesson was edited while you read: "This lesson was updated while you were reading. Refresh the page…".
-- Lesson rewards cap at 200 XP and 100 coins per day. 30 completions per 10 minutes ("Take a little reading break…").
-- Guests: "Your learning progress is saved. Guest accounts explore without earning rewards."
+- Trying all three completes the lesson, even with wrong answers. It isn't a pass/fail test.
+- No retries: your first answers stay saved. Open the lesson again to see them (**Your saved feedback** in the header). Revisiting changes nothing and doesn't earn XP again.
+- Lessons earn up to 200 XP a day; any after that still count as completed. Up to 30 completions per 10 minutes ("Take a little reading break…").
+- If a lesson is edited while you're reading it, you're asked to refresh the page before you answer. If it's edited after you finish, you keep your original questions and feedback ("This lesson has a newer edition…").
+- On a shared computer, answers never count for someone else: if another person has signed in since you opened the lesson, you see "This page was opened with another account, so nothing was saved."
 
-#### Revisit a finished lesson
-**Who:** Every signed-in role · **Where:** any completed lesson (**Your saved feedback** in the header)
-1. Open the lesson. The checks are replaced by your saved result, with "Saved <date>".
+#### Finish a course and get your certificate
+**Who:** Every signed-in role (Guest: no rewards) · **Where:** the last lesson you complete, then your certificate page (`/learn/[courseSlug]/certificate`)
+1. Complete every lesson in the course, in any order.
+2. Click **View your certificate** in the "Course complete" card. Later you find it on the course page and in **My learning**.
 
-**Rules & limits:** If the lesson was updated after you finished: "This lesson has a newer edition. These are the questions and feedback from your original completion."
+**What happens:** You earn 100 XP, plus the **Course Graduate** badge for your first course and **Lifelong Learner** for your third. The certificate shows your display name, the course, the date, and a certificate code with a QR code.
 
-#### Finish a course
-**Who:** Member, Alumni, Leader, Admin (Guest: no rewards) · **Where:** the last lesson you complete in a course
-1. Complete every published lesson in the course, in any order.
+**Rules & limits:** Before you finish, the page says how many lessons are left ("N lessons to go"). You get the XP once. Lessons added later show as unfinished but don't take the certificate away. It keeps its title, date and code even if the course is renamed or hidden.
 
-**What happens:** "A whole course, completed. Take a moment to celebrate your progress!", +100 XP and +50 coins, the **Course Graduate** badge, and **Lifelong Learner** after three courses.
+#### Print or share your certificate
+**Who:** Everyone with a finished course · **Where:** your certificate page
+1. Check the name. It's your display name; if you change it in **Settings**, the certificate changes too.
+2. Click **Print or save as PDF**, then choose a printer or "Save as PDF" in the print window. It fits one landscape page, Letter or A4. Ms. Liu can sign a printed copy on the blank line.
+3. To let someone check it, click **Copy check link** ("Check link copied.") and send the link. **View check page** shows what they'll see.
 
-**Rules & limits:** The course reward is paid once. Lessons added later show as unfinished but don't take it away.
+**Rules & limits:** Only you can open your certificate page, so share the printout, the PDF or the check link. The check link shows the course and the date, never your name. It stops working if your account is deleted.
 
-#### Keep your progress private
-**Who:** Everyone · **Where:** Courses, lessons, hub
-1. Nothing to do.
+#### Follow your progress in My learning
+**Who:** Every signed-in role · **Where:** Courses → **My learning** (`/learn/progress`)
+1. Read your totals: "Lessons", "Time", "Courses" and "Certificates". "Last 8 weeks" shows how many lessons you finished each week.
+2. Under "Your courses", click "Continue with …" for the next lesson, or **Complete: view your certificate**.
+3. "Certificates" lists the ones you've earned; "Recent notes" shows your three latest notes.
+
+**Rules & limits:** "Time" adds up the planned length of the lessons you finished; the site doesn't measure how long you read. Weeks run Monday to Sunday.
+
+#### Find, print or delete your notes
+**Who:** Every signed-in role · **Where:** Courses → **Notes** (`/learn/notes`)
+1. Notes are grouped by course. To find one, type at least two letters in **Search your notes** and click **Search**. It looks in your notes and in lesson and course titles.
+2. Click **Open lesson** to change a note. **Show all** unfolds a long one.
+3. Click **Print notes** to print the notes on the page, or save them as a PDF.
+4. To delete one, click **Delete**, then **Delete note** under "Delete this note?".
+
+**Rules & limits:** Deleting can't be undone. If leaders hide a lesson, its note moves to "Lessons being updated"; you can still read, print and delete it there.
+
+#### Know who can see your learning
+**Who:** Everyone · **Where:** Courses, My learning, Notes and certificates
+1. Nothing to do: it's private from the start.
 
 **Rules & limits:**
-- Your answers, scores and progress are visible only to you. No page lists other learners' answers, not even for staff.
-- The advisor's view of your profile shows XP lines such as "Finished a lesson", not your answers.
+- Notes, answers, scores and certificates: only you. Leaders and the advisor have no page that shows them, and your notes never appear in anyone else's search.
+- Progress: other members and student leaders can't see it. The advisor sees XP lines such as "Finished a lesson" on your profile and can download a report of how many lessons and courses each member has finished.
+- Badges are on your profile, where other signed-in members can see them.
+- Deleting your account also deletes your progress, notes and certificates.
 
 ### Practice
 
@@ -628,11 +882,11 @@ A library of quizzes plus a daily challenge. There's no timer and no public scor
 2. "What you learned" reviews every question: "Correct" or "Something to take with you", "Your answer:", "Answer:" when you missed it, the explanation and **Read the source**.
 3. **Explore another quiz** or **See my progress** (My Hub).
 
-**What happens:** Rewards for a finished run: 5–30 XP by score plus 5 coins; a perfect score adds +10 XP and +10 coins. Badges: **Quiz Rookie** (first finished quiz) and **Perfect Score**.
+**What happens:** Rewards for a finished run: 5–30 XP by score; a perfect score adds +10 XP. Badges: **Quiz Rookie** (first finished quiz) and **Perfect Score**.
 
 **Rules & limits:**
-- You can repeat a quiz with a new run. Each run pays once, within daily caps (finished quizzes 150 XP and 50 coins; perfect bonus 50 XP and 50 coins).
-- Guests: "Guests are welcome to practice. XP, coins, and badges are reserved for members."
+- You can repeat a quiz with a new run. Each run pays once, within daily caps (finished quizzes 150 XP; perfect bonus 50 XP).
+- Guests: "Guests are welcome to practice. XP and badges are reserved for members."
 
 #### Take the daily challenge
 **Who:** Every signed-in role (Guest: no bonus) · **Where:** **Today's challenge** on the hub or Practice (`/practice/daily`)
@@ -640,7 +894,7 @@ A library of quizzes plus a daily challenge. There's no timer and no public scor
 2. Click **Take today's challenge** and answer as in any run.
 3. Once done, the page says "You showed up for yourself today." with **Review my answers** and **More practice**.
 
-**What happens:** Finishing it the same club day adds +15 XP and +10 coins on top of the normal quiz reward. Seven completed challenges earn **Challenge Accepted**.
+**What happens:** Finishing it the same club day adds +15 XP on top of the normal quiz reward. Seven completed challenges earn **Challenge Accepted**.
 
 **Rules & limits:**
 - One challenge per club day (Pacific time). It's picked from the published quizzes on that day's first visit and stays fixed for the day.
@@ -707,12 +961,12 @@ A live, timed quiz played together during meetings, built from a published pract
 2. "The opt-in podium" shows up to three players, "Place 1" to "Place 3", with display name, @username and points.
 3. **View your achievements**, **Keep practicing** or **Back to Live Quiz**.
 
-**What happens:** Everyone who answered at least one question gets "Participation: +10 XP · +5 coins" and the **Live Wire** badge the first time.
+**What happens:** Everyone who answered at least one question gets "Participation: +10 XP" and the **Live Wire** badge the first time.
 
 **Rules & limits:**
 - The podium ranks only players who turned on **Show me on club leaderboards** and answered something. If the advisor turned leaderboards off: "Progress stays private". With no opted-in players: "Everyone's own progress still counts".
 - Your results are seen only by you and the room's host. The host's projector screen never shows private progress.
-- Live quiz rewards cap at 60 XP and 30 coins per day (a capped reward reads "Thanks for taking part. Rewards follow account eligibility and daily limits."). Guests get no rewards and never appear on the podium.
+- Live quiz rewards cap at 60 XP per day (a capped reward reads "Thanks for taking part. Rewards follow account eligibility and daily limits."). Guests get no rewards and never appear on the podium.
 - If the host closes the room early: "This room has closed", and no participation rewards are given.
 
 #### Reconnect after a refresh or a Wi-Fi drop
@@ -784,7 +1038,7 @@ Private speaking practice: a timer with timing lights, impromptu Table Topics, a
 **What happens:** The log opens at `/speech/log/<id>`. It's private even when its status says "Published". With pre-moderation on, member and alumni logs wait as "Awaiting approval" until a moderator approves them. Leaders' and admins' logs publish at once unless the filter flags them.
 
 **Rules & limits:**
-- First approval earns +15 XP and +10 coins (daily cap 45 XP / 30 coins), **First Speech** the first time, and **Confident Speaker** at five approved logs.
+- First approval earns +15 XP (daily cap 45 XP), **First Speech** the first time, and **Confident Speaker** at five approved logs.
 - Text is screened for unkind words and personal info. No recordings, photos or contact details.
 - 5 new logs per 10 minutes ("Please take a short break and try again in Ns.").
 
@@ -838,7 +1092,7 @@ Private speaking practice: a timer with timing lights, impromptu Table Topics, a
 
 **What happens:** You get "Kind feedback is ready" each time a review is approved.
 
-**Rules & limits:** Only approved feedback appears to you. Pending, hidden or rejected reviews stay with their author and the moderators.
+**Rules & limits:** Only approved feedback appears to you, also if you're a student leader. Pending, hidden or rejected reviews stay with their author and the other moderators.
 
 #### Give feedback as an invited reviewer
 **Who:** Invited reviewers (Member, Alumni, Leader, Admin; not consent-pending) · **Where:** **Feedback requests** (`/speech/feedback`) → **Review this speech**
@@ -852,7 +1106,7 @@ Private speaking practice: a timer with timing lights, impromptu Table Topics, a
 **Rules & limits:**
 - Every criterion needs a level ("Choose a level from 1 to 4 for every criterion."). There's no total score.
 - One review per invitation; you can't review your own speech.
-- First approval earns +5 XP and +3 coins (daily cap 25 XP / 15 coins); **Kind Critic** after five approved reviews.
+- First approval earns +5 XP (daily cap 25 XP); **Kind Critic** after five approved reviews.
 - The list shows only invitations on approved speeches. If the speaker revokes, the speech disappears from your list.
 - 10 saves per 10 minutes.
 
@@ -860,7 +1114,7 @@ Private speaking practice: a timer with timing lights, impromptu Table Topics, a
 **Who:** The review's author · **Where:** the speech page ("Refine your feedback" and your own feedback card)
 1. Change it and click **Save my feedback changes**, or click **Delete my feedback** → **Delete feedback**.
 
-**What happens:** Edits are screened again and may wait for approval. After deleting, you can write a new review while still invited, but it won't earn a second reward.
+**What happens:** Edits are screened again and may wait for approval. After deleting, you can write a new review while still invited, but it won't earn a second reward. If the deleted one was hidden or not approved, the new one waits for approval.
 
 #### Know how speech moderation and privacy work
 **Who:** Everyone using Speech Studio · **Where:** every log and review
@@ -868,16 +1122,148 @@ Private speaking practice: a timer with timing lights, impromptu Table Topics, a
 
 **Rules & limits:**
 - A log is seen only by its speaker, reviewers with an active invitation (only while it's approved) and moderators.
-- Leaders and admins moderate logs and reviews in the shared moderation queue. Leaders can't moderate their own.
-- Authors are notified "Your post is live" when approved, or "A post wasn't approved".
+- Leaders and admins moderate logs and reviews in the shared moderation queue. Leaders can't moderate their own, or
+  feedback about their own speeches.
+- Authors are notified "Your speech log was approved" or "Your speech feedback was delivered"; if something isn't approved,
+  the notice starts with "Not approved:" and links to it.
 - Nothing in Speech Studio shows on your public profile.
+
+### Writing Lab
+
+A private desk for writing: start from a prompt or a blank page, keep versions, ask other members for feedback, and send
+a finished piece to Blog Studio. Nobody can open your drafts, not even club leaders or the Advisor; others only see a
+version you share. No grades, no scores. Three tabs: **My desk** (your drafts), **Prompts** and **Give feedback**.
+
+#### Start a draft
+**Who:** Everyone signed in · **Where:** Learn → **Writing Lab** (`/writing`)
+1. From a prompt: open **Prompts**. Choose a kind of writing (**Persuasive**, **Story**, **Informative**, **How-to**,
+   **Reflective** or **Speech**), or type a word in **Search prompts** and click **Search**. Then click **Write about
+   this**. If you already started that prompt, you see **Continue your draft** and **Start again** instead.
+2. Or from a blank page: click **New draft** and choose a kind of writing under "What are you writing?".
+3. Fill in **Title** and **Word goal** if you like; both can wait. Click **Start writing**. You can keep up to 100 drafts.
+
+#### Write, and let it save by itself
+**Who:** The writer · **Where:** **My desk** → your draft
+1. Type a title and your text. **Preview** shows how it will look. The buttons above the text add bold, links and lists.
+2. There's no save button. Your words save about a second after you stop typing, and when you leave the box or the page:
+   "Saving…", then "Saved" at the bottom. Ctrl+S (Cmd+S on a Mac) saves right away.
+3. Next to the text are your word goal (**Change goal**) and the tabs **Prompt** (or **Tips**), **Feedback** and
+   **Versions**. On a phone, the tabs are buttons above the text. On a computer, **Focus mode** hides them all.
+4. **More options** (⋯) has **Copy all text**, **Download a copy** and, for a speech, **Practice with the timer**.
+
+**Rules & limits:**
+- "Couldn't save, retrying…": keep the page open. Your words stay in the box and save when the connection is back;
+  **Try again** tries at once. The site asks before you leave with unsaved words.
+- "You're signed out": sign in again in another tab, come back and click **Try again**.
+- "This piece changed somewhere else": you changed it in two tabs or on two devices. Open **See how they differ**, then
+  click **Keep the text in this tab** or **Use the newer text**. The other text is saved as a version.
+- Up to 20,000 characters. If you paste more, the end is cut off, and the page tells you.
+
+#### Save, compare and restore versions
+**Who:** The writer · **Where:** your draft
+1. Before a big change, click **Save a version**, then **Save version**. **What's in this version?** is optional.
+2. Open **Versions** and click **Compare**. What you added since then is underlined; what you took out is crossed out.
+3. To go back, click **Restore**, then **Restore it** (in the comparison: **Restore version N**).
+
+**What happens:** The version's title, text and kind of writing are back. What you had is saved as a version first. Only you
+see versions; the latest 20 stay.
+
+#### Ask for feedback
+**Who:** Member, Alumni, Leader, Admin · **Where:** your draft
+1. Click **Ask for feedback**. The piece needs a title and at least 30 words.
+2. If you like, write what you want to know in **What should readers look for?**. Click **Share this version**.
+3. If you see "Take one more look before you share", the automatic check found something, such as a phone number. Click
+   **Keep writing** and change it, or **Share it anyway**; then a moderator always reads it first.
+
+**What happens:** The site freezes a copy: "Version 1 is waiting for approval". A club leader or the Advisor checks that
+it's kind and safe, not how good it is. Then you get "Your draft is with readers", and every member can read that copy
+until you take it back. It's never public. Clean pieces skip the wait when **Pre-moderation** is off, or when a leader or
+the Advisor wrote them. A piece's first approval earns 15 XP (up to 45 a day); your first also earns **Writer's Desk**.
+
+**Rules & limits:**
+- What you write afterwards stays private. **What readers see** shows their copy. Once your title, text or kind of writing
+  is different from it, **Share my latest text** replaces it.
+- "Version 1 wasn't approved" or "A moderator hid version 1" above your text: members can't read it. Ask a club leader
+  what to change, then share it again. It's always checked again, also if you take it back first.
+- Up to five of your pieces can be with readers at once.
+
+#### Read and use feedback
+**Who:** The writer · **Where:** your draft → **Feedback**, or "Feedback you received" on **My desk**
+1. Open the notification "You have new feedback on your writing", or a draft marked "1 new".
+2. Read the **Glow** (what works), the **Grow** (what to try next) and the **One question**. Only you, the person who
+   wrote them and moderators see them. You decide what to use.
+3. Change your text. **What changed since version N** compares it with the version that reader saw.
+4. Click **Share my latest text** for another round, or finish.
+
+#### Take a draft back
+**Who:** The writer · **Where:** the note above your text
+1. Click **Take it back**, then **Take it back** again (or **Leave it shared**).
+
+**What happens:** Members can't open it any more, right away. Feedback you have stays, and you can share again. If
+someone reported it, moderators can read that version until the report is closed.
+
+#### Finish, reopen and send to Blog Studio
+**Who:** The writer (Blog Studio: not Guest or Waiting for parent) · **Where:** your draft
+1. Click **Finish**, then **Finish it**. The text is saved as a version and locked, and readers can't open it any more.
+   It moves to **Finished** on **My desk**. **Reopen** lets you change it again.
+2. To publish it, click **Send to Blog Studio**, then **Send the copy**. Your new blog draft opens. Add a cover and
+   topics there and click **Submit for review** (Part 2, "Blog Studio").
+
+**What happens:** The blog draft is a private copy until a reviewer publishes it. Later changes in one don't change the
+other. The button becomes **Open in Blog Studio**; if you delete the blog draft, you can send the piece again.
+
+#### Delete a piece
+**Who:** The writer · **Where:** **More options** (⋯) → **Delete this draft**; for a finished piece, **Delete**
+1. Click **Delete it**. This can't be undone.
+
+**What happens:** The text, its versions and its feedback are gone. A copy in Blog Studio and your XP stay. If
+someone reported the piece, moderators keep a copy of what was reported until they've decided.
+
+#### Give feedback on a member's draft
+**Who:** Member, Alumni, Leader, Admin · **Where:** **Give feedback** (`/writing/review`)
+1. Click a draft. The ones marked "No feedback yet" need a reader most.
+2. Read it once without stopping. If the writer has a question, it's above the text. The numbers in the margin help you
+   point to a paragraph.
+3. Fill in **Glow** (one thing that works), **Grow** (one thing to try next) and **One question**. If you don't know how
+   to begin, click a starter such as "The strongest part was…". Then click **Send my feedback**.
+
+**What happens:** A moderator checks it first, with the same exceptions as for drafts. "Your feedback was delivered"
+means the writer can read it. That earns 5 XP (up to 25 a day). Feedback on five drafts or speeches earns **Kind Critic**.
+
+**Rules & limits:**
+- 10–1,000 characters per box. Write about the text, not the person, and leave out private details.
+- Other readers never see it. You can't review your own piece. A newer version of a draft can get new feedback.
+- If the writer shares a newer version while you're typing, your notes stay in the boxes. Read the new version, check
+  that they still fit, then click **Send my feedback**.
+- Feedback that was hidden or not approved is always checked again, also if you delete it and send it again.
+- **Change my feedback** → **Save my changes** works while that version is with readers. **Delete** → **Delete it**
+  always works: on the draft's page or, for older versions and drafts taken back, under "Feedback you gave".
+
+#### Report a draft or feedback
+**Who:** Everyone who can read it · **Where:** under a member's draft, or on feedback you received
+1. Click **Report**, or the flag on feedback. Choose a reason and click **Send report** (Part 2, "Reporting content").
+
+#### Check shared drafts and feedback (moderators)
+**Who:** Leader & Admin · **Where:** Admin console → **Moderation** → **Shared drafts** or **Writing feedback**
+1. Read all of it. Click **Approve**, **Hide** or **Don't approve** (Part 3, "Moderation queue"). The draft's own page
+   has **Approve**, **Hide** and **Restore** too, also for the "Feedback from others" under it.
+
+**Rules & limits:** You only see what was shared, never drafts or notes, and after a take-back only while a report is
+open. Leaders can't decide on their own words, and don't see waiting feedback about their own piece. Another leader
+or the Advisor handles those.
+
+#### What guests and members waiting for a parent can do
+**Who:** Guest, Waiting for parent · **Where:** **Writing Lab**
+1. Both can use the prompts, write, save versions, finish and delete. All of it stays private.
+2. Neither can ask for feedback, give feedback or send a piece to Blog Studio. A note on the page says why.
+3. Members waiting for a parent can read and report shared drafts. Guests can't open them.
 
 ---
 
 ## Part 2 — Members: community and club
 
-This part covers the **Forum**, **Q&A**, **Blog Studio** and the public blog, **Meetings**, **Volunteer**, and the
-shared **Report** button, as Members and Alumni use them. Members and Alumni have the same rights here. Student Leaders
+This part covers **Announcements**, the **Forum**, **Q&A**, **Resources**, **Blog Studio** and the public blog, **Meetings**,
+**Events**, **Volunteer**, and the shared **Report** button, as Members and Alumni use them. Members and Alumni have the same rights here. Student Leaders
 and the Advisor can do everything below too; their extra tools (moderation, blog review, meeting management, hours
 approval) are in Part 3 and Part 4.
 
@@ -894,16 +1280,49 @@ Rules that apply in every area:
 - *Safety filter:* Forum and Q&A posts are checked for inappropriate language and personal details (email address,
   phone number, street address, social media or messaging handle). A flagged post waits for a moderator, whoever wrote
   it. A waiting post shows **Awaiting approval**, and only you and the moderators can see it.
-- *Moderator decisions:* when a moderator approves your waiting post, you get "Your post is live". If they don't
-  approve it, you get "A post wasn't approved". Hiding a post sends no notification.
+- *Moderator decisions:* when a moderator approves your waiting post, you get "Your post is live" (private things like
+  speech logs get their own wording). If they don't
+  approve it, you get "Not approved: <title>", with a link so you can change it. Hiding a post sends no notification.
 - *Notifications* arrive under the bell at the top right (**Notifications**; **See all** opens `/hub/notifications`).
-  A new badge always sends "New badge: …" and adds the badge's coins.
+  A new badge always sends "New badge: …".
 - *Rate limits:* every write action has a per-person limit. If you hit one, the message says how many seconds to wait
   (for example "You're going a little fast — please try again in 40s.").
 
+### Announcements
+
+Official news, reminders and deadlines from the club. Everyone who signs in can read and confirm them, also guests and
+members waiting for parent consent. A new one sends you a notification and shows up in My Hub.
+
+#### Read and filter announcements
+**Who:** Everyone who signs in · **Where:** Home → **Announcements** (`/announcements`)
+1. Open **Announcements** in the left sidebar. The number beside it is how many you haven't read.
+2. "Pinned" ones come first, then "Latest", newest first. Unread ones have a dot, and the line above the list counts
+   them, for example "2 unread of 5 announcements · 1 to confirm".
+3. To filter, select a category such as **Reminders** or **Deadlines** (only the ones in use appear), or **All**.
+4. Select an announcement to read it. **Newer** and **Older** at the bottom open the ones around it.
+5. To clear every dot at once, select **Mark all as read**. This doesn't confirm anything.
+
+**What happens:** Opening an announcement marks it and its notification as read. "Updated" shows when its text changed.
+
+**Rules & limits:**
+- Nobody can see which announcements you opened. Student Leaders and the Advisor only see how many people did.
+- When one ends or is taken down, it disappears, and so does its notification.
+- You can't reply to an announcement.
+
+#### Confirm that you've read an announcement
+**Who:** Everyone who signs in · **Where:** an announcement marked **Please confirm**
+1. Open the announcement and read it.
+2. Under "Please confirm you've read this", select **I've read this**.
+
+**What happens:** "Thanks for confirming." The button is replaced by "You confirmed this on …" with the date and time.
+
+**Rules & limits:**
+- Student Leaders and the Advisor can see who hasn't confirmed yet. You can't undo a confirmation.
+- After an important change, everyone can be asked again: the announcement is unread, and **I've read this** is back.
+
 ### Forum
 
-The Forum (`/forum`) is the members-only discussion board: seven categories, discussions with flat replies, and four
+The Forum (`/forum`) is the members-only discussion board: six categories, discussions with flat replies, and four
 reactions. Everyone signed in can read it. Members, Alumni, Student Leaders and the Advisor can post.
 
 #### Browse the categories
@@ -918,11 +1337,10 @@ reactions. Everyone signed in can read it. Members, Alumni, Student Leaders and 
 4. Below the cards, **Latest discussions** lists the six most recently active discussions from all categories,
    including your own that are still **Awaiting approval**.
 
-The seven categories:
+The six categories:
 
 | Category | What it's for |
 | --- | --- |
-| **Announcements** | News and reminders from the advisor and student leaders. The card says **Club leaders post here**. Only Student Leaders and the Advisor can start discussions here, and those start locked. |
 | **Introductions** | New here? Say hello and share one thing you hope to try this term. |
 | **Speech Practice** | Swap warm-ups, speaking tips, and ideas for your next talk. |
 | **Writing Workshop** | Set writing goals, ask for revision ideas, and celebrate finished drafts. |
@@ -930,8 +1348,8 @@ The seven categories:
 | **Volunteering & Projects** | Plan service projects and trade notes on helping out around Bellevue. |
 | **Lounge** | Friendly off-topic chat: good books, fun facts, and small wins. |
 
-**What happens:** In **Announcements**, members see this note instead of a **Start a discussion** button: "The advisor
-and student leaders post here. You can read along and react — and when a post opens for replies, join in!"
+**What happens:** Official club news isn't here any more: it has its own page, **Announcements**. If the old Announcements
+category still has discussions, they stay readable there, but nobody can start new ones.
 
 **Rules & limits:**
 - The side panel has **Find a discussion** (a search box) and **How we talk here**: four short guidelines and a
@@ -987,8 +1405,8 @@ Small flags above the title show **Pinned**, **Locked** or **Awaiting approval**
   it's approved." Classmates who open the link see **This discussion isn't available**.
 - If the safety filter flagged it, the note adds "Our safety filter noticed:" and what it found (for example
   **Phone number**). Editing that out helps a moderator approve it.
-- When it's published (right away, or when a moderator approves it), you earn +3 XP and +1 coin. Your first published
-  discussion or reply also earns the **Conversation Starter** badge (+10 coins).
+- When it's published (right away, or when a moderator approves it), you earn +3 XP. Your first published
+  discussion or reply also earns the **Conversation Starter** badge.
 
 **Rules & limits:**
 - Title: 3–120 characters. Post: 10–5,000 characters.
@@ -996,7 +1414,7 @@ Small flags above the title show **Pinned**, **Locked** or **Awaiting approval**
   other websites aren't shown (only their description). Links to other sites open in a new tab.
 - When pre-moderation is on, the form says "A moderator reviews new posts before classmates can see them. Until then,
   yours shows “Awaiting approval” to you."
-- Up to 5 new discussions per 10 minutes. Discussion rewards stop at 15 XP and 5 coins per club day.
+- Up to 5 new discussions per 10 minutes. Discussion rewards stop at 15 XP per club day.
 - Guests and members waiting for parent consent who open `/forum/new` see **Posting isn't open for your account yet**
   and **Browse the forum**.
 
@@ -1014,7 +1432,7 @@ Small flags above the title show **Pinned**, **Locked** or **Awaiting approval**
   says "Thanks! A moderator will review your reply soon — until then only you can see it."
 - When your reply is first published, the discussion's author gets the notification "New reply to “…”", which opens
   your reply. Authors aren't notified about their own replies.
-- A published reply earns +2 XP and +1 coin (up to 10 XP and 5 coins per club day), and **Conversation Starter** if it
+- A published reply earns +2 XP (up to 10 XP per club day), and **Conversation Starter** if it
   is your first forum post.
 - Replies from the person who started the discussion are tagged **Author**.
 
@@ -1196,8 +1614,8 @@ asked and last active. Your own questions under review show **Awaiting approval*
 - If it has to wait: "Thanks! A moderator will check your question soon — until then it shows “Awaiting approval” and
   only you can see it." A banner explains it, and the answer area says "Answers open once a moderator approves this
   question."
-- When it's published you earn +3 XP and +1 coin (up to 9 XP and 3 coins per club day). Your first question earns the
-  **Curious Mind** badge (+10 coins).
+- When it's published you earn +3 XP (up to 9 XP per club day). Your first question earns the
+  **Curious Mind** badge.
 - With **Ask the advisor** on, the Advisor gets one notification for the question. The question shows **Advisor**, and
   its side panel shows **Asked the advisor**.
 
@@ -1222,7 +1640,7 @@ asked and last active. Your own questions under review show **Awaiting approval*
 - "Thanks for helping! Your answer is posted." The box clears so you can add another. If the answer has to wait, it
   shows **Awaiting approval** and only you and the moderators see it.
 - When your answer is first published, the asker gets "Your question has a new answer".
-- A published answer earns +5 XP and +2 coins (up to 25 XP and 10 coins per club day). Answering your own question
+- A published answer earns +5 XP (up to 25 XP per club day). Answering your own question
   earns nothing.
 
 **Rules & limits:**
@@ -1256,8 +1674,7 @@ found the answer helpful.
 - The answer moves to the top with an **Accepted answer** label. The question's card in the list shows
   **Accepted answer**, and **About this question** adds "· one accepted". Toast: "Marked as the accepted answer. Thank
   you for closing the loop!"
-- The first time an answer is accepted, its writer gets "Your answer was accepted!", +20 XP and +15 coins (up to 60 XP
-  and 45 coins per club day) and the **Helpful Answer** badge (+20 coins). Unaccepting and accepting again never pays
+- The first time an answer is accepted, its writer gets "Your answer was accepted!", +20 XP (up to 60 XP per club day) and the **Helpful Answer** badge. Unaccepting and accepting again never pays
   twice. Accepting your own answer to your own question earns nothing.
 
 **Rules & limits:**
@@ -1319,6 +1736,76 @@ To delete your answer:
   too.
 
 **Rules & limits:** Up to 20 deletes per 10 minutes.
+
+### Resources
+
+The club library: links, guides and templates for writing, speaking, civics, media literacy, service and study skills.
+What members share is checked by a club leader or the Advisor before others see it. Everyone signed in can use the
+library and save things. Guests and members waiting for parent consent can't share resources or mark them helpful.
+
+#### Find something in the library
+**Who:** Everyone signed in · **Where:** Community → **Resources** (`/resources`)
+1. Type at least two letters in **Search resources** and click **Search**. It looks in titles, descriptions, web
+   addresses and the text of guides and templates. **Search** in the top bar finds resources too.
+2. Narrow the list with a topic (such as **Civics**), a type (such as **Videos**) or **Staff picks**, which the club
+   recommends. Sort with **Newest** or **Most helpful**. **Clear filters** starts over.
+3. Or open one of the "Collections", short reading lists for one goal, and work through it from top to bottom.
+
+#### Open, copy or print a resource
+**Who:** Everyone signed in · **Where:** any card in the library
+1. Click a card. The page says what it is, who it's for, and who shared it or when the club last checked the link.
+2. For a link, click **Open article** (or **Open video**, **Open tool** and so on). It opens in a new tab.
+3. A guide or template written here opens on the page; "On this page" jumps to a part. **Copy to a document** copies it
+   with its tables, to paste into Google Docs or Word. **Print or save as PDF** prints it with boxes to write in.
+4. **Ask about this** starts a Q&A question about it (not for guests). **Tell us about a broken link**, or **Tell us
+   about a mistake** in a text written here, opens the feedback form. Members waiting for consent see neither.
+
+#### Save a resource or mark it helpful
+**Who:** Everyone signed in (**Helpful**: not Guest or Waiting for parent) · **Where:** any card, or a resource's page
+1. Click the bookmark on a card, or **Save** on the resource's page. Click it again to take it off your list.
+2. Find it again in the **Saved** tab (`/resources/saved`). If you remove one there by mistake, click **Undo**.
+3. If it helped you, click **Helpful** on its page. Click it again to take that back. You can't mark your own.
+
+**Rules & limits:** Only you see what you saved. Others see how many members found it helpful, never who. A saved
+resource that leaves the library disappears from your list, and comes back if it returns to the library.
+
+#### Share a link
+**Who:** Member, Alumni, Leader, Admin · **Where:** **Share a resource** (`/resources/new`)
+1. Under "What are you sharing?", keep **A link**. Paste the exact page into **Link**. If it's already in the library,
+   the form says so right away and links to it.
+2. Fill in **Title**, choose a **Type** and a **Topic**, and answer **Why is it useful?** in one or two sentences of
+   your own. **Who is it for?** is optional.
+3. Click **Send for approval**.
+
+**What happens:** "Thank you for sharing! We'll tell you when it's approved." Until then only you and the moderators can
+see it. That's always so, whoever shares it, even when **Pre-moderation** is off.
+
+**Rules & limits:** It should be free, work without an account and be right for grades 6 to 11. Only full `https://`
+addresses: short links such as bit.ly are refused. Title: 5–120 characters. Why it's useful: 20–400. Up to 10 shares an
+hour. What you typed stays in that browser tab until you send it; after a reload, **Start over** clears it.
+
+#### Write a guide or template
+**Who:** Member, Alumni, Leader, Admin · **Where:** **Share a resource** (`/resources/new`)
+1. Choose **Something you wrote** and the type **Guide** or **Template**. Fill in the other fields as for a link.
+2. Write 80–20,000 characters in **Your guide** (or **Your template**): `#` starts a heading, `- [ ]` a checklist line,
+   and an empty table cell becomes a box to write in. **Start from a simple layout** gives you an example to change.
+3. Look at **Preview**, then click **Send for approval**. Write it yourself, and leave out personal details.
+
+#### Follow, edit or delete what you shared
+**Who:** Member, Alumni, Leader, Admin · **Where:** **Resources** → **Shared by you** (`/resources/shared`)
+1. Each entry shows "Awaiting approval", "In the library", "Not approved" or "Archived", and what that means for you.
+2. To change one, click **Edit**, then **Save and send for approval**. Every edit is checked again, so the resource
+   leaves the library until it's approved. Saves and helpful marks are kept. If someone else changed it while you were
+   editing, nothing is saved and your text stays in the form: copy what you need, then reload the page.
+3. To delete one, open it and click **Delete**, then **Delete resource**. This can't be undone. You keep your XP.
+
+**What happens:** Approved: "Your resource is in the library". The first approval earns 8 XP (up to 24 XP a day), and
+your first resource also earns the **Resource Scout** badge. Not approved: "Not approved: <title>", with a link and without a reason.
+Ask a club leader what to change, then edit it and send it again. You aren't told when a resource is archived.
+
+#### Report a resource
+**Who:** Everyone signed in · **Where:** the page of a resource another member shared
+1. Click **Report**, choose a reason and click **Send report**. "Reporting content" explains what happens next.
 
 ### Blog Studio and the public blog
 
@@ -1473,8 +1960,7 @@ then you can delete it."). Ask to take it down first. Up to 30 deletions per 10 
    marked.
 
 **What happens:**
-- When a post is first published, you get "Your post is live on the club blog!" (linking to the public post), +50 XP
-  and +30 coins, and the **Published Author** badge (+30 coins). Publishing the same post again never pays twice.
+- When a post is first published, you get "Your post is live on the club blog!" (linking to the public post), +50 XP, and the **Published Author** badge. Publishing the same post again never pays twice.
 - If a moderator hides a published post after a report, it shows **Hidden by a moderator**, and the post page says
   **A moderator has hidden this post from the blog**. A Student Leader or the Advisor will follow up with you.
 - With no posts yet, the page shows **Your first post starts here** with some ideas. **From draft to the club blog**
@@ -1650,7 +2136,7 @@ place only when it's the club's usual venue.
 3. Click **Check in**.
 
 **What happens:**
-- The page shows **You're checked in!** with the meeting's title and date, your rewards ("+30 XP", "+20 coins"), "Level
+- The page shows **You're checked in!** with the meeting's title and date, your rewards ("+30 XP"), "Level
   up! You reached level N." if you levelled up, and any **New badge**.
 - Buttons: **Open the meeting page** and **Enter another code**.
 - The top of the check-in page lists open check-ins with a countdown ("Check-in is open for … — closes in 12:05"), or
@@ -1680,10 +2166,10 @@ place only when it's the club's usual venue.
 
 *Rewards:*
 - **Going** or **Maybe**: +2 XP, once per meeting.
-- Checking in (or being marked present): +30 XP and +20 coins, once per meeting (at most 30 XP and 20 coins per club
+- Checking in (or being marked present): +30 XP, once per meeting (at most 30 XP per club
   day).
-- **Present!** badge (+15 coins): your first meeting.
-- **Perfect Attendance** badge (+30 coins): you attended every meeting that wasn't cancelled in a calendar month that
+- **Present!** badge: your first meeting.
+- **Perfect Attendance** badge: you attended every meeting that wasn't cancelled in a calendar month that
   had at least two meetings. It's checked each time you check in, and again when a meeting in that month is cancelled.
 
 *Notifications* (for members who RSVP'd **Going** or **Maybe**, unless noted):
@@ -1693,6 +2179,71 @@ place only when it's the club's usual venue.
 - "New special meeting: …": sent to all members when the staff choose to announce a special meeting.
 - "You're marked present for …": when a leader marks you present.
 - "New badge: Present!" and "New badge: Perfect Attendance".
+
+### Events
+
+Workshops, talks, field trips and projects, besides the weekly meetings. Everyone signed in can read about them.
+Members, Alumni, Leaders and the Advisor, including members waiting for parent consent, can sign up, help, check in and
+vote for ideas. Other members see how many people signed up, never who. Only Student Leaders and the Advisor see names.
+
+#### Find an event or read a recap
+**Who:** Everyone signed in · **Where:** Club → **Events** (`/hub/events`)
+1. The big card is the "Next event", with the date, the place and the spots left. Its button opens the event's page.
+2. "You're signed up" has your own spots and waitlist places. "Coming up" lists the other events by month. When it has
+   different kinds of events, filter it with chips such as **Workshops**. **All** shows every kind.
+3. "Past events" has the ones that are over. **Recap** opens what a club leader wrote about it.
+
+**What happens:** Events are also in your **Calendar** and **My Hub**. Cancelled ones stay in the list, with the reason.
+
+#### Sign up for an event, or cancel your spot
+**Who:** Everyone signed in, except guests · **Where:** the event's page
+1. Read the date, the place, "What to expect" and, when there is one, the note "For your family".
+2. Select **Sign up**. The line above says how much room there is, for example "10 of 12 spots left".
+3. If every spot is taken, select **Join the waitlist** instead. Not every event has one.
+4. If you can't come, select **Cancel my spot** (or **Leave the waitlist**), and again in the dialog.
+
+**What happens:** "You have a spot", and +2 XP, once per event. Or "You're number 3 on the waitlist": when someone
+cancels, the first person in line gets the spot right away, with the notification "You're in: …". You're also told about
+a new time or place, and when the event is cancelled or back on. If you cancel, you give back your helper role too.
+
+**Rules & limits:** Sign-ups close at the time after "Sign up by", or when the event starts. You can cancel until the
+start, but if you sign up again you're at the back of the line, and once sign-ups are closed you can't sign up again.
+Nobody moves off the waitlist after the start. Up to 20 sign-ups and cancellations per 10 minutes. If the Advisor pauses
+your account past the start of the event or changes it to Guest, your spot goes to the next person and you're told.
+
+#### Help at an event, or join it online
+**Who:** Anyone with a spot (not the waitlist) · **Where:** the event's page
+1. Under "Lend a hand", select **I'll help** next to a job. **All set** means it's full. **Give it back** undoes it.
+2. For an online event, select **Join online** under "Online room". The button appears by itself 15 minutes before the
+   start and goes away at the end. The room opens in a new tab.
+
+**What happens:** "You're helping with this". A club leader can also put you down for a job. You're told, and can give
+it back.
+
+#### Check in at an event
+**Who:** Everyone signed in, except guests · **Where:** **Events** → **Check in** (`/hub/events/check-in`)
+1. At the event, scan the QR code on the screen, or type the six-character code into **Check-in code**.
+2. Select **Check in**.
+
+**What happens:** "You're checked in" and +30 XP. The first event earns the **Event Goer** badge, the fifth
+**Always There**.
+
+**Rules & limits:** You don't need to have signed up. Each event counts once, up to 60 XP a day. You have 10 tries per
+10 minutes. No phone, or too late for the code? A club leader can mark you present for the same XP.
+
+#### Suggest an event and vote for ideas
+**Who:** Everyone signed in, except guests (waiting for parent consent: voting only) · **Where:** **Events** → **Ideas**
+(`/hub/events/ideas`)
+1. Under "Suggest an event", fill in **What should we do?** and, if you like, **Tell us more**. Select **Send idea**.
+2. **Open for votes** lists the most wanted ideas first. Select **I'd go** for the ones you'd come to, and again to take
+   your vote back. **Planned** and **Not this time** show what club leaders answered.
+3. **Your ideas** has your own, with **Edit** (until there's an answer) and **Delete**.
+
+**What happens:** Your idea is on the board right away, or once a moderator approves it. You're notified when it's
+approved and when it's answered. If an idea becomes an event, its voters are told too.
+
+**Rules & limits:** Up to 5 ideas an hour. Votes are anonymous, and you can't vote for your own idea. If a moderator hid
+your idea or didn't approve it, you can still edit it; it stays off the board until a moderator approves the new version.
 
 ### Volunteer
 
@@ -1809,11 +2360,11 @@ click a card's title (`/volunteer/<id>`)
    hours badge).
 2. Filter your entries with **All**, **Waiting**, **Approved** or **Not approved** (each with a count).
 3. Each entry shows the date, organization, activity and hours; its status (**Waiting for review**, **Approved** or
-   **Not approved**); "+N XP · +N coins" once approved; a link to the listing; the Advisor's note ("Note from" and
+   **Not approved**); "+N XP" once approved; a link to the listing; the Advisor's note ("Note from" and
    their name); and **Your reflection** (click to open).
 
 **What happens:**
-- *When approved,* you get "N hours of service approved!" with the XP, coins and any note. The link opens your hours
+- *When approved,* you get "N hours of service approved!" with the XP and any note. The link opens your hours
   page, scrolls to the entry and shows "Approved: N hours with …!" with **See my record** and a small celebration.
 - *When not approved,* you get "Your service hours need another look" with the Advisor's note, and the page says your
   entry "needs another look". Fix what the note asks for, then log it again as a new entry.
@@ -1821,9 +2372,9 @@ click a card's title (`/volunteer/<id>`)
   approved service hours". XP you earned is never taken back, and never paid twice.
 
 **Rules & limits:**
-- Approved hours earn 10 XP and 5 coins per hour, rounded (for example, 1.5 hours earns 15 XP and 8 coins). There's no
+- Approved hours earn 10 XP per hour, rounded (for example, 1.5 hours earns 15 XP). There's no
   daily cap.
-- Badges: **Helping Hand** (+25 coins) at 5 approved hours, **Community Champion** (+60 coins) at 20.
+- Badges: **Helping Hand** at 5 approved hours, **Community Champion** at 20.
 - The Advisor never approves their own hours; another admin has to.
 
 #### Print your service record
@@ -1852,9 +2403,9 @@ The app's menus are hidden when you print.
 
 ### Reporting content
 
-Everything members write for others to read (forum discussions and replies, Q&A questions and answers, blog posts,
-and speech logs and feedback in Speech Studio) has a **Report** button. Reports are confidential and go to the
-moderators (Student Leaders and the Advisor).
+Everything members write for others to read (forum discussions and replies, Q&A questions and answers, blog posts, shared
+resources, event ideas, shared drafts and feedback in the Writing Lab, and speech logs and feedback in Speech Studio) has a
+**Report** button. Reports are confidential and go to the moderators (Student Leaders and the Advisor).
 
 #### Report a post
 
@@ -1864,6 +2415,7 @@ moderators (Student Leaders and the Advisor).
 - Forum reply: the flag button on the reply (**Report this reply**).
 - Q&A question or answer written by someone else: **Report**.
 - Public blog post: **Report** at the end of the post (signed-in readers only).
+- Resource shared by a member, event idea, or a draft or feedback in the Writing Lab: **Report** or its flag button.
 - Speech Studio logs and feedback also have it (Part 1).
 
 1. Click **Report**. A dialog opens: **Report this discussion**, **Report this reply**, **Report this question**,
@@ -1880,6 +2432,7 @@ moderators (Student Leaders and the Advisor).
   Student Leaders never handle reports about themselves or their own posts.
 - The post stays where it is until a moderator acts. They can hide it, dismiss the report, or mark it resolved (Part 3).
   You don't get a notification about the outcome.
+- Moderators get a copy of what you reported, so it doesn't help the author to change or delete it.
 - As the dialog says: if someone might be in danger, also tell a trusted adult right away.
 
 **Rules & limits:**
@@ -1900,9 +2453,10 @@ explain what's going on. For anything urgent, tell the club advisor or another t
 
 ## Part 3 — Staff tools: Student Leaders and the Advisor
 
-These tools need the staff permissions `content.moderate`, `blog.publish`, `meetings.manage`, `live.host`,
-`courses.manage` and `quizzes.manage`. Student Leaders and the Advisor / Admin both have all six. The Advisor can do
-everything in this part; each area says where a Student Leader's powers stop.
+These tools need staff permissions such as `classes.manage`, `announcements.publish`, `events.manage`,
+`resources.manage`, `content.moderate`, `blog.publish`, `meetings.manage`, `live.host`, `courses.manage` and
+`quizzes.manage`. Student Leaders and the Advisor / Admin both have them. The Advisor can do everything in this part; each
+area says where a Student Leader's powers stop.
 
 ### Getting around the staff tools
 
@@ -1910,9 +2464,10 @@ everything in this part; each area says where a Student Leader's powers stop.
 
 **Who:** Leader & Admin · **Where:** **Admin console** (`/admin`)
 1. Open **Admin console** from the left sidebar (under **Leaders**) or from the avatar menu.
-2. A Student Leader's console sidebar shows **Console** (**Overview**), **Learn** (**Courses**, **Quizzes**),
-   **Community** (**Moderation**, **Reports**, **Blog review**) and **Club** (**Meetings**). The Advisor also sees
-   **Feedback**, **Volunteer hours**, **Members**, **Invites**, **Settings** and **Audit log**.
+2. A Student Leader's console sidebar shows **Console** (**Overview**, **Announcements**), **Learn** (**Classes**,
+   **Courses**, **Quizzes**), **Community** (**Moderation**, **Reports**, **Blog review**, **Resources**) and **Club**
+   (**Meetings**, **Events**). The Advisor also sees **Insights**, **Feedback**, **Volunteer hours**, **Members**,
+   **Invites**, **Settings** and **Audit log**. **Search** (Ctrl+K) works here too.
 3. Live Quiz hosting isn't in the console: use **Live Quiz** → **Host a quiz** in the members area.
 4. To go back, click **Back to My Hub** (sidebar) or **My Hub** (top bar).
 
@@ -1922,39 +2477,272 @@ for the club advisor** and a **Back to the console** button.
 #### Check what needs you on the Overview
 
 **Who:** Leader & Admin · **Where:** Admin console → **Overview** (`/admin`)
-1. **Needs your attention** lists only things you can act on: posts waiting for approval, open reports, blog takedown
-   requests and blog posts waiting for review. Click a row to go to the right page.
+1. **Needs your attention** lists only things you can act on: sessions you teach today, class work to grade, posts waiting
+   for approval, open reports, blog takedown requests, blog posts waiting for review and library links to check. Click a
+   row to go to the right page.
 2. The **Next meeting** card links to **Meeting tools**. On a meeting day the link reads **Open check-in** or
    **Show the check-in code**.
 3. **At a glance** shows **To review** (the moderation queue) and **Open reports**. For leaders, **Quick actions** has
-   **Review posts** and **Check reports**, and the header button is **Review posts**.
+   **Post an announcement**, **Start a class**, **Plan an event**, **Review posts** and **Check reports**, and the header
+   button is **Review posts**.
 
 #### Where a Student Leader's powers stop
 
 | Tool | Student Leader | Advisor / Admin |
 | --- | --- | --- |
+| Classes | Runs only the classes they teach. Never sees other classes' work, grades or rosters. | Every class. |
+| Announcements | Posts to members or leaders. Can't post public news or show the site banner. | Everything. |
+| Events | Plans members' events. Can't make an event public. | Everything. |
+| Resource library | Can't approve or feature what they added themselves. | Everything. |
 | Moderation queue | Never sees or decides on their own posts. | Everything, including their own posts. |
 | Reports | Never sees who filed a report. Doesn't see reports about themselves or their posts, or reports whose author can't be confirmed (for example, deleted content). | All reports, with the reporter's name and @username, and **Open in Members** for reported members. |
 | Forum and Q&A pages | No moderator tools on their own posts. | Moderator tools on every post. |
 | Blog review | Can't publish, request changes, decline, edit, unpublish or restore their own posts. | Can review and publish their own posts. |
 | Meetings | Same as the Advisor. | Same. |
 | Live Quiz | Runs only rooms they created. | Same: only rooms they created. |
-| Courses and quizzes | Same as the Advisor. Any manager can edit any course or quiz. | Same. |
+| Courses and quizzes | Any manager can edit any course or quiz. Can't put a course on the public website. | Everything. |
 
 - **Leaders in the "Waiting for parent" state** keep their staff tools, but can't write text that members read:
-  meeting titles, places, agendas, minutes and cancel reasons, special meetings, courses, lessons and quizzes. They also
-  can't accept Q&A answers.
+  announcements, meeting titles, places, agendas, minutes and cancel reasons, special meetings, courses, lessons and
+  quizzes, and library items. In classes they can't create a class or write sessions, updates, assignments, materials or
+  grades. They also can't accept Q&A answers.
 - **Audit log.** Every staff decision below is saved. Only the Advisor can read it (**Audit log**, `/admin/audit`).
+
+### Classes (teaching)
+
+Run your classes at `/admin/classes`. A Student Leader can do everything in this chapter in the classes they teach; the
+Advisor can in every class. Each class has the tabs **Overview**, **People**, **Sessions**, **Assignments**,
+**Gradebook**, **Materials** and **Settings**. **Student view** shows what students see.
+
+#### Create a class, also from a course
+**Who:** Leader & Admin · **Where:** Admin console → **Classes** → **New class** (`/admin/classes/new`)
+1. Fill in **Title** and **Short summary**. The rest is optional, such as **Size limit**, **Place** and **Online room**.
+2. Under "Who can join", choose **Open to every member**, **Join with a code** or **Added by a teacher**.
+3. To build on a course, pick it under **Course**. The course and its lessons become the first materials.
+4. Click **Create draft class**. Only its teachers and the Advisor see it. "Get the class ready" lists what to add next.
+
+**Rules & limits:** Before they join, members see everything you fill in except **Place** and **Online room**. Texts for
+students can't have inappropriate language, phone numbers, emails or social media handles. **Settings** →
+**Save details** changes the class later and notifies nobody, so post an update if the usual place changes.
+
+#### Publish the class and share its code
+**Who:** Leader & Admin · **Where:** the class → **Overview**
+1. Click **Publish class**, and again in the dialog. Students you already added are notified.
+2. Under "Invite students", click **Copy join link**, or **Show on screen** for the code and a QR code on a projector.
+3. Students open the link, or enter the code at `/classes/join`, and click **Join this class**.
+4. If the wrong people have the code, click **New code**, then **Make a new code**. The old code and link stop working.
+
+**Rules & limits:** A published class can't become a draft again. With **Open to every member**, members can also join
+from their Classes page. With **Added by a teacher**, there's no code. Nobody can join a full class. You aren't told
+when a student joins or leaves: look at **People**.
+
+#### Add or remove students and co-teachers
+**Who:** Leader & Admin · **Where:** the class → **People**
+1. Click **Add a student** or **Add a co-teacher**, search by **Name or username**, and click **Add**.
+2. To remove a student, click the icon at the end of the row, then **Remove student**.
+3. For a co-teacher, click **Remove**, then **Remove teacher**. To leave a class yourself, click **Stop teaching**.
+
+**What happens:** People you add are notified (students of a draft class when you publish it). People you remove lose
+access at once and aren't told. A student's work, grades and attendance are kept, and come back if they rejoin.
+
+**Rules & limits:** Only Student Leaders and the Advisor can teach. A co-teacher can do everything you can, also remove
+you, but a class always keeps one teacher. Guests and the Advisor can't be students. A student waiting for parent
+consent can attend but not turn in work; only the Advisor sees this on **People**.
+
+#### Add sessions, one at a time or every week
+**Who:** Leader & Admin · **Where:** the class → **Sessions** → **Add sessions**
+1. Fill in **Title**, **Date**, **Starts** and **Ends**. An empty **Place** or **Online room** means the usual one.
+2. For a series, turn on **Repeat every week** and fill in **Number of weeks** (up to 20). The dialog lists every date.
+3. Click **Add session**, or for a series **Add 6 sessions**.
+4. To prepare one, open it, write the **Plan** and click **Save plan**. Students can read it right away.
+
+**What happens:** Sessions show on the class page and in students' calendars, without a notification. Students can open
+the online room from 15 minutes before the start until the end.
+
+#### Run a session and take attendance
+**Who:** Leader & Admin · **Where:** the class → **Sessions** → the session, or "Today" at the top of **Classes**
+1. For an online class, click **Online room at …**. It opens your meeting tool.
+2. Under "Attendance", click **Present**, **Late**, **Excused** or **Absent** for each student. Click again to clear it.
+3. Or mark the exceptions and click **Mark everyone present**, which only fills in students without a mark.
+4. Afterwards, write a **Recap** for anyone who missed it, and click **Save recap**.
+
+**Rules & limits:** Attendance opens 30 minutes before the start and can be corrected any time after. **Present** and
+**Late** earn 25 XP, once per session; changing a mark doesn't take it back. Students see only their own.
+
+#### Move, cancel or delete a session
+**Who:** Leader & Admin · **Where:** the class → **Sessions** → the session
+1. To move it, change the date, time or place under "Details" and click **Save session**.
+2. To cancel it, click **Cancel session**, fill in **Reason students will see** and click **Cancel session** again. The
+   session stays visible with your reason. **Restore session** undoes it.
+3. If you added it by mistake, click **Delete session**, and again in the dialog. Its attendance is deleted too.
+
+**What happens:** While the session is still ahead, students are notified of a new time or place, a cancellation and a
+restored session, but not of a deletion. A newer notification replaces one about the same session they haven't read.
+
+**Rules & limits:** Clear **Present** and **Late** marks before you cancel it, and all marks before you move it to a
+later time.
+
+#### Post an update
+**Who:** Leader & Admin · **Where:** the class → **Overview** → "Class updates"
+1. Click **Write an update**, fill in **New update** and click **Post update**. Every student is notified.
+2. **Pin** keeps it at the top of the class page. **Edit** → **Save update** and **Delete** notify nobody.
+
+**Rules & limits:** Only the writer and the Advisor can edit an update. Students can't reply. A class can notify its
+students 30 times an hour, counting updates, published assignments, new due dates and changed sessions together. After
+that you have to wait. Cancelled sessions have a limit of their own (40 an hour). The Advisor never has to wait.
+
+#### Set an assignment
+**Who:** Leader & Admin · **Where:** the class → **Assignments** → **New assignment**
+1. Fill in **Title** and **Instructions**. **Due date** and **Session** are optional. Empty **Points** means no score.
+2. Under "Rules", keep or turn off **Accept late work** and **Allow revisions**.
+3. Click **Publish assignment**, or **Save as draft** and publish it later from its page.
+4. On its page, **Edit** changes it, **Close assignment** stops new work and **Reopen assignment** takes work again.
+
+**What happens:** The class is notified when you publish it and when the due date moves. Students write on the site or
+add a link. The first time they turn it in, they earn 20 XP.
+
+**Rules & limits:** The due date must be ahead when you publish. Work turned in during the due minute is still on time.
+Moving the date later clears late marks that no longer apply. You can't lower **Points** below a score you gave, or
+delete an assignment once someone has turned in work.
+
+#### Grade work and return it
+**Who:** Leader & Admin · **Where:** the class → **Overview** → **Start grading**, or an assignment → **Grade**
+1. Read the work. A yellow note says what the automatic filter noticed, for example a phone number.
+2. Fill in **Score** and **Feedback**.
+3. Click **Return to student** (Ctrl+Enter), or **Save** (Ctrl+S) to keep it between teachers for now.
+4. Go on with **Grade next: …**, the arrows or the list of students.
+
+**What happens:** Students see the score and feedback only when you return them, and are notified. To correct returned
+work, change it and click **Update returned work**. You're notified when work is turned in, and "Waiting for you" on
+**Overview** lists all of it, longest wait first.
+
+**Rules & limits:**
+- If you move on without saving, your changes are saved privately. For returned work, you're asked first.
+- If the student took the work back or turned in a newer version while you typed, or a co-teacher graded it, nothing is
+  saved. **Load the latest version** shows what's there now and keeps your text, in the form or under "What you typed
+  before". If you leave instead, you're asked first.
+- "Taken back" means the student is changing it, also after the due date. You can read it once it's turned in again.
+- Only work turned in on the site can be graded. For a talk in class, ask for the notes or a link.
+
+#### Grade a revision
+**Who:** Leader & Admin · **Where:** the same grading page
+1. With **Allow revisions** on, students can improve returned work. You see "Revising" until they turn it in.
+2. Grade "Version 2" like new work. **What you gave the last version** → **Start from this** brings back the old grade.
+
+**Rules & limits:** While a turned-in revision waits for you, the student doesn't see the old score, and averages leave
+it out. Once you save a grade for it, the student can't take it back anymore. Revisions are fine after the due date and
+never make work late. Only the newest version is kept.
+
+#### Read and download the gradebook
+**Who:** Leader & Admin · **Where:** the class → **Gradebook**
+1. Click a score or **To grade** to open that work. A dotted line means saved but not returned.
+2. Click **Download CSV** for names, usernames, returned scores, averages and attendance. It never has emails.
+
+**Rules & limits:** Averages weigh scores by their points and count only returned ones. Downloads are audited. The file
+is private student data: don't share it, and delete it when you're done.
+
+#### Add materials
+**Who:** Leader & Admin · **Where:** the class → **Materials** → **Add material**
+1. Choose **Handout**, **Link**, **Course**, **Lesson**, **Quiz** or **Library resource**, and fill in the form. A
+   course can bring its lessons along. **Session** ties the material to one session.
+2. Click **Add material**. In the list, use the arrows for the order, the pencil to edit and the trash can to remove.
+
+**What happens:** Students see them in your order. Nobody is notified. Deleting a handout deletes its text; anything
+else only leaves this class. The list warns you if something was unpublished and students can't open it.
+
+#### Archive, reopen or delete a class
+**Who:** Leader & Admin · **Where:** the class → **Overview** → "Class status", or **Settings** to delete it
+1. When the class is over, click **Archive class**, and again in the dialog. **Reopen class** undoes it.
+2. To delete one made by mistake, click **Delete class**, fill in **Type the class title to confirm** and confirm.
+
+**Rules & limits:** Students can look back at an archived class, but not join, leave or turn anything in. You can still
+grade. You can't delete a class once someone has turned in work, or while it's archived.
+
+#### What Student Leaders can't see or do
+- **Other classes** aren't in your list, and a link to one says "That class isn't here". You can't see their students,
+  work, grades, attendance or codes. To teach one, its teacher or the Advisor has to add you.
+- **In your own classes**, you can't read drafts or work a student took back, delete turned-in work, edit another
+  teacher's update, or see who is waiting for parent consent.
+- **If you're waiting for parent consent**, you can take attendance and manage people, but not write what students read:
+  classes, sessions, updates, assignments, materials and grades.
+- Only the Advisor can read the **Audit log**. It has every change in a class, without scores, feedback or codes.
+
+### Announcements (writing)
+
+Write official club news at `/admin/announcements`. The tabs are **Published**, **Scheduled**, **Drafts** and
+**Archived** (taken down, or past their end date). Student Leaders write for **Members** or **Leaders**, and can edit, pin
+and take down each other's announcements. Signed-in readers see who wrote one ("From"); the public pages never say.
+
+**What Student Leaders can't do:** publish, change or take down **Public** news, show or remove the site banner, or
+delete an announcement that has been out. The Advisor does that (Part 4).
+
+#### Write an announcement and save a draft
+**Who:** Leader & Admin · **Where:** Admin console → **Announcements** → **New announcement** (`/admin/announcements/new`)
+1. Fill in **Title** and **Announcement**. **Summary** is optional: lists and the notification show it, or else your
+   opening lines. **Button link** (an `https://` address, or a page such as `/meetings`) and **Button text** add a button.
+2. Pick a **Category**: **News**, **Reminder**, **Deadline**, **Celebration** or **Safety**.
+3. Under "Who can see it", choose **Members** (everyone who signs in, also alumni and guests) or **Leaders** (Student
+   Leaders and the Advisor only). **Public** is locked for Student Leaders.
+4. If people must confirm that they read it, turn on **Ask readers to confirm**.
+5. Look at the "Preview" (**Page**, **Notice board**, **Notification**), then select **Save draft** or press Ctrl+S.
+
+**What happens:** "All changes saved". Only Student Leaders and the Advisor can see a draft. To go on, open it in
+**Drafts** and select **Edit draft**. **Delete draft** is there too (Student Leaders: only drafts they wrote).
+
+**Rules & limits:**
+- Title: 3–120 characters. Summary: up to 240. Text: up to 10,000. Use first names only for students.
+- Refused: inappropriate language, phone numbers, social media handles and emails (except the Advisor's public one).
+- If it was changed after you opened it, by someone else or in another tab, nothing is saved. Your text stays on screen.
+- Leaving with unsaved text asks first: **Leave without saving?** **Keep editing** takes you back.
+
+#### Publish now or schedule
+**Who:** Leader & Admin · **Where:** the editor (a draft's own page also has **Publish now**)
+1. Under "When it's up", keep **Right away** and select **Publish now**. Or choose **At a set time**, fill in **Publish
+   date** and **Publish time** (Pacific time), and select **Schedule**.
+2. Optional, before that: turn on **Take it down automatically** and fill in **End date** and **End time**.
+3. The dialog says who can see it, when, and how many people are notified. Confirm, or select **Keep editing**.
+
+**What happens:** "Published. 42 people were notified." or "Scheduled for Mon, Jan 4 at 8:00 AM, Pacific time." A
+scheduled announcement appears by itself. Its notification goes out when the next person opens My Hub or Announcements.
+
+**Rules & limits:**
+- Everyone who can see it is notified once, except the person who published or scheduled it. People added later aren't.
+- To change a scheduled one, open it in **Scheduled**: **Edit or reschedule**, **Publish now** or **Move to drafts**.
+- If the account that scheduled it is deleted or may no longer post, it returns to **Drafts** and the Advisor is told.
+- Dates must be in the future and within a year. You can publish or schedule 20 times an hour.
+
+#### Edit, pin and follow up a live announcement
+**Who:** Leader & Admin · **Where:** **Published** → the announcement
+1. Select **Edit**, then **Save changes**. If the audience changed, **Change who can see it?** asks once more.
+2. If people have already confirmed it and your change matters to them, turn on **Ask everyone to confirm again** next to
+   **Save changes**. Leave it off for a typo: earlier confirmations then still count. If the first people confirm while
+   you're editing, saving asks first: select **Save and ask again** or **Save without asking**.
+3. **Pin to the top** keeps it above newer ones. **Unpin** lets it move down.
+4. "Readers" shows, for example, "30 of 42 read it" and "25 of 42 confirmed". "Not confirmed yet (17)" lists the names.
+
+**What happens:** Changes show right away. The notification that already went out gets the new text, and disappears for
+people who can't see the announcement anymore. Names appear only for missing confirmations, never for who opened it.
+Asking again sets "Readers" back to zero and shows the announcement as unread to everyone, without a new notification.
+
+#### Take down and restore an announcement
+**Who:** Leader & Admin · **Where:** **Published** or **Archived** → the announcement
+1. Select **Take it down**, and again in the dialog. It leaves every list, everyone's notifications and the site banner.
+2. To bring it back, open it in **Archived**, select **Restore** and confirm.
+
+**What happens:** It's back with its original date, and nobody gets another notification. If its end date has passed, it
+comes back as a draft. One that ended by itself is in **Archived** too: **Change the end date** brings it back.
 
 ### Moderation queue
 
-One list of member posts waiting for a decision, from the forum, Q&A and Speech Studio. Leaders and the Advisor
-approve what's kind and on-topic, and hide or don't approve the rest.
+One list of member posts waiting for a decision, from the forum, Q&A, the resource library, event ideas, Speech Studio
+and Writing Lab. Leaders and the Advisor approve what's kind and on-topic, and hide or don't approve the rest.
 
 #### How posts reach the queue
 
-- **What's checked:** forum discussions and replies, Q&A questions and answers, private speech logs and private speech
-  feedback. Text is checked when it's posted and again on every edit.
+- **What's checked:** forum discussions and replies, Q&A questions and answers, shared resources, event ideas, shared
+  drafts and the feedback on them, private speech logs and private speech feedback. Text is checked when it's posted and
+  again on every edit.
+- **Shared resources always wait**, even when pre-moderation is off, because a link can lead anywhere.
 - **Word and personal-info filter:** anything it flags waits here, whoever wrote it — members, leaders or the Advisor.
   The flags are "Inappropriate language", "Email address", "Phone number", "Street address" and "Social media / messaging
   handle".
@@ -1963,7 +2751,7 @@ approve what's kind and on-topic, and hide or don't approve the rest.
   **Pre-moderation off**.
 - **Edits:** a hidden or not-approved post that its author edits comes back here; it never reappears on its own. With
   pre-moderation on, a member's edit to a live post also comes back here.
-- **Not here:** blog posts. They're reviewed in **Blog review**.
+- **Not here:** blog posts (reviewed in **Blog review**) and class work (only its teachers read it).
 - **No alerts:** nobody is notified when a post joins the queue. Check **Needs your attention** on the Overview, or the
   `/forum` banner ("N forum posts are waiting for a moderator." with **Open the moderation queue**).
 - Moderators also see waiting, hidden and not-approved posts on the normal forum and Q&A pages, each with a status badge:
@@ -1974,7 +2762,7 @@ approve what's kind and on-topic, and hide or don't approve the rest.
 **Who:** Leader & Admin · **Where:** Admin console → **Moderation** (`/admin/moderation`)
 1. Open **Moderation**. **Waiting for review** lists up to 50 items, oldest first, with a total ("N items waiting").
 2. Each card shows the content type (for example **Forum replies**), "by" the author's display name, how long ago it was
-   posted, a title and the first lines of text. Replies read "Reply in “…”", answers read "Answer to “…”", and speech
+   posted, a title and the text. Longer texts start folded: open **Read all of it before you decide**. Replies read "Reply in “…”", answers read "Answer to “…”", and speech
    feedback reads "Private speech feedback" with its Glow, Grow and Example.
 3. Red pills under the text are the filter's automatic flags.
 4. Click **View in context** to open the post on its own page in a new tab.
@@ -1989,9 +2777,9 @@ approve what's kind and on-topic, and hide or don't approve the rest.
 #### Filter the queue by content type
 
 **Who:** Leader & Admin · **Where:** Admin console → **Moderation** (`/admin/moderation`)
-1. Above the list, click a chip: **Everything**, or one of the types with items waiting: **Forum discussions**,
-   **Forum replies**, **Q&A questions**, **Q&A answers**, **Private speech logs** or **Private speech feedback**.
-   Each chip has a count.
+1. Above the list, click a chip: **Everything**, or one of the types with items waiting, such as **Forum discussions**,
+   **Q&A answers**, **Library resources**, **Event ideas**, **Shared drafts** or **Private speech logs**. Each chip has a
+   count.
 2. The filter stays in the address, for example `/admin/moderation?type=speech_feedback`.
 3. If nothing of that type is waiting, you see "No … waiting" and a **Show everything** button. An empty queue says
    **All caught up**, with a **Check reports** button.
@@ -2002,7 +2790,9 @@ approve what's kind and on-topic, and hide or don't approve the rest.
 1. On the card, click **Approve**. There's no dialog.
 
 **What happens:**
-- The post goes live. Toast: "Approved — it's live and the author was told."
+- The post goes live. Toast: "Approved. The author was told."
+- If the author changed the text after you opened the page, nothing is approved: "The author changed this after you opened
+  it. Read the new version, then decide." The page shows the new version right away.
 - The author gets "Your post is live" ("A moderator approved it — thanks for sharing!"), linked to the post.
 - First publication pays the author's rewards and sends the usual notices:
   - a forum discussion's author gets "New reply to “…”";
@@ -2035,8 +2825,9 @@ approve what's kind and on-topic, and hide or don't approve the rest.
 
 **What happens:**
 - The post is marked "Not approved". Toast: "Not approved — the author was gently told."
-- The author gets "A post wasn't approved": "A moderator didn't approve one of your posts. Please review the community
-  guidelines, or ask a club leader if you have questions." The notice has no link and no note.
+- The author gets "Not approved: <title>" with a link to the post: "A moderator didn't approve it. Read the community
+  guidelines, then open it to make changes: it will be reviewed again. You can also ask a club leader what to change." Your
+  note isn't included.
 - The author sees a "Not approved" badge on the post. If they edit it, it comes back to the queue.
 
 **Rules & limits (whole queue):**
@@ -2065,11 +2856,13 @@ follow up some other way.
    link opens the Blog review page.
 6. **Reported member** shows the account's avatar, name, @username, role and a "Paused" pill if paused. The Advisor
    also gets **Open in Members**.
-7. If the content was deleted, the card says "This … was deleted, or its section isn't connected to the console yet."
+7. If the author changed or deleted it after the report, the card shows what it said when it was reported ("It was changed
+   after it was reported. This is what it said:"), and below that what it says now. Closing the report erases that copy.
 8. When several people reported the same item: "N open reports about this item. Hiding it closes all of them."
 
 **What happens:** Members report with the **Report** button on forum discussions and replies, Q&A questions and answers
-(not their own), speech logs and feedback, and public blog posts (signed-in readers only). Every leader and the Advisor
+(not their own), shared resources, event ideas, Writing Lab drafts and feedback, speech logs and feedback, and public blog
+posts (signed-in readers only). Every leader and the Advisor
 except the reporter gets "New report to review", with the reason, linked to `/admin/reports`.
 
 **Rules & limits:**
@@ -2077,8 +2870,7 @@ except the reporter gets "New report to review", with the reason, linked to `/ad
 - A member can file 10 reports an hour. A second report from them on an item they already reported is merged into the
   open one.
 - No page lets members report an account yet, so **Reported member** cards are rare.
-- Leaders don't see reports about themselves or their posts, or reports they can't check (deleted content, a section not
-  connected yet). The Advisor handles those, and they're left out of the leader's **Open** count.
+- Leaders don't see reports about themselves or their posts, or reports whose author can't be checked. The Advisor handles those, and they're left out of the leader's **Open** count.
 
 #### Switch between open and closed reports
 
@@ -2238,7 +3030,7 @@ entries and author notices as the queue, but there's no **Don't approve** on the
 - The answer gets an "Accepted answer" label and moves to the top. It replaces any answer accepted before.
 - Toast: "Marked as the accepted answer. Thank you for closing the loop!" or "The answer is no longer marked as
   accepted."
-- The first time an answer is accepted, its writer gets 20 XP, 15 coins and the Helpful Answer badge (not for answering
+- The first time an answer is accepted, its writer gets 20 XP and the Helpful Answer badge (not for answering
   their own question), plus "Your answer was accepted!" (unless they accepted it themselves).
 - When a moderator who didn't ask the question accepts or unaccepts, it's audited as `qa.answer_accepted` or
   `qa.answer_unaccepted`.
@@ -2337,13 +3129,13 @@ review
 **What happens:**
 - The post goes live on `/blog`, the home page and the RSS feed. Toast: "Published! It's live on the club blog."
 - The address is made from the title the first time (with "-2", "-3" … if it's taken) and never changes after that.
-- The writer gets "Your post is live on the club blog!" linked to the post, plus 50 XP, 30 coins and the Published Author
+- The writer gets "Your post is live on the club blog!" linked to the post, plus 50 XP and the Published Author
   badge the first time only. The Advisor gets no notice for their own post.
 - Publishing also clears an earlier "hidden by a moderator" mark. Audited as `blog.published`.
 
 **Rules & limits:**
-- If the writer withdrew and resubmitted after you opened the page: "This post changed since you opened it. Reload the
-  page and read the latest version before publishing."
+- If the writer withdrew and resubmitted after you opened the page: "The author changed this after you opened it. Read the
+  new version, then decide." Close the dialog: the page shows the new version. The same goes for **Restore**.
 - If the writer's account is paused or waiting for parent permission: "This writer's account can't publish right now (it
   may be paused or waiting for parent permission)."
 - All review decisions share a limit of 60 per 10 minutes.
@@ -2546,7 +3338,7 @@ reminders and cancellations. Leaders have the same powers as the Advisor here.
 **What happens:**
 - Toast: "Check-in is open for N minutes." Audited as `meeting.check_in_opened`.
 - Members type the code at `/meetings/check-in` or scan the QR code in **Projector view**.
-- Each member's first check-in pays 30 XP and 20 coins, once per meeting. It also earns the Present! badge (first
+- Each member's first check-in pays 30 XP, once per meeting. It also earns the Present! badge (first
   meeting ever) and the Perfect Attendance badge (every meeting in a month with at least two meetings).
 
 **Rules & limits:**
@@ -2606,7 +3398,7 @@ reminders and cancellations. Leaders have the same powers as the Advisor here.
 4. Click **Mark present** for someone who couldn't use the code, or **Mark absent** to undo.
 
 **What happens:**
-- **Mark present** gives the same rewards as a code check-in (30 XP and 20 coins, once per meeting, plus badges). The
+- **Mark present** gives the same rewards as a code check-in (30 XP, once per meeting, plus badges). The
   member gets "You're marked present for …": "A club leader checked you in. +30 XP — thanks for coming!".
 - **Mark absent** removes the record but keeps rewards already earned, and doesn't notify anyone.
 - Toasts such as "… is marked present." Audited as `meeting.attendance_marked` or `meeting.attendance_removed`.
@@ -2705,6 +3497,92 @@ reminders and cancellations. Leaders have the same powers as the Advisor here.
 - **Rate limits:** most edits (details, agenda, minutes, cancel, restore, delete, reminder) allow 120 per 10 minutes.
 - **Audit:** every action above is audited with the meeting's date and title.
 
+### Events (organizing)
+
+Plan and run events at `/admin/events`. Each event has the tabs **Details**, **Sign-ups**, **Helpers**, **Check-in** and
+**Recap**. Student Leaders can work on each other's events.
+
+**What Student Leaders can't do:** make an event public, publish or restore a public one, or edit it once it's live.
+They can still cancel it and run its sign-ups, helpers, check-in and recap. A leader waiting for parent consent can't
+publish or write anything (events, roles, recaps, answers), but can run sign-ups, check-in and attendance.
+
+#### Create and publish an event
+**Who:** Leader & Admin · **Where:** Admin console → **Events** → **New event** (`/admin/events/new`)
+1. Fill in the form: at least **Title**, **Date**, **Starts** and **Ends**. Leave **Spots** empty for no limit.
+   **Online room** takes an `https://` link. **Note for families** is for forms to sign, rides, or things to bring.
+2. Select **Save draft** or press Ctrl+S. Only organizers can see a draft. **Preview** shows it the way members will.
+3. "Before you publish" shows what's missing: a **Summary**, and a place (**Where**) or an online room.
+4. Select **Publish**. Untick **Tell every member** if you don't want to notify everyone. Select **Publish event**.
+
+**What happens:** Members see it at once and can sign up. To run an event again, use **Duplicate** under "Manage": it
+makes a new draft with the same details and helper roles, without the people, on a later date. Check that date. It copies
+what is saved: with unsaved changes it asks first (**Keep editing** or **Duplicate anyway**).
+
+**Rules & limits:** Title: 3–100 characters. Summary: 10–200. Up to 500 spots and 7 days, from 90 days back to 400 days
+ahead. Inappropriate language, emails, phone numbers and social media handles are refused. If someone else changed the
+event after you opened it, it isn't published: select **Load the latest version**, read it, and publish again.
+
+#### Change, cancel or restore an event
+**Who:** Leader & Admin · **Where:** the event → **Details**
+1. Change the form and select **Save changes**.
+2. To call it off, select **Cancel event** under "Manage", write the **Reason** and select **Cancel event**.
+3. To bring it back, select **Restore event**, and again in the dialog. Everyone keeps their spot.
+
+**What happens:** Everyone signed up or waiting is told about a new time or place, a cancellation (with your reason) and
+a restore. A newer notice replaces one they haven't read yet. Other changes notify nobody. If you add spots, people move
+off the waitlist right away. If a new date falls into the time someone's account is paused, the next person gets the spot.
+
+**Rules & limits:** **Spots** can't go below the people who have one. You can't cancel once someone has checked in. If
+someone else saved first, copy your text and select **Load the latest version**. Only drafts can be deleted. After 6
+notices to everyone within an hour, Student Leaders have to wait with a new time or place or a restore. Cancelling always
+works, and the Advisor never has to wait.
+
+#### Manage sign-ups, the waitlist and helpers
+**Who:** Leader & Admin · **Where:** the event → **Sign-ups** or **Helpers**
+1. **Give a spot** moves someone off the waitlist. If the event is full, **Add a spot** confirms one more spot for them.
+2. **Remove** takes someone off the list, after a confirmation. The first person waiting gets the spot.
+3. **Send reminder** sends the time and place to everyone with a spot. You can do this once, and again if the event moves
+   to another day.
+4. **Download CSV** has names, usernames, sign-ups, helper roles and attendance, never emails. Each download is logged.
+5. In **Helpers**, select **Add a role**, fill in **Role**, **What they'll do** and **How many people**, and select
+   **Add role**. Members pick a role themselves, or you choose someone with a spot and select **Add**.
+
+**What happens:** People are told when you give them a spot, remove them, or change their helper role. When the Advisor
+pauses someone past the start of the event, changes them to Guest or deletes the account, the next person gets the spot.
+
+#### Run check-in, take attendance and write the recap
+**Who:** Leader & Admin · **Where:** the event → **Check-in**, then **Recap**
+1. On the day of the event, choose **15 min**, **30 min** or **60 min** and select **Open check-in**.
+2. **Projector view** fills the screen with the code, a QR code and the time left, never names. Press Esc to leave.
+   **Copy check-in link** copies a link with the code filled in, for people who join online.
+3. **Close check-in** ends it early. **Open again** makes a new code for people who come late.
+4. Under "Attendance", select **Mark present** for anyone who couldn't use the code. People who didn't sign up are under
+   **Everyone**. **Mark absent** undoes it and removes their notification, but they keep the XP.
+5. Once the event has started, open **Recap**, write what happened, without full names, and select **Post recap**. To
+   take it down later, empty the field and select **Take down recap**.
+
+**What happens:** Everyone signed in can read the recap on the event's page, but not the public. Nobody is notified.
+
+**Rules & limits:** Check-in opens only on the event's own days. You can take attendance from the first day on.
+
+#### Answer members' ideas
+**Who:** Leader & Admin · **Where:** Admin console → **Events** → **Ideas** (`/admin/events/ideas`)
+1. **Approve** puts a waiting idea on the board. **Hide** takes one off. Leaders can't do either with their own ideas.
+   Hidden and not approved ideas are under **Hidden** (it appears once there are any). **Put back** returns an idea to
+   the list it came from, with its answer.
+2. **Plan this event** starts a new event from the idea. Its author is told when you save the draft. The author and the
+   voters are told when you publish.
+3. **Not this time** asks for **Your answer**. Select **Post answer**: the author is notified, and every member can read
+   it. **Open for votes again** takes the answer back.
+
+#### Make an event public (Advisor only)
+**Who:** Admin · **Where:** the event → **Details** → "Who can see it"
+1. Choose **Public**. Tick **Show the place on the public page** only if anyone may know the place.
+2. Check that the texts have no names or room links, then select **Publish** (or **Save changes**).
+
+**What happens:** The event is on `/events`, the home page and the public calendar feed. A Student Leader who wants a
+public event saves it as **Members only** and asks the Advisor to switch it.
+
 ### Live Quiz hosting
 
 Leaders and the Advisor run live quizzes during meetings. They use published quizzes from the quiz studio, players join
@@ -2783,7 +3661,7 @@ with a PIN, and the host reveals each answer.
 - Everyone sees "A little more confident, together." and **The opt-in podium**.
 - The podium shows the top three players who opted in to leaderboards (in their own settings), ranked among themselves,
   with their points. It appears only when the club's leaderboards are on; otherwise it shows "Progress stays private".
-- Every player who answered at least one question gets the participation reward once per room (10 XP and 5 coins, within
+- Every player who answered at least one question gets the participation reward once per room (10 XP, within
   daily limits) and the Live Wire badge. The host earns nothing.
 - Audited as `live.finished`.
 
@@ -2826,10 +3704,68 @@ with a PIN, and the host reveals each answer.
   see these numbers.
 - **At the end:** their reward line and the opt-in podium.
 
+### Resource library (staff)
+
+`/admin/resources` lists every resource: **In the library**, **Staff picks**, **Waiting**, **Links to check**,
+**Archived**, **Not approved** or **All**. Its source is the **Starter library** that comes with the site, a **Club
+pick**, or **Shared by a member**. Everything staff do here is saved in the audit log.
+
+**What Student Leaders can't do with their own items:** approve, turn down, archive, restore or make a staff pick of
+something they shared or added, or whose link they changed. Another leader or the Advisor does that. The Advisor can
+decide on everything, including their own.
+
+#### Approve what members share
+**Who:** Leader & Admin (leaders: not their own) · **Where:** **Resources** → **Waiting**, or **Moderation**
+1. Open it from your notification "A resource is waiting for approval", or click **Review** in **Waiting**.
+2. Open the link, or read the whole text. Is it free, safe for ages 11 to 17, and what the description says?
+3. Click **Approve**. Or click **Don't approve**, add a **Note** for the audit log if you like, and confirm.
+
+**What happens:** The person is told either way, but never sees your note. The first approval earns them the XP. What
+you turned down stays in **Not approved**, where you can still approve it. **Hide** in **Moderation** archives it and
+tells nobody. If you see "The author changed this after you opened it", the page shows the new version: read it first.
+
+#### Add a club pick or edit a resource
+**Who:** Leader & Admin · **Where:** Admin console → **Resources** → **Add a club pick**, or **Edit** on a resource
+1. Open the page yourself first. Then fill in the same form as members.
+2. Click **Add to the library** (Advisor) or **Send for approval** (Student Leader). When editing: **Save changes**.
+
+**What happens:** Members see "Picked by the club" or "Written by the club", never a name. It earns no XP. The Advisor's
+picks and edits apply right away, and so do a Student Leader's wording fixes. A Student Leader's pick, a link they
+change and any edit to their own item stay out of the library until someone else approves them. Until then, you can
+delete a pick of your own with **View** → **Delete**.
+
+#### Choose staff picks
+**Who:** Leader & Admin (leaders: not their own) · **Where:** **In the library**, or a resource's page
+1. Click **Staff pick**. Click it again to remove it. The library page shows the newest three or four; **All staff
+   picks** there shows every one. A resource that leaves the library stops being a staff pick.
+
+#### Check links
+**Who:** Leader & Admin · **Where:** Admin console → **Resources** → **Links to check** (the Overview counts them too)
+1. These links were last checked, or approved, at least six months ago. Click the site's name to open one.
+2. If it works and is right for our members, click **Mark as checked**. If not, **Edit** the address or **Archive** it.
+   Messages from **Tell us about a broken link** go to the **Feedback** inbox, which only the Advisor can open.
+
+#### Archive and restore
+**Who:** Leader & Admin (leaders: not their own) · **Where:** **In the library** or **Archived**
+1. Click **Archive**, then **Archive** in the dialog. It leaves the library, search, collections and saved lists.
+   Nothing is deleted, and the person who shared it isn't told.
+2. To bring it back: **Archived** → **Restore** → **Restore**. It returns everywhere, but not as a staff pick.
+
+#### Build a collection
+**Who:** Leader & Admin · **Where:** Admin console → **Resources** → **Collections** (`/admin/resources/collections`)
+1. Click **New collection**. Fill in **Title** and **What it helps with**, choose a **Picture** and a **Color**, and
+   click **Create collection**. It's a draft that members can't see.
+2. Under "Add resources", search and click **Add**. Under "Reading order", the arrows move one and × removes it.
+3. Check it with **Preview**, then click **Publish**. **Unpublish** makes it a draft again. In the list of collections,
+   the arrows set the order on the library page.
+
+**Rules & limits:** 1 to 24 resources. **Delete** → **Delete collection** keeps the resources. Collections that come
+with the site can't be deleted, only unpublished. The web address stays the same when you change the title.
+
 ### Course studio
 
-Leaders and the Advisor write the members-only courses at `/admin/courses`: courses, lessons and three knowledge checks
-per lesson. Both roles have the same powers, and any course manager can edit any course.
+Leaders and the Advisor write the courses at `/admin/courses`: courses, lessons and three knowledge checks per lesson. Any
+course manager can edit any course. Only the Advisor decides which courses are also on the public website.
 
 #### Create a course
 
@@ -2837,7 +3773,7 @@ per lesson. Both roles have the same powers, and any course manager can edit any
 1. On **Course studio**, click **New course** (or **Create your first course** when the list is empty).
 2. Fill in:
    - **Course title** (3–180 characters);
-   - **URL slug** (lowercase words with hyphens, like `public-speaking-101`);
+   - **URL slug** (lowercase words with hyphens, like `public-speaking-101`; not `notes` or `progress`);
    - **Library position** (1–10,000; lower comes first);
    - **Pillar** (Write, Speak or Engage);
    - **Level** (Beginner or Intermediate);
@@ -2854,8 +3790,10 @@ per lesson. Both roles have the same powers, and any course manager can edit any
 - Click **Open your course editor**. Audited as `learn.course_created`.
 
 **Rules & limits:**
+- A new course is for members only. If the Advisor puts it on the public website, everyone can read what's on this form.
 - Up to 50 sources. Each needs a complete `https://` link.
-- Slugs must be unique ("That course URL is already in use. Choose another slug.").
+- Slugs must be unique ("That course URL is already in use. Choose another slug."). `notes` and `progress` are reserved
+  ("That word is already used by another page. Choose a different URL slug.").
 - Flagged language or contact details are refused, because course content has no moderation queue.
 - Up to 40 course-studio changes (saves, publishing and unpublishing) per 10 minutes.
 - Leaders waiting for parent consent can't save.
@@ -2864,13 +3802,19 @@ per lesson. Both roles have the same powers, and any course manager can edit any
 #### Edit a course's details
 
 **Who:** Leader & Admin · **Where:** Admin console → **Courses** → a course (`/admin/courses/<courseId>`)
-1. On **Course studio**, click a course (**Open editor**). Each row shows "Published" or "Draft", the pillar and
-   position, the summary, and "N published / M lessons · Edited …".
+1. On **Course studio**, click a course (**Open editor**). Each row shows "Published" or "Draft", "Public" or "Members
+   only", the pillar and position, the summary, and "N published / M lessons · Edited …".
 2. Change the fields under **The course at a glance**, then click **Save course details**.
 
 **What happens:**
-- The form shows "Course details saved." Saved changes to a published course are visible right away.
-- Changing the slug changes the course's link. Audited as `learn.course_updated`.
+- The form shows "Course details saved." Saved changes to a published course are visible right away, and on the public
+  website too if the course is public.
+- Changing the slug changes the course's address (`/learn/<slug>`, and `/courses/<slug>` for a public course), and old
+  links stop working. `notes` and `progress` are reserved.
+- Certificates that learners already have keep the old course title. Audited as `learn.course_updated`.
+
+**Rules & limits:** While a course is on the public website, only Ms. Liu can change its details. Leaders see a note at
+the top of the editor, and the form is switched off.
 
 #### Add a lesson with its three checks
 
@@ -2878,7 +3822,7 @@ per lesson. Both roles have the same powers, and any course manager can edit any
 1. In **The lesson path**, click **Add lesson** (or **Create a lesson**).
 2. Fill in:
    - **Lesson title** (3–180 characters);
-   - **Lesson URL slug** (unique within the course);
+   - **Lesson URL slug** (unique within the course; not `certificate`);
    - **Position in course** (1–10,000);
    - **Reading + activity minutes** (1–120);
    - **One-sentence summary** (10–500);
@@ -2895,6 +3839,10 @@ per lesson. Both roles have the same powers, and any course manager can edit any
 - Audited as `learn.lesson_created`.
 
 **Rules & limits:**
+- Leaders can add draft lessons to a public course too. Only Ms. Liu can publish them.
+- In a public course, everyone can read the whole first lesson, and the title, summary and minutes of the others. Checks
+  and answers are never public.
+- `certificate` is a reserved slug ("That word is already used by another page. Choose a different URL slug.").
 - Every lesson has exactly three checks, all single-answer multiple choice.
 - Each check has 3 or 4 choices, all different, and exactly one correct answer.
 - Each check needs an explanation (up to 2,000 characters). Questions can be up to 1,000 characters and choices up to
@@ -2907,9 +3855,13 @@ per lesson. Both roles have the same powers, and any course manager can edit any
 
 **What happens:**
 - The form shows "Lesson and knowledge checks saved."
-- Each save creates a new edition ("Edition N"). Saved changes to a published lesson are live at once.
+- Each save creates a new edition ("Edition N"). Saved changes to a published lesson are live at once. In a public
+  course that includes the public website: the whole text of the first lesson, and the title, summary and minutes of the
+  others.
 - Learners who already finished keep their original score, feedback and date. Anyone mid-lesson is asked to refresh.
 - Audited as `learn.lesson_updated`.
+
+**Rules & limits:** In a public course, only Ms. Liu can edit published lessons. Leaders can still edit drafts.
 
 #### Order courses and lessons
 
@@ -2918,7 +3870,11 @@ per lesson. Both roles have the same powers, and any course manager can edit any
 
 **What happens:**
 - Lower numbers come first, and ties are sorted by URL slug. The lesson path numbers each lesson by its position.
+- In a public course, the first published lesson is the one everyone can read. If you put another lesson first, that one
+  becomes public instead.
 - There's no drag-and-drop.
+
+**Rules & limits:** Only Ms. Liu can change the position of a public course and of the published lessons in it.
 
 #### Publish or unpublish a lesson
 
@@ -2927,27 +3883,64 @@ per lesson. Both roles have the same powers, and any course manager can edit any
 2. Click **Publish lesson**, or **Move lesson to draft**.
 
 **What happens:**
-- "Lesson published. It is visible when its course is published too." or "Lesson moved to draft."
+- "Lesson published. It is now visible to members." While the course is still a draft: "Lesson published. It will be
+  visible to members once its course is published too." Or "Lesson moved to draft."
+- For a public course, the panel and the message also mention the public website.
 - Audited as `learn.lesson_published` or `learn.lesson_unpublished`.
 
 **Rules & limits:**
 - A draft lesson stays hidden even inside a published course.
+- In a public course, only Ms. Liu can publish a lesson. Leaders can always move one to draft.
+- The first lesson of a public course is the one everyone can read. If Ms. Liu moves it to draft, everyone can read the
+  next one instead. If a leader does, the course also leaves the public website until Ms. Liu puts it back.
 - You can't hide the last published lesson of a published course ("Unpublish the course before hiding its last published
   lesson.").
-- Moving content to draft never erases learners' progress.
+- Moving content to draft never erases learners' progress, notes or certificates.
 
 #### Publish or unpublish a course
 
 **Who:** Leader & Admin · **Where:** a course → **Publication** panel
-1. Click **Publish course**, or **Move course to draft**.
+1. Save your edits first. The panel only changes the status.
+2. Click **Publish course**, or **Move course to draft**.
 
 **What happens:**
-- "Course published." or "Course moved to draft; it is now hidden from members."
+- Publishing opens the course to members: "Course published. It is now visible to members." or "Course moved to draft.
+  It is now hidden from members."
+- If **Show on the public website** is on, publishing also shows the course there, and moving it to draft takes it down.
+  The panel and the messages say so.
 - Audited as `learn.course_published` or `learn.course_unpublished`.
 
 **Rules & limits:**
 - A course needs at least one published lesson ("Publish at least one lesson before publishing this course.").
+- When **Show on the public website** is on, only Ms. Liu can publish the course. Leaders can always move it to draft.
 - Publishing checks the text again for flags.
+- Certificates stay valid when a course goes back to draft.
+
+#### Show a course on the public website
+
+**Who:** Admin (leaders see the setting) · **Where:** a course → **Show on the public website**, under **Publication**
+1. Read the course details and the first lesson. They mustn't have names or club-only details in them.
+2. Turn on **Show on the public website**. It saves at once.
+3. Turn it off to take the course down again.
+
+**What happens:**
+- "The course is now on the public website." or "The course is no longer on the public website. Members still see it."
+  The badge changes to "Public" or "Members only", here and on **Course studio**.
+- While it's on, everyone on the internet, search engines included, can see the course on `/courses`: its details and
+  sources, the title, summary and minutes of every published lesson, and the whole first lesson. The other lessons, all
+  checks and answers, and drafts stay private.
+- Audited as `learn.course_listed` or `learn.course_unlisted`.
+
+**Rules & limits:**
+- On a draft, the switch takes effect once the course is published.
+- Leaders see "Only Ms. Liu can change this."
+- While a course is public, only Ms. Liu can change what visitors read: the course details, and editing, ordering or
+  publishing its lessons. Leaders can work on draft lessons, and can always take a lesson or the whole course down.
+- If someone changed the course after you opened the page, nothing goes public: "The author changed this after you
+  opened it. Read the new version, then decide." Select **Show the new version** at the top of the page and read it
+  first. The same goes for publishing.
+- New courses start as "Members only". The six courses that came with the site are public.
+- Certificates stay valid either way.
 
 #### Preview a course or lesson
 
@@ -2960,16 +3953,18 @@ per lesson. Both roles have the same powers, and any course manager can edit any
 
 #### How members see it
 
-- **Courses** (`/learn`) lists published courses in **Library position** order, with pillar filters.
+- **Courses** (`/learn`) lists published courses in **Library position** order, with pillar filters. Visitors see the
+  public ones on `/courses`.
 - A course page lists its published lessons in order.
 - Each lesson ends with **Check your understanding**: three questions and **Complete lesson & see feedback**. The
   correct answers and explanations appear only after all three are answered. Trying all three finishes the lesson, even
   with wrong answers.
 - **Rewards:**
-  - a first lesson completion: 20 XP and 10 coins;
-  - finishing a course: 100 XP and 50 coins;
+  - a first lesson completion: 20 XP;
+  - finishing a course: 100 XP and a certificate;
   - badges: First Steps, Course Graduate and Lifelong Learner.
-- Guests and members waiting for parent consent can learn too.
+- Guests and members waiting for parent consent can learn too. Guests get certificates, but no XP or badges.
+- Learners can keep private notes next to each lesson. Staff can't read them.
 
 ### Quiz studio
 
@@ -3045,10 +4040,10 @@ powers, and any quiz manager can edit any quiz.
 
 - **Practice** (`/practice`): published quizzes appear in the library. Members click **Start practice**, answer one
   question at a time with **Check my answer**, and see the explanation and source after each answer.
-- **Rewards:** finishing a quiz pays 5–30 XP (by score) and 5 coins; a perfect run adds 10 XP and 10 coins.
+- **Rewards:** finishing a quiz pays 5–30 XP (by score); a perfect run adds 10 XP.
 - **Daily challenge** (`/practice/daily`): one published quiz is picked each club day (Pacific time). The pick doesn't
   change that day, even if more quizzes are published. Members click **Take today's challenge**; the first finish that
-  day adds 15 XP and 10 coins.
+  day adds 15 XP.
 - **Live Quiz:** published quizzes with at least one question appear in **Choose a published quiz**. Each room keeps a
   frozen copy.
 - **Answer keys:** members never see one before answering, and there's no public score list.
@@ -3172,6 +4167,8 @@ Rows appear only when they apply, in this order:
 
 | Row | Appears when | Action → page | Leaders see it |
 | --- | --- | --- | --- |
+| "You teach today: …" | You teach a class session later today or right now | **Open** → that session | ✓ |
+| "N pieces of class work to grade" | Work is turned in for classes you teach | **Grade** → the class, or `/admin/classes` | ✓ |
 | "N feedback messages waiting for a reply" | An open feedback item has no team reply yet, or the member wrote again after the last one | **Reply** → `/admin/feedback?view=needs-reply` | — |
 | "N posts waiting for approval" | Items wait in the moderation queue | **Review** → `/admin/moderation` | ✓ |
 | "N open reports" | Reports are open | **Look** → `/admin/reports` | ✓ |
@@ -3181,6 +4178,7 @@ Rows appear only when they apply, in this order:
 | "N volunteer logs to approve" | Volunteer hours are pending (the row shows the total hours) | **Approve** → `/admin/volunteer` | — |
 | "Sign-ups are paused" | **Sign-ups with invite codes** is switched off | **Open** → `/admin/settings#switches` | — |
 | "No active invite codes" | Sign-ups are open but no invite can be used | **Create** → `/admin/invites#create` | — |
+| "N library links to check" | Nobody has checked a library link for a long time | **Check** → `/admin/resources?view=check` | ✓ |
 
 **What happens:** The feedback row also says how many items are brand new. When nothing is waiting, the card says
 "You're all caught up. Nothing is waiting for review, and no one needs anything from you right now."
@@ -3206,8 +4204,8 @@ back to the club schedule, and after the last date it says "The term has wrapped
 1. **At a glance** has four cards, each a link: **Members** (all accounts, with "+N this week" or "No new members this
    week"), **Active invites** (codes that still work), **To review** (items in the moderation queue) and
    **Open reports** (confidential reports from members).
-2. **Quick actions** are shortcuts: **Create an invite**, **Confirm parent consent** (Members filtered to waiting
-   members), **Review posts** (Moderation) and **Post an announcement** (the banner form in Settings).
+2. **Quick actions** are shortcuts: **Post an announcement**, **Start a class**, **Plan an event**, **Create an invite**,
+   **Review posts** (Moderation) and **Confirm parent consent** (Members filtered to waiting members).
 3. To reach one person fast, type a name or username in the box under "Reset a password, change a role, or confirm
    consent:" and select **Find**. It opens **Members** already searched (up to 60 characters).
 4. **Who's here** shows the total ("N accounts", plus "N paused" if any) and a bar split by role. Select the number next
@@ -3220,11 +4218,39 @@ back to the club schedule, and after the last date it says "The term has wrapped
 **Who:** Student Leaders · **Where:** `/admin`
 
 - The greeting line says "Thanks for helping keep Civic Voices kind and safe." The header button is **Review posts**.
-- **Needs your attention** lists only the moderation queue, reports, blog takedown and blog review rows.
+- **Needs your attention** lists only their own teaching, the moderation queue, reports, blog takedown, blog review and
+  library rows.
 - The meeting card and its link are the same as yours (leaders manage meetings).
 - **At a glance** shows only **To review** and **Open reports**.
-- **Quick actions** are **Review posts** and **Check reports**. There's no member search, no **Who's here** and no
-  **Recent activity**.
+- **Quick actions** are **Post an announcement**, **Start a class**, **Plan an event**, **Review posts** and **Check
+  reports**. There's no member search, no **Who's here** and no **Recent activity**.
+
+### Insights (`/admin/insights`)
+
+How the club is doing, in totals. No student is named on this page.
+
+#### Read the trends
+
+**Who:** Admin · **Where:** Admin console → **Insights** (`/admin/insights`)
+
+1. Choose a period: **Last 4 weeks**, **Last 12 weeks** or **Last 6 months**.
+2. **Participation**: active members per week (anyone who earned XP that week) and meeting attendance next to RSVPs.
+3. **Learning**: lessons finished per week, quizzes taken with the average score, and how many members started and finished
+   each course.
+4. **Classes**: active classes, attendance, assignments turned in and work waiting for a grade.
+5. **Events and community**: events held, questions asked and answered, the typical wait for an answer, discussions, blog
+   posts and approved service hours.
+
+#### Download the member report
+
+**Who:** Admin · **Where:** **Insights** → **Member report (CSV)**
+
+1. Select **Member report (CSV)**. It downloads `civic-voices-members-<date>.csv`, one row per active member with all-time
+   totals: meetings, class sessions and events attended, assignments turned in, lessons and courses finished, and approved
+   service hours.
+
+**Rules & limits:** It never contains emails, scores or anything a member wrote. Every download is recorded in the audit log
+("Downloaded the member report"), up to 10 per 10 minutes. Keep the file as carefully as any student record.
 
 ### Members (`/admin/users`)
 
@@ -3247,7 +4273,7 @@ delete accounts. There are no email addresses here: the site never asks for one.
 
 **What happens:** A line above the list says how many members match. The filters live in the address bar, so you can
 bookmark a view. When someone is waiting for consent, a yellow note at the top says "N members are waiting for parent
-consent. They can read, learn, and play, but can't post until you confirm it." with a **Review them** button. If a page
+consent. They can read and learn, but can't post until you confirm it." with a **Review them** button. If a page
 comes up empty because the list got shorter, select **Go to the first page**.
 
 **Rules & limits:** Search matches display names and usernames, up to 60 characters. 25 members per page. The
@@ -3279,10 +4305,11 @@ comes up empty because the list got shorter, select **Go to the first page**.
 1. Open the member's ⋯ menu and choose **Change role…**.
 2. In **Change <name>'s role** ("Roles decide what someone can do in Civic Voices."), pick a role. The current one is
    tagged **Current**.
-   - **Member**: "Learns, practices, posts (with moderation), and plays."
-   - **Student Leader**: "Moderates posts, runs meetings and live quizzes, and publishes blog posts."
-   - **Alumni**: "Like a member, plus the yearbook alumni section." (The Yearbook isn't built yet.)
-   - **Guest**: "Read-only for parents and guest speakers: can learn and play, can't post or earn rewards."
+   - **Member**: "Joins classes and events, learns, writes, and posts (with moderation)."
+   - **Student Leader**: "Everything a member does, plus teaching classes, posting announcements to members,
+     planning events, moderating, and running meetings."
+   - **Alumni**: "The same as a member, for students who have graduated."
+   - **Guest**: "For parents and guest speakers: reads, learns, and practices. Can't join classes, sign up, post, or earn rewards."
    - **Advisor / Admin**: "Advisor access: members, invites, settings, and the audit log. Give this to trusted adults
      only." Picking it shows the "Advisor access is powerful." warning.
 3. Select **Save role**. It stays disabled until you pick a different role.
@@ -3290,6 +4317,8 @@ comes up empty because the list got shorter, select **Go to the first page**.
 **What happens:** "<Name> is now <role>." The member gets a notification, "You're now: <role>" ("Your role in Civic
 Voices was updated by the advisor."). The change applies from their next page load: a new leader gets **Admin console**,
 a former leader loses it. Audit: "Changed @username's role from Member to Student Leader".
+Changing someone to **Guest** hides their classes (they come back if you change the role again) and gives their event spots
+to the next people in line. A former leader's scheduled announcements become drafts, and you're told.
 
 **Rules & limits:**
 - Not available on your own row. The last active admin can't be demoted.
@@ -3319,14 +4348,15 @@ has no parent contact details, so collect permission offline.
 1. Open the ⋯ menu and choose **Parent consent…**.
 2. The **Parent consent** dialog shows the current status. Choose one:
    - **Parent confirmed**: "Their parent or guardian said yes. They can post (posts are still moderated)."
-   - **Waiting for parent**: "They can read, learn, and play, but can't post yet."
+   - **Waiting for parent**: "They can read and learn, but can't post yet."
    - **Not needed**: "Only for members who are 13 or older."
 3. Select **Save**. It stays disabled until your choice differs from the current status.
 
 **What happens:**
 - **Parent confirmed**: the same as the one-tap confirm, including the notification.
 - **Waiting for parent**: "<Name> is waiting for parent consent again (posting is paused)." No notification. Posting,
-  blog writing and feedback are blocked again, and their banner comes back.
+  blog writing and feedback are blocked again, and their banner comes back. Announcements they had scheduled become
+  drafts again, and you get a notification with a link to them.
 - **Not needed**: "Parent consent marked as not needed for <Name>." No notification.
 - Each change is audited: "Confirmed parent consent for…", "Set @username's parent consent back to “waiting”" or
   "Marked parent consent as not needed for…".
@@ -3394,6 +4424,8 @@ issued; they choose a new one at next sign-in."). The password itself is never l
   the club advisor." Their posts and progress stay, and they aren't notified. Their row shows **Paused**, with
   "until <date and time>" for a timed pause. A timed pause ends by itself: their next sign-in after that time works.
   Audit: "Paused @username's account for 3 days" with "Reason: …".
+- Spots at events that start during the pause go to the next person in line. Announcements they had scheduled become
+  drafts again, and you get a notification with a link to them.
 - Unpause: "<Name> can sign in again." They can sign in right away and aren't notified. Audit: "Unpaused @username's
   account".
 
@@ -3411,7 +4443,8 @@ issued; they choose a new one at next sign-in."). The password itself is never l
 4. Select **Delete account**. It stays disabled until the username matches.
 
 **What happens:** "<Name>'s account and everything it owned were deleted." Their feedback conversations and volunteer
-logs go too. Audit: "Deleted the account of <Name> (@username)". In older audit entries they made, the person now shows
+logs go too. Their event spots go to the next person in line, and announcements they had scheduled become drafts again.
+Audit: "Deleted the account of <Name> (@username)". In older audit entries they made, the person now shows
 as "A deleted account".
 
 **Rules & limits:**
@@ -3430,11 +4463,12 @@ print a QR card, and revoke codes that shouldn't be used anymore.
 **Who:** Admin · **Where:** Admin console → **Invites** (`/admin/invites`) → **Create an invite**
 
 1. Under **Who is it for?** pick one:
-   - **Student member**: "Learns, practices, posts (with moderation), and plays."
-   - **Student Leader**: "Moderates posts, runs meetings and live quizzes, and publishes blog posts."
-   - **Alumni**: "Like a member, plus the yearbook alumni section."
-   - **Guest (parent or speaker)**: "Read-only for parents and guest speakers: can learn and play, can't post or earn
-     rewards."
+   - **Student member**: "Joins classes and events, learns, writes, and posts (with moderation)."
+   - **Student Leader**: "Everything a member does, plus teaching classes, posting announcements to members,
+     planning events, moderating, and running meetings."
+   - **Alumni**: "The same as a member, for students who have graduated."
+   - **Guest (parent or speaker)**: "For parents and guest speakers: reads, learns, and practices. Can't join classes, sign up, post,
+     or earn rewards."
 2. Under **How many people can use it?** type a number, or tap a quick pick: **1**, **5**, **10** or **30**. Use 1 for
    one student, or more to share one code with a group.
 3. Choose **Expires after**: **1 week**, **30 days** (the default), **90 days**, **6 months** or **Never**.
@@ -3540,8 +4574,8 @@ one." Audit: "Revoked invite CIVIC-7KQ2-••••".
 
 ### Settings (`/admin/settings`)
 
-Club-wide switches and the announcement banner. Each change saves at once and applies to everyone immediately. Beside
-**Announcement banner** and under each switch, a small line says "Changed <time ago> by <name>", or "Default setting"
+Club-wide switches and the site banner. Each change saves at once and applies to everyone immediately. Beside
+**Site banner** and under each switch, a small line says "Changed <time ago> by <name>", or "Default setting"
 if nobody has changed it. Every change is recorded in the audit log (action filter **Settings changed**).
 
 #### Flip a club switch
@@ -3565,42 +4599,70 @@ leaderboards on" or "off".
 
 **Rules & limits:** Up to 30 settings changes per minute, counting the switches and the banner together.
 
-#### Post or update the announcement banner
+#### Show or update the site banner
 
-**Who:** Admin · **Where:** **Settings** → **Announcement banner** (`/admin/settings#announcement`)
+**Who:** Admin · **Where:** **Settings** → **Site banner** (`/admin/settings#announcement`)
+
+The banner is one short line at the top of every members page. It notifies nobody. For news people should read or confirm,
+post an announcement instead; you can also show a published announcement as the banner from its own page.
 
 1. Type the **Message**. A counter shows how many of the 280 characters you've used.
 2. Optionally add a **Link**: a page inside Civic Voices starting with "/", such as `/meetings`. It adds a **Details**
    link to the banner.
 3. Choose a **Style**: **News** ("Meeting updates and reminders"), **Celebration** ("Wins, milestones, shout-outs") or
    **Important** ("Cancellations and urgent changes").
-4. Check the **Preview** on the right. Its tag says **Not published**, **Unsaved changes** or **Live now**.
-5. Select **Publish announcement**, or **Update announcement** when a banner is already up.
+4. Check the **Preview** on the right. Its tag says **Not shown**, **Unsaved changes** or **Live now**.
+5. Select **Show banner**, or **Update banner** when one is already up.
 
-**What happens:** "Announcement published — members see it at the top of every page." The banner appears under the top
-bar on every page of the members area, for everyone who is signed in (members, leaders, alumni, guests and admins):
-blue for News, yellow for Celebration, coral for Important. It doesn't appear on the public site or inside the Admin
-console, and members can't close it. Audit: "Updated the announcement banner", with the text quoted.
+**What happens:** "The banner is up. Members see it at the top of every page." It appears under the top bar for everyone who
+is signed in: blue for News, yellow for Celebration, coral for Important. It doesn't appear on the public site or inside the
+Admin console, and members can't close it. Audit: "Updated the site banner", with the text quoted.
 
 **Rules & limits:**
 - The message needs 1–280 characters.
 - The link is optional, up to 300 characters, and must start with "/" (not "//"). Links to other sites are refused:
   "Use a link inside the site, like /meetings."
-- The publish button stays disabled while the message is empty or nothing has changed.
+- The button stays disabled while the message is empty or nothing has changed.
+- A banner that shows an announcement comes down by itself when that announcement ends or is taken down.
 
-#### Remove the announcement banner
+#### Take the site banner down
 
-**Who:** Admin · **Where:** **Settings** → **Announcement banner**
+**Who:** Admin · **Where:** **Settings** → **Site banner**
 
-1. Select **Remove** (next to **Update announcement**; it only shows while a banner is up).
-2. In **Remove the announcement?** ("The banner disappears from every members page right away.") select **Remove**.
+1. Select **Take it down** (next to **Update banner**; it only shows while a banner is up).
+2. In **Take the banner down?** select **Take it down**.
 
-**What happens:** "Announcement removed." The banner disappears for everyone. Audit: "Removed the announcement banner".
+**What happens:** "The banner is down." It disappears for everyone. Audit: "Took the site banner down".
+
+### Official announcements (advisor only)
+
+#### Publish news for everyone on the internet
+**Who:** Admin · **Where:** Admin console → **Announcements** → **New announcement**, or a draft → **Edit draft**
+1. Write the announcement, or open a Student Leader's draft. Under "Who can see it", choose **Public**.
+2. Select **Publish now** or **Schedule**, and again in the dialog. It warns: "Anyone can read, copy, and share public
+   news, even after you take it down."
+
+**What happens:** It appears on `/news`, the home page and the RSS feed, signed "Civic Voices", and on everyone's
+Announcements page. From then on only the Advisor can change it or take it down. Only the Advisor can delete one that has
+been out: **Delete for good**, in **Archived**. That also deletes the record of who confirmed it.
+
+#### Show an announcement as the site banner
+**Who:** Admin · **Where:** **Published** → the announcement → "Site banner"
+1. Select **Show as site banner**, and again in the dialog. If that replaces another banner, the dialog quotes it.
+2. To remove it, select **Take the banner down**, and again in the dialog.
+
+**What happens:** The title appears at the top of every members page, with a **Details** link. A new title changes the
+banner too. It comes down by itself when the announcement ends, is taken down or becomes **Leaders** only.
+
+**Rules & limits:** Only live **Public** and **Members** announcements can be the banner. The whole site has one banner:
+**Settings** → **Site banner** shows the same one. A message written there notifies nobody. If it links to an announcement
+that isn't out yet, it stays hidden until then, and Settings says so.
 
 ### Audit log (`/admin/audit`)
 
 A read-only record of who changed what, and when. It covers staff actions on members, invites, moderation, settings,
-meetings, the forum and Q&A, the blog, volunteer hours and feedback, plus sign-ups and password changes. Nobody can edit
+classes, courses, announcements, events, resources, meetings, the forum and Q&A, the blog, volunteer hours and feedback,
+plus sign-ups, password changes and turned-in class work. Nobody can edit
 or delete entries.
 
 #### Read the audit log
@@ -3620,6 +4682,7 @@ or delete entries.
 - "Turned pre-moderation off"
 - "Joined with an invite code as Member" (done by the new member)
 - "Approved volunteer hours", with "Note: “…”"
+- "Returned a graded assignment", with the class, the assignment and @username (never the grade)
 - "Replied to member feedback", with "Feedback #12 · By the AI dev assistant"
 
 **Rules & limits:**
@@ -3640,8 +4703,9 @@ or delete entries.
    - **Invites**: Invites created, Invites revoked.
    - **Moderation**: Content approved / hidden / rejected, Reports resolved, Reports dismissed.
    - **Club**: Settings changed, New sign-ups, Password changes.
-   - **Meetings**, **Forum & Q&A**, **Blog**, **Volunteer** and **Feedback**: one option per staff action in that
-     module (for example "Approved volunteer hours" or "Published a site update").
+   - **Classes**, **Courses**, **Announcements**, **Events**, **Resources**, **Writing Lab**, **Meetings**, **Forum & Q&A**,
+     **Blog**, **Volunteer**, **Feedback** and **Reports**: one option per action in that module (for example "Approved
+     volunteer hours" or "Published an announcement").
 2. Open the second drop-down (**Anyone**) and pick a staff member, shown as "<Name> (Advisor)" or "<Name> (Student
    Leader)".
 3. Select **Clear** to reset both drop-downs.
@@ -3859,18 +4923,17 @@ admins.
 **Who:** Admin · **Where:** **Volunteer hours** → an entry → **Approve**
 
 1. Check the date, the organization and the hours, then select **Approve**.
-2. **Approve these hours?** shows what happens, for example "<Name> · 2 hours at <organization>. They earn 20 XP and 10
-   coins (once per entry) and get a notification."
+2. **Approve these hours?** shows what happens, for example "<Name> · 2 hours at <organization>. They earn 20 XP (once per entry) and get a notification."
 3. Optionally write a **Note**; the member sees it ("e.g. Thank you for helping at the food market!").
 4. Select **Approve hours**.
 
 **What happens:** "Approved 2 hours (+20 XP). The member was notified." The member gets "2 hours of service approved!"
-with the organization, the date, the XP and coins, and your note, linking to the entry. The hours count on their service
+with the organization, the date, the XP, and your note, linking to the entry. The hours count on their service
 record (`/volunteer/summary`, which names the reviewing advisor) and in the anonymous club total. At 5 and 20 approved
 hours they also earn the Helping Hand and Community Champion badges. Audit: "Approved volunteer hours".
 
 **Rules & limits:**
-- The reward is 10 XP and 5 coins per hour, rounded, given once per entry (see Appendix A).
+- The reward is 10 XP per hour, rounded, given once per entry (see Appendix A).
 - Notes can be up to 500 characters. Up to 200 decisions per 10 minutes.
 - Nobody reviews their own hours. Admins can log hours too, but an admin's own entry says "These are your own hours, so
   another admin needs to review them." and has no buttons. With only one admin, those hours stay waiting.
@@ -3974,7 +5037,8 @@ opportunity".
 
 - **Members**: no member list, consent, roles, names, passwords, pauses or deletions.
 - **Invites**: they can't create, see, print or revoke invite codes.
-- **Settings**: they can't change the switches or the announcement banner.
+- **Insights**: no club trends or member report. Teachers see results only for the classes they teach.
+- **Settings**: they can't change the switches or the site banner.
 - **Audit log**: they can't read it, and their Overview has no **Recent activity**.
 - **Feedback**: they can't read anyone else's feedback or post updates. They can still send their own feedback and read
   their own conversations at `/feedback`.
@@ -3992,19 +5056,23 @@ A Guest account is for adults who want to see what the club does without taking 
 
 **Guests can:**
 - Sign in, change their password, and set their display name, avatar and appearance in `/hub/settings`.
-- Use **Courses**, **Practice** (including the daily challenge) and **Speech Studio**'s timer and Table Topics. Progress
-  is saved privately, but guests earn no XP, coins or badges; the hub shows a short guest note instead of stats.
+- Use **Courses** (with notes and certificates), **Practice** (including the daily challenge) and **Speech Studio**'s timer
+  and Table Topics. Progress is saved privately, but guests earn no XP or badges; the hub shows a short guest note instead of
+  "Your progress".
 - Join a **Live Quiz** with the room PIN. They play along but earn nothing.
-- Read the **Forum**, **Q&A**, the **Meetings** schedule and pages, the **Volunteer** listings and the public blog.
+- Write private drafts in the **Writing Lab**; sharing them for feedback is for members.
+- Use **Search**, the **Calendar**, **Announcements** and **Help**, and open and save **Resources**.
+- Read the **Forum**, **Q&A**, the **Meetings** schedule and pages, **Events**, the **Volunteer** listings and the public blog.
 - Report a post that worries them with the **Report** button. Anyone who is signed in can report, up to 10 reports an
   hour.
 - Send feedback with the **Feedback** button.
 
 **Guests can't:**
-- Post, reply, ask or answer questions, react, or keep a speech log.
+- Join a class, or sign up for events.
+- Post, reply, ask or answer questions, react, share resources or event ideas, or keep a speech log.
 - Write for the blog.
 - RSVP or check in at meetings, or log volunteer hours.
-- Earn XP, coins or badges, or appear on leaderboards.
+- Earn XP or badges, or appear on leaderboards.
 - Open the Admin console.
 
 ### Members waiting for parent consent ("Waiting for parent")
@@ -4014,66 +5082,76 @@ it is the Advisor's job (Part 4 → Members → **Confirm consent**) after a par
 
 **While waiting, they can:**
 - Learn and practice, and join Live Quizzes.
-- Use the speech timer and Table Topics.
-- RSVP and check in at meetings.
+- Join classes, attend sessions and read the materials.
+- Use the speech timer and Table Topics, and write private drafts in the Writing Lab.
+- RSVP and check in at meetings, and sign up for events.
 - Log volunteer hours. Their logs are private and still need the Advisor's approval.
-- Earn XP, coins and badges.
-- Read everything members can read, and report posts with the **Report** button.
+- Earn XP and badges.
+- Read everything members can read, save resources, and report posts with the **Report** button.
 
 **While waiting, they can't:**
-- Post in the forum or Q&A, react, or keep a speech log.
+- Turn in class assignments.
+- Post in the forum or Q&A, react, share resources, event ideas or drafts, or keep a speech log.
 - Write or submit blog posts.
 - Send feedback.
 
 They see a friendly notice in those places. Once the Advisor confirms consent, these features unlock right away (posts
 are still moderated) and the student gets a notification.
 
-## Appendix A — Rewards: XP, coins and badges
+## Appendix A — Rewards: XP and badges
 
 Members, Alumni, Student Leaders and the Advisor earn rewards; Guests don't. Amounts come from `src/lib/economy.ts`.
 Every member can see the live list in **Achievements** → **Ways to earn XP**. Some rewards stop counting after a daily
-cap; others are given only once (per lesson, per meeting, per post, and so on).
+cap; others are given only once (per lesson, per meeting, per post, and so on). The system also counts coins in the
+background for the games; they stay hidden until those ship.
 
-| Action | XP | Coins | Limit |
-| --- | --- | --- | --- |
-| First visit to **My Hub** each club day | 5 | 5 | Once a day |
-| Finish a lesson | 20 | 10 | Once per lesson; up to 200 XP a day |
-| Finish every lesson in a course | 100 | 50 | Once per course |
-| Finish a practice quiz | 5–30 (by score) | 5 | Up to 150 XP a day |
-| Perfect score bonus | +10 | +10 | Up to 50 XP a day |
-| Daily challenge | 15 | 10 | Once a day |
-| Play a Live Quiz | 10 | 5 | Up to 60 XP a day |
-| RSVP **Going** or **Maybe** | 2 | 0 | Once per meeting |
-| Check in at a meeting | 30 | 20 | Once per meeting |
-| Start a forum discussion (when it's published) | 3 | 1 | Up to 15 XP a day |
-| Reply in the forum (when it's published) | 2 | 1 | Up to 10 XP a day |
-| Ask a question (when it's published) | 3 | 1 | Up to 9 XP a day |
-| Answer a question (when it's published) | 5 | 2 | Up to 25 XP a day |
-| Your answer is accepted | 20 | 15 | Once per answer; up to 60 XP a day |
-| Your blog post is published | 50 | 30 | Once per post |
-| Log a practice speech | 15 | 10 | Up to 45 XP a day |
-| Give feedback on a classmate's speech | 5 | 3 | Up to 25 XP a day |
-| Approved volunteer hours | 10 per hour | 5 per hour | Once per entry |
-| Earn a badge | — | 10–100 (set per badge) | Once per badge |
+| Action | XP | Limit |
+| --- | --- | --- |
+| First visit to **My Hub** each club day | 5 | Once a day |
+| Finish a lesson | 20 | Once per lesson; up to 200 XP a day |
+| Finish every lesson in a course | 100 | Once per course |
+| Finish a practice quiz | 5–30 (by score) | Up to 150 XP a day |
+| Perfect score bonus | +10 | Up to 50 XP a day |
+| Daily challenge | 15 | Once a day |
+| Play a Live Quiz | 10 | Up to 60 XP a day |
+| RSVP **Going** or **Maybe** | 2 | Once per meeting |
+| Check in at a meeting | 30 | Once per meeting |
+| Start a forum discussion (when it's published) | 3 | Up to 15 XP a day |
+| Reply in the forum (when it's published) | 2 | Up to 10 XP a day |
+| Ask a question (when it's published) | 3 | Up to 9 XP a day |
+| Answer a question (when it's published) | 5 | Up to 25 XP a day |
+| Your answer is accepted | 20 | Once per answer; up to 60 XP a day |
+| Your blog post is published | 50 | Once per post |
+| Log a practice speech | 15 | Up to 45 XP a day |
+| Give feedback on a classmate's speech | 5 | Up to 25 XP a day |
+| Present (or late) in a class session | 25 | Once per session; up to 50 XP a day |
+| Turn in an assignment | 20 | Once per assignment; up to 60 XP a day |
+| Sign up for an event | 2 | Once per event; up to 10 XP a day |
+| Attend an event | 30 | Once per event; up to 60 XP a day |
+| A resource you shared is approved | 8 | Once per resource; up to 24 XP a day |
+| Share a draft in the Writing Lab | 15 | Up to 45 XP a day |
+| Give feedback on a classmate's draft | 5 | Up to 25 XP a day |
+| Approved volunteer hours | 10 per hour | Once per entry |
 
 Badges, with exact names (`src/lib/badges/catalog.ts`). Those available now:
 
 - **Learn:**
   - **First Steps** (first lesson), **Course Graduate**, **Lifelong Learner** (three courses).
   - **Quiz Rookie**, **Perfect Score**, **Challenge Accepted** (seven daily challenges), **Live Wire** (play a live quiz).
-  - **First Speech**, **Confident Speaker** (five speeches).
-- **Community:** **Kind Critic** (five pieces of speech feedback), **Conversation Starter** (first forum post),
+  - **First Speech**, **Confident Speaker** (five speeches), **Writer's Desk** (first shared draft).
+  - **In Class** (first class session), **Turned In** (first assignment).
+- **Community:** **Kind Critic** (feedback on five speeches or drafts), **Conversation Starter** (first forum post),
   **Curious Mind** (first question), **Helpful Answer** (an accepted answer), **Published Author** (first published blog
-  post).
+  post), **Resource Scout** (an approved resource).
 - **Club:**
   - Meetings: **Present!** (first meeting), **Perfect Attendance** (every meeting in a month).
+  - Events: **Event Goer** (first event), **Always There** (five events).
   - Volunteering: **Helping Hand** (5 approved volunteer hours), **Community Champion** (20 hours).
   - Weekly streaks: **Weekly Regular** (4 weeks), **Unstoppable** (12 weeks).
 - **Milestones:** **Welcome Aboard** (joining), **Rising Voice** (level 5), **Strong Voice** (level 10), **Civic
   Legend** (level 20).
 
-Badges for features that aren't built yet (Writing Lab, Yearbook, Farm, Kitchen, Arcade) show as "Opens soon". Progress
-toward each badge is in **Achievements** (`/hub/achievements`). Rewards are never taken back, for example when a
+Badges for features that aren't built yet (Yearbook, Farm, Kitchen, Arcade) aren't listed. Progress toward each badge is in **Achievements** (`/hub/achievements`). Rewards are never taken back, for example when a
 decision is changed later.
 
 ## Appendix B — Safety rules everyone should know
@@ -4083,8 +5161,9 @@ These are built into the site and can't be turned off:
 - **No private messages.** All conversation happens in moderated, members-only spaces.
 - **No uploads by students.** No photos or files; blog covers are emoji.
 - **Emails are never shown** anywhere on the site.
-- **Private progress.** Scores, course progress, attendance and volunteer hours are visible only to the member and the
-  Advisor. Student Leaders also see meeting attendance, because they run check-in. Classmates only see anonymous counts,
+- **Private progress.** Scores, course progress and volunteer hours are visible only to the member and the Advisor. Class
+  work, grades and class attendance are for the student, that class's teachers and the Advisor. Student Leaders also see
+  meeting and event attendance, because they run check-in. Classmates only see anonymous counts,
   such as "12 going".
 - **Leaderboards are opt-in.** Only members who switch on **Show me on club leaderboards** in `/hub/settings` are ever
   listed.
@@ -4094,6 +5173,9 @@ These are built into the site and can't be turned off:
   - A word and personal-information filter holds back risky text, such as phone numbers, emails, addresses and unkind
     words.
   - When **Pre-moderation** is on, every new post from a member waits for a leader or the Advisor.
+- **No video rooms on the site.** Online classes and events open the teacher's own meeting tool in a new tab. The link is
+  shown only to the class or to people who signed up, from 15 minutes before the start.
+- **Links are checked.** Resources shared by members always wait for a moderator.
 - **Every post has a Report button.** Reports are confidential: leaders don't see who reported.
 - **Nobody moderates their own content.** Student Leaders can't approve, hide or publish their own posts.
 - **The public blog shows display names only** (first name + last initial). There are no comments, and writers can ask
@@ -4102,7 +5184,7 @@ These are built into the site and can't be turned off:
 
 ## Appendix C — Not built yet
 
-- **Writing Lab** and **Yearbook** are planned for milestone M5.
+- **Yearbook** is planned for milestone M5.
 - **Farm**, **Kitchen** and **Arcade** (M4, games and opt-in leaderboards) are on hold by the owner's decision on
   2026-12-06.
-- These items still show in the sidebar. Opening one shows a "coming soon" page.
+- None of them is in any menu until it is ready.

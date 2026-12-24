@@ -1,7 +1,8 @@
 # Civic Voices content files
 
-Static content for the Civic Voices platform: quizzes, speech tools, writing prompts, arcade games and
-volunteer listings. Everything here is plain JSON or text, so editors can update it without touching code.
+Static content for the Civic Voices platform: quizzes, speech tools, writing prompts, arcade games,
+volunteer listings and the resource library. Everything here is plain JSON or text, so editors can update it
+without touching code.
 (`content/courses/` is maintained separately and is not covered by this guide.)
 
 ## Ground rules for editors
@@ -25,11 +26,13 @@ volunteer listings. Everything here is plain JSON or text, so editors can update
 | `speech/speech-types.json` | 10 presets | Speech timer presets (timing lights) |
 | `speech/table-topics.json` | 150 prompts | Impromptu speaking prompts |
 | `speech/evaluation-rubric.json` | 7 criteria | Peer feedback rubric with glow/grow/example starters |
-| `writing/prompts.json` | 50 prompts | Writing prompts across six genres (on branch `content/m2-data` until M5) |
+| `writing/prompts.json` | 50 prompts | Prompts for the Writing Lab, in six kinds of writing |
 | `arcade/civicle-words.json` | 180 words | Civicle (word-of-the-day) answers with definitions (on branch `content/m2-data` until M4) |
 | `arcade/civicle-allowed.txt` | 3,129 words | Valid five-letter guesses (includes every answer; on branch `content/m2-data` until M4) |
 | `arcade/typing-passages.json` | 24 passages | Typing practice texts (18 public domain, 6 original; on branch `content/m2-data` until M4) |
 | `volunteer/opportunities.json` | 18 listings | Verified youth-friendly opportunities in Bellevue and the Eastside |
+| `resources/library.json` | 38 resources, 4 collections | The starter library: 32 links and 6 pages written by the club |
+| `resources/pages/<name>.md` | 6 pages | The text of the club's own guides and templates |
 
 ## Quizzes (`quizzes/*.json`)
 
@@ -86,12 +89,23 @@ holds starting defaults for a user-defined timer; keep `greenSec < yellowSec < r
 `id`, `label`, `description` and four `levels` (`score` 1-4 with `label` and `description`). Keep every level
 kind and growth-focused: describe what the speaker did and what to try next.
 
-## Writing prompts (`writing/prompts.json`)
+## Writing prompts (`writing/`)
 
-`[{ "id": "wp-001", "title", "genre", "prompt", "wordTarget", "tips": ["...", "..."] }]`
-- `genre`: `persuasive | narrative | informative | technical | reflective | speech`
-- `wordTarget` is a whole number. Give two to four practical tips.
-- Persuasive and op-ed prompts stay on non-partisan local topics (parks, libraries, transit, school life).
+**`prompts.json`** - `[{ "id": "wp-001", "title", "genre", "prompt", "wordTarget", "tips": ["...", "..."] }]`
+- `genre`: `persuasive | narrative | informative | technical | reflective | speech`. On the site, `narrative` is called
+  "Story" and `technical` "How-to".
+- `prompt`: say what to write and for whom, in 20-1,000 characters. `title`: 3-120 characters. `wordTarget`: a whole
+  number from 50 to 3,000 (the writer can change it). `tips`: two to four practical ones, up to 300 characters each.
+- **Write every prompt yourself** and make it work for grades 6-11. Never copy one from a textbook, a test or another
+  site. Avoid topics that ask for private or painful things (family money, trauma, religion, health), and leave room for
+  a made-up answer. Persuasive prompts stay on non-partisan local topics (parks, libraries, transit, school life).
+- To add one, put it at the end of the list with the next free id. An `id` never changes and is never used again,
+  because drafts point to it.
+- Changes reach the site with the next release. A reworded prompt is updated everywhere. A removed one can't be picked
+  any more, but drafts that use it keep it.
+- The prompt of the week goes through the whole list before it repeats. Adding or removing a prompt also changes this
+  week's.
+- After an edit, run `npx vitest run src/modules/writing`: the file is checked when it loads.
 
 ## Arcade (`arcade/`)
 
@@ -149,3 +163,33 @@ plural and past-tense forms. When adding answers, add them here too.
   KidsQuest teens, Seattle Humane, Overlake, Page Program) change every year.
 - Do not copy contact emails or phone numbers into the file; link to the official page instead.
 - Keep the list to 10-18 entries.
+
+## Resource library (`resources/`)
+
+**`library.json`** - `{ "resources": [...], "collections": [...] }`. One resource:
+
+```json
+{
+  "key": "kebab-case-key",
+  "kind": "article | video | tool | template | guide | website",
+  "topic": "writing | speaking | civics | media | service | study",
+  "title": "Short and recognizable",
+  "description": "Original 1-2 sentence summary: what it is and why it helps",
+  "audience": "Who it's for",
+  "url": "https://the-exact-page",
+  "verifiedAt": "YYYY-MM",
+  "featured": true
+}
+```
+
+- **Open every URL before you add it.** It must load, be free, need no account for the main content, carry few ads, be
+  non-partisan and suit ages 11-17. Link to the exact page, not the home page, and set `verifiedAt` to this month.
+  Links are due for another check after six months.
+- `key` never changes. `featured` (optional) makes it a staff pick when it is first added.
+- To add a guide or template of our own, write `pages/<name>.md` and use `"file": "<name>.md"` instead of `url` and
+  `verifiedAt`. Start with a short introduction (the site adds the title) and use `#` for each section. Tables and
+  `- [ ]` checklists work; an empty table cell becomes a box to write in, and every column needs a heading.
+- A collection is `{ "slug", "title", "description", "emoji", "tone", "items": ["key", ...] }`: 3 to 24 keys in reading
+  order. `slug` never changes. The emoji and tones to choose from are in `src/modules/resources/constants.ts`.
+- Removing an entry archives it on the site. Whatever staff edited on the site is not overwritten.
+- After an edit, run `npx vitest run src/modules/resources`. More details: `resources/README.md`.

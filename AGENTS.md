@@ -35,7 +35,8 @@ contract. This file adds working rules for agents building modules in parallel.
    Type page props with the global helpers, e.g. `PageProps<"/forum/t/[threadId]">`.
 5. **Server-only code** imports `"server-only"`. Server Actions live in `"use server"` files, validate input with
    zod, authorize with `requireUser`/`requireRole`/`can`, rate-limit writes with `rateLimit`, and return
-   `ActionResult` from `@/lib/actions`. Call `revalidatePath` after mutations.
+   `ActionResult` from `@/lib/actions`. Call `revalidatePath` after mutations. In the browser, call them through
+   `useActionForm`, `useServerAction` or `tryAction`, so a lost connection never costs anyone what they typed.
 6. **Safety rules are non-negotiable** (docs/ARCHITECTURE.md § Safety): moderation status on UGC, ReportButton,
    no DMs, no student uploads, no emails shown, private progress, opt-in leaderboards, consent gating.
 7. **Design quality matters.** Use shadcn components from `@/components/ui`, shared pieces from
@@ -58,8 +59,10 @@ contract. This file adds working rules for agents building modules in parallel.
 - Live check: a shared dev server runs at http://localhost:3000 — do **not** start another one. After changing
   your `schema.ts`, run `npm run db:sync` (serialized `drizzle-kit push` to the dev DB), then `npm run db:seed`.
   Sign in as `admin` (password `SEED_ADMIN_PASSWORD` in `.env.local`) or `member_demo` / `leader_demo` /
-  `alumni_demo` (password `SEED_DEMO_PASSWORD`). Use the browser tools to screenshot your pages at desktop
+  `alumni_demo` / `guest_demo` / `waiting_demo` (waiting for parent consent; password `SEED_DEMO_PASSWORD`). Use the browser tools to screenshot your pages at desktop
   (1280px) and mobile (390px) widths and fix what looks off.
+- Never write logs, screenshots or other output into the project folder while the dev server runs (use `$env:TEMP`):
+  Turbopack watches it and recompiles on every write.
 
 ## Member feedback loop (integrator only)
 
