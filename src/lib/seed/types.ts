@@ -8,7 +8,7 @@ export type SeedContext = {
   /** The bootstrap admin's user id (always present). */
   adminId: string;
   /** Demo accounts exist only in development when SEED_DEMO_USERS=true. */
-  demo: { memberId?: string; leaderId?: string; alumniId?: string };
+  demo: { memberId?: string; leaderId?: string; alumniId?: string; guestId?: string; waitingId?: string };
   log: (message: string) => void;
 };
 

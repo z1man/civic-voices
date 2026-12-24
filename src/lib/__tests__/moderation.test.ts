@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { reports } from "@/db/schema";
 import { UserFacingError } from "@/lib/actions";
 import { createReport, initialStatusFor, screenContent, visibleStatuses } from "@/lib/moderation";
+import { statusAfterEdit } from "@/lib/moderation/types";
 import { setupTestDb } from "@/test/db";
 import { createTestUser, setTestSetting } from "@/test/factories";
 
@@ -34,6 +35,21 @@ describe("initialStatusFor", () => {
     expect(young.consentStatus).toBe("pending");
     await expect(initialStatusFor(guest, "hi")).rejects.toBeInstanceOf(UserFacingError);
     await expect(initialStatusFor(young, "hi")).rejects.toThrow(/parent/);
+  });
+});
+
+describe("statusAfterEdit", () => {
+  it("leaves it to a moderator to bring back hidden text, however often its author edits it", () => {
+    const edited = statusAfterEdit("hidden", "published");
+    expect(edited).toBe("pending");
+    expect(statusAfterEdit(edited, "published")).toBe("pending");
+    expect(statusAfterEdit("rejected", "published")).toBe("pending");
+  });
+
+  it("goes by the screening for new and for published text", () => {
+    expect(statusAfterEdit(null, "published")).toBe("published");
+    expect(statusAfterEdit("published", "published")).toBe("published");
+    expect(statusAfterEdit("published", "pending")).toBe("pending");
   });
 });
 

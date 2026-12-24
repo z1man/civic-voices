@@ -7,6 +7,8 @@ import { audit } from "@/lib/audit";
 import { inviteCode } from "@/lib/codes";
 import { levelForXp } from "@/lib/levels";
 import { notify } from "@/lib/notifications";
+import { ACCOUNT_HOOKS } from "@/modules/account-hooks";
+import type { AccountChange } from "./account-hooks";
 import { assertCleanName, setUserPassword } from "./accounts";
 import { inviteStatus, type InviteRow, type InviteStatus } from "./invites";
 import { can } from "./permissions";
@@ -124,6 +126,18 @@ export async function listUsers(actor: SessionUser, filters: UserFilters = {}, o
   };
 }
 
+/** Tell the modules about a change that already happened (see `account-hooks.ts`). */
+async function accountChanged(change: Omit<AccountChange, "now">): Promise<void> {
+  const now = new Date();
+  for (const hook of ACCOUNT_HOOKS) {
+    try {
+      await hook.changed?.({ ...change, now });
+    } catch (error) {
+      console.error(`[accounts] ${hook.module} couldn't react to a changed account`, error);
+    }
+  }
+}
+
 async function loadTarget(database: Database, userId: string) {
   const [target] = await database
     .select({ id: user.id, username: user.username, name: user.name, role: user.role, consentStatus: user.consentStatus, banned: user.banned })
@@ -153,6 +167,7 @@ export async function setUserRole(actor: SessionUser, userId: string, role: Role
   await database.update(user).set({ role }).where(eq(user.id, userId));
   await audit(actor.id, "user.role_changed", { targetType: "user", targetId: userId, meta: { from: target.role, to: role, username: target.username } }, { db: database });
   await notify(userId, { type: "role", title: `You're now: ${ROLE_LABELS[role]}`, body: "Your role in Civic Voices was updated by the advisor.", emoji: "sparkles" }, { db: database });
+  await accountChanged({ userId, actorId: actor.id });
 }
 
 /** Record parental consent for an under-13 member ("granted") or put it back to "pending". */
@@ -171,6 +186,7 @@ export async function setConsentStatus(actor: SessionUser, userId: string, statu
       { db: database },
     );
   }
+  await accountChanged({ userId, actorId: actor.id });
 }
 
 /** Fix a member's display name or grade (e.g. an inappropriate name). */
@@ -262,6 +278,7 @@ export async function banUser(
   await database.update(user).set({ banned: true, banReason, banExpires }).where(eq(user.id, userId));
   await database.delete(session).where(eq(session.userId, userId));
   await audit(actor.id, "user.banned", { targetType: "user", targetId: userId, meta: { reason: banReason, expiresInDays: days, username: target.username } }, { db: database });
+  await accountChanged({ userId, actorId: actor.id });
 }
 
 export async function unbanUser(actor: SessionUser, userId: string, opts: DbOpts = {}): Promise<void> {
@@ -271,6 +288,7 @@ export async function unbanUser(actor: SessionUser, userId: string, opts: DbOpts
   if (!target.banned) return;
   await database.update(user).set({ banned: false, banReason: null, banExpires: null }).where(eq(user.id, userId));
   await audit(actor.id, "user.unbanned", { targetType: "user", targetId: userId, meta: { username: target.username } }, { db: database });
+  await accountChanged({ userId, actorId: actor.id });
 }
 
 /** Permanently delete an account and (via ON DELETE CASCADE) everything it owns. */
@@ -282,8 +300,25 @@ export async function deleteUser(actor: SessionUser, userId: string, opts: DbOpt
   if (target.role === "admin" && (await adminCount(database)) <= 1) {
     throw new UserFacingError("Civic Voices needs at least one advisor/admin account.");
   }
+  const change: AccountChange = { userId, actorId: actor.id, now: new Date() };
+  const afterwards: { module: string; run: () => Promise<void> }[] = [];
+  for (const hook of ACCOUNT_HOOKS) {
+    try {
+      const run = await hook.deleting?.(change);
+      if (run) afterwards.push({ module: hook.module, run });
+    } catch (error) {
+      console.error(`[accounts] ${hook.module} couldn't prepare for a deleted account`, error);
+    }
+  }
   await database.delete(user).where(eq(user.id, userId));
   await audit(actor.id, "user.deleted", { targetType: "user", targetId: userId, meta: { username: target.username, displayName: target.name, role: target.role } }, { db: database });
+  for (const { module, run } of afterwards) {
+    try {
+      await run();
+    } catch (error) {
+      console.error(`[accounts] ${module} couldn't react to a deleted account`, error);
+    }
+  }
 }
 
 // ---------------------------------------------------------------------------------------------

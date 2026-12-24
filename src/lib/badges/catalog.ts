@@ -14,6 +14,9 @@
  * - yearbook: yearbook-signer
  * - meetings: first-meeting, perfect-attendance-month
  * - volunteer: volunteer-5, volunteer-20
+ * - classes:  first-class, first-assignment
+ * - events:   first-event, events-5
+ * - resources: resource-sharer
  * - farm:     green-thumb, bumper-crop, good-neighbor
  * - kitchen:  first-dish, master-chef
  * - arcade:   arcade-high-score, arcade-explorer (awarded by `recordScore`)
@@ -54,6 +57,8 @@ export const BADGES = [
   { id: "live-quiz-player", name: "Live Wire", description: "Play in a live quiz during a meeting.", emoji: "high-voltage", category: "learn", coins: 10 },
   { id: "first-speech", name: "First Speech", description: "Log your first practice speech.", emoji: "microphone", category: "learn", coins: 15 },
   { id: "speeches-5", name: "Confident Speaker", description: "Log five practice speeches.", emoji: "megaphone", category: "learn", coins: 30 },
+  { id: "first-class", name: "In Class", description: "Attend your first class session.", emoji: "school", category: "learn", coins: 15 },
+  { id: "first-assignment", name: "Turned In", description: "Turn in your first class assignment.", emoji: "bookmark-tabs", category: "learn", coins: 15 },
   { id: "first-draft", name: "Writer's Desk", description: "Share your first piece in the Writing Lab.", emoji: "memo", category: "learn", coins: 15 },
   // Community
   { id: "feedback-giver", name: "Kind Critic", description: "Give thoughtful feedback on five speeches or drafts.", emoji: "writing-hand", category: "community", coins: 25 },
@@ -61,10 +66,13 @@ export const BADGES = [
   { id: "first-question", name: "Curious Mind", description: "Ask your first question in Q&A.", emoji: "red-question-mark", category: "community", coins: 10 },
   { id: "helpful-answer", name: "Helpful Answer", description: "Have one of your answers accepted.", emoji: "light-bulb", category: "community", coins: 20 },
   { id: "published-author", name: "Published Author", description: "Get a post published on the club blog.", emoji: "newspaper", category: "community", coins: 30 },
+  { id: "resource-sharer", name: "Resource Scout", description: "Share a resource that gets approved for the library.", emoji: "compass", category: "community", coins: 15 },
   { id: "yearbook-signer", name: "Yearbook Signer", description: "Sign a classmate's yearbook page.", emoji: "fountain-pen", category: "community", coins: 10 },
   // Club life
   { id: "first-meeting", name: "Present!", description: "Check in at your first club meeting.", emoji: "calendar", category: "club", coins: 15 },
   { id: "perfect-attendance-month", name: "Perfect Attendance", description: "Attend every meeting in a month.", emoji: "star", category: "club", coins: 30 },
+  { id: "first-event", name: "Event Goer", description: "Attend your first club event.", emoji: "ticket", category: "club", coins: 15 },
+  { id: "events-5", name: "Always There", description: "Attend five club events.", emoji: "confetti-ball", category: "club", coins: 30 },
   { id: "volunteer-5", name: "Helping Hand", description: "Log five approved volunteer hours.", emoji: "handshake", category: "club", coins: 25 },
   { id: "volunteer-20", name: "Community Champion", description: "Log twenty approved volunteer hours.", emoji: "people-hugging", category: "club", coins: 60 },
   { id: "streak-4", name: "Weekly Regular", description: "Be active four weeks in a row.", emoji: "fire", category: "club", coins: 20 },

@@ -15,6 +15,10 @@ import { seed as kitchenSeed } from "./kitchen/seed";
 import { seed as arcadeSeed } from "./arcade/seed";
 import { seed as hubSeed } from "./hub/seed";
 import { seed as feedbackSeed } from "./feedback/seed";
+import { seed as announcementsSeed } from "./announcements/seed";
+import { seed as classesSeed } from "./classes/seed";
+import { seed as eventsSeed } from "./events/seed";
+import { seed as resourcesSeed } from "./resources/seed";
 
 /** Module seeds in dependency order (learn/practice before live, etc.). */
 export const MODULE_SEEDS: { module: string; seed: SeedFn }[] = [
@@ -34,4 +38,8 @@ export const MODULE_SEEDS: { module: string; seed: SeedFn }[] = [
   { module: "arcade", seed: arcadeSeed },
   { module: "hub", seed: hubSeed },
   { module: "feedback", seed: feedbackSeed },
+  { module: "resources", seed: resourcesSeed },
+  { module: "classes", seed: classesSeed },
+  { module: "events", seed: eventsSeed },
+  { module: "announcements", seed: announcementsSeed },
 ];

@@ -39,6 +39,11 @@ export type RewardReason =
   | "writing_submitted"
   | "peer_review"
   | "volunteer_hours"
+  | "class_attend"
+  | "assignment_submitted"
+  | "event_register"
+  | "event_attend"
+  | "resource_shared"
   | "yearbook_signature"
   | "game_played"
   | "farm_harvest"
@@ -90,6 +95,11 @@ export const REWARDS: Record<RewardReason, RewardRule> = {
   writing_submitted: { xp: 15, coins: 10, dailyCap: { xp: 45, coins: 30 }, note: "Share a draft in the Writing Lab." },
   peer_review: { xp: 5, coins: 3, dailyCap: { xp: 25, coins: 15 }, note: "Review a classmate's draft." },
   volunteer_hours: { xp: 10, coins: 5, note: "Per approved hour — multiply by hours. Use once: true with refType 'volunteer_log'." },
+  class_attend: { xp: 25, coins: 15, dailyCap: { xp: 50, coins: 30 }, note: "Marked present (or late) in a class session. Use once: true with refType 'class_session'." },
+  assignment_submitted: { xp: 20, coins: 10, dailyCap: { xp: 60, coins: 30 }, note: "First time you turn in an assignment. Use once: true with refType 'assignment'." },
+  event_register: { xp: 2, coins: 0, dailyCap: { xp: 10 }, note: "Sign up for an event. Use once: true with refType 'event'." },
+  event_attend: { xp: 30, coins: 20, dailyCap: { xp: 60, coins: 40 }, note: "Attended an event. Use once: true with refType 'event'." },
+  resource_shared: { xp: 8, coins: 4, dailyCap: { xp: 24, coins: 12 }, note: "A resource you shared was approved. Use once: true with refType 'resource'." },
   yearbook_signature: { xp: 2, coins: 1, dailyCap: { xp: 10, coins: 5 }, note: "Sign a yearbook page." },
   game_played: { xp: 2, coins: 0, dailyCap: { xp: 20 }, note: "Finish an arcade run (awarded by the arcade backend)." },
   farm_harvest: { xp: 3, coins: 0, dailyCap: { xp: 100 }, note: "XP per harvest — use the crop's `xp` from FARM_CROPS." },

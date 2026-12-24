@@ -36,6 +36,15 @@ export function shortCode(length = 6): string {
   return customAlphabet(CODE_ALPHABET, length)();
 }
 
+/** Matches a normalized 6-character `shortCode()`. */
+export const SHORT_CODE_PATTERN = /^[2-9A-HJKMNP-Z]{6}$/;
+
+/** What someone typed or scanned → compact uppercase letters and digits ("k7q-2m9" → "K7Q2M9"). */
+export function normalizeShortCode(input: unknown): string {
+  const value = Array.isArray(input) ? input[0] : input;
+  return typeof value === "string" ? value.slice(0, 40).toUpperCase().replace(/[^A-Z0-9]/g, "") : "";
+}
+
 /** Numeric PIN (default 6 digits, may start with 0), e.g. for live-quiz rooms. */
 export function numericPin(length = 6): string {
   return customAlphabet("0123456789", length)();

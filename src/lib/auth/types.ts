@@ -59,5 +59,12 @@ export const PERMISSIONS = [
   "rewards.earn",
   "feedback.submit",
   "feedback.manage",
+  "classes.manage",
+  "classes.manage_all",
+  "events.manage",
+  "announcements.publish",
+  "announcements.publish_public",
+  "resources.manage",
+  "insights.view",
 ] as const;
 export type Permission = (typeof PERMISSIONS)[number];

@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { auditLog, notifications, reports } from "@/db/schema";
 import { UserFacingError } from "@/lib/actions";
 import { createReport } from "@/lib/moderation";
-import { countOpenReports, countQueue, listQueue, listReports, resolveReport, setContentStatus } from "@/lib/moderation/queue";
+import { countOpenReports, countQueue, fileReport, listQueue, listReports, resolveReport, setContentStatus } from "@/lib/moderation/queue";
 import type { ContentStatus, ModerationItem, ModerationSource } from "@/lib/moderation/types";
 import { setupTestDb } from "@/test/db";
 import { createTestUser } from "@/test/factories";
@@ -67,6 +67,37 @@ describe("moderation queue", () => {
     expect(note).toMatchObject({ type: "moderation", href: "/test/a" });
   });
 
+  it("refuses to approve text that changed after the moderator read it, but always allows hiding", async () => {
+    const leader = await createTestUser(t.db, { role: "leader" });
+    const author = await createTestUser(t.db);
+    const post = { ...item("a", author.id, "pending", 5), version: "v2" };
+    const sources = [fakeSource([post])];
+    for (const expectedVersion of ["v1", ""]) {
+      await expect(setContentStatus(leader, "test_post", "a", "published", undefined, { sources, expectedVersion })).rejects.toThrow("changed this after you opened it");
+    }
+    expect(post.status).toBe("pending");
+    expect((await setContentStatus(leader, "test_post", "a", "hidden", undefined, { sources, expectedVersion: "v1" }))?.status).toBe("hidden");
+    expect((await setContentStatus(leader, "test_post", "a", "published", undefined, { sources, expectedVersion: "v2" }))?.status).toBe("published");
+  });
+
+  it("tells the author what wasn't approved and where to change it", async () => {
+    const leader = await createTestUser(t.db, { role: "leader" });
+    const author = await createTestUser(t.db);
+    const sources = [fakeSource([{ ...item("a", author.id, "pending", 5), title: "Reply in “Debate night”" }])];
+    await setContentStatus(leader, "test_post", "a", "rejected", undefined, { sources });
+    const [notice] = await t.db.select().from(notifications).where(eq(notifications.userId, author.id));
+    expect(notice).toMatchObject({ title: "Not approved: Reply in “Debate night”", href: "/test/a" });
+  });
+
+  it("uses the source's own words when approval doesn't make something public", async () => {
+    const leader = await createTestUser(t.db, { role: "leader" });
+    const author = await createTestUser(t.db);
+    const sources = [{ ...fakeSource([item("a", author.id, "pending", 5)]), approvedNotice: { title: "Your log was approved", body: "Still private." } }];
+    await setContentStatus(leader, "test_post", "a", "published", undefined, { sources });
+    const [notice] = await t.db.select().from(notifications).where(eq(notifications.userId, author.id));
+    expect(notice).toMatchObject({ title: "Your log was approved", body: "Still private.", href: "/test/a" });
+  });
+
   it("resolves a report by hiding the item and closes the other open reports on it", async () => {
     const admin = await createTestUser(t.db, { role: "admin" });
     const author = await createTestUser(t.db);
@@ -85,6 +116,55 @@ describe("moderation queue", () => {
     const rows = await t.db.select().from(reports);
     expect(rows.every((r) => r.status === "resolved" && r.resolvedBy === admin.id)).toBe(true);
     expect(await listReports(admin, {}, { sources })).toHaveLength(0);
+  });
+});
+
+describe("evidence", () => {
+  it("keeps the reported words when the author changes or deletes them, until the report is closed", async () => {
+    const leader = await createTestUser(t.db, { role: "leader" });
+    const author = await createTestUser(t.db);
+    const reporter = await createTestUser(t.db);
+    const posts = [{ ...item("a", author.id, "published", 5), title: "Lunch", excerpt: "You are all…", fullText: "You are all so mean." }];
+    const sources = [fakeSource(posts)];
+    const { id } = await fileReport({ reporterId: reporter.id, targetType: "test_post", targetId: "a", reason: "unkind" }, { sources });
+    expect((await listReports(leader, {}, { sources }))[0]).toMatchObject({ item: { id: "a" }, original: null });
+
+    posts[0] = { ...posts[0], fullText: "You are all so kind.", excerpt: "You are all…" };
+    expect((await listReports(leader, {}, { sources }))[0]).toMatchObject({ item: { fullText: "You are all so kind." }, original: { text: "You are all so mean." } });
+
+    posts.length = 0;
+    expect((await listReports(leader, {}, { sources }))[0]).toMatchObject({ item: null, original: { title: "Lunch", authorId: author.id } });
+    expect(await countOpenReports(leader, { sources })).toBe(1);
+    await resolveReport(leader, id, { outcome: "resolved" }, { sources });
+    expect((await listReports(leader, { status: "all" }, { sources })).map((report) => report.original)).toEqual([null]);
+    expect((await t.db.select().from(reports))[0].snapshot).toEqual({ title: "", text: "", authorId: author.id, authorName: "" });
+  });
+
+  it("keeps the words of work that only loads while a report about it is open", async () => {
+    const admin = await createTestUser(t.db, { role: "admin" });
+    const author = await createTestUser(t.db);
+    const source = fakeSource([{ ...item("a", author.id, "published", 5), fullText: "A draft its writer took back." }]);
+    const takenBack: ModerationSource = {
+      ...source,
+      getItem: async (id) => ((await t.db.select().from(reports).where(eq(reports.status, "open"))).length > 0 ? source.getItem(id) : null),
+    };
+    await fileReport({ reporterId: admin.id, targetType: "test_post", targetId: "a", reason: "unkind" }, { sources: [takenBack] });
+    const [report] = await t.db.select().from(reports);
+    expect(report.snapshot).toMatchObject({ text: "A draft its writer took back.", authorId: author.id });
+  });
+
+  it("still sends a report about a leader's deleted post to the advisor only", async () => {
+    const admin = await createTestUser(t.db, { role: "admin" });
+    const leader = await createTestUser(t.db, { role: "leader" });
+    const reporter = await createTestUser(t.db);
+    const posts = [item("mine", leader.id, "published", 5)];
+    const sources = [fakeSource(posts)];
+    const { id } = await fileReport({ reporterId: reporter.id, targetType: "test_post", targetId: "mine", reason: "unkind" }, { sources });
+    posts.length = 0;
+    expect(await listReports(leader, {}, { sources })).toEqual([]);
+    expect(await countOpenReports(leader, { sources })).toBe(0);
+    await expect(resolveReport(leader, id, { outcome: "dismissed" }, { sources })).rejects.toThrow(UserFacingError);
+    expect(await listReports(admin, {}, { sources })).toHaveLength(1);
   });
 });
 
@@ -113,6 +193,23 @@ describe("student leaders never moderate themselves", () => {
     expect(await t.db.select().from(auditLog)).toHaveLength(0);
 
     expect((await setContentStatus(admin, "test_post", "mine", "published", undefined, { sources }))?.status).toBe("published");
+  });
+
+  it("keeps leaders away from items about their own work, like feedback on their draft", async () => {
+    const leader = await createTestUser(t.db, { role: "leader" });
+    const reviewer = await createTestUser(t.db);
+    const reporter = await createTestUser(t.db);
+    const items = [{ ...item("feedback", reviewer.id, "pending", 5), subjectId: leader.id }];
+    const sources = [fakeSource(items)];
+    expect(await listQueue(leader, { sources })).toEqual([]);
+    expect((await countQueue(leader, { sources })).total).toBe(0);
+    await expect(setContentStatus(leader, "test_post", "feedback", "hidden", undefined, { sources })).rejects.toThrow(UserFacingError);
+
+    await fileReport({ reporterId: reporter.id, targetType: "test_post", targetId: "feedback", reason: "unkind" }, { sources });
+    expect(await countOpenReports(leader, { sources })).toBe(0);
+    items.length = 0; // the reviewer deletes it: the report still knows whom it is about
+    expect(await listReports(leader, {}, { sources })).toEqual([]);
+    expect(await countOpenReports(leader, { sources })).toBe(0);
   });
 
   it("routes reports about a leader or their posts to the advisor and hides reporters from leaders", async () => {

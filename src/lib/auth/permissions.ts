@@ -20,6 +20,16 @@ const MATRIX: Record<Permission, readonly Role[]> = {
   "rewards.earn": ["admin", "leader", "member", "alumni"],
   "feedback.submit": ["admin", "leader", "member", "alumni", "guest"],
   "feedback.manage": ["admin"],
+  // Create classes and run the ones you teach. See src/modules/classes/access.ts.
+  "classes.manage": ["admin", "leader"],
+  // Run every class, including other teachers' (grades and submissions are private otherwise).
+  "classes.manage_all": ["admin"],
+  "events.manage": ["admin", "leader"],
+  "announcements.publish": ["admin", "leader"],
+  // Public news is an official statement of the club, so only the advisor can post it.
+  "announcements.publish_public": ["admin"],
+  "resources.manage": ["admin", "leader"],
+  "insights.view": ["admin"],
 };
 
 type MaybeUser = Pick<SessionUser, "role" | "banned" | "consentStatus"> | null | undefined;
