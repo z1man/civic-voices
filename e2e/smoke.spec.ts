@@ -69,4 +69,10 @@ test("the user guide answers a question with steps and a picture, on a phone and
   await page.emulateMedia({ media: "print" });
   await expect(page.getByRole("navigation", { name: "Main" })).toBeHidden();
   await expect(page.getByRole("heading", { name: /Classes$/, level: 2 })).toBeVisible();
+
+  // An old link says so, and answers with a real 404.
+  for (const path of ["/guide/nope", "/guide/students/nope"]) {
+    expect((await page.goto(path))?.status()).toBe(404);
+    await expect(page.getByRole("heading", { name: "This page of the guide isn't here" })).toBeVisible();
+  }
 });

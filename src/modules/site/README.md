@@ -22,7 +22,8 @@ that aren't in the config — change the config instead and every page follows.
 | `/opengraph-image`, `/twitter-image` | `src/app/{opengraph,twitter}-image.tsx` | 1200×630 brand card (`og-image.tsx`). |
 | `/sitemap.xml`, `/robots.txt` | `src/app/{sitemap,robots}.ts` | Sitemap = public pages + published courses, public events, news and blog posts (revalidates hourly; a list that can't be read is left out). Robots disallows every members/admin prefix derived from the registry. |
 
-Every route folder has a `loading.tsx` (`SitePageSkeleton`). Public pages are dynamic because the shared
+Every route folder has a `loading.tsx` (`SitePageSkeleton`). With pages below it, it's in a group, such as `guide/(index)`: a wrong
+address below it then answers with a real 404, because nothing has been sent yet. Public pages are dynamic because the shared
 header reads the session.
 
 ## Files
