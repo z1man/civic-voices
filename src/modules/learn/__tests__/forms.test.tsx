@@ -101,6 +101,8 @@ it("publishes the version on screen when the page is refreshed under the editor,
   const sentVersion = async (call: number) => {
     fireEvent.click(screen.getByRole("button", { name: "Publish lesson" }));
     await waitFor(() => expect(publish).toHaveBeenCalledTimes(call));
+    // The button has its name back once the answer is there. Nobody clicks on before that.
+    await screen.findByRole("button", { name: "Publish lesson" });
     return publish.mock.calls[call - 1][3];
   };
   const { rerender } = render(page(1, "The title she read"));

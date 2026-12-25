@@ -18,8 +18,9 @@ it("doesn't let a second click publish the new version of a post the reviewer ha
   fireEvent.click(screen.getByRole("button", { name: "Publish" }));
   fireEvent.click(publish());
   await screen.findByText(/The author changed this/);
+  await waitFor(() => expect(publish().disabled).toBe(false)); // the answer is there
   rerender(<ReviewActions post={post("v2")} canModerate />); // the page loaded the new text behind the dialog
-  expect(publish().disabled).toBe(true);
+  await waitFor(() => expect(publish().disabled).toBe(true));
 
   fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Cancel" }));
   await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());

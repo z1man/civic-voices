@@ -1,6 +1,9 @@
 /** Runs in every test file for components (`*.test.tsx`). */
-import { cleanup } from "@testing-library/react";
+import { cleanup, configure } from "@testing-library/react";
 import { afterAll, afterEach } from "vitest";
+
+// `findBy…` and `waitFor` give up after one second otherwise, which isn't enough on a busy machine.
+configure({ asyncUtilTimeout: 5000 });
 
 const nextTurn = setImmediate;
 

@@ -56,7 +56,8 @@ describe("live answer entry", () => {
     await waitFor(() => expect(screen.getByRole("alert").textContent).toContain("couldn't confirm"));
     expect(screen.queryByText("Your answer is locked in.")).toBeNull();
     expect((screen.getByRole("textbox") as HTMLInputElement).value).toBe("  City Council  ");
-    fireEvent.click(screen.getByRole("button", { name: "Lock in answer" }));
+    // The message comes first, and the button a moment later.
+    fireEvent.click(await screen.findByRole("button", { name: "Lock in answer" }));
     await waitFor(() => expect(screen.getByText("Your answer is locked in.")).toBeTruthy());
     expect(submitAnswerAction).toHaveBeenLastCalledWith(expect.objectContaining({ answer: "  City Council  " }));
     expect(onSaved).toHaveBeenCalledTimes(2);

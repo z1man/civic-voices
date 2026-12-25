@@ -76,6 +76,7 @@ it("asks before a longer text is lost by leaving the page, but not once it's sen
 
   fireEvent.click(screen.getByText("Send"));
   await screen.findByText("Sent.");
+  await waitFor(() => expect(hasUnsavedChanges()).toBe(false));
   expect(askBeforeLeaving(leave)).toBe(false);
 });
 

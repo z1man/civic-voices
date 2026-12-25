@@ -33,7 +33,7 @@ describe("without a connection", () => {
     fireEvent.click(vote);
     expect(vote.getAttribute("aria-pressed")).toBe("true");
     await waitFor(() => expect(toast.error).toHaveBeenCalledWith("Your vote wasn't saved. Please try again."));
-    expect(vote.getAttribute("aria-pressed")).toBe("false");
+    await waitFor(() => expect(vote.getAttribute("aria-pressed")).toBe("false"));
     expect(screen.getByText("2 people would go")).toBeTruthy();
   });
 
