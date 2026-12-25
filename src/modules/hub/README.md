@@ -12,7 +12,7 @@ Milestones **M1** (core) and **M6** (new layout). Owns `src/app/(app)/hub/**` ex
 | `/hub/notifications` | Full list grouped by club day, All / Unread filter (`?filter=unread`), mark one / mark all read (optimistic), keyset "Show older" pagination (`?before=<notification id>`). |
 | `/hub/settings` | Display name + avatar (`AvatarPicker`), leaderboard opt-in, theme, link to `/change-password`, account info (username, role, grade, consent status, member since), privacy note. `#avatar` anchors the picker. |
 | `/hub/help` | Short answers for the viewer's role (`help.ts`), searchable, each with a link to its task in the user guide. |
-| `/u/[username]` | Members-only profile: avatar, display name, @username, role, grade, joined date, badges. Level/XP/streak/recent XP only for the member themselves and admins (`users.manage`). Paused accounts 404 for everyone but admins. Never shows emails. |
+| `/u/[username]` | Members-only profile: avatar, display name, @username, role, grade, joined date, badges. Level/XP/streak only for the member themselves and admins (`users.manage`), recent XP only for the member (it gives away quiz scores). Paused accounts 404 for everyone but admins. Never shows emails. |
 
 Every route has a `loading.tsx` skeleton; `/u/[username]` has a `not-found.tsx` that renders inside the shell.
 

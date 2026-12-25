@@ -40,15 +40,15 @@ export function AuditItem({ row, compact = false }: { row: AuditRow; compact?: b
           <p className="mt-0.5 text-sm break-words text-muted-foreground">{row.description.detail}</p>
         )}
         <p className="mt-1.5 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs text-muted-foreground">
-          {row.actor ? (
+          {typeof row.actor === "string" ? (
+            <span>{row.actor}</span>
+          ) : (
             <span className="inline-flex min-w-0 items-center gap-1.5">
               <UserAvatar avatar={row.actor.avatar} size="xs" />
               <span className="truncate">
                 {row.actor.displayName} @{row.actor.username}
               </span>
             </span>
-          ) : (
-            <span>{row.action.startsWith("seed.") ? "System" : "A deleted account"}</span>
           )}
           <span aria-hidden>·</span>
           <RelativeTime date={row.createdAt} />

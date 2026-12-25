@@ -338,7 +338,7 @@ My Hub is each member's home base: what's next, private progress, notifications 
 **Who:** Every signed-in role · **Where:** every members page
 1. Sidebar groups: Home (**My Hub**, **Calendar**, **Announcements**, **Achievements**, **Feedback**), Learn (**Classes**, **Courses**, **Practice**, **Speech Studio**, **Writing Lab**, **Live Quiz**), Community (**Forum**, **Q&A**, **Resources**, **Blog Studio**) and Club (**Meetings**, **Events**, **Volunteer**). Leaders and admins also get **Admin console** under "Leaders".
 2. A number next to **Announcements** counts the ones you haven't read.
-3. Collapse or expand the sidebar with the button at the top left (screen readers: "Toggle Sidebar") or Ctrl+B / Cmd+B. On a phone the same button slides the menu in.
+3. Collapse or expand the sidebar with the button at the top left (screen readers: "Toggle Sidebar") or Ctrl+B / Cmd+B. On a phone, on most tablets and in a window under 1152 pixels, the same button slides the menu in.
 4. The top bar shows where you are (e.g. "Learn / Courses"), **Search**, your level, **Feedback**, the bell and your avatar. The avatar menu has **My profile**, **Settings**, **Help** and **Appearance**.
 5. Under the top bar: the site banner, when the advisor shows one (with **Details** when it links somewhere), and, for consent-pending members, the posting banner.
 
@@ -515,7 +515,8 @@ My Hub is each member's home base: what's next, private progress, notifications 
 
 **Rules & limits:**
 - Other members, including student leaders, never see your level, XP, streak, history or attendance.
-- The advisor sees them, labeled "Advisor view — private to this member and admins", and has **Manage member**.
+- The advisor sees level, XP, streak and attendance, labeled "Advisor view — private to this member and admins", and has
+  **Manage member**. Recent XP and the history are only for the member, because quiz scores could be read from them.
 - Paused members' profiles show "We couldn't find that member" to everyone but admins. Emails are never shown.
 
 #### Report a post, log or review
@@ -4095,7 +4096,7 @@ the console's top bar has no bell.
 - Sign-in protection: 10 failed tries for one username from one network within 10 minutes (or 50 from one network)
   block sign-in for a while: "Too many failed sign-in attempts. Please wait N minutes and try again." After 5 failures,
   each try is also slowed down a little.
-- Sessions last 30 days.
+- You stay signed in as long as you open a members' page at least once in 30 days.
 - Production has no demo accounts. To try something as a member, sign up a test account with an invite, then delete it
   in **Members**.
 
@@ -4187,7 +4188,7 @@ Rows appear only when they apply, in this order:
 | "N blog posts waiting for review" | Posts are in review that you're allowed to decide | **Review** → `/admin/blog` | ✓ |
 | "N volunteer logs to approve" | Volunteer hours are pending (the row shows the total hours) | **Approve** → `/admin/volunteer` | — |
 | "Sign-ups are paused" | **Sign-ups with invite codes** is switched off | **Open** → `/admin/settings#switches` | — |
-| "No active invite codes" | Sign-ups are open but no invite can be used | **Create** → `/admin/invites#create` | — |
+| "No active invite codes" | Nobody but advisors has an account, sign-ups are open, and no invite can be used | **Create** → `/admin/invites#create` | — |
 | "N library links to check" | Nobody has checked a library link for a long time | **Check** → `/admin/resources?view=check` | ✓ |
 | "N event ideas without an answer" | Members' event ideas are still open | **Answer** → `/admin/events/ideas` | ✓ |
 
@@ -4695,12 +4696,12 @@ or delete entries.
 - "Joined with an invite code as Member" (done by the new member)
 - "Approved volunteer hours", with "Note: “…”"
 - "Returned a graded assignment", with the class, the assignment and @username (never the grade)
-- "Replied to member feedback", with "Feedback #12 · By the AI dev assistant"
+- "Replied to member feedback", with "Feedback #12"
 
 **Rules & limits:**
 - Invite codes are always partly hidden, and temporary passwords never appear.
-- The person line says "System" for setup entries, and "A deleted account" when no account stands behind the entry.
-  That includes actions by the AI dev assistant, whose detail line says "By the AI dev assistant".
+- The person line says "System" for setup entries, "AI dev assistant" for what the assistant did, and "A deleted account" when
+  the account is gone.
 - Sign-ins aren't recorded.
 - Empty results say "No activity yet", "That's the beginning" (no older entries) or "Nothing matches these filters",
   with a **Show all activity** button.

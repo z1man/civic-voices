@@ -60,20 +60,20 @@ export function SelfViewNote() {
       <Eye aria-hidden className="mt-0.5 size-4 shrink-0" />
       <p>
         <span className="font-semibold">This is how members see your profile:</span> your avatar, display name, @username, role,
-        grade, and badges. Your level, XP, and history are private to you (and the advisor).
+        grade, and badges. Only you and {CLUB.advisor.name} can see your level and XP, and only you can see your history.
       </p>
     </div>
   );
 }
 
-/** Level, XP, coins, streak and recent XP — only rendered for the member themselves and admins. */
+/** Level, XP, coins and streak for the member themselves and admins; recent XP only for the member. */
 export function PrivateProgress({
   stats,
   recentXp,
   isSelf,
 }: {
   stats: UserStats;
-  recentXp: XpEvent[];
+  recentXp: XpEvent[] | null;
   isSelf: boolean;
 }) {
   return (
@@ -82,7 +82,7 @@ export function PrivateProgress({
         <Lock aria-hidden className="size-3.5" />
         {isSelf ? `Only you and ${CLUB.advisor.name} can see this` : "Advisor view — private to this member and admins"}
       </div>
-      <div className="grid gap-6 p-5 sm:p-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+      <div className={cn("grid gap-6 p-5 sm:p-6", recentXp && "md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]")}>
         <div className="space-y-4">
           <XpProgress level={stats.level} xpIntoLevel={stats.xpIntoLevel} xpForNextLevel={stats.xpForNextLevel} />
           <div className="flex flex-wrap items-center gap-2 text-sm">
@@ -93,41 +93,43 @@ export function PrivateProgress({
             </span>
           </div>
         </div>
-        <div className="min-w-0">
-          <p className="mb-2 text-xs font-semibold tracking-[0.12em] text-muted-foreground uppercase">Recent XP</p>
-          {recentXp.length === 0 ? (
-            <p className="text-sm text-muted-foreground">Nothing yet.</p>
-          ) : (
-            <ul className="space-y-2">
-              {recentXp.map((event) => (
-                <li key={event.key} className="flex items-center gap-2.5 text-sm">
-                  <Emoji name={event.emoji} size={20} decorative />
-                  <span className="min-w-0 flex-1 truncate">
-                    {event.label}
-                    {event.detail && <span className="text-muted-foreground"> · {event.detail}</span>}
-                  </span>
-                  <span
-                    className={cn(
-                      "shrink-0 text-xs font-semibold tabular-nums",
-                      event.xp < 0 || event.coins < 0 ? "text-coral-ink" : "text-leaf-ink",
-                    )}
-                  >
-                    {formatDelta(event)}
-                  </span>
-                  <RelativeTime date={event.createdAt} className="hidden shrink-0 text-xs text-muted-foreground sm:inline" />
-                </li>
-              ))}
-            </ul>
-          )}
-          {isSelf && (
+        {recentXp && (
+          <div className="min-w-0">
+            <p className="mb-2 text-xs font-semibold tracking-[0.12em] text-muted-foreground uppercase">
+              Recent XP <span className="font-normal tracking-normal normal-case">(only for you)</span>
+            </p>
+            {recentXp.length === 0 ? (
+              <p className="text-sm text-muted-foreground">Nothing yet.</p>
+            ) : (
+              <ul className="space-y-2">
+                {recentXp.map((event) => (
+                  <li key={event.key} className="flex items-center gap-2.5 text-sm">
+                    <Emoji name={event.emoji} size={20} decorative />
+                    <span className="min-w-0 flex-1 truncate">
+                      {event.label}
+                      {event.detail && <span className="text-muted-foreground"> · {event.detail}</span>}
+                    </span>
+                    <span
+                      className={cn(
+                        "shrink-0 text-xs font-semibold tabular-nums",
+                        event.xp < 0 || event.coins < 0 ? "text-coral-ink" : "text-leaf-ink",
+                      )}
+                    >
+                      {formatDelta(event)}
+                    </span>
+                    <RelativeTime date={event.createdAt} className="hidden shrink-0 text-xs text-muted-foreground sm:inline" />
+                  </li>
+                ))}
+              </ul>
+            )}
             <Button asChild variant="link" size="sm" className="mt-2 h-auto px-0">
               <Link href="/hub/achievements#xp-history">
                 Full XP history
                 <ArrowRight aria-hidden data-icon="inline-end" />
               </Link>
             </Button>
-          )}
-        </div>
+          </div>
+        )}
       </div>
     </HubCard>
   );

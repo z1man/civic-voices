@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
+  actorWithoutAccount,
   AUDIT_ACTION_GROUPS,
   countdownLabel,
   dayKeyDiff,
   describeAuditEntry,
-  displayOrigin,
   expiryLabel,
   greetingFor,
   maskInviteCode,
@@ -25,7 +25,6 @@ describe("invite helpers", () => {
 
   it("builds the sign-up link (the only URL a code may appear in)", () => {
     expect(signupUrl("https://civicvoices.org/", "CIVIC-7KQ2-M9XP")).toBe("https://civicvoices.org/signup?code=CIVIC-7KQ2-M9XP");
-    expect(displayOrigin("https://civicvoices.org/")).toBe("civicvoices.org");
   });
 
   it("describes expiry relative to now", () => {
@@ -113,8 +112,10 @@ describe("describeAuditEntry", () => {
     expect(describeAuditEntry(entry("meeting.check_in_opened", null)).summary).toBe("Opened meeting check-in");
     expect(describeAuditEntry(entry("feedback.replied", { number: 12, by: "agent" }))).toMatchObject({
       summary: "Replied to member feedback",
-      detail: "Feedback #12 · By the AI dev assistant",
+      detail: "Feedback #12",
     });
+    expect([{ by: "agent" }, { by: "staff" }].map((meta) => actorWithoutAccount(entry("feedback.replied", meta)))).toEqual(["AI dev assistant", "A deleted account"]);
+    expect(actorWithoutAccount(entry("seed.admin_created", null))).toBe("System");
     expect(describeAuditEntry(entry("volunteer.log_rejected", { note: "Add the date" })).detail).toBe("Note: “Add the date”");
     expect(describeAuditEntry(entry("class.work_returned", { class: "Debate Basics", title: "Opening statement", username: "maya_r", attempt: 2 }))).toMatchObject({
       summary: "Returned a graded assignment",

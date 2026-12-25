@@ -209,7 +209,7 @@ flowchart LR
 - **App**: Next.js 16 App Router (React 19, Turbopack, `cacheComponents` off), Tailwind v4, shadcn/ui.
 - **Data**: PostgreSQL via Drizzle ORM; every module owns `<module>_*` tables; migrations generated with
   drizzle-kit and applied at container start under an advisory lock.
-- **Auth**: Better Auth (username + admin plugins), invite-code sign-up, 30-day sessions.
+- **Auth**: Better Auth (username + admin plugins), invite-code sign-up; people stay signed in for 30 days after their last visit (`keepSignedIn`).
 - **Real-time**: short polling backed by the DB (live quiz) — works with multiple replicas.
 - **Cross-module features** read small per-module contracts: `searchSources` (site search), `calendarSource` (calendar and
   "Your week"), `moderationSources` (queue and reports), hub widgets. Each source applies its module's own visibility rules.

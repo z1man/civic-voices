@@ -6,10 +6,8 @@ import { nextCookies } from "better-auth/next-js";
 import { admin, username } from "better-auth/plugins";
 import { db } from "@/db";
 import { account, session, user, verification } from "@/db/schema";
+import { SESSION_MAX_AGE_SEC } from "./session-cookie";
 import { USERNAME_MAX, USERNAME_MIN, USERNAME_PATTERN } from "./validation";
-
-/** 30-day sessions, refreshed at most once a day while in use. */
-export const SESSION_MAX_AGE_SEC = 60 * 60 * 24 * 30;
 
 function trustedOrigins(): string[] {
   const fromEnv = [
@@ -70,6 +68,7 @@ function createAuth() {
     },
     session: {
       expiresIn: SESSION_MAX_AGE_SEC,
+      // While in use, the 30 days start again at most once a day. The browser's cookie: `keepSignedIn`.
       updateAge: 60 * 60 * 24,
     },
     advanced: {

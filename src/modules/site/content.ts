@@ -241,7 +241,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
         id: "progress-private",
         question: "Can other members see my scores and progress?",
         answer:
-          `No. Quiz scores, course progress, and volunteer hours stay between you and ${advisor.name}. Club leaders also see who came to meetings and events. Class work and grades are for you, that class's teachers, and ${advisor.name}. Leaderboards are opt-in and off by default.`,
+          `No. Scores in practice quizzes are only for you. ${advisor.name} sees totals, such as how many lessons you finished, and your volunteer hours. The host of a live quiz sees how its players did, and club leaders see who came to meetings and events. Class work and grades are for you, that class's teachers, and ${advisor.name}. Leaderboards are opt-in and off by default.`,
       },
       {
         id: "accessibility",

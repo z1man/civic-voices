@@ -124,11 +124,6 @@ export function signupUrl(origin: string, code: string): string {
   return `${origin.replace(/\/+$/, "")}${signupPath(code)}`;
 }
 
-/** "https://civicvoices.org/" → "civicvoices.org" (for printed cards). */
-export function displayOrigin(origin: string): string {
-  return origin.replace(/^https?:\/\//i, "").replace(/\/+$/, "");
-}
-
 export function usesLabel(uses: number, maxUses: number): string {
   if (maxUses === 1) return uses >= 1 ? "Used" : "Single use";
   return `${Math.min(uses, maxUses)} of ${maxUses} used`;
@@ -579,6 +574,12 @@ const roleLabel = (value: unknown): string => (typeof value === "string" && valu
 const isStatus = (value: unknown): value is ContentStatus => typeof value === "string" && (CONTENT_STATUSES as readonly string[]).includes(value);
 const quote = (text: string, max = 140) => `“${text.length > max ? `${text.slice(0, max - 1)}…` : text}”`;
 
+/** Who did something, when there is no account (anymore) that did it. */
+export function actorWithoutAccount(entry: Pick<AuditLike, "action" | "meta">): string {
+  if (entry.action.startsWith("seed.")) return "System";
+  return entry.meta?.by === "agent" ? "AI dev assistant" : "A deleted account";
+}
+
 /**
  * One readable sentence for an audit entry, e.g. "Changed @maya's role from Member to Student
  * Leader". Invite codes are always masked. Unknown actions get a humanized fallback.
@@ -706,7 +707,6 @@ export function describeAuditEntry(entry: AuditLike, ctx: AuditDescribeContext =
         str(meta.class) ? quote(str(meta.class)!, 60) : null,
         str(meta.title) ? quote(str(meta.title)!, 80) : null,
         username ? `@${username}` : null,
-        meta.by === "agent" ? "By the AI dev assistant" : null,
         note ? `Note: ${quote(note)}` : null,
       ].filter(Boolean);
       return {

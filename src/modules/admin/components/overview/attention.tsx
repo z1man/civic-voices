@@ -201,13 +201,15 @@ export function attentionItems(overview: AdminOverview, modules: ModuleAttention
       cta: "Open",
     });
   }
-  if (activeInvites === 0 && settings?.registrationOpen) {
+  // Only at the very beginning. Later, it's normal that there is no code until someone wants to join.
+  const nobodyJoined = members !== null && members.total === members.byRole.admin;
+  if (activeInvites === 0 && settings?.registrationOpen && nobodyJoined) {
     items.push({
       key: "invites",
       icon: Ticket,
       tone: "sun",
       title: "No active invite codes",
-      description: "Create one when a new student wants to join.",
+      description: "Nobody has joined yet. Create a code for your first members.",
       href: "/admin/invites#create",
       cta: "Create",
     });

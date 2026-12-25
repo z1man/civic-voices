@@ -268,8 +268,8 @@ export type ProfileView = {
   canSeePrivate: boolean;
   /** Earned badges (public to members), newest first. */
   badges: EarnedBadge[];
-  /** Present only when `canSeePrivate`. */
-  private: { stats: UserStats; recentXp: XpEvent[] } | null;
+  /** Present only when `canSeePrivate`. The list of recent XP gives away quiz scores, so nobody else gets it, not even the advisor. */
+  private: { stats: UserStats; recentXp: XpEvent[] | null } | null;
 };
 
 /**
@@ -291,9 +291,9 @@ export async function getProfileView(
   const [badges, privateData] = await Promise.all([
     getUserBadges(profile.id, { db: opts.db }),
     canSeePrivate
-      ? Promise.all([getStats(profile.id, { db: opts.db }), getLedger(profile.id, 24, { db: opts.db })]).then(([stats, rows]) => ({
+      ? Promise.all([getStats(profile.id, { db: opts.db }), isSelf ? getLedger(profile.id, 24, { db: opts.db }) : null]).then(([stats, rows]) => ({
           stats,
-          recentXp: listedEvents(ledgerEvents(rows)).slice(0, 6),
+          recentXp: rows && listedEvents(ledgerEvents(rows)).slice(0, 6),
         }))
       : Promise.resolve(null),
   ]);

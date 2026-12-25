@@ -45,7 +45,8 @@ describe("getProfileView (privacy)", () => {
     expect(self!.private?.stats).toMatchObject({ xp: 120, coins: 50 }); // 30 + welcome badge bonus
     expect(self!.private?.recentXp).toEqual([]); // the badge's coin-only bonus isn't listed while coins are hidden
 
-    expect((await getProfileView(admin, "maya_r"))?.private?.stats.xp).toBe(120);
+    // Her quiz scores could be read from the list of recent XP, so the advisor only gets the totals.
+    expect((await getProfileView(admin, "maya_r"))?.private).toMatchObject({ stats: { xp: 120 }, recentXp: null });
     expect((await getProfileView(leader, "maya_r"))?.private).toBeNull();
   });
 

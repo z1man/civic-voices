@@ -1,5 +1,6 @@
 import { getSessionCookie } from "better-auth/cookies";
 import { NextResponse, type NextRequest } from "next/server";
+import { keepSignedIn } from "@/lib/auth/session-cookie";
 import { SIGNED_OUT_MESSAGE } from "@/lib/signed-out";
 
 /**
@@ -11,6 +12,7 @@ import { SIGNED_OUT_MESSAGE } from "@/lib/signed-out";
  *    `can()` (a stale cookie passes here but fails there).
  * 3. A page that was already open when its session ended still calls Server Actions. A redirect would reach it as an
  *    error, so it gets the reason instead (`noAnswerMessage` in `@/lib/actions` shows it).
+ * 4. Keeps people signed in who open a members' page at least once in 30 days.
  */
 const PROTECTED_PREFIXES = [
   "/hub",
@@ -58,7 +60,10 @@ export function proxy(request: NextRequest) {
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set("x-pathname", pathname);
   requestHeaders.set("x-search", search);
-  return NextResponse.next({ request: { headers: requestHeaders } });
+  const response = NextResponse.next({ request: { headers: requestHeaders } });
+  // Only when the browser loads a members' page: nobody else ever gets a copy of that answer, unlike a public page.
+  if (isProtected(pathname) && request.method === "GET" && request.headers.get("accept")?.includes("text/html")) keepSignedIn(request, response);
+  return response;
 }
 
 export const config = {

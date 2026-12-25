@@ -38,6 +38,13 @@ describe("teachingAttentionItems", () => {
   });
 });
 
+it("asks for an invite code only while nobody has joined, so the list can really be empty", () => {
+  const keysFor = (people: AdminOverview["members"]) =>
+    attentionItems({ moderation: null, members: people, activeInvites: 0, settings: { registrationOpen: true, premoderation: true, hasAnnouncement: false } }).map((item) => item.key);
+  expect(keysFor({ ...members, total: 1, byRole: { admin: 1, leader: 0, member: 0, alumni: 0, guest: 0 }, consentPending: 0 })).toEqual(["invites"]);
+  expect(keysFor({ ...members, consentPending: 0 })).toEqual([]);
+});
+
 describe("attentionItems — community modules", () => {
   it("lists blog takedowns, posts to review and volunteer hours only when there's something to do, most urgent first", () => {
     expect(attentionItems(overview).map((item) => item.key)).toEqual(["consent"]);

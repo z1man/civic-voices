@@ -12,7 +12,7 @@ import { ROLES, type AvatarConfig, type Permission, type Role, type SessionUser 
 import { countOpenReports, countQueue, type QueueCount } from "@/lib/moderation/queue";
 import { getSettings } from "@/lib/settings";
 import { MODERATION_SOURCES } from "@/modules/moderation-sources";
-import { describeAuditEntry, type AuditDescription, type AuditFilters } from "./service";
+import { actorWithoutAccount, describeAuditEntry, type AuditDescription, type AuditFilters } from "./service";
 
 /**
  * Admin console reads (Data Access Layer). Every function takes the acting user and re-checks
@@ -216,7 +216,8 @@ export type AuditRow = {
   id: string;
   action: string;
   createdAt: Date;
-  actor: { id: string; username: string; displayName: string; avatar: AvatarConfig | null; role: Role | null } | null;
+  /** A text when no account did it. */
+  actor: { id: string; username: string; displayName: string; avatar: AvatarConfig | null; role: Role | null } | string;
   description: AuditDescription;
   targetUser: { id: string; username: string; displayName: string } | null;
 };
@@ -266,7 +267,7 @@ export async function listAuditEntries(
               avatar: actorInfo?.avatar ?? null,
               role: actorInfo?.role ?? null,
             }
-          : null,
+          : actorWithoutAccount(entry),
         description: describeAuditEntry(entry, { sourceLabels, users }),
         targetUser: target ? { id: target.id, username: target.username, displayName: target.displayName } : null,
       };
