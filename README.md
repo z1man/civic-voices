@@ -3,15 +3,21 @@
 The web platform for **Civic Voices**, a student club (grades 6–11) at BASIS Independent Bellevue that helps
 students build confidence in **writing, public speaking, and community engagement**.
 
-- **Public site** — club story, schedule (Tuesdays 4:20–5:20 PM, Jan 5 – May 25, 2027), how to join, blog.
-- **Members hub** (invite-only) — courses, practice quizzes, live quiz, speech studio, writing lab, forum, Q&A,
-  meetings with RSVP & check-in, volunteering, yearbook, and games (farm, kitchen, arcade).
+- **Public site** — club story, schedule (Tuesdays 4:20–5:20 PM, Jan 5 – May 25, 2027), courses, events, news, blog, how to
+  join, and a **[user guide](https://civicvoices.azurewebsites.net/guide)** that shows every role how to use the site, step by step.
+- **Members hub** (invite-only) — classes with live sessions, assignments and grades; courses with certificates; practice
+  and live quizzes; Speech Studio; Writing Lab; announcements; meetings and events with sign-up and check-in; forum, Q&A
+  and a resource library; volunteering; search and calendar. A yearbook and games (farm, kitchen, arcade) are planned.
+- **Console** for student leaders and the advisor — teaching, publishing, moderation, members, insights.
 - **Safe by design** — no student emails or photos, no direct messages, moderated community, parent consent for
   under-13 members, private progress.
 
 ## Documentation
 
-Start with **[docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md)** (status, milestones, runbook). Also:
+To use the site, open the [user guide](https://civicvoices.azurewebsites.net/guide) (no sign-in needed).
+
+To work on it, start with **[docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md)** (status, milestones, runbook). Also:
+[how the platform works](docs/USER_GUIDE.md) · [every action of every role](docs/ROLE_GUIDE.md) ·
 [product design](docs/PRODUCT_DESIGN.md) · [architecture](docs/ARCHITECTURE.md) ·
 [design system](docs/DESIGN.md) · [agent briefs](docs/AGENT_PROMPTS.md) · [content formats](content/README.md) ·
 [rules for AI agents](AGENTS.md).
@@ -30,7 +36,8 @@ npm run db:seed              # admin, demo users (dev), content
 npm run dev                  # http://localhost:3000
 ```
 
-Quality gates: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`, `npm run e2e`.
+Quality gates: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`, `npm run e2e`. `npm run guide` carries out
+every task of the user guide in a browser ([how](src/modules/guide/README.md)).
 
 ## Tech
 
