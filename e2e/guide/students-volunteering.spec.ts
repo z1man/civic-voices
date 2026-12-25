@@ -59,7 +59,7 @@ walk("find-place", async ({ as, step, shot }) => {
     await expect(topics.getByRole("link", { name: /^Environment/ })).toHaveAttribute("aria-current", "page");
   });
   const card = places.getByRole("article").filter({ hasText: "Stewardship Saturdays" });
-  await page.setViewportSize({ width: 1140, height: 800 });
+  await page.setViewportSize({ width: 1152, height: 800 });
   await page.mouse.move(0, 0);
   await shot(page, "find", { focus: [topics, card], pad: 16, height: 1100, marks: { 2: [ages.getByRole("list"), "right"], 3: [card, "right"] } });
   // The note about ages, on a card and as a group of its own.
@@ -109,7 +109,7 @@ walk("log-hours", async ({ as, step, shot, sql }) => {
   await form.getByRole("textbox", { name: /^Reflection/ }).fill("I met a neighbor who has looked after this garden for twenty years.");
   await form.getByRole("textbox", { name: /^Reflection/ }).blur();
   // A narrower window, so that the form is as wide as the picture.
-  await page.setViewportSize({ width: 1000, height: 800 });
+  await page.setViewportSize({ width: 768, height: 800 });
   await shot(page, "log", { focus: [form, send], pad: 20, height: 1400, marks: { 2: [where, "right"], 3: [what, "right"], 4: [hours, "right"], 5: send } });
   await step(5, () => send.click());
   await expect(page.getByText(/^Logged 1\.5 hours!/)).toBeVisible();

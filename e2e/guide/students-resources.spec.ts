@@ -32,7 +32,7 @@ async function openLibrary(page: Page) {
 }
 
 /** A narrower window for a picture, so that its words are still readable on a phone. */
-const narrow = (page: Page) => page.setViewportSize({ width: 1060, height: 800 });
+const narrow = (page: Page) => page.setViewportSize({ width: 1152, height: 800 });
 
 const searchBox = (page: Page) => page.getByRole("searchbox", { name: "Search resources" });
 async function search(page: Page, words: string) {

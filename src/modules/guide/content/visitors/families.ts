@@ -25,7 +25,7 @@ export const families: GuideSection = {
       notes: [
         `Does nothing happen when you choose **Email ${CLUB.advisor.name}**? Write to ${CLUB.advisor.email} from your own email.`,
         "The picture shows what your child sees until then. You don't need an account for any of this.",
-        `Did you change your mind? Tell ${CLUB.advisor.name}. She can switch posting off again, and what your child has posted stays until your child deletes it or she hides it. She can also delete the account with everything in it.`,
+        `Did you change your mind? Tell ${CLUB.advisor.name}. She can switch posting off again. What your child has already posted stays, unless you ask her to take it down. She can also delete the account with everything in it.`,
       ],
       links: [
         { label: "Join", href: "/join" },

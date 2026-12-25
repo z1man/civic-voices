@@ -88,6 +88,7 @@ walk("visible", async ({ as, step, shot }) => {
   });
   const progress = main.getByRole("region", { name: "Progress" });
   await step(3, () => expect(progress.getByText("Only you and Ms. Liu can see this")).toBeVisible());
+  await expect(progress.getByText("Recent XP (only for you)")).toBeVisible();
   const edit = main.getByRole("link", { name: "Edit profile" });
   const seen = main.getByText("This is how members see your profile:").locator("xpath=../..");
   await shot(page, "profile", { focus: [seen, main.getByRole("heading", { level: 1 }), progress], pad: 32, height: 1100, marks: { 2: seen, 3: progress.getByText("Only you and Ms. Liu can see this"), 4: [edit, "above"] } });
@@ -95,6 +96,12 @@ walk("visible", async ({ as, step, shot }) => {
     await edit.click();
     await expect(page.getByRole("heading", { name: "Settings", level: 1 })).toBeVisible();
   });
+  // What the advisor sees: the totals. The list of what she did last would give away her quiz scores.
+  const advisor = await as("admin");
+  await advisor.goto("/u/member_demo");
+  const totals = advisor.getByRole("region", { name: "Progress" });
+  await expect(totals.getByRole("progressbar")).toBeVisible();
+  await expect(totals.getByText("Recent XP")).toHaveCount(0);
   // What the others see: the top part without Progress. People without an account see nothing.
   const other = await as("alumni_demo");
   await other.goto("/u/member_demo");

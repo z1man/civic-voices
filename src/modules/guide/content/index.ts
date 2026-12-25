@@ -31,7 +31,7 @@ export const CHAPTERS: GuideChapter[] = [
     emoji: "graduation-cap",
     tone: "teal",
     summary: "Attend classes, learn, write, speak, and take part in the club.",
-    before: "The steps start in **My Hub**, the page you see after you [sign in](/guide/visitors/join#sign-in). From this guide, **Open My Hub** takes you there. The menu is on the left; on a phone, it's behind the button at the top left. Scroll down in it to see everything. On a phone, some rows of buttons are longer than the screen: swipe them to the left.",
+    before: "The steps start in [My Hub](/hub), the page you see after you [sign in](/guide/visitors/join#sign-in). Its menu is on the left; on a phone or a small screen, it's behind the button at the top left. Scroll down in it to see everything. On a phone, some rows of buttons are longer than the screen: swipe them to the left.",
     start: [
       { title: "Set up your profile", text: "Pick a display name and an avatar.", topic: "first-steps#profile" },
       { title: "Open My Hub", text: "It shows what's next for you.", topic: "hub#my-hub" },
@@ -47,7 +47,7 @@ export const CHAPTERS: GuideChapter[] = [
     emoji: "megaphone",
     tone: "coral",
     summary: "Teach classes, post announcements, plan events, and look after the community.",
-    before: "Most steps start in the **Admin console**. Choose it at the bottom of the menu in My Hub. On a phone, the menu is behind the button at the top left.",
+    before: "Most steps start in the **Admin console**. Choose it at the bottom of the menu in [My Hub](/hub). On a phone or a small screen, the menu is behind the button at the top left.",
     start: [
       { title: "Open the admin console", text: "Your tools and to-dos are there.", topic: "console#find-tools" },
       { title: "Post an announcement", text: "Reach every member in a minute.", topic: "announcements#publish" },
@@ -63,7 +63,7 @@ export const CHAPTERS: GuideChapter[] = [
     emoji: "key",
     tone: "grape",
     summary: "Bring people in, decide what is public, and keep the club safe.",
-    before: "Most steps start in the **Admin console**. Choose it at the bottom of the menu in My Hub. On a phone, the menu is behind the button at the top left.",
+    before: "Most steps start in the **Admin console**. Choose it at the bottom of the menu in [My Hub](/hub). On a phone or a small screen, the menu is behind the button at the top left.",
     start: [
       { title: "Change your password", text: "Do this first, before anything else.", topic: "first-day#password" },
       { title: "Invite your leaders", text: "They can help you from day one.", topic: "first-day#leaders" },

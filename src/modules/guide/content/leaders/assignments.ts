@@ -59,7 +59,7 @@ export const assignments: GuideSection = {
     {
       id: "revisions",
       title: "Let students improve their work",
-      intro: "Students can work on something you returned, and turn it in again. A new version is never late, even after the due date.",
+      intro: "Students can work on something you returned, and turn it in again. That never makes work late that was on time, even after the due date.",
       steps: [
         "Open the assignment and choose **Edit**. Make sure that **Allow revisions** is checked, and choose **Save assignment**.",
         "A new version comes back to **Waiting for you**, as **Version 2**. Choose **Start grading**.",

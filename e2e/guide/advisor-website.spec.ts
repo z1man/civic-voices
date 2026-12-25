@@ -64,7 +64,7 @@ walk("courses", async ({ as, step, shot, sql }) => {
   await expect(page.getByText("The course is now on the public website.").first()).toBeVisible();
   await expect(page.getByText("Public", { exact: true })).toBeVisible();
   // In a narrower window, both boxes are as wide as the page.
-  await page.setViewportSize({ width: 900, height: 800 });
+  await page.setViewportSize({ width: 768, height: 800 });
   await shot(page, "courses", { focus: [page.getByRole("heading", { name: "Publication" }), show, page.getByText("When this is on, everyone on the internet", { exact: false })], pad: 32, height: 1000, marks: { 4: [show, "left"] } });
   await page.setViewportSize({ width: 1280, height: 800 });
   await visitor.reload();
@@ -242,6 +242,11 @@ walk("banner", async ({ as, step, shot, sql }) => {
   await visitor.goto("/");
   await expect(visitor.getByText("No meeting this Tuesday")).toHaveCount(0);
   await openInConsole(page, "Settings");
+  await message.fill("No meeting this Tuesday. We'll see you on January 12.");
+  await banner.getByRole("button", { name: "Update banner" }).click();
+  await expect(banner.getByText("Live now")).toBeVisible();
+  await maya.reload();
+  await expect(maya.getByRole("region", { name: "Important" })).toContainText("We'll see you on January 12.");
   await banner.getByRole("button", { name: "Take it down" }).click();
   await page.getByRole("alertdialog").getByRole("button", { name: "Take it down" }).click();
   await expect(page.getByText("The banner is down.").first()).toBeVisible();

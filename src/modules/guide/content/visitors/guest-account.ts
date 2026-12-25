@@ -9,7 +9,7 @@ export const guestAccount: GuideSection = {
   emoji: "waving-hand",
   tone: "sun",
   summary: "What parents and guest speakers can do after signing in.",
-  before: "Once you have your account, the steps start in **My Hub**, the page you see after you [sign in](/guide/visitors/join#sign-in). From this guide, **Open My Hub** takes you there. The menu is on the left; on a phone, it's behind the button at the top left.",
+  before: "Once you have your account, the steps start in [My Hub](/hub), the page you see after you [sign in](/guide/visitors/join#sign-in). Its menu is on the left; on a phone or a small screen, it's behind the button at the top left.",
   tasks: [
     {
       id: "get-account",
@@ -40,7 +40,7 @@ export const guestAccount: GuideSection = {
       ],
       picture: { image: screen, alt: "My Hub for a guest, with the menu on the left, Search at the top, and the avatar at the top right." },
       notes: [
-        "On a phone, the menu opens with the button at the top left.",
+        "On a phone or a small screen, the menu opens with the button at the top left.",
         "Are you unsure on a page? **How to use this page** at the bottom leads back here.",
       ],
       links: [{ label: "My Hub", href: "/hub" }],

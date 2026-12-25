@@ -24,7 +24,7 @@ export const website: GuideSection = {
       result: "You see **The course is now on the public website.** Visitors find it under **Courses**.",
       notes: [
         "Visitors can read what the course is about, the list of its lessons, and the first lesson. Everything else is for members.",
-        "Turn the switch off to take a course off the website. Members can still use it.",
+        "The six courses that came with the site are public from the start. Turn the switch off to take a course off the website. Members can still use it.",
         "Leaders can't change what visitors read, but they can take a course or a lesson down when something is wrong. They write new lessons as drafts, and you publish them.",
         "A course that's still a draft doesn't show up until it's published.",
       ],
@@ -84,7 +84,7 @@ export const website: GuideSection = {
       picture: { image: banner, alt: "The form for the site banner, with a message about a cancelled meeting, the style Important, and a preview." },
       result: "Everyone who is signed in sees it at the top of every page in the members' area. Open **My Hub** to have a look.",
       notes: [
-        "It stays until you take it down: choose **Take it down**, and **Take it down** again.",
+        "It stays until you take it down: choose **Take it down**, and **Take it down** again. To change it, type the new text and choose **Update banner**.",
         "Visitors don't see it, and nobody gets a notification. For news that people have to read, [post an announcement](/guide/leaders/announcements#publish).",
         "To link the banner to an announcement, open the announcement and choose **Show as site banner**.",
       ],
@@ -94,9 +94,9 @@ export const website: GuideSection = {
     {
       id: "private",
       title: "Know what visitors can and can't see",
-      intro: "Everyone on the internet can see:\n\n- the pages about the club, the schedule, and this guide\n- the courses, news, and events that you made public\n- published blog posts, with the display name of the writer\n\nVisitors never see:\n\n- a list of the members, their profiles, or their badges\n- the forum, Q&A, event ideas, and shared resources\n- classes, assignments, scores, and attendance\n- volunteer hours, sign-ups, reports, and feedback",
+      intro: "Everyone on the internet can see:\n\n- the pages about the club, the schedule, and this guide\n- the courses, news, and events that are public\n- published blog posts, with the display name of the writer\n\nVisitors never see:\n\n- a list of the members, their profiles, or their badges\n- the forum, Q&A, event ideas, and shared resources\n- classes, assignments, scores, and attendance\n- volunteer hours, sign-ups, reports, and feedback",
       notes: [
-        "Members see each other's display name, username, picture, role, school grade, and badges. They never see each other's class work, scores, volunteer hours, or feedback about the website.",
+        "Members see each other's display name, username, picture, role, school grade, and badges. They never see each other's class work, scores, volunteer hours, or feedback about the website. The only exception is the podium after a live quiz, for members who agreed to be on it.",
         "A certificate has a code. Whoever has the code can check the course and the date, but not the name.",
         "The site never asks students for an email address, a phone number, or a photo.",
         "Parents can read all of this in the [privacy notice](/privacy), and in [the part for families](/guide/visitors/families#protection).",

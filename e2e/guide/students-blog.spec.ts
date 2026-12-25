@@ -73,7 +73,7 @@ walk("write-draft", async ({ as, step, shot }) => {
   });
   const save = page.getByRole("button", { name: "Save draft" });
   await expect(page.getByText("Unsaved changes")).toBeVisible();
-  await page.setViewportSize({ width: 1100, height: 794 });
+  await page.setViewportSize({ width: 1152, height: 794 });
   await page.mouse.move(0, 0);
   await page.evaluate(() => scrollTo(0, 0));
   await shot(page, "draft", { focus: page.locator("#main-content"), pad: 0, marks: { 2: title, 3: cover, 4: save } });
@@ -166,7 +166,7 @@ walk("changes", async ({ as, step, shot, sql }) => {
     await expect(page.getByText("All changes saved")).toBeVisible();
   });
   const resubmit = page.getByRole("button", { name: "Resubmit for review" });
-  await page.setViewportSize({ width: 1100, height: 786 });
+  await page.setViewportSize({ width: 1152, height: 786 });
   await page.mouse.move(0, 0);
   await asked.evaluate((element) => scrollBy(0, element.getBoundingClientRect().top - 100));
   await shot(page, "changes", { focus: [asked, page.getByRole("textbox", { name: "Title" }), resubmit], pad: 38, marks: { 2: note, 3: [save, "above"], 4: [resubmit, "above"] } });
@@ -205,7 +205,7 @@ walk("share-post", async ({ as, step, shot, sql }) => {
   await step(2, () => share.click());
   const copy = page.getByRole("menuitem", { name: "Copy link" });
   await expect(page.getByRole("menuitem", { name: "Email a link" })).toBeVisible();
-  await shot(page, "share", { focus: [page.getByText("So write down one thing you remember"), share, page.getByRole("menu")], pad: 20, height: 1000, marks: { 2: share, 3: copy } });
+  await shot(page, "share", { focus: [page.getByText("So write down one thing you remember"), share, page.getByRole("menu")], pad: 20, height: 1000, marks: { 2: [share, "above"], 3: copy } });
   await step(3, () => copy.click());
   await expect(page.getByText("Link copied.")).toBeVisible();
   const link = await page.evaluate(() => navigator.clipboard.readText());

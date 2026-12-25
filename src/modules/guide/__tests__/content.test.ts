@@ -55,7 +55,7 @@ describe("the guide as a whole", () => {
       for (const { topic } of chapter.start) expect(anchors.has(topic), `${chapter.id}: ${topic}`).toBe(true);
       const before = [chapter, ...chapter.sections].map((part) => part.before ?? "");
       for (const label of labelsIn(before)) expect(SCREENS.includes(label), `${chapter.id}: ${label}`).toBe(true);
-      for (const href of linksIn(before)) expect(ADDRESSES.has(href), href).toBe(true);
+      for (const href of linksIn(before)) expect(ADDRESSES.has(href) || PAGES.has(href), href).toBe(true);
       // "/guide/students/print" is the printable version.
       expect(chapter.sections.map((section) => section.id)).not.toContain("print");
     }

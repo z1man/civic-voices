@@ -23,7 +23,7 @@ export const firstDay: GuideSection = {
       result: "The admin console greets you and shows **Needs your attention**.",
       notes: [
         "This device keeps you signed in, as long as you visit at least once a month. On a shared computer, choose your picture at the top right and then **Sign out** when you're done.",
-        "On a phone, once you've signed in, the menu is behind the button at the top left.",
+        "On a phone or a small screen, once you've signed in, the menu is behind the button at the top left.",
         "Would you like it to say your name? Choose your picture at the top right, then **Settings**. Change your **Display name**, and choose **Save profile** further down.",
         "After 10 wrong passwords in a row, you have to wait up to 10 minutes.",
       ],
@@ -77,7 +77,7 @@ export const firstDay: GuideSection = {
       result: "When a leader has joined, you get a notification under the bell in **My Hub**. Then show them [the guide for student leaders](/guide/leaders).",
       notes: [
         "Is the student a member already? [Change their role](/guide/advisor/people#role) instead.",
-        "Some things stay with you: invites, permission, passwords, feedback, volunteer hours, the settings, and which courses, news, and events are public. Leaders publish blog posts themselves.",
+        "Some things stay with you: invites, permission, passwords, feedback, volunteer hours, the settings, and which courses, news, and events are public. Leaders publish blog posts themselves, except their own.",
         "A leader's code gives a lot of rights, so don't post it where everyone can see it.",
       ],
       links: [{ label: "Invites", href: "/admin/invites" }],
@@ -108,7 +108,7 @@ export const firstDay: GuideSection = {
         "Choose **Advisor / Admin**, then **Save role**.",
       ],
       result: "You both have the same tools now, and can give each other a new password.",
-      notes: ["An advisor can open almost everything, such as reports, feedback, and class work. Some things stay private, such as drafts in the Writing Lab, notes in courses, and results of quizzes. Never give this role to a student."],
+      notes: ["An advisor can open almost everything, such as reports, feedback, and class work. Some things stay private, such as drafts in the Writing Lab, notes in courses, and scores in practice quizzes. Never give this role to a student."],
       links: [{ label: "Invites", href: "/admin/invites" }, { label: "Members", href: "/admin/users" }],
       keywords: "backup admin colleague co-advisor locked out",
     },

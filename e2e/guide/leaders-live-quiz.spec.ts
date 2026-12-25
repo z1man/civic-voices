@@ -29,8 +29,8 @@ async function room(sql: Sql): Promise<{ id: string; pin: string }> {
 /** A player joins from the menu, the way the guide tells it. */
 async function join(player: Page, pin: string) {
   await player.goto("/hub", { waitUntil: "networkidle" });
-  // On a phone, the menu is behind a button.
-  if (player.viewportSize()!.width < 768) await player.getByRole("button", { name: "Toggle Sidebar" }).first().click();
+  // On a phone or a small screen, the menu is behind a button.
+  if (player.viewportSize()!.width < 1152) await player.getByRole("button", { name: "Toggle Sidebar" }).first().click();
   await player.getByRole("link", { name: "Live Quiz", exact: true }).first().click();
   await player.getByLabel("Room PIN").fill(pin);
   await player.getByRole("button", { name: "Join the quiz" }).click();

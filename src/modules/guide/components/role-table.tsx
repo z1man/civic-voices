@@ -15,7 +15,7 @@ const ABILITIES: { label: string; needs: Permission }[] = [
   { label: "Read courses, announcements, events, and discussions", needs: "learn.use" },
   { label: "Take quizzes, play live quizzes, and practice speeches", needs: "learn.use" },
   { label: "Say if you're coming, sign up for events, check in, and log volunteer hours", needs: "rewards.earn" },
-  { label: "Post, ask, answer, and share (new posts are checked first)", needs: "content.post" },
+  { label: "Post, ask, answer, and share (students' new posts are checked first)", needs: "content.post" },
   { label: "Write for the public blog", needs: "blog.write" },
   { label: "Teach a class and grade its work", needs: "classes.manage" },
   { label: "Post announcements, and plan meetings and events", needs: "announcements.publish" },

@@ -136,6 +136,8 @@ walk("add", async ({ as, step, sql }) => {
   await advisor.goto("/admin/resources/new");
   await advisor.getByText("Something you wrote").click();
   await advisor.getByRole("textbox", { name: "Title" }).fill("Interview questions for a community story");
+  await advisor.getByRole("radiogroup", { name: "Type" }).getByText("Template").click();
+  await expect(advisor.getByRole("textbox", { name: "Your template" })).toBeVisible();
   await advisor.getByRole("radiogroup", { name: "Type" }).getByText("Guide").click();
   await advisor.getByRole("button", { name: "Start from a simple layout" }).click();
   await expect(advisor.getByRole("textbox", { name: "Your guide" })).toHaveValue(/# Steps/);

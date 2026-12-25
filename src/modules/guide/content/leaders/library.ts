@@ -37,7 +37,7 @@ export const library: GuideSection = {
       steps: [
         "Open the **Admin console**, choose **Resources**, and then **Add a club pick**.",
         "Choose **A link** and paste the address. Or choose **Something you wrote** to write a guide or a template here.",
-        "Fill in the **Title**, choose a **Type** and a **Topic**, and say under **Why is it useful?** what it helps with. Something you wrote goes under **Your guide**.",
+        "Fill in the **Title**, choose a **Type** and a **Topic**, and say under **Why is it useful?** what it helps with. Something you wrote goes under **Your guide** or **Your template**.",
         "Choose **Send for approval**.",
       ],
       result: `Another leader or ${CLUB.advisor.name} looks at it. After that, every member can find it.`,
@@ -102,6 +102,7 @@ export const library: GuideSection = {
         "A new address has to be approved by someone else before members see the resource again.",
         `When a member tells us about a broken link, the message goes to ${CLUB.advisor.name}. If she passes it on to you, search for the resource under **In the library**.`,
         "**Archived** keeps what you took out. **Restore**, and **Restore** again, puts it back.",
+        `You can't archive what you added yourself. Another leader or ${CLUB.advisor.name} does that.`,
       ],
       links: [{ label: "Links to check", href: "/admin/resources?view=check" }],
       keywords: "broken dead url archive restore verify",

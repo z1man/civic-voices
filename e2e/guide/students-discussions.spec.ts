@@ -68,7 +68,7 @@ async function approve(leader: Page, words: string) {
 }
 
 /** A narrower window for a picture, so that its words are still readable on a phone. */
-const narrow = (page: Page) => page.setViewportSize({ width: 1000, height: 800 });
+const narrow = (page: Page) => page.setViewportSize({ width: 768, height: 800 });
 
 walk("start-discussion", async ({ as, step, shot }) => {
   const page = await as("member_demo");
@@ -155,7 +155,7 @@ walk("reply", async ({ as, step, shot, sql }) => {
   // The note about locked discussions.
   await sql(`UPDATE forum_threads SET locked = true WHERE id = $1`, [CALM]);
   await page.reload();
-  await expect(page.getByText("This discussion is locked, so it can't take new replies.")).toBeVisible();
+  await expect(page.locator("#main-content").getByText("This discussion is locked, so it can't take new replies.")).toBeVisible();
   await expect(text).toHaveCount(0);
 });
 

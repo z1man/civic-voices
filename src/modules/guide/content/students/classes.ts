@@ -42,7 +42,7 @@ export const classes: GuideSection = {
       result: "The class opens. Its sessions and due dates now show up on My Hub and in your calendar.",
       notes: [
         "Classes under **Open classes** need no code: open one and choose **Join this class**.",
-        "Does the code not work? Check it with your teacher. After 10 wrong codes you have to wait 10 minutes.",
+        "Does the code not work? Check it with your teacher. After 10 wrong codes you have to wait for up to 10 minutes.",
         "To leave a class, open it and choose **Leave class** at the bottom of its **Overview**.",
       ],
       links: [{ label: "Classes", href: "/classes" }],

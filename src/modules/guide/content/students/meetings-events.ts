@@ -25,9 +25,9 @@ export const meetingsEvents: GuideSection = {
       result: "Your answer is saved at once. You can change it until the meeting is over.",
       notes: [
         "If you answer **Going** or **Maybe**, you get a notification when the time or place changes or the meeting is cancelled.",
-        "While check-in is open, you find the three answers under **Meeting details**.",
+        "While check-in is open, you find the three answers under **View agenda** or **Meeting details**.",
         "Other members see how many people are going, but not who. Student leaders see the names.",
-        "**Add to calendar** puts the meeting in the calendar on your phone or computer.",
+        "**Add to calendar** gives you a file with the meeting. [How to put it in your calendar](/guide/visitors/look-around#calendar)",
       ],
       links: [{ label: "Meetings", href: "/meetings" }, { label: "Calendar", href: "/hub/calendar" }],
       keywords: "rsvp attend absent sick going schedule tuesday next meeting",

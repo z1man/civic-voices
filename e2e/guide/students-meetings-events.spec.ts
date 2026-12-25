@@ -93,7 +93,7 @@ walk("rsvp", async ({ as, step, shot, sql }) => {
   await step(2, async () => {
     for (const answer of ["Can't make it", "Maybe", "Going"]) await choose(answers, answer);
   });
-  await page.setViewportSize({ width: 1060, height: 800 });
+  await page.setViewportSize({ width: 1152, height: 800 });
   await shot(page, "rsvp", { focus: next, pad: 20, marks: { 2: answers } });
   await step(3, async () => {
     await page.getByRole("region", { name: "Coming up" }).getByRole("link").first().click();
@@ -196,7 +196,7 @@ walk("sign-up", async ({ as, step, shot, sql }) => {
     await expect(family.getByText("Please plan a ride home.")).toBeVisible();
   });
   const signUp = panel.getByRole("button", { name: "Sign up", exact: true });
-  await page.setViewportSize({ width: 1140, height: 800 });
+  await page.setViewportSize({ width: 1152, height: 800 });
   await shot(page, "sign-up", { focus: [about, family, panel], pad: 14, height: 1000, marks: { 2: [family, "above"], 3: [signUp, "above"] } });
   await step(3, async () => {
     await signUp.click();

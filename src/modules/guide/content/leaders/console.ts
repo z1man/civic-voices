@@ -22,7 +22,7 @@ export const console: GuideSection = {
       ],
       picture: { image: tools, alt: "The first page of the admin console: the dark menu with your tools on the left, Quick actions in the middle, and the link How to use this page at the bottom." },
       notes: [
-        "On a phone, open the menu with the button at the top left.",
+        "On a phone or a small screen, open the menu with the button at the top left.",
         "Live quizzes aren't in the console. [Host a live quiz](/guide/leaders/live-quiz) shows where to start one.",
       ],
       links: [{ label: "Admin console", href: "/admin" }],

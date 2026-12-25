@@ -22,10 +22,10 @@ export const oversight: GuideSection = {
         "Choose **Overview** in the menu to come back, and go on with the next line.",
       ],
       picture: { image: overview, alt: "The list Needs your attention, with a feedback message, a post, a report, a member who waits for a parent's permission, and volunteer hours." },
-      result: "A line goes away when its work is done. At the end, you see **You're all caught up.**",
+      result: "A line goes away when its work is done. At the end, you see **You're all caught up.** Only **Sign-ups are paused** stays until you open them again.",
       notes: [
         "Start with reports, because someone may need help. [Handle a report](/guide/leaders/moderation#report) shows how. Unlike your leaders, you also see who sent it.",
-        "Feedback, parents' permission, and volunteer hours only wait for you. Your leaders can do the rest.",
+        "Feedback, parents' permission, and volunteer hours only wait for you. Your leaders can do the rest, except their own posts and reports about them. Those wait for another leader or you.",
         "Posts are waiting for days? Ask your leaders to look every day or two.",
       ],
       links: [{ label: "Overview", href: "/admin" }],
@@ -64,7 +64,7 @@ export const oversight: GuideSection = {
         "Choose **Save draft**. In the list, read it once more and choose **Publish**, then **Publish** again.",
       ],
       picture: { image: updates, alt: "The form for an update: the kind, a title, what changed, and the messages that led to it." },
-      result: "Everyone who signs in finds it under **Feedback**, **What's new**. The members whose messages you ticked get a notification.",
+      result: "Everyone who can send feedback finds it under **Feedback**, **What's new**. The members whose messages you ticked get a notification.",
       notes: [
         "Don't name the members who wrote to you.",
         "The assistant writes drafts, too. They have the label **Drafted by AI**, and nobody sees them until you publish them.",

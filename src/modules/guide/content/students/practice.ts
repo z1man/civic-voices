@@ -67,10 +67,10 @@ export const practice: GuideSection = {
       title: "Play in a live quiz",
       intro: "In a class or at a meeting, a leader can host a quiz that everybody plays at the same time, each on their own phone or computer.",
       steps: [
-        "Choose **Live Quiz** in the menu. On a phone, the button at the top left opens the menu.",
+        "Choose **Live Quiz** in the menu. On a phone or a small screen, the button at the top left opens the menu.",
         "Type the six numbers from the host's screen under **Room PIN**, and choose **Join the quiz**.",
         "Stay on this page. The first question appears by itself when the host starts.",
-        "Choose your answer before the time is up, then choose **Lock in answer**.",
+        "Choose your answer, then **Lock in answer**, before the time is up.",
         "Wait for the host to show the answer. You see whether you were right, and why. The next question appears by itself.",
       ],
       picture: { image: live, phone: true, alt: "A question of a live quiz on a phone, with the seconds that are left, a chosen answer, and the button Lock in answer." },

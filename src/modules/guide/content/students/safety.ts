@@ -34,14 +34,14 @@ export const safety: GuideSection = {
       steps: [
         "Choose your avatar at the top right, then **My profile**.",
         "Everyone who signs in can see your display name, username, avatar, role, grade, the month you joined, and your badges.",
-        `**Progress** at the bottom is private. Only you and ${CLUB.advisor.name} can see it.`,
+        `**Progress** below your badges is private. Only you and ${CLUB.advisor.name} can see it.`,
         "Do you want to change your name or your avatar? Choose **Edit profile**.",
       ],
       picture: { image: profile, alt: "A student's own profile, with the name, the grade, and the badges that others see, and the private part Progress below them." },
       notes: [
         "People without an account can't open your profile. They only see your display name if you write for the [club blog](/guide/students/blog).",
         "Your practice scores are only for you. In a live quiz, the host sees your result, too.",
-        `${CLUB.advisor.name} sees totals, such as how many lessons you finished. The teachers of a class see your work for that class. Classmates never see any of it.`,
+        `${CLUB.advisor.name} sees totals, such as how many lessons you finished. She and the student leaders see which meetings you came to, and the teachers of a class see your work for that class. Classmates never see any of it.`,
         "Leaderboards show your name only if you [turn that on](/guide/students/account#leaderboards).",
       ],
       links: [{ label: "Privacy notice", href: "/privacy" }],

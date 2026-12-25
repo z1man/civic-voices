@@ -9,7 +9,7 @@ export const liveQuiz: GuideSection = {
   emoji: "high-voltage",
   tone: "sun",
   summary: "Run a quiz the whole room plays together.",
-  before: "The steps start in **My Hub**, the page you see after you [sign in](/guide/visitors/join#sign-in). The menu is on the left; on a phone, it's behind the button at the top left.",
+  before: "The steps start in [My Hub](/hub), the page you see after you [sign in](/guide/visitors/join#sign-in). Its menu is on the left; on a phone or a small screen, it's behind the button at the top left.",
   tasks: [
     {
       id: "open-room",

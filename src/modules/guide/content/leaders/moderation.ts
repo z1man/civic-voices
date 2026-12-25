@@ -14,7 +14,7 @@ export const moderation: GuideSection = {
     {
       id: "approve",
       title: "Approve a post, or turn it down",
-      intro: `What members post waits until a student leader or ${CLUB.advisor.name} has read it. Look here every day or two, because you don't get a notification for each post.`,
+      intro: `What members post usually waits until a student leader or ${CLUB.advisor.name} has read it. Look here every day or two, because you don't get a notification for each post.`,
       steps: [
         "Open the **Admin console** and choose **Moderation**. The post that has waited longest is at the top.",
         "Read all of it. A long post is folded: choose **Read all of it before you decide**.",

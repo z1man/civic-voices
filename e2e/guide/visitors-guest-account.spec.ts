@@ -124,8 +124,7 @@ walk("live-quiz", async ({ as, step, shot, sql }) => {
   const page = await as("guest_demo", { phone: true });
   // The introduction: from the guide to My Hub, on a phone.
   await page.goto("/guide/visitors/guest-account#live-quiz");
-  await page.getByRole("banner").getByRole("button", { name: "Open menu" }).click();
-  await page.getByRole("dialog").getByRole("link", { name: "Open My Hub" }).click();
+  await page.getByText("the steps start in").getByRole("link", { name: "My Hub" }).click();
   await expect(page).toHaveURL(/\/hub$/);
   await step(1, async () => {
     await page.getByRole("banner").getByRole("button", { name: "Toggle Sidebar" }).click();

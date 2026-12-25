@@ -27,7 +27,7 @@ export const firstSteps: GuideSection = {
         "A small red number means that something is new: an announcement in the menu, or a notification at the bell.",
         "Is **Feedback** or **Blog Studio** missing? Then the site is still waiting for your parent's permission.",
         "Do you need more room? The button to the right of the menu makes the menu narrow.",
-        "On a phone, the menu is behind the button at the top left. [Here is how it looks](/guide/students/first-steps#phone).",
+        "On a phone or a small screen, the menu is behind the button at the top left. [Here is how it looks](/guide/students/first-steps#phone).",
       ],
       links: [{ label: "My Hub", href: "/hub" }],
       keywords: "navigation menu sidebar layout start home where",
