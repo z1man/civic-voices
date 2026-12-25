@@ -21,6 +21,7 @@ What the config (`vitest.config.mts`) does for you:
   `import { db } from "@/db"` run unchanged against an in-memory PGlite database — no mocks needed.
 - The full schema (auth + core + every module's `schema.ts`) is turned into SQL once per run
   (`src/test/global-setup.ts`), so new tables appear in tests automatically.
+- Component tests unmount after each test, and React finishes its work before a file ends (`src/test/dom-setup.ts`).
 
 ## Database tests
 
