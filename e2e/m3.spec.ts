@@ -212,7 +212,9 @@ test.describe("M3 community journeys", () => {
     const code = (await codeText.innerText()).trim();
     expect(code).toMatch(CHECK_IN_CODE);
 
-    // On the big screen, the code is in one line, whatever the size of the screen.
+    // On the big screen, the code is in one line, whatever the size of the screen. A window can't be resized while it's in full
+    // screen, so this is a browser without that, such as the one on a phone. Then the view fills the window.
+    await admin.evaluate(() => Object.defineProperty(document.documentElement, "requestFullscreen", { value: undefined }));
     await admin.getByRole("button", { name: "Projector view", exact: true }).click();
     const screen = admin.getByRole("dialog");
     await expect(screen.getByText("Scan the QR code")).toBeVisible();
