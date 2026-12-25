@@ -1,7 +1,7 @@
 import { expect, test, type BrowserContext, type Page } from "@playwright/test";
 import {
   activate, captureLayouts, CHECK_IN_CODE, choose, cleanUp, clock, clubNow, confirm, escapeRegExp, expectDeleted, expectUnavailable,
-  lastSegment, localOrigin, menuAction, newRunId, openContexts, signIn, UUID,
+  lastSegment, localOrigin, menuAction, newRunId, noBrokenWords, openContexts, signIn, UUID,
 } from "./support";
 
 /*
@@ -211,6 +211,17 @@ test.describe("M3 community journeys", () => {
     await expect(codeText).toBeVisible();
     const code = (await codeText.innerText()).trim();
     expect(code).toMatch(CHECK_IN_CODE);
+
+    // On the big screen, the code is in one line, whatever the size of the screen.
+    await admin.getByRole("button", { name: "Projector view", exact: true }).click();
+    const screen = admin.getByRole("dialog");
+    await expect(screen.getByText("Scan the QR code")).toBeVisible();
+    for (const width of [1920, 1024, 390, 1280]) {
+      await admin.setViewportSize({ width, height: 900 });
+      await noBrokenWords(admin);
+    }
+    await screen.getByRole("button", { name: /^Exit/ }).click();
+    await expect(screen).toBeHidden();
 
     await member.goto(`/meetings/${date}`, { waitUntil: "load" });
     const going = member.getByRole("group", { name: "Will you be there?" }).getByRole("button", { name: "Going", exact: true });

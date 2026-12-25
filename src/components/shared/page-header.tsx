@@ -32,7 +32,7 @@ export type PageHeaderProps = {
   icon?: LucideIcon;
   /** Accent for the tile, chapter number and header rule. Use the module's registry tone. */
   tone?: Tone;
-  /** Right-aligned actions (primary button, menus…). Wraps below the title on mobile. */
+  /** Right-aligned actions (primary button, menus…). They move below the title when there isn't enough room next to it. */
   actions?: React.ReactNode;
   /** Optional breadcrumb trail; the last crumb is the current page. */
   breadcrumb?: Crumb[];
@@ -47,7 +47,7 @@ export type PageHeaderProps = {
 
 const TITLE_SIZES = {
   compact: "text-2xl sm:text-[1.75rem]",
-  default: "text-3xl sm:text-4xl",
+  default: "text-[1.625rem] min-[22.5rem]:text-3xl sm:text-4xl",
   hero: "text-4xl sm:text-5xl lg:text-[3.5rem]",
 } as const;
 
@@ -107,8 +107,8 @@ export function PageHeader({
         </Breadcrumb>
       )}
 
-      <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
-        <div className="flex min-w-0 items-start gap-4 sm:items-center sm:gap-5">
+      <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
+        <div className={cn("flex min-w-0 grow items-start gap-4 sm:items-center sm:gap-5", size === "hero" ? "basis-lg" : "basis-sm")}>
           {hasTile && (
             <div
               aria-hidden
@@ -152,7 +152,7 @@ export function PageHeader({
             )}
           </div>
         </div>
-        {actions && <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div>}
+        {actions && <div className="flex max-w-full flex-wrap items-center gap-2">{actions}</div>}
       </div>
 
       {children && <div className="mt-6">{children}</div>}

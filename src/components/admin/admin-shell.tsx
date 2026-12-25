@@ -37,7 +37,7 @@ import { ADMIN_NAV } from "@/modules/registry";
 import { SearchPalette } from "@/modules/search/components/search-palette";
 
 const ADMIN_BUTTON_CLASS = cn(
-  "h-10 gap-3 rounded-lg px-2.5 font-medium text-sidebar-foreground/80 transition-colors md:h-8",
+  "h-10 gap-3 rounded-lg px-2.5 font-medium text-sidebar-foreground/80 transition-colors min-[72rem]:h-8",
   "hover:text-sidebar-foreground",
   "data-active:bg-sidebar-accent data-active:font-semibold data-active:text-white data-active:ring-1 data-active:ring-white/10",
 );

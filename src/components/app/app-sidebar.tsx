@@ -29,7 +29,7 @@ import { APP_NAV } from "@/modules/registry";
 
 /** Shared look for sidebar nav buttons (members + admin). */
 export const NAV_BUTTON_CLASS = cn(
-  "h-10 gap-3 rounded-lg px-2.5 font-medium text-sidebar-foreground/80 transition-[background-color,color,box-shadow] md:h-8",
+  "h-10 gap-3 rounded-lg px-2.5 font-medium text-sidebar-foreground/80 transition-[background-color,color,box-shadow] min-[72rem]:h-8",
   "hover:text-sidebar-foreground",
   "data-active:bg-card data-active:font-semibold data-active:text-sidebar-foreground data-active:shadow-xs data-active:ring-1 data-active:ring-sidebar-border",
   "dark:data-active:bg-sidebar-accent",

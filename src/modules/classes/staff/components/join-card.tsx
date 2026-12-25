@@ -26,7 +26,7 @@ function QrCode({ qr, label, className }: { qr: Qr; label: string; className?: s
 /** Read letter by letter by screen readers. */
 function Code({ code, className }: { code: string; className?: string }) {
   return (
-    <p translate="no" className={cn("font-mono font-bold", className)}>
+    <p translate="no" className={cn("font-mono font-bold whitespace-nowrap", className)}>
       <span aria-hidden>{code}</span>
       <span className="sr-only">{code.split("").join(" ")}</span>
     </p>
@@ -112,10 +112,11 @@ function JoinScreen({ title, code, typedUrl, qr }: Pick<JoinCardProps, "title" |
               </DialogPrimitive.Close>
             </div>
             <div className="grid flex-1 items-center gap-10 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-16">
-              <div className="min-w-0 space-y-6">
+              <div className="@container min-w-0 space-y-6">
                 <div>
                   <p className="text-sm font-semibold tracking-[0.16em] text-paper/70 uppercase">Class code</p>
-                  <Code code={code} className="mt-1 text-[clamp(3rem,12vw,9rem)] leading-none tracking-[0.1em]" />
+                  {/* Six characters fill the column, whatever the size of the screen. */}
+                  <Code code={code} className="mt-1 text-[min(22cqi,9rem)] leading-none tracking-[0.1em]" />
                 </div>
                 <ol className="grid gap-2 text-lg text-paper/85 sm:text-xl">
                   <li>

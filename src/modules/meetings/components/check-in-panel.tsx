@@ -84,7 +84,7 @@ export function CheckInPanel(props: CheckInPanelProps) {
           </p>
           <div>
             <p className="text-xs font-semibold tracking-[0.14em] text-muted-foreground uppercase">Code</p>
-            <p translate="no" className="font-mono text-5xl leading-tight font-bold tracking-[0.14em] sm:text-6xl">
+            <p translate="no" className="font-mono text-5xl leading-tight font-bold tracking-[0.14em] whitespace-nowrap sm:text-6xl">
               <span aria-hidden>{code}</span>
               <span className="sr-only">{code.split("").join(" ")}</span>
             </p>

@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
-import { expect, test, type BrowserContext, type Locator, type Page, type TestInfo } from "@playwright/test";
+import { expect, test, type BrowserContext, type Locator, type Page } from "@playwright/test";
 import { z } from "zod";
+import { captureLayouts } from "./support";
 
 test.use({ trace: "off" });
 
@@ -45,23 +46,6 @@ async function room(page: Page, id: string) {
   expect(response.status()).toBe(200);
   const data: unknown = await response.json();
   return roomSchema.parse(data);
-}
-
-async function noOverflow(page: Page) {
-  await expect.poll(() => page.evaluate(() =>
-    document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
-}
-
-async function captureLayouts(page: Page, info: TestInfo, name: string) {
-  await page.evaluate(() => document.fonts.ready.then(() => undefined));
-  await page.screenshot({ path: info.outputPath(`${name}-desktop.png`), fullPage: true, animations: "disabled", caret: "initial" });
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.emulateMedia({ colorScheme: "dark" });
-  await expect(page.locator("html")).toHaveClass(/(?:^|\s)dark(?:\s|$)/);
-  await noOverflow(page);
-  await page.screenshot({ path: info.outputPath(`${name}-mobile-dark.png`), fullPage: true, animations: "disabled", caret: "initial" });
-  await page.setViewportSize({ width: 1280, height: 900 });
-  await page.emulateMedia({ colorScheme: "light" });
 }
 
 async function expectPrivatePageUnavailable(page: Page, path: string, heading: string, privateText: string) {

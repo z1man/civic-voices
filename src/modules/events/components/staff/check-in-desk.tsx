@@ -67,7 +67,7 @@ export function CheckInDesk({ eventId, title, day, serverNow, open, session, blo
           </p>
           <div>
             <p className="text-xs font-semibold tracking-[0.14em] text-muted-foreground uppercase">Code</p>
-            <p translate="no" className="font-mono text-4xl leading-tight font-bold tracking-[0.12em] sm:text-6xl sm:tracking-[0.14em]">
+            <p translate="no" className="font-mono text-4xl leading-tight font-bold tracking-[0.12em] whitespace-nowrap sm:text-6xl sm:tracking-[0.14em]">
               <span aria-hidden>{live.code}</span>
               <span className="sr-only">{live.code.split("").join(" ")}</span>
             </p>

@@ -119,6 +119,13 @@ Use Fraunces *italic* (`<em>` inside a display heading) for editorial emphasis. 
   scrolled page before. Back and links to a spot on a page still go where they should.
 - Nav comes from `src/modules/registry.ts` (`APP_NAV`, `ADMIN_NAV`, `NAV_GROUPS`) — the shells filter by
   `permission` with `can()`. The topbar shows "Group / Page" for the active registry item.
+- **Widths.** From 1152 pixels on, the menu stands next to the page (`min-[72rem]:`, `hooks/use-mobile.ts`) and leaves at least
+  816 pixels for it. In a smaller window, on tablets and on phones, it opens over the page, so the page has the whole width.
+  `PageHeader` moves its actions below the title when there isn't enough room next to it.
+- **A word never breaks in its middle.** `body` has `overflow-wrap: break-word`, so a word or a code that is wider than its place
+  is cut in two instead of making the page wider. Codes and clocks have `whitespace-nowrap` and letters that fit
+  (`text-[min(22cqi,10rem)]` in a `@container`). `captureLayouts` in `e2e/support.ts` checks this on a desktop, an upright
+  tablet and a phone.
 
 Typical members page:
 

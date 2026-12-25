@@ -142,7 +142,7 @@ export function SpeechTimer({ initialType = "table-topics", topic, canLog = fals
         <div className="relative space-y-5">
           <p className="text-sm font-semibold uppercase tracking-[0.14em]">{running ? "Your voice, your pace" : elapsed ? "Paused · take a breath" : "The floor is yours"}</p>
           <output role="timer" aria-label={`Elapsed time ${formatDuration(seconds)}`} aria-live="off"
-            className={cn("block font-sans text-[clamp(4rem,16vw,9rem)] leading-none font-semibold tracking-tight tabular-nums", fullscreen && "text-[clamp(5rem,22vw,16rem)]")}>
+            className={cn("block font-sans text-[clamp(4rem,16vw,9rem)] leading-none font-semibold tracking-tight whitespace-nowrap tabular-nums", fullscreen && "text-[clamp(5rem,22vw,16rem)]")}>
             {formatDuration(seconds)}
           </output>
           <div role="status" aria-live="polite" aria-atomic="true">

@@ -63,7 +63,7 @@ contract. This file adds working rules for agents building modules in parallel.
   your `schema.ts`, run `npm run db:sync` (serialized `drizzle-kit push` to the dev DB), then `npm run db:seed`.
   Sign in as `admin` (password `SEED_ADMIN_PASSWORD` in `.env.local`) or `member_demo` / `leader_demo` /
   `alumni_demo` / `guest_demo` / `waiting_demo` (waiting for parent consent; password `SEED_DEMO_PASSWORD`). Use the browser tools to screenshot your pages at desktop
-  (1280px) and mobile (390px) widths and fix what looks off.
+  (1280px), tablet (820px) and mobile (390px) widths and fix what looks off.
 - Never write logs, screenshots or other output into the project folder while the dev server runs (use `$env:TEMP`):
   Turbopack watches it and recompiles on every write.
 

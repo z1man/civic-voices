@@ -67,13 +67,42 @@ export async function noOverflow(page: Page) {
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 }
 
+/** Words and codes that go on in the next line in their middle. Then their place is too narrow, or their letters are too big. */
+function brokenWords(): string[] {
+  const found = new Set<string>();
+  const range = document.createRange();
+  const texts = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (texts.nextNode()) {
+    const text = texts.currentNode as Text;
+    const parent = text.parentElement;
+    if (!parent || parent.closest("script, style, noscript, textarea, svg") || getComputedStyle(parent).wordBreak === "break-all") continue;
+    for (const { 0: word, index } of text.data.matchAll(/[\p{L}\p{N}'’]{2,}/gu)) {
+      if (/^[bdghjmnpqrvwxz]{8,}/i.test(word)) continue; // the id of a test run, longer than any real word
+      range.setStart(text, index);
+      range.setEnd(text, index + word.length);
+      if (new Set([...range.getClientRects()].filter((part) => part.width > 0).map((part) => Math.round(part.top))).size > 1) found.add(word);
+    }
+  }
+  return [...found];
+}
+
+export async function noBrokenWords(page: Page) {
+  await expect.poll(() => page.evaluate(brokenWords), { message: `broken words at ${page.viewportSize()?.width} pixels` }).toEqual([]);
+}
+
+/** A desktop, an upright tablet and a phone. On each of them, everything has enough room. */
 export async function captureLayouts(page: Page, info: TestInfo, name: string) {
   await page.evaluate(() => document.fonts.ready.then(() => undefined));
+  await noBrokenWords(page);
   await page.screenshot({ path: info.outputPath(`${name}-desktop.png`), fullPage: true, animations: "disabled", caret: "initial" });
+  await page.setViewportSize({ width: 820, height: 1180 });
+  await noOverflow(page);
+  await noBrokenWords(page);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ colorScheme: "dark" });
   await expect(page.locator("html")).toHaveClass(/(?:^|\s)dark(?:\s|$)/);
   await noOverflow(page);
+  await noBrokenWords(page);
   await page.screenshot({ path: info.outputPath(`${name}-mobile-dark.png`), fullPage: true, animations: "disabled", caret: "initial" });
   // The narrowest phones, and a computer that is zoomed in to 400 percent.
   await page.setViewportSize({ width: 320, height: 640 });

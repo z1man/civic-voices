@@ -161,14 +161,15 @@ function ProjectorScreen({ title, dateLabel, code, closesAt, openedAt, serverNow
       </div>
 
       <div className="relative grid flex-1 items-center gap-10 px-6 py-8 sm:px-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-16">
-        <div className="min-w-0 space-y-6">
+        <div className="@container min-w-0 space-y-6">
           <div className="space-y-2">
             <p className="text-sm font-bold tracking-[0.2em] text-sun uppercase sm:text-base">Check in · {dateLabel}</p>
             <DialogPrimitive.Title className="font-display text-3xl leading-tight font-semibold tracking-tight sm:text-5xl">{title}</DialogPrimitive.Title>
           </div>
           <div className={cn("transition-opacity motion-reduce:transition-none", closed && "opacity-35")}>
             <p className="text-sm font-semibold tracking-[0.16em] text-paper/70 uppercase">Your code</p>
-            <p translate="no" className="mt-1 font-mono text-[clamp(3.5rem,13vw,10rem)] leading-none font-bold tracking-[0.12em] text-paper">
+            {/* Six characters fill the column, whatever the size of the screen. */}
+            <p translate="no" className="mt-1 font-mono text-[min(22cqi,10rem)] leading-none font-bold tracking-[0.12em] whitespace-nowrap text-paper">
               <span aria-hidden>{code}</span>
               <span className="sr-only">{code.split("").join(" ")}</span>
             </p>

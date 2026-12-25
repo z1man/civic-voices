@@ -52,7 +52,7 @@ export function StatCard({ label, value, emoji, icon: Icon, tone = "teal", hint,
   );
 
   const classes = cn(
-    "relative block overflow-hidden rounded-xl bg-card p-5 text-card-foreground shadow-xs ring-1 ring-foreground/8",
+    "relative block overflow-hidden rounded-xl bg-card p-4 text-card-foreground min-[22.5rem]:p-5 shadow-xs ring-1 ring-foreground/8",
     href && "transition-[box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:shadow-md focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
     className,
   );

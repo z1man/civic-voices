@@ -1,5 +1,6 @@
-import { expect, request as playwrightRequest, test, type APIRequestContext, type BrowserContext, type Locator, type Page, type TestInfo } from "@playwright/test";
+import { expect, request as playwrightRequest, test, type APIRequestContext, type BrowserContext, type Locator, type Page } from "@playwright/test";
 import { z } from "zod";
+import { captureLayouts } from "./support";
 
 test.use({ trace: "off" });
 
@@ -21,22 +22,6 @@ async function choose(radio: Locator) {
   await radio.focus();
   await radio.press("Space");
   await expect(radio).toBeChecked();
-}
-
-async function noOverflow(page: Page) {
-  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
-}
-
-async function captureLayouts(page: Page, info: TestInfo, name: string) {
-  await page.evaluate(() => document.fonts.ready.then(() => undefined));
-  await page.screenshot({ path: info.outputPath(`${name}-desktop.png`), fullPage: true, animations: "disabled", caret: "initial" });
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.emulateMedia({ colorScheme: "dark" });
-  await expect(page.locator("html")).toHaveClass(/(?:^|\s)dark(?:\s|$)/);
-  await noOverflow(page);
-  await page.screenshot({ path: info.outputPath(`${name}-mobile-dark.png`), fullPage: true, animations: "disabled", caret: "initial" });
-  await page.setViewportSize({ width: 1280, height: 900 });
-  await page.emulateMedia({ colorScheme: "light" });
 }
 
 const agentItemSchema = z.object({

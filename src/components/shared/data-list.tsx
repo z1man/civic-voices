@@ -71,7 +71,7 @@ export function DataListItem({
       data-slot="data-list-item"
       data-active={active || undefined}
       className={cn(
-        "group/row relative flex items-start gap-3.5 px-4 py-3.5 transition-colors sm:gap-4 sm:px-5",
+        "group/row relative flex items-start gap-3.5 px-4 py-3.5 transition-colors max-[22.5rem]:flex-wrap sm:gap-4 sm:px-5",
         href && "hover:bg-muted/50 focus-within:bg-muted/50",
         active && "bg-primary/[0.04]",
         className,
@@ -85,7 +85,7 @@ export function DataListItem({
           <Emoji name={emoji} size={26} decorative />
         </span>
       ) : null}
-      <div className="min-w-0 flex-1">
+      <div className="min-w-0 flex-1 max-[22.5rem]:basis-32">
         <p className="text-[0.9375rem] leading-snug font-semibold text-foreground">
           {href ? (
             <Link
@@ -105,7 +105,7 @@ export function DataListItem({
           </div>
         )}
       </div>
-      {trailing && <div className="relative z-10 flex shrink-0 items-center gap-2 self-center">{trailing}</div>}
+      {trailing && <div className="relative z-10 flex shrink-0 items-center gap-2 self-center max-[22.5rem]:ml-auto">{trailing}</div>}
     </li>
   );
 }

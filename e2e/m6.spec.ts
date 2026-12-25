@@ -1,7 +1,7 @@
 import { expect, test, type BrowserContext, type Page } from "@playwright/test";
 import {
   activate, captureLayouts, CHECK_IN_CODE, choose, cleanUp, clock, clubNow, confirm, expectUnavailable, lastSegment, localOrigin,
-  newRunId, openContexts, signIn, UUID,
+  newRunId, noBrokenWords, openContexts, signIn, UUID,
 } from "./support";
 
 /*
@@ -209,6 +209,13 @@ test.describe("M6 learning platform", () => {
     await expect(leader.getByRole("button", { name: "Archive class", exact: true })).toBeVisible();
     const code = (await leader.getByText(CHECK_IN_CODE).first().innerText()).trim();
     expect(code).toMatch(CHECK_IN_CODE);
+    await leader.getByRole("button", { name: "Show on screen", exact: true }).click();
+    const screen = leader.getByRole("dialog");
+    for (const width of [1920, 1024, 390, 1280]) {
+      await leader.setViewportSize({ width, height: 900 });
+      await noBrokenWords(leader);
+    }
+    await screen.getByRole("button", { name: "Close", exact: true }).click();
 
     await leader.goto(`${console_}/sessions`, { waitUntil: "load" });
     await leader.getByRole("button", { name: "Add sessions", exact: true }).first().click();

@@ -23,7 +23,7 @@ export function ThreadListSkeleton({ rows = 5, className }: { rows?: number; cla
 /** Placeholder cards shaped like `CategoryCard`. */
 export function CategoryGridSkeleton({ cards = 6 }: { cards?: number }) {
   return (
-    <div aria-hidden className="grid gap-4 sm:grid-cols-2">
+    <div aria-hidden className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,14rem),1fr))] gap-4">
       {Array.from({ length: cards }, (_, index) => (
         <div key={index} className="space-y-4 rounded-2xl bg-card p-5 shadow-xs ring-1 ring-foreground/8">
           <div className="flex items-center gap-4">

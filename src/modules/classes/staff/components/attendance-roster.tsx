@@ -123,7 +123,7 @@ export function AttendanceRoster({ classId, sessionId, rows, canMark }: { classI
                       aria-pressed={pressed}
                       onClick={() => mark(row, status)}
                       className={cn(
-                        "h-9 rounded-md px-2.5 text-[0.8125rem] font-medium transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50 @xl:h-8 @xl:min-w-20",
+                        "h-9 rounded-md px-0.5 text-[0.8125rem] font-medium transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50 @xl:h-8 @xl:min-w-20",
                         pressed ? tone(ATTENDANCE_META[status].tone).strong : "text-muted-foreground hover:bg-card hover:text-foreground",
                       )}
                     >

@@ -65,7 +65,7 @@ export default async function ForumPage() {
         <div className="min-w-0 space-y-12">
           <Section id="categories" eyebrow="Browse" title="Categories" description="Pick the space that fits your idea.">
             {categories.length > 0 ? (
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,14rem),1fr))] gap-4">
                 {categories.map((category) => (
                   <CategoryCard key={category.id} category={category} />
                 ))}

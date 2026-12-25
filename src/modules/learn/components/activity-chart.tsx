@@ -22,7 +22,7 @@ export function ActivityChart({ weeks }: { weeks: WeekActivity[] }) {
         <span className="text-sm text-muted-foreground">{current?.lessons ? `${current.lessons} this week` : "None yet this week"}</span>
       </figcaption>
 
-      <div aria-hidden className="mt-6 flex h-40 items-end gap-1.5 border-b border-border sm:gap-3">
+      <div aria-hidden className="mt-6 flex h-40 items-end gap-1 border-b border-border min-[22.5rem]:gap-1.5 sm:gap-3">
         {weeks.map((week) => (
           <div key={week.start} className="flex h-full min-w-0 flex-1 flex-col items-center justify-end">
             <span className={cn("mb-1.5 text-sm font-semibold tabular-nums", !week.lessons && "font-normal text-muted-foreground")}>{week.lessons}</span>
@@ -33,7 +33,7 @@ export function ActivityChart({ weeks }: { weeks: WeekActivity[] }) {
           </div>
         ))}
       </div>
-      <div aria-hidden className="mt-2 flex gap-1.5 text-center text-[0.6875rem] leading-tight text-muted-foreground sm:gap-3 sm:text-xs">
+      <div aria-hidden className="mt-2 flex gap-1 text-center text-[0.625rem] leading-tight text-muted-foreground min-[22.5rem]:gap-1.5 min-[22.5rem]:text-[0.6875rem] sm:gap-3 sm:text-xs">
         {weeks.map((week) => (
           <span key={week.start} className={cn("min-w-0 flex-1", week === current && "font-semibold text-foreground")}>
             {week === current ? "This week" : (

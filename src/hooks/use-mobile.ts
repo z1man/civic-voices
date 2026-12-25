@@ -1,6 +1,8 @@
 import * as React from "react"
 
-const MOBILE_BREAKPOINT = 768
+// The menu takes 256 pixels. On a tablet or in a small window, the page needs them, so the menu opens over it as on a phone.
+// The same width as `min-[72rem]:` in components/ui/sidebar.tsx.
+const MOBILE_BREAKPOINT = 1152
 
 function subscribe(onChange: () => void) {
   const mql = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT - 1}px)`)
