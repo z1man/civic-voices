@@ -84,7 +84,7 @@ export default function AuthLayout({ children }: LayoutProps<"/">) {
             <Button asChild variant="ghost" size="sm" className="text-muted-foreground">
               <Link href="/">
                 <ArrowLeft aria-hidden data-icon="inline-start" />
-                Back to site
+                <span className="max-[22rem]:sr-only">Back to site</span>
               </Link>
             </Button>
             <ThemeToggle />

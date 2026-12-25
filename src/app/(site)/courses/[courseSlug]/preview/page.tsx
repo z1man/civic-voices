@@ -76,7 +76,7 @@ export default async function LessonPreviewPage({ params }: PageProps<"/courses/
         </div>
 
         <section aria-labelledby="continue-title" className={cn("mt-14 rounded-3xl p-6 ring-1 ring-foreground/8 sm:mt-20 sm:p-10", t.softBg)}>
-          <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-14">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-14">
             <div>
               <h2 id="continue-title" className="font-display text-3xl leading-tight font-semibold tracking-tight text-balance">That was lesson 1 of {course.title}</h2>
               <p className="mt-3 text-muted-foreground">

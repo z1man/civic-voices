@@ -176,7 +176,7 @@ export default async function Page({ params }: PageProps<"/qa/[questionId]">) {
       <StatusBanner question={question} />
       <PostingNotice user={user} />
 
-      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start">
         <div className="min-w-0">
           {!question.removed && (
             <article aria-label="Question details" className="rounded-xl bg-card p-5 shadow-xs ring-1 ring-foreground/8 sm:p-6">

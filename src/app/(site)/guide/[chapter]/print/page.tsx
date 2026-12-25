@@ -5,6 +5,7 @@ import { ArrowLeft } from "lucide-react";
 import { Container } from "@/components/shared/container";
 import { PrintButton } from "@/components/shared/print-button";
 import { INK_ON_PAPER } from "@/components/shared/print-styles";
+import { WebAddress } from "@/components/shared/web-address";
 import { CLUB } from "@/config/club";
 import { Before } from "@/modules/guide/components/before";
 import { Task } from "@/modules/guide/components/task";
@@ -43,7 +44,7 @@ export default async function GuidePrintPage({ params }: PageProps<"/guide/[chap
         <p className="text-xs font-semibold tracking-[0.14em] text-muted-foreground uppercase">{CLUB.name} · User guide</p>
         <h1 className="mt-2 font-display text-4xl font-semibold tracking-tight">{chapter.title}</h1>
         <p className="mt-2 text-lg text-muted-foreground">{chapter.summary}</p>
-        <p className="mt-2 text-sm text-muted-foreground">On the web: {SITE_URL.replace(/^https?:\/\//, "")}{guideHref(chapter.id)}</p>
+        <p className="mt-2 text-sm text-muted-foreground">On the web: <WebAddress>{SITE_URL.replace(/^https?:\/\//, "") + guideHref(chapter.id)}</WebAddress></p>
       </header>
       <nav aria-label="Contents" className="mt-8">
         <h2 className="font-display text-xl font-semibold">Contents</h2>

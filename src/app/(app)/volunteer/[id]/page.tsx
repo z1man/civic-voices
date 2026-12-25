@@ -196,7 +196,7 @@ export default async function OpportunityPage({ params }: PageProps<"/volunteer/
 
       {related.length > 0 && (
         <Section id="more" title="More ways to help" className="mt-14">
-          <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
             {related.map((item) => (
               <li key={item.id} className="flex">
                 <OpportunityCard listing={item} />

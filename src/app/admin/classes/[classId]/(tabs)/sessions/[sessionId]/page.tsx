@@ -159,7 +159,7 @@ export default async function SessionPage({ params }: Props) {
           </p>
         </div>
       )}
-      <div className="grid gap-8 @4xl:grid-cols-12">
+      <div className="grid grid-cols-1 gap-8 @4xl:grid-cols-12">
         <div className="min-w-0 space-y-8 @4xl:col-span-8">
           {/* What the teacher needs at this moment comes first. A recap makes sense once the session has started. */}
           {ended && !cancelled ? [attendance, notes("recap"), notes("plan")] : open ? [attendance, notes("plan"), started && notes("recap")] : [notes("plan"), attendance, session.recap && notes("recap")]}

@@ -91,7 +91,7 @@ export default async function ModerationPage({ searchParams }: PageProps<"/admin
         }
       />
 
-      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start">
         <section aria-labelledby="queue-title" className="min-w-0">
           <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <h2 id="queue-title" className="font-display text-xl font-semibold tracking-tight sm:text-2xl">

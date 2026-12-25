@@ -1,3 +1,4 @@
+import { CODE_SLOT_SIZE } from "@/components/shared/code-slots";
 import { Container } from "@/components/shared/container";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
@@ -122,9 +123,9 @@ export function CheckInSkeleton() {
         <Skeleton className="h-12 rounded-xl" />
         <div className="grid justify-items-center gap-5 rounded-2xl bg-card px-5 py-10 shadow-sm ring-1 ring-foreground/8">
           <Skeleton className="h-4 w-28" />
-          <div className="flex gap-2">
+          <div className="flex gap-1.5 sm:gap-2">
             {[0, 1, 2, 3, 4, 5].map((index) => (
-              <Skeleton key={index} className="size-12 rounded-lg sm:size-14" />
+              <Skeleton key={index} className={cn(CODE_SLOT_SIZE, "rounded-lg")} />
             ))}
           </div>
           <Skeleton className="h-11 w-44 rounded-md" />

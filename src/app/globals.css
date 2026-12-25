@@ -453,6 +453,8 @@ html:has([data-action-bar]) [data-sonner-toaster] {
   body {
     @apply bg-background text-foreground antialiased;
     font-feature-settings: "kern", "liga", "calt";
+    /* A word that is longer than its line goes on in the next one instead of making the page wider. */
+    overflow-wrap: break-word;
   }
   h1,
   h2,

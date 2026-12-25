@@ -3,11 +3,12 @@
 import { useEffect, useId, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, LogIn, LogOut } from "lucide-react";
+import { CodeSlots } from "@/components/shared/code-slots";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { FormMessage } from "@/components/shared/form-message";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
+import { InputOTP } from "@/components/ui/input-otp";
 import { Spinner } from "@/components/ui/spinner";
 import { useServerAction } from "@/hooks/use-server-action";
 import { normalizeShortCode } from "@/lib/codes";
@@ -96,15 +97,7 @@ export function JoinCodeForm({ code: tried = "", error, variant = "page" }: Join
             autoFocus={!tried}
             containerClassName="justify-center"
           >
-            <InputOTPGroup className="gap-1.5 sm:gap-2">
-              {Array.from({ length: LENGTH }, (_, index) => (
-                <InputOTPSlot
-                  key={index}
-                  index={index}
-                  className="size-12 rounded-lg border bg-card font-mono text-2xl font-semibold uppercase shadow-xs first:rounded-lg last:rounded-lg sm:size-14 sm:text-[1.75rem]"
-                />
-              ))}
-            </InputOTPGroup>
+            <CodeSlots length={LENGTH} />
           </InputOTP>
         ) : (
           <div className="flex gap-2">

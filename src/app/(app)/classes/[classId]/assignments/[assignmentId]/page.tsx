@@ -62,7 +62,7 @@ export default async function ClassAssignmentPage({ params }: Props) {
         </div>
       </PageHeader>
 
-      <div className="grid items-start gap-x-8 gap-y-8 lg:grid-cols-[minmax(0,1fr)_19rem]">
+      <div className="grid grid-cols-1 items-start gap-x-8 gap-y-8 lg:grid-cols-[minmax(0,1fr)_19rem]">
         <div className="min-w-0 space-y-8">
           {work?.returned && <ReturnedWorkCard returned={work.returned} points={points} />}
 

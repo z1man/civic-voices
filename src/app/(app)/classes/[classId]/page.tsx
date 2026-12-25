@@ -81,7 +81,7 @@ export default async function ClassPage({ params, searchParams }: PageProps<"/cl
           )
         )}
 
-        <div className="grid items-start gap-x-8 gap-y-10 lg:grid-cols-[minmax(0,1fr)_20rem]">
+        <div className="grid grid-cols-1 items-start gap-x-8 gap-y-10 lg:grid-cols-[minmax(0,1fr)_20rem]">
           <div className="min-w-0 space-y-10">
             {student && active && (
               <Section

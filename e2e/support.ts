@@ -75,6 +75,9 @@ export async function captureLayouts(page: Page, info: TestInfo, name: string) {
   await expect(page.locator("html")).toHaveClass(/(?:^|\s)dark(?:\s|$)/);
   await noOverflow(page);
   await page.screenshot({ path: info.outputPath(`${name}-mobile-dark.png`), fullPage: true, animations: "disabled", caret: "initial" });
+  // The narrowest phones, and a computer that is zoomed in to 400 percent.
+  await page.setViewportSize({ width: 320, height: 640 });
+  await noOverflow(page);
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.emulateMedia({ colorScheme: "light" });
 }

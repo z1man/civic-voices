@@ -36,7 +36,7 @@ export default async function ClassOverviewPage({ params }: PageProps<"/admin/cl
   const joinUrl = `${origin}/classes/join?code=${klass.joinCode}`;
 
   return (
-    <div className="grid gap-8 @4xl:grid-cols-12">
+    <div className="grid grid-cols-1 gap-8 @4xl:grid-cols-12">
       <div className="min-w-0 space-y-8 @4xl:col-span-8">
         {draft ? (
           <SetupPanel

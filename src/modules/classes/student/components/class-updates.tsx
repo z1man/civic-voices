@@ -10,8 +10,8 @@ import { Pill } from "./pills";
 /** Posts from the teachers, pinned ones first. */
 export function ClassUpdates({ updates, total, allHref }: { updates: ClassUpdate[]; total: number; allHref: string }) {
   return (
-    <div className="grid gap-4">
-      <ul className="grid gap-4">
+    <div className="grid grid-cols-1 gap-4">
+      <ul className="grid grid-cols-1 gap-4">
         {updates.map((update) => (
           <li key={update.id} className={PANEL}>
             <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted-foreground">

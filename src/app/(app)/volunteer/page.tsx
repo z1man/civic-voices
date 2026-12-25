@@ -129,7 +129,7 @@ export default async function VolunteerPage({ searchParams }: PageProps<"/volunt
         </div>
 
         {browse.items.length > 0 ? (
-          <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
             {browse.items.map((listing) => (
               <li key={listing.id} className="flex">
                 <OpportunityCard listing={listing} age={age} />
@@ -166,7 +166,7 @@ export default async function VolunteerPage({ searchParams }: PageProps<"/volunt
             description="These organizations don't list an age requirement online. Ask them, with a parent or guardian, before you plan to go."
             className="mt-10"
           >
-            <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
               {browse.checkFirst.map((listing) => (
                 <li key={listing.id} className="flex">
                   <OpportunityCard listing={listing} age={age} headingLevel={3} />

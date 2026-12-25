@@ -55,6 +55,9 @@ export type DraftEditorProps = {
 const CHOOSE_FIRST = "First choose which text to go on with. Both are safe.";
 
 const NARROW = "(max-width: 1023px)";
+
+/** On a phone, the three buttons share one row; on the narrowest ones, they need two. */
+const BAR_BUTTON = "max-sm:flex-1 max-sm:px-1.5 max-[24rem]:px-1 max-[24rem]:text-[0.8125rem]";
 /** True below the `lg` breakpoint, where the side panel becomes a sheet. */
 function useIsNarrow(): boolean {
   return useSyncExternalStore(
@@ -426,15 +429,15 @@ export function DraftEditor({ draft, sharingBlocked, needsApproval, initialPanel
               {text.wordTarget ? ` / ${text.wordTarget.toLocaleString("en-US")}` : ""} words
             </p>
           </div>
-          <div className="flex w-full items-center gap-1.5 sm:ml-auto sm:w-auto">
-            <Button type="button" variant="ghost" size="lg" className="max-sm:flex-1 max-sm:px-1.5" onClick={() => open("version")}>
+          <div className="flex w-full flex-wrap items-center gap-1.5 max-[24rem]:gap-1 sm:ml-auto sm:w-auto">
+            <Button type="button" variant="ghost" size="lg" className={BAR_BUTTON} onClick={() => open("version")}>
               Save a version
             </Button>
             <ConfirmDialog
               open={dialog === "finish"}
               onOpenChange={(next) => (next ? openWhenReady("finish") : setDialog(null))}
               trigger={
-                <Button type="button" variant="outline" size="lg" className="max-sm:flex-1 max-sm:px-1.5">
+                <Button type="button" variant="outline" size="lg" className={BAR_BUTTON}>
                   Finish
                 </Button>
               }
@@ -456,7 +459,7 @@ export function DraftEditor({ draft, sharingBlocked, needsApproval, initialPanel
                 return result;
               }}
             />
-            <Button ref={shareButton} type="button" size="lg" className="max-sm:flex-1 max-sm:px-1.5" onClick={() => openWhenReady("share")}>
+            <Button ref={shareButton} type="button" size="lg" className={BAR_BUTTON} onClick={() => openWhenReady("share")}>
               <Send aria-hidden data-icon="inline-start" className="max-sm:hidden" />
               Ask for feedback
             </Button>

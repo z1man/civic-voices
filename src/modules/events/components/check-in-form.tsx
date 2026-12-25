@@ -5,18 +5,17 @@ import Link from "next/link";
 import { ArrowRight, Ticket } from "lucide-react";
 import { useActionForm } from "@/components/auth/use-action-form";
 import { celebrate } from "@/components/shared/celebrate";
+import { CodeSlots } from "@/components/shared/code-slots";
 import { Emoji } from "@/components/shared/emoji";
 import { FormMessage } from "@/components/shared/form-message";
 import { Button } from "@/components/ui/button";
-import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
+import { InputOTP } from "@/components/ui/input-otp";
 import { Spinner } from "@/components/ui/spinner";
 import { BADGE_MAP } from "@/lib/badges/catalog";
 import { normalizeShortCode } from "@/lib/codes";
 import { checkInAction, type CheckInState, type CheckInSuccess } from "../actions";
 import { CHECK_IN_CODE_LENGTH } from "../constants";
 import { memberHref } from "../service";
-
-const SLOTS = Array.from({ length: CHECK_IN_CODE_LENGTH }, (_, index) => index);
 
 /** Six boxes for the code (paste-friendly, filled in by the projector's QR code) and a clear confirmation. */
 export function CheckInForm({ defaultCode = "" }: { defaultCode?: string }) {
@@ -70,15 +69,7 @@ export function CheckInForm({ defaultCode = "" }: { defaultCode?: string }) {
           aria-describedby={`${id}-hint`}
           containerClassName="justify-center"
         >
-          <InputOTPGroup className="gap-1.5 sm:gap-2">
-            {SLOTS.map((index) => (
-              <InputOTPSlot
-                key={index}
-                index={index}
-                className="size-12 rounded-lg border bg-card font-mono text-2xl font-semibold uppercase shadow-xs first:rounded-lg last:rounded-lg sm:size-14 sm:text-[1.75rem]"
-              />
-            ))}
-          </InputOTPGroup>
+          <CodeSlots length={CHECK_IN_CODE_LENGTH} />
         </InputOTP>
         <p id={`${id}-hint`} className="max-w-xs text-sm text-muted-foreground">
           Six letters and numbers from the screen at the event.

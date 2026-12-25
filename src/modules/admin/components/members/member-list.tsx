@@ -105,7 +105,7 @@ export function MemberList({ users, viewerId, now }: { users: AdminUserRow[]; vi
         </Table>
       </div>
 
-      <ul className="grid gap-3 lg:hidden">
+      <ul className="grid grid-cols-1 gap-3 lg:hidden">
         {users.map((row) => {
           const target = toTarget(row, now);
           const isSelf = row.id === viewerId;

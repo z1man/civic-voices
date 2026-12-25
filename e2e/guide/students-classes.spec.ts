@@ -3,7 +3,8 @@ import { expect, walk, type Page, type Sql } from "./walk";
 /** member_demo's work as the demo content has it: one assignment to do, one returned with 9 of 10 points. */
 async function asSeeded(sql: Sql) {
   await sql(`DELETE FROM classes_submissions WHERE assignment_id = (SELECT id FROM classes_assignments WHERE title = 'Change one mind')`);
-  await sql(`UPDATE classes_submissions SET status = 'returned' WHERE assignment_id = (SELECT id FROM classes_assignments WHERE title = 'One-minute introduction')`);
+  // Returned, and not changed since: otherwise a revision has been started already.
+  await sql(`UPDATE classes_submissions SET status = 'returned', attempt = 1, graded_at = returned_at, updated_at = returned_at WHERE assignment_id = (SELECT id FROM classes_assignments WHERE title = 'One-minute introduction')`);
 }
 
 /** Opens the assignment whose card is in this part of the Classes page. */

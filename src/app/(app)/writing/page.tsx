@@ -45,7 +45,7 @@ export default async function WritingDeskPage({ searchParams }: PageProps<"/writ
       <SharingNotice reason={sharingBlockedReason(user)} />
 
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_21rem] lg:items-start lg:gap-8">
-        <div className="grid min-w-0 gap-10">
+        <div className="grid min-w-0 grid-cols-1 gap-10">
           <Section id="my-drafts" title="Your drafts" description="Private to you. Members only see a version you choose to share.">
             {list.counts.all === 0 ? (
               <EmptyState
@@ -119,7 +119,7 @@ export default async function WritingDeskPage({ searchParams }: PageProps<"/writ
           )}
         </div>
 
-        <aside aria-label="Prompt of the week and drafts to read" className="grid min-w-0 gap-8">
+        <aside aria-label="Prompt of the week and drafts to read" className="grid min-w-0 grid-cols-1 gap-8">
           {weekly && <PromptOfTheWeek prompt={weekly} draftId={started.get(weekly.id)} />}
           {shared.pieces.length > 0 && (
             <Section

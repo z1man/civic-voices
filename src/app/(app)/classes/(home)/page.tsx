@@ -42,7 +42,7 @@ export default async function ClassesPage() {
     current.flatMap(({ next }) => next ?? []),
     now,
   );
-  const cards = cn("grid gap-4 md:grid-cols-2", !joins && "xl:grid-cols-3");
+  const cards = cn("grid grid-cols-1 gap-4 md:grid-cols-2", !joins && "xl:grid-cols-3");
   const showEnrolled = joins && (enrolled.length > 0 || taught.length === 0);
   const rows = [showEnrolled, taught.length > 0, open.length > 0, past.length > 0].filter(Boolean).length;
 
@@ -89,12 +89,12 @@ export default async function ClassesPage() {
       {/* On a phone everything stacks in reading order. On a desk the side column runs next to all of it. */}
       <div
         style={{ "--rows": rows, "--span": rows + 1 } as React.CSSProperties}
-        className={cn("grid items-start gap-x-8 gap-y-12", joins && "lg:grid-cols-[minmax(0,1fr)_20rem] lg:grid-rows-[repeat(var(--rows),auto)_1fr]")}
+        className={cn("grid grid-cols-1 items-start gap-x-8 gap-y-12", joins && "lg:grid-cols-[minmax(0,1fr)_20rem] lg:grid-rows-[repeat(var(--rows),auto)_1fr]")}
       >
         {showEnrolled && (
           <Section id="your-classes" title="Your classes">
             {enrolled.length > 0 ? (
-              <ul className={enrolled.length > 1 ? cards : "grid"}>
+              <ul className={enrolled.length > 1 ? cards : "grid grid-cols-1"}>
                 {enrolled.map((item) => (
                   <li key={item.klass.id}>
                     <EnrolledClassCard item={item} now={now} />

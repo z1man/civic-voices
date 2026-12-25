@@ -119,7 +119,7 @@ export default async function Page({ searchParams }: PageProps<"/qa">) {
       />
       <PostingNotice user={user} />
 
-      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start">
         <section aria-labelledby="qa-results-title" className="min-w-0">
           <h2 id="qa-results-title" className="sr-only">Questions</h2>
           <div className="grid gap-2.5">
