@@ -111,6 +111,7 @@ jobs:
           tags: ${{ vars.AZURE_ACR_NAME }}.azurecr.io/civic-voices:${{ github.sha }}
           build-args: |
             NEXT_PUBLIC_SITE_URL=${{ vars.SITE_URL }}
+            NEXT_PUBLIC_SHORT_SITE_URL=${{ vars.SHORT_SITE_URL }}
             APP_VERSION=${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max

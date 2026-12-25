@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { typedOrigin } from "@/lib/site-address";
 import { qrMatrix } from "@/modules/admin/qr";
 import { CLASS_STATUS_META } from "@/modules/classes/constants";
 import { JoinCard } from "@/modules/classes/staff/components/join-card";
@@ -8,7 +9,7 @@ import { ArchiveClassButton, PublishClassButton, ReopenClassButton } from "@/mod
 import { UpdatesPanel } from "@/modules/classes/staff/components/updates-panel";
 import { managedClass } from "@/modules/classes/staff/page-data";
 import { getOverview } from "@/modules/classes/staff/queries";
-import { displayOrigin, siteOrigin } from "@/modules/meetings/origin";
+import { siteOrigin } from "@/modules/meetings/origin";
 
 export async function generateMetadata({ params }: PageProps<"/admin/classes/[classId]">): Promise<Metadata> {
   const { klass } = await managedClass((await params).classId);
@@ -78,7 +79,7 @@ export default async function ClassOverviewPage({ params }: PageProps<"/admin/cl
                 title={klass.title}
                 code={klass.joinCode}
                 url={joinUrl}
-                typedUrl={`${displayOrigin(origin)}/classes/join`}
+                typedUrl={`${typedOrigin(origin)}/classes/join`}
                 qr={qrMatrix(joinUrl)}
                 draft={draft}
               />

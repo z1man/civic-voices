@@ -16,9 +16,11 @@ RUN npm ci --no-audit --no-fund --registry=$NPM_REGISTRY
 FROM base AS build
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
-# Public URL is inlined into client bundles at build time.
+# Public URLs are inlined into the bundles at build time. The short one is only shown to people who type it.
 ARG NEXT_PUBLIC_SITE_URL=http://localhost:3000
-ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL
+ARG NEXT_PUBLIC_SHORT_SITE_URL=
+ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL \
+    NEXT_PUBLIC_SHORT_SITE_URL=$NEXT_PUBLIC_SHORT_SITE_URL
 RUN npm run build && node scripts/build-scripts.mjs
 
 # ---- runtime ----------------------------------------------------------------

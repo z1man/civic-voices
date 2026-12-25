@@ -14,6 +14,10 @@ Every request is answered with `302` to the Container App, keeping the path and 
 | App setting | `SCM_DO_BUILD_DURING_DEPLOYMENT=false` (no build step; `server.mjs` has no dependencies) |
 | Cost | $0. F1 has no Always On, so the first request after an idle period takes about 10 s |
 
+The site shows this address wherever people type one: invite cards, codes on the big screen, certificates, the printed guide.
+It comes from the GitHub variable `SHORT_SITE_URL` (build argument `NEXT_PUBLIC_SHORT_SITE_URL`). Links and QR codes hold the
+real address, so they work without this app.
+
 Safety: only origin-form request targets (`/path?query`) are redirected. Absolute-form targets get `400`, and a
 scheme-relative path (`//host`) stays on the Container App's origin, so it can't become an open redirect.
 Responses use `Cache-Control: no-store`, so browsers won't cache the destination if it changes later.

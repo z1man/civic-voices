@@ -3,6 +3,7 @@ import Link from "next/link";
 import { EmptyState } from "@/components/shared/empty-state";
 import { Section } from "@/components/shared/section";
 import { Button } from "@/components/ui/button";
+import { typedOrigin } from "@/lib/site-address";
 import { clubDayKey } from "@/lib/time";
 import { qrMatrix } from "@/modules/admin/qr";
 import { RefreshEvery } from "@/components/shared/refresh-every";
@@ -11,7 +12,7 @@ import { CheckInDesk } from "@/modules/events/components/staff/check-in-desk";
 import { eventDay, staffHref } from "@/modules/events/service";
 import { organizerPage } from "@/modules/events/staff-page";
 import { getAttendanceRoster } from "@/modules/events/staff-queries";
-import { displayOrigin, siteOrigin } from "@/modules/meetings/origin";
+import { siteOrigin } from "@/modules/meetings/origin";
 
 export async function generateMetadata({ params }: PageProps<"/admin/events/[eventId]/check-in">): Promise<Metadata> {
   const { event } = await organizerPage((await params).eventId);
@@ -69,7 +70,7 @@ export default async function CheckInPage({ params }: PageProps<"/admin/events/[
           blocked={blocked}
           present={attended}
           expected={registered}
-          typedUrl={`${displayOrigin(origin)}${CHECK_IN_PATH}`}
+          typedUrl={`${typedOrigin(origin)}${CHECK_IN_PATH}`}
         />
       </Section>
       <Section id="attendance" title="Attendance" description="Mark anyone present who couldn't use the code. They get a notification and the same XP. People who come without signing up count, too.">

@@ -263,7 +263,8 @@ Confident, welcoming and student-led — not childish, not corporate.
 | --- | --- |
 | `DATABASE_URL` | Postgres connection string (`?sslmode=require` on Azure) |
 | `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL` | Better Auth |
-| `NEXT_PUBLIC_SITE_URL` | canonical site URL (OG/sitemap) |
+| `NEXT_PUBLIC_SITE_URL` | canonical site URL (OG/sitemap, links, QR codes) |
+| `NEXT_PUBLIC_SHORT_SITE_URL` | optional: a short address that leads to the site. Everything people type shows it instead (invite cards, check-in and class codes on the big screen, certificates, the printed guide), see `typedOrigin`. Production: GitHub variable `SHORT_SITE_URL` |
 | `SEED_ADMIN_USERNAME`, `SEED_ADMIN_PASSWORD` | bootstrap admin (created only if no admin exists) |
 | `SEED_DEMO_USERS`, `SEED_DEMO_PASSWORD` | dev-only demo accounts (`member_demo`, `leader_demo`, `alumni_demo`, `guest_demo`, `waiting_demo` = waiting for parent consent) |
 | `SEED_ADMIN_DISPLAY_NAME`, `SEED_DEV_INVITE_CODE` | optional: admin display name (default "Club Advisor"); fixed dev invite code |

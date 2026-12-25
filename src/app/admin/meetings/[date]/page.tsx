@@ -8,6 +8,7 @@ import { Section } from "@/components/shared/section";
 import { Button } from "@/components/ui/button";
 import { can } from "@/lib/auth/permissions";
 import { requireUser } from "@/lib/auth/session";
+import { typedOrigin } from "@/lib/site-address";
 import { clubDateTime, clubDayKey } from "@/lib/time";
 import { NoAccess } from "@/modules/admin/components/no-access";
 import { qrMatrix } from "@/modules/admin/qr";
@@ -16,7 +17,7 @@ import { CheckInPanel } from "@/modules/meetings/components/check-in-panel";
 import { MeetingStatusControls, ReminderButton } from "@/modules/meetings/components/meeting-actions";
 import { MeetingDetailsForm, MeetingNotesForm } from "@/modules/meetings/components/meeting-editors";
 import { CheckInOpenPill, PhasePill, SpecialPill } from "@/modules/meetings/components/meeting-pills";
-import { displayOrigin, siteOrigin } from "@/modules/meetings/origin";
+import { siteOrigin } from "@/modules/meetings/origin";
 import { getMeetingForStaff } from "@/modules/meetings/queries";
 import { clubTimeOfDay, countdownLabel, formatMeetingDate, formatTimeRange, isDateKey } from "@/modules/meetings/service";
 import { ADMIN_NAV } from "@/modules/registry";
@@ -146,7 +147,7 @@ export default async function AdminMeetingPage({ params }: PageProps<"/admin/mee
               cancelled={cancelled}
               present={counts.attended}
               active={activeMembers}
-              typedUrl={`${displayOrigin(origin)}/meetings/check-in`}
+              typedUrl={`${typedOrigin(origin)}/meetings/check-in`}
               checkInUrl={checkInUrl}
               qr={qr}
             />

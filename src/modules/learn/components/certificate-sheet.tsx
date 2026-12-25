@@ -1,5 +1,6 @@
 import { LogoMark } from "@/components/site/logo";
 import { SpeechBracket } from "@/components/shared/speech-bracket";
+import { WebAddress } from "@/components/shared/web-address";
 import { CLUB } from "@/config/club";
 import { plural } from "@/lib/text";
 import { formatClub } from "@/lib/time";
@@ -120,7 +121,7 @@ export function CertificateSheet({ name, courseTitle, lessonCount, completedAt, 
                 <p className="mt-[0.2em] text-midnight/75">
                   Scan to check it, or enter this code at
                   <br />
-                  <span className="wrap-anywhere">{checkAddress}</span>
+                  <span className="wrap-anywhere"><WebAddress>{checkAddress}</WebAddress></span>
                 </p>
               </div>
             </div>

@@ -17,8 +17,3 @@ export async function siteOrigin(): Promise<string> {
   const proto = h.get("x-forwarded-proto")?.split(",")[0]?.trim() || (/^(localhost|127\.0\.0\.1)(:|$)/.test(host) ? "http" : "https");
   return `${proto}://${host}`;
 }
-
-/** "https://civicvoices.org/" → "civicvoices.org" (for typing from a projector). */
-export function displayOrigin(origin: string): string {
-  return origin.replace(/^https?:\/\//i, "").replace(/\/+$/, "");
-}

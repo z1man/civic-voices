@@ -9,13 +9,14 @@ import { PrintButton } from "@/components/shared/print-button";
 import { Button } from "@/components/ui/button";
 import { can } from "@/lib/auth/permissions";
 import { requireUser } from "@/lib/auth/session";
+import { typedOrigin } from "@/lib/site-address";
 import { plural } from "@/lib/text";
 import { qrMatrix } from "@/modules/admin/qr";
 import { certificateCheckPath } from "@/modules/learn/certificate-code";
 import { getCertificate } from "@/modules/learn/certificates";
 import { CertificateSheet } from "@/modules/learn/components/certificate-sheet";
 import { CERTIFICATE_PRINT_CSS } from "@/modules/learn/print";
-import { displayOrigin, siteOrigin } from "@/modules/meetings/origin";
+import { siteOrigin } from "@/modules/meetings/origin";
 
 export const metadata: Metadata = { title: "Your certificate" };
 
@@ -58,7 +59,7 @@ export default async function CertificatePage({ params }: PageProps<"/learn/[cou
       </div>
       <CertificateSheet name={viewer.displayName} courseTitle={certificate.courseTitle} lessonCount={certificate.lessonCount}
         completedAt={certificate.completedAt} code={certificate.code}
-        checkAddress={`${displayOrigin(origin)}/certificates`} qr={qrMatrix(`${origin}${checkPath}`)} />
+        checkAddress={`${typedOrigin(origin)}/certificates`} qr={qrMatrix(`${origin}${checkPath}`)} />
       <ul aria-label="About your certificate" className="mx-auto mt-8 grid max-w-4xl gap-x-8 gap-y-5 md:grid-cols-3 print:hidden">
         <li className={TIP}>
           <Printer aria-hidden className={TIP_ICON} />

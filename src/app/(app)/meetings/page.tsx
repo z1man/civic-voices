@@ -12,7 +12,7 @@ import { CopyButton } from "@/modules/admin/components/copy-button";
 import { AttendanceSummaryCard } from "@/modules/meetings/components/attendance-summary";
 import { PastMeetings, UpcomingMeetings } from "@/modules/meetings/components/meeting-lists";
 import { NextMeetingHero } from "@/modules/meetings/components/next-meeting-hero";
-import { displayOrigin, siteOrigin } from "@/modules/meetings/origin";
+import { siteOrigin } from "@/modules/meetings/origin";
 import { getAttendanceSummary, getNextMeetingForUser, listMeetingsForMember } from "@/modules/meetings/queries";
 import { formatMeetingDate, hasEnded } from "@/modules/meetings/service";
 import { APP_NAV } from "@/modules/registry";
@@ -179,7 +179,7 @@ export default async function MeetingsPage() {
                 </p>
                 <div className="mt-4 flex flex-wrap gap-2">
                   <Button asChild size="sm">
-                    <a href={`webcal://${displayOrigin(origin)}/calendar.ics`}>
+                    <a href={`webcal://${new URL(origin).host}/calendar.ics`}>
                       <CalendarSync aria-hidden data-icon="inline-start" />
                       Subscribe
                     </a>

@@ -4,6 +4,7 @@ import { TriangleAlert } from "lucide-react";
 import { PageHeader } from "@/components/shared/page-header";
 import { can } from "@/lib/auth/permissions";
 import { requireUser } from "@/lib/auth/session";
+import { typedOrigin } from "@/lib/site-address";
 import { cn } from "@/lib/utils";
 import { FilterChips } from "@/modules/admin/components/filter-chips";
 import { InviteCard, type InviteCardSize } from "@/modules/admin/components/invites/invite-card";
@@ -12,7 +13,7 @@ import { PrintButton } from "@/modules/admin/components/invites/print-button";
 import { NoAccess } from "@/modules/admin/components/no-access";
 import { getInviteById, getSiteOrigin } from "@/modules/admin/queries";
 import { qrMatrix } from "@/modules/admin/qr";
-import { CARD_COPIES, displayOrigin, maskInviteCode, parseCardCopies, signupUrl, type CardCopies } from "@/modules/admin/service";
+import { CARD_COPIES, maskInviteCode, parseCardCopies, signupUrl, type CardCopies } from "@/modules/admin/service";
 import { ADMIN_NAV } from "@/modules/registry";
 
 export const metadata: Metadata = { title: "Invite card" };
@@ -46,7 +47,7 @@ export default async function InviteCardPage({ params, searchParams }: PageProps
   const origin = await getSiteOrigin();
   const data = {
     code: invite.code,
-    typedUrl: `${displayOrigin(origin)}/signup`,
+    typedUrl: `${typedOrigin(origin)}/signup`,
     role: invite.role,
     expiresAt: invite.expiresAt,
     qr: qrMatrix(signupUrl(origin, invite.code)),
