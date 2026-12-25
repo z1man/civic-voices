@@ -70,6 +70,7 @@ advisor confirms parent/guardian permission.
 | --- | --- | --- | --- | --- |
 | Public | `site` | `/`, `/about`, `/schedule`, `/join`, `/faq`, `/guidelines`, `/privacy` | P0 | Premium editorial landing, club facts, schedule, safety promise, how to join |
 | Public | `blog` | `/blog`, `/blog/[slug]`, `/studio/blog`, `/admin/blog` | P0 | Club news; members draft → leader/advisor review → publish |
+| Public | `guide` | `/guide/**` | P0 | User guide for visitors and families, students, student leaders and the advisor: short tasks with numbered steps and screenshots, search, printable chapters. A browser carries out every task in it |
 | Accounts | foundation | `/signup?code=`, `/login`, `/change-password` | P0 | Invite-code sign-up, username login, advisor-assisted resets |
 | Home | `hub` | `/hub`, `/hub/achievements`, `/hub/notifications`, `/hub/settings`, `/hub/help`, `/u/[username]` | P0 | Personal dashboard (what's next first), badges, notifications, profile & avatar, help center by role |
 | Home | `calendar` | `/hub/calendar` | P0 | Meetings, own classes, due dates and events in one calendar; feeds "Your week" on the hub |
@@ -228,7 +229,8 @@ Details and service APIs: [`ARCHITECTURE.md`](./ARCHITECTURE.md).
 All learning and game content lives in [`content/`](../content) as Markdown/JSON and is loaded by module seeds:
 courses & lessons, quiz banks (with sources for factual questions), speech timing presets, 150 Table Topics,
 evaluation rubric, writing prompts, a resource library of checked links plus original club guides, and verified Bellevue
-volunteer opportunities (Civicle words and typing passages wait on a branch for the games). Content must be original, accurate, age-appropriate, non-partisan, and English.
+volunteer opportunities (Civicle words and typing passages wait on a branch for the games). The user guide lives in
+`src/modules/guide/content`; its pictures are taken by the same browser runs that prove its steps. Content must be original, accurate, age-appropriate, non-partisan, and English.
 Club facts (schedule, advisor, leader) live only in [`src/config/club.ts`](../src/config/club.ts).
 
 ---
@@ -284,6 +286,14 @@ Club facts (schedule, advisor, leader) live only in [`src/config/club.ts`](../sr
 | 45 | On a public course, only the advisor changes what visitors read (details, published lessons). Leaders can still work on drafts and take things down; without its first lesson the course leaves the website | Otherwise an edit would put text on the internet that no second person has read | 2026-12-24 |
 | 46 | Text is never overwritten by an older tab, another device or another person: the later save is refused and both versions stay available | Losing an essay costs more than one extra question | 2026-12-24 |
 | 47 | A lost connection, an ended session or a page from before a release is a message in the form, never the error page | School Wi-Fi drops, computers are shared, and releases happen while tabs are open | 2026-12-24 |
+| 48 | The user guide is part of the website, open to everyone, with one chapter per role. Every step in it is carried out in a browser (`npm run guide`), and a test fails when a button it names no longer exists | The owner asked for a manual people can rely on. One written from memory is wrong as soon as a label changes | 2026-12-24 |
+| 49 | Leaving a page with longer text that isn't saved asks first, everywhere in the members' area and the console | The guide had to warn about losing text in ten places. A site that asks is better than a manual that warns | 2026-12-24 |
+| 50 | Deleting an account removes what the person wrote as a member. What they made for the club (classes, courses, quizzes, events, announcements) stays | Families can have everything personal removed, and a former leader's quizzes keep working for everyone else | 2026-12-24 |
+| 51 | A report never notifies the student leader it is about | Otherwise the person who was reported would know at once that someone reported them | 2026-12-24 |
+| 52 | The public schedule and the home page show the meetings from the database, with cancellations, changed times and extra meetings. A place other than the usual one stays with members | Parents plan with that page. A cancelled meeting that is only visible after signing in helps nobody at the school gate | 2026-12-24 |
+| 53 | When a writer asks to take a blog post down, it becomes their private draft again. Nothing is ever written in a reviewer's name | "Changes requested" is the wrong answer to "please remove it", and a made-up note puts words in someone's mouth | 2026-12-24 |
+| 54 | A sentence about privacy names everyone who can look, also the advisor | "Only you can see this" wasn't true for the advisor's member pages. Students and parents have to be able to rely on it | 2026-12-24 |
+| 55 | Independent readers check the user guide: they do exactly what a task says, with nothing but the text | The people who write a guide don't notice what they left out | 2026-12-24 |
 
 ---
 

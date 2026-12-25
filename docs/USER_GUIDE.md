@@ -4,7 +4,9 @@
 > ⚠️ This repository is **public**, so this guide **never contains passwords**. It only says where they are stored and
 > how to view them.
 > The site's UI is in English. **Bold text** below is the exact label of a button, field or title on screen.
-> For every role's actions step by step, see the detailed [Role Guide](ROLE_GUIDE.md).
+> For everyone who uses the site there is a **user guide with pictures on the website itself**: `<website>/guide`, with a
+> chapter for families, students, student leaders and the advisor. Each chapter can be printed. The detailed reference for
+> the team is the [Role Guide](ROLE_GUIDE.md).
 
 Contents:
 1. Site addresses and environment
@@ -29,6 +31,7 @@ Contents:
 | Sign in | `<website>/login` |
 | Members home | `<website>/hub` |
 | Admin console | `<website>/admin` |
+| User guide (for everyone, no sign-in) | `<website>/guide` |
 | Health check | `<website>/api/health` (healthy when it shows `"status":"ok"` and `"db":"up"`) |
 | Public feeds | Blog `/blog/feed.xml` · news `/news/feed.xml` · calendar subscription `/calendar.ics` |
 | Code repository (public) | https://github.com/z1man/civic-voices |
@@ -182,7 +185,7 @@ straight to **My Hub**. Students who choose **No, I'm 12 or younger** start in t
 
 - **Needs your attention** on `/admin` shows "N members waiting for parent consent". Click **Confirm** to open
   `/admin/users?consent=pending`.
-- After you receive a parent's permission (in person or by email), click **Confirm consent** on the student's row, then
+- After you receive a parent's permission in writing (an email or a signed note), click **Confirm consent** on the student's row, then
   **Yes, consent received**. The student can post right away (still moderated) and gets a notification.
 - The row menu's **Parent consent…** can also set any state: Waiting for parent, Parent confirmed or Not needed.
 
@@ -211,7 +214,8 @@ Audit log. **Search** (Ctrl+K) finds any page.
 - volunteer hours to approve;
 - a paused sign-up switch;
 - no active invite code;
-- a library link nobody has checked for six months.
+- a library link nobody has checked for six months;
+- an event idea nobody has answered.
 
 The page also shows:
 - **Next club meeting**, with going and checked-in counts;
@@ -348,7 +352,7 @@ Filters: In review / Changes requested / Published / Not published. Open a post 
 - **Live posts:**
   - **View on the blog** opens the public page.
   - **Edit post** changes the live post directly.
-  - **Unpublish** takes it down and returns it to the writer.
+  - **Unpublish** takes it down and returns it to the writer. If the writer asked for it, it becomes their private draft again.
 
 A banner at the top flags writers' takedown requests. Student Leaders can't review their own posts.
 
@@ -394,7 +398,8 @@ Filter by person and by action type.
 ## 6. The members area (what students use)
 
 The left menu has 4 groups: Home, Learn, Community and Club. **Search** (Ctrl+K) in the top bar finds lessons, classes, events,
-posts and pages. **Help** (`/hub/help`, in the avatar menu) answers common questions for each role.
+posts and pages. **Help** (`/hub/help`, in the avatar menu) answers common questions for each role, and **How to use this
+page** at the bottom of every page opens the matching part of the user guide (`/guide`).
 
 ### Home
 
@@ -488,7 +493,7 @@ posts and pages. **Help** (`/hub/help`, in the avatar menu) answers common quest
   - **The next meeting:** a countdown; **Will you be there?** (Going / Maybe / Can't make it); an anonymous "N going";
     **Add to calendar**.
   - **The term:** every meeting grouped by month, with minutes for past meetings.
-  - **Your attendance:** your own record, which only you can see.
+  - **Your attendance:** your own record, which only you and the club team can see.
   - **Checking in:** at the meeting, open `/meetings/check-in`, type the 6-character code from the screen (or scan the
     QR code), and click **Check in**. "You're checked in!" means it worked and you earned XP. Your first meeting and a
     perfect month earn badges.

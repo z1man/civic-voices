@@ -115,6 +115,8 @@ Use Fraunces *italic* (`<em>` inside a display heading) for editorial emphasis. 
 - Every page starts with `<PageHeader>` (one `<h1>`), then `<Section>`s. `loading.tsx`/`error.tsx` exist at the
   group level (`PageSkeleton`, `RouteError` in `src/components/app/`) — add your own for finer-grained states.
 - The skip link targets `#main-content`; every shell renders `<main id="main-content">`.
+- Both shells render `StartAtTop`: a new page opens at its beginning, also when its loading placeholder is shorter than the
+  scrolled page before. Back and links to a spot on a page still go where they should.
 - Nav comes from `src/modules/registry.ts` (`APP_NAV`, `ADMIN_NAV`, `NAV_GROUPS`) — the shells filter by
   `permission` with `can()`. The topbar shows "Group / Page" for the active registry item.
 
@@ -185,8 +187,12 @@ Server = usable in Server Components (no hooks). Client = `"use client"` (usable
 | --- | --- | --- |
 | `submit-button` → `SubmitButton` | Client | Button props + `pendingLabel?` (uses `useFormStatus`; place inside the form) |
 | `form-message` → `FormMessage`, `getFieldError` | Server | `result?: ActionResult \| null, success?` · `getFieldError(result, "field")` |
-| `confirm-dialog` → `ConfirmDialog` | Client | `trigger, title, description?, confirmLabel?, destructive?, emoji?, onConfirm (may be a Server Action; ActionResult errors are toasted), successMessage?` |
-| `unsaved-guard` → `UnsavedGuard`, `askBeforeLeaving(leave)` | Client | `dirty, off?`: asks before links, Back and closing the tab lose unsaved text. Code that navigates without a link calls `askBeforeLeaving` first |
+| `confirm-dialog` → `ConfirmDialog` | Client | `trigger, title, description?, confirmLabel?, destructive?, emoji?, onConfirm (may be a Server Action; ActionResult errors are toasted), successMessage?`. While something fills the screen (`requestFullscreen`), it opens inside, because nothing else is visible then |
+| `unsaved-guard` → `UnsavedDialog`, `useUnsavedChanges(dirty)`, `useUnsavedText(form, saved)`, `askBeforeLeaving(leave)` | Client | Asks before links, Back and closing the tab lose unsaved text. The dialog is in both shells; `useActionForm` uses it by itself. Code that navigates without a link calls `askBeforeLeaving` first |
+| `refresh-on-tab-change` → `RefreshOnTabChange` | Client | In a layout whose header has numbers that others change: loads them again when someone switches tabs |
+| `refresh-every` → `RefreshEvery` | Client | `seconds, start?, end?`: loads the page's data again while people wait for each other, for example until check-in opens. From an hour before `start` until `end`; without `end`, for half an hour |
+| `refresh-at` → `RefreshAt` | Client | `at`: loads the page's data again at a moment that changes it, for example when the online room opens |
+| `web-address` → `WebAddress` | Server | `children`: an address to read and type; breaks after a slash or a dot, never inside a word |
 | `celebrate` → `celebrate(kind?, opts?)` | Client fn | `"burst"\|"stars"\|"cannons"\|"rain"`; no-op with reduced motion; CSP-safe (no worker) |
 | `theme-toggle` → `ThemeToggle`, `ThemeSwitcher` | Client | icon menu / segmented Light-Dark-System |
 | Toasts | Client | `import { toast } from "sonner"` — `toast.success/error/info/warning` (brand-toned) |

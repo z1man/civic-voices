@@ -21,7 +21,7 @@ learning, sharing, community and club operations; games are planned. Many member
 ```
 src/
   app/
-    (site)/            public pages: club info, courses, events, news, blog, certificate check  (layout: SiteHeader/SiteFooter)
+    (site)/            public pages: club info, courses, events, news, blog, certificate check, user guide  (layout: SiteHeader/SiteFooter)
     (auth)/            /login, /signup, /change-password            (layout: centered card)
     (app)/             members-only area; layout calls requireUser() (layout: AppShell with sidebar)
     admin/             admin console; layout calls requireRole("admin","leader")
@@ -100,7 +100,7 @@ learn and play, but `content.post`, `blog.write` and `feedback.submit` are denie
    Use `initialStatusFor(user, text)` when creating content; it applies the word filter, pre-moderation setting,
    and role trust. Authors see their own pending items with an "Awaiting approval" badge; other members see only
    `published`; moderators see everything. Each UGC module exports `moderationSources` so the admin queue can list,
-   approve, hide and reject its items. Every UGC item shows a `ReportButton`; a report keeps a copy of the reported
+   approve, hide and reject its items. Every UGC item shows a `ReportButton` to everyone but its author; a report keeps a copy of the reported
    words until it is closed, so editing or deleting them doesn't hide them from moderators.
    - **Nobody approves text they haven't read.** Items carry a `version` (`contentVersion()`). An approval is refused
      when the author changed the text after the moderator opened it: `setStatus` compares again (`assertSameVersion`)
@@ -156,11 +156,12 @@ learn and play, but `content.post`, `blog.write` and `feedback.submit` are denie
 | `@/lib/rate-limit` | `rateLimit(key, { limit, windowSec })` → `{ ok, retryAfterSec, remaining }` (DB-backed, counts every call), `checkRateLimit(key, opts)` (read-only) + `recordRateLimitHit(key, opts)` to count only failures, `rateLimitIp(scope, opts)`, `clientIp()`; sign-in/sign-up abuse limits live in `@/lib/auth/throttle` |
 | `@/lib/time` | `CLUB_TZ`, `clubNow()`, `clubDayKey(date)`, `clubWeekKey(date)`, `clubDayStart(date)`, `clubDateTime(day, "16:20")`, `formatClub(date, pattern)`, `nextMeetingFrom(dates, now)`, `weeksBetween()` (client-safe) |
 | `@/lib/dates` | day keys and readable dates in club time: `isDateKey`, `addDays`, `formatDay`, `formatTimeRange`, `formatSpan`, `relativeDay`, `dueLabel`, `startsLabel`, `groupByMonthOf`… (client-safe) |
-| `@/lib/text` | `limitNesting` (part of `markdownOptions` in `components/shared/markdown-options.ts`, which `<Markdown>` and everything else that parses members' Markdown must use), `plainText`, `excerpt`, `countWords`, `extractHeadings`, `highlightSegments`, `escapeLike` (SQL `LIKE`), `plural`, `parsePage`/`pageCount`/`clampPage`, `slugify`, **`safeHttpsUrl`** (every link people type), `safeAppPath` (in-app paths) (client-safe) |
-| `@/lib/codes` | `inviteCode()`, `normalizeInviteCode()`, `shortCode(len)`, `normalizeShortCode()`, `numericPin(len)` (client-safe) |
+| `@/lib/text` | `limitNesting` (part of `markdownOptions` in `components/shared/markdown-options.ts`, which `<Markdown>` and everything else that parses members' Markdown must use), `plainText`, `readableText` (a post without its Markdown marks, for the moderation queue; addresses behind links stay visible), `excerpt`, `countWords`, `extractHeadings`, `highlightSegments`, `escapeLike` (SQL `LIKE`), `plural`, `parsePage`/`pageCount`/`clampPage`, `slugify`, **`safeHttpsUrl`** (every link people type), `safeAppPath` (in-app paths) (client-safe) |
+| `@/lib/codes` | `inviteCode()`, `normalizeInviteCode()`, `shortCode(len)`, `normalizeShortCode()`, `shortCodeHelp(input, from)` (what to say when it can't be a code), `numericPin(len)` (client-safe) |
 | `@/lib/csv` | `toCsv(rows)` (escapes formulas), `csvResponse(csv, filename)`. Never export emails |
 | `@/lib/reward-text` | `rewardText({ xp, coins })` → "+20 XP", `rewardPhrase()` → "20 XP" inside a sentence; coins only when `SHOW_COINS` is on (client-safe) |
 | `@/lib/search/types`, `@/lib/search/match` | site-search contract + SQL helpers (`matchesAll`, `titleRank`, `matchExcerpt`); see `src/modules/search/README.md` |
+| `@/lib/search/words` | `meaningfulWords(question)` → what it is about, `wordFinder(term)` → finds a word whatever its ending; used by the search in Help and in the user guide (client-safe) |
 | `@/lib/calendar/types` | calendar contract (`CalendarSource`, `CalendarItem`); see `src/modules/calendar/README.md` |
 
 Arcade scores: the Server Action is `submitScoreAction(gameId, result: GameResult)` in
@@ -198,17 +199,34 @@ palette and achievements all follow it, so unfinished modules never show up as d
 Conventions:
 - IDs: `text("id").primaryKey().$defaultFn(() => crypto.randomUUID())`. Timestamps: `timestamp("created_at", { withTimezone: true }).defaultNow().notNull()`.
 - Column names are snake_case in SQL (`timestamp("created_at")`), camelCase in TypeScript.
-- Foreign keys to `user.id` use `onDelete: "cascade"` (deleting an account removes its data).
+- Foreign keys to `user.id`: `onDelete: "cascade"` for what belongs to a person (deleting an account removes its data),
+  `onDelete: "set null"` for what someone made for the club, such as classes, courses, quizzes and events.
 - Add indexes for foreign keys and common filters.
 - Markdown is the only rich-text format. Render with `<Markdown source={...} />` (sanitized, no raw HTML).
+- An id that keeps something from being posted twice is made on the server and kept in the form's state (`useState(id)`), because
+  the page can render again between a lost answer and the next try.
 - Dates are stored in UTC and displayed in `America/Los_Angeles` via `@/lib/time`.
 - Call Server Actions from the browser through `useActionForm`, `useServerAction`, `<ConfirmDialog>`, or `tryAction` /
   `keepForm`. A bare `await action()` inside a transition turns a lost connection into the error page, together with
   everything that was typed. The same helpers tell people when their session ended (the proxy answers actions with the
   reason instead of a redirect) or when the page is older than the last release.
+- Longer text is never lost by accident. `useActionForm` watches its text areas by itself, other forms use
+  `useUnsavedText(form, answer)` or `useUnsavedChanges` (`@/components/shared/unsaved-guard`), and leaving the page asks first. Forms that keep the text
+  themselves (autosave, drafts) don't need it. Code that changes pages without a link calls `askBeforeLeaving`.
+- What others change shows up without a reload. The frame around the members' pages (bell, banner, menu, numbers) comes from
+  `getShell` (`src/modules/hub/shell.ts`), and `KeepFresh` compares it with `/api/pulse` on every new page, when the tab comes
+  back and once a minute. A page where people wait for each other, such as a check-in that is about to open, renders
+  `<RefreshEvery>` while they wait, and a page that changes at a known moment renders `<RefreshAt>`.
+- A refresh that nobody asked for goes through `useQuietRefresh` (`src/hooks/use-quiet-refresh.ts`), never straight to
+  `router.refresh()`. When a refresh gets no answer, or an answer from a newer release, Next.js loads the whole page instead: at
+  a meeting with bad Wi-Fi, the QR code on the big screen would turn into the browser's error page, and typed text would be
+  gone. So it first asks whether the same release answers (`askPulse`), and waits while something isn't saved. What a whole
+  room looks at, such as the big screen of a check-in, passes `whileTyping` and doesn't wait.
 - Two people, tabs or devices can edit the same text. A save names the version it started from; when that isn't the
   stored one anymore, nothing is written and the typed text stays on screen. Autosaved text (class work, writing, lesson
   notes) also names the account the page was opened for, because school computers are shared.
+- The user guide (`/guide`, `src/modules/guide`) names buttons and headings word for word. When a screen changes, change its text
+  there and carry it out again with `npm run guide` (see that module's README). Unit tests fail when a named label is gone.
 - Never trust client-supplied scores blindly: validate ranges, rate-limit, and keep server-authoritative timers
   (farm growth, live quiz timing).
 
@@ -352,7 +370,7 @@ and the author notification. Return `fullText` (so moderators can read all of it
 `version: contentVersion(title, body)` (`@/lib/moderation/version`), and pass the version of the text on screen from any
 approve button of your own as `expectedVersion`. Set `approvedNotice` when "Your post is live" would be wrong (private content). Always return the real `authorId` from `listPending`/`getItem`: the queue uses it
 so student leaders can't moderate their own posts (any module-specific moderator tool should follow the same
-rule — only the advisor may act on a leader's own content). Render `<ReportButton targetType="forum_thread" targetId={id} />` on every item.
+rule — only the advisor may act on a leader's own content). Render `<ReportButton targetType="forum_thread" targetId={id} />` on every item for everyone but its author.
 
 ### Awarding XP, coins, badges and items
 

@@ -48,6 +48,9 @@ contract. This file adds working rules for agents building modules in parallel.
    proprietary quiz banks). Public-domain historical quotes are fine when attributed.
 9. **Everything in the repo is English.** That includes docs, comments, commit messages and content, even when the owner
    chats in Chinese (owner decision 2026-12-06).
+10. **The user guide must stay true.** `/guide` (`src/modules/guide`) teaches every role with exact labels and screenshots. If you
+    change a label, a page or a flow, `npx vitest run src/modules/guide` may fail: list what changed in your report. The
+    integrator updates the texts and carries them out again (`npm run guide`, see the module's README).
 
 ## Verifying your work
 
