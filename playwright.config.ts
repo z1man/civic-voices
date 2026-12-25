@@ -12,6 +12,8 @@ const baseURL = process.env.E2E_BASE_URL ?? "http://localhost:3000";
  */
 export default defineConfig({
   testDir: "./e2e",
+  // The user guide has its own site, database and command (playwright.guide.config.ts).
+  testIgnore: "guide/**",
   fullyParallel: false,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
