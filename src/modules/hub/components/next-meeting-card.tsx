@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, CalendarX2, CircleCheck, Clock3, MapPin, Ticket } from "lucide-react";
 import { EmptyState } from "@/components/shared/empty-state";
+import { RefreshEvery } from "@/components/shared/refresh-every";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { CLUB } from "@/config/club";
@@ -58,12 +59,10 @@ function Facts({ time, place }: { time: string; place: string }) {
   );
 }
 
-function Footer({ number, total, href, label }: { number: number; total: number; href: string; label: string }) {
+function Footer({ number, total, href, label }: { number: number | null; total: number; href: string; label: string }) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-border/70 bg-muted/40 px-5 py-2.5 sm:px-6">
-      <p className="text-sm text-muted-foreground">
-        Meeting {number} of {total}
-      </p>
+      <p className="text-sm text-muted-foreground">{number ? `Meeting ${number} of ${total}` : "In addition to the weekly meetings"}</p>
       <Button asChild variant="ghost" size="sm" className="-mr-2">
         <Link href={href}>
           {label}
@@ -155,6 +154,10 @@ export async function NextMeetingCard({ user, now, fallback }: { user: SessionUs
       </div>
 
       <Footer number={next.number} total={next.total} href={`/meetings/${meeting.date}`} label="Meeting details" />
+      {/* "Check in now" appears by itself when a leader opens check-in. */}
+      {canAttend && !next.attended && !next.checkInOpen && (phase === "today" || phase === "live") && (
+        <RefreshEvery seconds={20} start={meeting.startsAt.toISOString()} end={meeting.endsAt.toISOString()} />
+      )}
     </HubCard>
   );
 }

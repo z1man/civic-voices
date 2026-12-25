@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Check, Circle, ClipboardCheck, MapPin, Video } from "lucide-react";
 import { DateTile } from "@/components/shared/date-tile";
+import { RefreshAt } from "@/components/shared/refresh-at";
 import { RelativeTime } from "@/components/shared/relative-time";
 import { UserAvatar } from "@/components/shared/user-avatar";
 import { Button } from "@/components/ui/button";
@@ -9,7 +10,7 @@ import { plural, urlHost } from "@/lib/text";
 import type { Tone } from "@/lib/tones";
 import { cn } from "@/lib/utils";
 import { sessionPhase } from "../../service";
-import { canTakeAttendance } from "../logic";
+import { canTakeAttendance, staffRefreshAt } from "../logic";
 import type { ClassOverview, SessionSummary, WaitingWork } from "../queries";
 import { Pill, SessionPill } from "./pills";
 
@@ -211,6 +212,7 @@ export function NextSessionCard({ session, classId, tone, now }: { session: Sess
   const open = canTakeAttendance(session, now);
   return (
     <div className="grid gap-4">
+      <RefreshAt at={staffRefreshAt(session, now)?.toISOString() ?? null} />
       <div className="flex gap-4">
         <DateTile date={session.startsAt} size="sm" tone={tone} />
         <div className="min-w-0 space-y-1.5">

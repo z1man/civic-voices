@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { auditLog, ledger, notifications, user, userBadges } from "@/db/schema";
 import type { SessionUser } from "@/lib/auth/types";
 import { createReport } from "@/lib/moderation";
-import { resolveReport, setContentStatus } from "@/lib/moderation/queue";
+import { fileReport, listReports, resolveReport, setContentStatus } from "@/lib/moderation/queue";
 import { setupTestDb } from "@/test/db";
 import { createTestUser, setTestSetting } from "@/test/factories";
 import { moderationSources } from "../moderation";
@@ -126,7 +126,8 @@ describe("the review workflow", () => {
     // Unpublish → back with the writer; republishing keeps the slug and never rewards twice.
     await unpublishPost(admin, { id: input.id, note: "" });
     expect(await getPublishedPost(slug)).toBeNull();
-    expect((await getMyPost(member, input.id))?.status).toBe("changes_requested");
+    // No words in the reviewer's name that they never wrote.
+    expect(await getMyPost(member, input.id)).toMatchObject({ status: "changes_requested", reviewNote: null });
     await submitPost(member, revised);
     expect((await publishPost(leader, { id: input.id })).slug).toBe(slug);
 
@@ -302,9 +303,20 @@ describe("permissions", () => {
     expect(await notificationsFor(leader.id, "blog_takedown")).toHaveLength(1);
     expect((await countReviewPosts(admin)).takedownRequests).toBe(1);
 
-    await unpublishPost(admin, { id: live.id, note: "Taken down as you asked." });
+    const classmate = await createTestUser(t.db);
+    const report = { reporterId: classmate.id, targetType: "blog_post", targetId: live.id, reason: "unkind" as const };
+    await fileReport(report, { ...sources, db: t.db });
+
+    expect(await unpublishPost(admin, { id: live.id, note: "Thank you for telling us." })).toMatchObject({ asked: true });
     const back = await getMyPost(member, live.id);
-    expect(back).toMatchObject({ status: "changes_requested", reviewNote: "Taken down as you asked.", takedownRequestedAt: null });
+    expect(back).toMatchObject({ status: "draft", reviewNote: "Thank you for telling us.", takedownRequestedAt: null });
+    // It's private again, also for the reviewer who took it down and for whoever handles the report: they see what was reported,
+    // not what the writer adds now.
+    expect(await getReviewPost(admin, live.id)).toBeNull();
+    await savePostDraft(member, { ...live.input, title: "My private thoughts" });
+    const [open] = await listReports(leader, {}, { ...sources, db: t.db });
+    expect(open).toMatchObject({ item: null, original: { title: "Notes from our first meeting" } });
+    await expect(setContentStatus(leader, "blog_post", live.id, "published", undefined, { ...sources, db: t.db })).rejects.toThrow("no longer exists");
     await deletePost(member, live.id);
     expect(await t.db.select().from(blogPosts)).toHaveLength(0);
   });

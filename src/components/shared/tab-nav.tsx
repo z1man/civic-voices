@@ -25,7 +25,7 @@ export function TabNav({ label, items, className }: { label: string; items: TabN
     .sort((a, b) => b.href.length - a.href.length)[0]?.href;
   return (
     <nav aria-label={label} className={cn("relative mb-8 border-b border-border/80", className)}>
-      <ul className="-mb-px flex gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <ul className="fade-more-x -mb-px flex gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {items.map((item) => {
           const active = item.href === current;
           return (

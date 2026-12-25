@@ -30,6 +30,7 @@ export const PUBLIC_PAGES: { path: string; priority: number; changeFrequency: Si
   { path: "/schedule", priority: 0.8, changeFrequency: "weekly" },
   { path: "/join", priority: 0.9, changeFrequency: "monthly" },
   { path: "/faq", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/guide", priority: 0.7, changeFrequency: "monthly" },
   { path: "/blog", priority: 0.7, changeFrequency: "weekly" },
   { path: "/guidelines", priority: 0.4, changeFrequency: "yearly" },
   { path: "/privacy", priority: 0.4, changeFrequency: "yearly" },

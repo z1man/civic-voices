@@ -502,6 +502,13 @@ html:has([data-action-bar]) [data-sonner-toaster] {
 /* ------------------------------------------------------------------------------------------------
  * Utilities (named `pattern-*` so cn()/tailwind-merge never drops them as a bg color)
  * ---------------------------------------------------------------------------------------------- */
+/* A row that scrolls sideways fades out where there is more to see. Older browsers can't tell, and show it as it is. */
+@utility fade-more-x {
+  @supports (animation-timeline: scroll()) {
+    @apply scroll-fade-x;
+  }
+}
+
 @utility pattern-dots {
   background-image: radial-gradient(
     circle at 1px 1px,
@@ -607,12 +614,12 @@ html:has([data-action-bar]) [data-sonner-toaster] {
     padding: 0.625rem 1rem;
     font-size: 0.875rem;
     font-weight: 600;
-    box-shadow: 0 8px 24px -8px rgb(0 0 0 / 0.35);
     transition: transform 0.15s ease-out;
   }
   .skip-link:focus,
   .skip-link:focus-visible {
     transform: translateY(0);
+    box-shadow: 0 8px 24px -8px rgb(0 0 0 / 0.35);
     outline: 2px solid var(--ring);
     outline-offset: 2px;
   }

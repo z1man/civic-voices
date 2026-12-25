@@ -2,7 +2,8 @@ import { APIError } from "better-auth/api";
 import { like } from "drizzle-orm";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { rateLimits } from "@/db/schema";
-import { signInAction, signUpWithInviteAction } from "@/lib/auth/actions";
+import { changePasswordAction, signInAction, signUpWithInviteAction } from "@/lib/auth/actions";
+import { requireUser } from "@/lib/auth/session";
 import { SIGN_IN_LIMITS, SIGN_UP_LIMITS, recordFailedInviteLookup, recordSignInFailure } from "@/lib/auth/throttle";
 import { setupTestDb } from "@/test/db";
 import { createTestInvite, createTestUser } from "@/test/factories";
@@ -10,12 +11,13 @@ import { createTestInvite, createTestUser } from "@/test/factories";
 // The actions run against the test DB; the request (client IP) and Better Auth's sign-in are faked.
 const request = vi.hoisted(() => ({ ip: "" }));
 const signInUsername = vi.hoisted(() => vi.fn());
+const changePassword = vi.hoisted(() => vi.fn());
 vi.mock("next/headers", () => ({
   headers: async () => new Headers({ "x-forwarded-for": request.ip }),
   cookies: async () => ({ get: () => undefined, getAll: () => [] }),
 }));
 vi.mock("@/lib/auth/session", () => ({ getCurrentUser: async () => null, requireUser: vi.fn() }));
-vi.mock("@/lib/auth/auth", () => ({ getAuth: () => ({ api: { signInUsername } }) }));
+vi.mock("@/lib/auth/auth", () => ({ getAuth: () => ({ api: { signInUsername, changePassword } }) }));
 
 const t = setupTestDb();
 
@@ -65,6 +67,16 @@ async function redirectedTo(promise: Promise<unknown>): Promise<string> {
   if (typeof digest !== "string" || !digest.startsWith("NEXT_REDIRECT;")) throw error ?? new Error("Expected a redirect");
   return digest.split(";")[2];
 }
+
+describe("changePasswordAction", () => {
+  it("goes to the hub, which confirms the change, also when nobody asked for a new password", async () => {
+    vi.mocked(requireUser).mockResolvedValue(await createTestUser(t.db));
+    const change = form({ currentPassword: "old enough 1", newPassword: "three small words", confirmPassword: "three small words" });
+    changePassword.mockRejectedValueOnce(APIError.from("BAD_REQUEST", { code: "INVALID_PASSWORD", message: "Invalid password" }));
+    expect(await changePasswordAction(null, change)).toMatchObject({ ok: false, fieldErrors: { currentPassword: ["That isn't your current password."] } });
+    expect(await redirectedTo(changePasswordAction(null, change))).toBe("/hub?passwordChanged=1");
+  });
+});
 
 describe("signInAction throttling", () => {
   it("counts only failed sign-ins, and a success clears that username + network", async () => {

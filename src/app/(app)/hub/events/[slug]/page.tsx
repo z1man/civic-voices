@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { ArrowRight, Ban, CalendarPlus, CircleCheck, Eye, LockKeyhole, Settings2, Ticket, UsersRound } from "lucide-react";
 import { Markdown } from "@/components/shared/markdown";
 import { PageHeader } from "@/components/shared/page-header";
+import { RefreshAt } from "@/components/shared/refresh-at";
+import { RefreshEvery } from "@/components/shared/refresh-every";
 import { Section } from "@/components/shared/section";
 import { ShareButton } from "@/components/shared/share-button";
 import { Button } from "@/components/ui/button";
@@ -14,7 +16,6 @@ import { EventFacts } from "@/modules/events/components/event-facts";
 import { HelperRoles } from "@/modules/events/components/helper-roles";
 import { OnlineRoom } from "@/modules/events/components/online-room";
 import { AttendedPill, AudiencePill, CheckInPill, HelpingPill, MySignUpPill, PhasePill } from "@/modules/events/components/pills";
-import { RefreshAt } from "@/modules/events/components/refresh-at";
 import { SignUpPanel } from "@/modules/events/components/sign-up-panel";
 import { EVENT_KIND_META } from "@/modules/events/constants";
 import { getEventForMember, getEventTitle } from "@/modules/events/queries";
@@ -208,6 +209,10 @@ export default async function EventPage({ params }: PageProps<"/hub/events/[slug
       </div>
       {ahead && <RefreshAt at={event.startsAt.toISOString()} />}
       {phase === "live" && <RefreshAt at={event.endsAt.toISOString()} />}
+      {/* "Check in now" appears by itself when a leader opens check-in. */}
+      {takesPart && !event.attended && !event.checkInOpen && (phase === "today" || phase === "live") && (
+        <RefreshEvery seconds={20} start={event.startsAt.toISOString()} end={event.endsAt.toISOString()} />
+      )}
     </>
   );
 }

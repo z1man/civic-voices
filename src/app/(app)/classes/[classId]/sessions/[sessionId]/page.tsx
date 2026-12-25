@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, CalendarX2, UserCheck } from "lucide-react";
 import { EmptyState } from "@/components/shared/empty-state";
 import { Markdown } from "@/components/shared/markdown";
 import { Section } from "@/components/shared/section";
+import { CLUB } from "@/config/club";
 import { formatDay } from "@/lib/dates";
 import { cn } from "@/lib/utils";
 import { Notice, PANEL } from "@/modules/classes/student/components/bits";
@@ -122,7 +123,7 @@ export default async function ClassSessionPage({ params }: Props) {
               </h2>
               <div className="mt-3 text-sm">
                 {attendance ? <AttendancePill status={attendance} /> : <p className="text-muted-foreground">Your teacher hasn&apos;t marked it yet.</p>}
-                <p className="mt-2 text-xs text-muted-foreground">Only you and your teachers can see this.</p>
+                <p className="mt-2 text-xs text-muted-foreground">Only you, your teachers, and {CLUB.advisor.name} can see this.</p>
               </div>
             </section>
           )}

@@ -179,30 +179,37 @@ export function LevelLadder({ steps, xp }: { steps: LadderStep[]; xp: number }) 
 export function XpGuide() {
   return (
     <HubCard className="p-0">
-      <ul className="divide-y divide-border/70">
-        {XP_GUIDE.map((way) => {
-          const rule = REWARDS[way.reason];
-          const available = isModuleBuilt(way.module) || way.module === null;
-          const amount =
-            way.reason === "quiz_complete"
-              ? `${quizCompleteXp(0, 1)}–${quizCompleteXp(1, 1)} XP`
-              : way.reason === "volunteer_hours"
-                ? `${rule.xp} XP / hour`
-                : `${rule.xp} XP`;
-          return (
-            <li key={way.reason} className="flex items-center gap-3 px-4 py-3 sm:px-5">
-              <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-lg bg-muted">
-                <Emoji name={way.emoji} size={22} decorative />
-              </span>
-              <span className={cn("min-w-0 flex-1 text-sm", !available && "text-muted-foreground")}>{way.label}</span>
-              {!available && (
-                <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-[0.6875rem] font-semibold text-muted-foreground">Soon</span>
-              )}
-              <span className="shrink-0 text-sm font-semibold text-foreground tabular-nums">{amount}</span>
-            </li>
-          );
-        })}
-      </ul>
+      <div className="divide-y divide-border/70 xl:grid xl:grid-cols-3 xl:divide-x xl:divide-y-0">
+        {XP_GUIDE.map((group) => (
+          <div key={group.title} className="py-2">
+            <h4 className="px-4 pt-2 pb-1 text-xs font-semibold tracking-[0.12em] text-muted-foreground uppercase sm:px-5">{group.title}</h4>
+            <ul>
+              {group.ways.map((way) => {
+                const rule = REWARDS[way.reason];
+                const available = isModuleBuilt(way.module) || way.module === null;
+                const amount =
+                  way.reason === "quiz_complete"
+                    ? `${quizCompleteXp(0, 1)}–${quizCompleteXp(1, 1)} XP`
+                    : way.reason === "volunteer_hours"
+                      ? `${rule.xp} XP / hour`
+                      : `${rule.xp} XP`;
+                return (
+                  <li key={way.reason} className="flex items-center gap-3 px-4 py-1.5 sm:px-5">
+                    <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-md bg-muted">
+                      <Emoji name={way.emoji} size={18} decorative />
+                    </span>
+                    <span className={cn("min-w-0 flex-1 text-sm", !available && "text-muted-foreground")}>{way.label}</span>
+                    {!available && (
+                      <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-[0.6875rem] font-semibold text-muted-foreground">Soon</span>
+                    )}
+                    <span className="shrink-0 text-sm font-semibold text-foreground tabular-nums">{amount}</span>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
+      </div>
       <p className="border-t border-border/70 bg-muted/40 px-4 py-3 text-xs text-muted-foreground sm:px-5">
         Daily limits keep things fair, so there&apos;s never a reason to grind.
       </p>

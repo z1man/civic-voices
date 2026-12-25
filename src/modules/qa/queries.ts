@@ -100,7 +100,7 @@ export type AnswerView = {
   id: string;
   body: string;
   status: ContentStatus;
-  /** Word-filter flags (moderators only; empty for everyone else). */
+  /** What the safety filter noticed (for moderators, and for the author until it's published). */
   flags: string[];
   createdAt: Date;
   editedAt: Date | null;
@@ -141,6 +141,10 @@ export type QuestionDetail = {
   answers: AnswerView[];
 };
 
+/** What the safety filter noticed is for moderators, and for authors while they can still do something about it. */
+const visibleFlags = (item: { status: ContentStatus; flags: string[] }, own: boolean, moderator: boolean) =>
+  moderator || (own && item.status !== "published") ? item.flags : [];
+
 /** One question with the answers the viewer may see, sorted accepted → most helpful → oldest. */
 export async function getQuestion(viewer: SessionUser, id: string): Promise<QuestionDetail | null> {
   if (!qaIdSchema.safeParse(id).success) return null;
@@ -177,7 +181,7 @@ export async function getQuestion(viewer: SessionUser, id: string): Promise<Ques
     const published = answer.status === "published";
     return {
       ...answer,
-      flags: moderator ? answer.flags : [],
+      flags: visibleFlags(answer, own, moderator),
       author: toPerson(answer.author),
       isAccepted: isAcceptedAnswer(answer, row.acceptedAnswerId),
       isOwn: own,
@@ -189,7 +193,7 @@ export async function getQuestion(viewer: SessionUser, id: string): Promise<Ques
 
   return {
     id: row.id, title: row.title, body: row.body, tags: row.tags, askAdvisor: row.askAdvisor, status: row.status,
-    flags: moderator ? row.flags : [], createdAt: row.createdAt, editedAt: row.editedAt, lastActivityAt: row.lastActivityAt,
+    flags: visibleFlags(row, isOwn, moderator), createdAt: row.createdAt, editedAt: row.editedAt, lastActivityAt: row.lastActivityAt,
     removed, author: toPerson(row.author), isOwn, canEdit: isOwn && !removed && canPost,
     canModerate: !removed && canModerateItem(viewer, row.author.id), canChooseAnswer, canAnswer: open && canPost,
     answeredByOthers: Boolean(row.answeredByOthers), acceptedAnswerId: row.acceptedAnswerId, answers,

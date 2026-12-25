@@ -6,8 +6,8 @@ export function PageSkeleton() {
     <div aria-busy="true" aria-live="polite" className="animate-in fade-in duration-300">
       <span className="sr-only">Loading…</span>
       <div className="mb-8 flex items-center gap-5 border-b border-border/80 pb-8 sm:mb-10">
-        <Skeleton className="size-14 rounded-2xl sm:size-16" />
-        <div className="flex-1 space-y-3">
+        <Skeleton className="size-14 shrink-0 rounded-2xl sm:size-16" />
+        <div className="min-w-0 flex-1 space-y-3">
           <Skeleton className="h-3 w-24" />
           <Skeleton className="h-8 w-64 max-w-[70%]" />
           <Skeleton className="h-4 w-96 max-w-[85%]" />
@@ -29,7 +29,7 @@ export function PageSkeleton() {
         {Array.from({ length: 4 }, (_, i) => (
           <div key={i} className="flex items-center gap-4 px-5 py-4">
             <Skeleton className="size-10 rounded-full" />
-            <div className="flex-1 space-y-2">
+            <div className="min-w-0 flex-1 space-y-2">
               <Skeleton className="h-4 w-1/2" />
               <Skeleton className="h-3 w-1/3" />
             </div>

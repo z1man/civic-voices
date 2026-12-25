@@ -4,6 +4,7 @@ import { Markdown } from "@/components/shared/markdown";
 import { PageHeader } from "@/components/shared/page-header";
 import { Section } from "@/components/shared/section";
 import { UserChip } from "@/components/shared/user-chip";
+import { CLUB } from "@/config/club";
 import { cn } from "@/lib/utils";
 import type { ClassPreview } from "../queries";
 import { Fact, Notice, PANEL } from "./bits";
@@ -74,7 +75,7 @@ export function AboutClass({ preview, cantJoin }: { preview: ClassPreview; /** W
             )}
           </dl>
           <p className="mt-4 border-t border-border/70 pt-4 text-sm text-muted-foreground">
-            The room, materials, and assignments open up once you join. Your work and scores stay between you and your teachers.
+            The room, materials, and assignments open up once you join. Your work and scores stay between you, your teachers, and {CLUB.advisor.name}.
           </p>
         </section>
       </div>

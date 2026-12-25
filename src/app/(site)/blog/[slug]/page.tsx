@@ -16,7 +16,7 @@ import { cn } from "@/lib/utils";
 import { CoverArt } from "@/modules/blog/components/cover-art";
 import { PostCard, postHref } from "@/modules/blog/components/post-card";
 import { MorePostsSkeleton } from "@/modules/blog/components/skeletons";
-import { getPublishedPost, listMorePosts } from "@/modules/blog/queries";
+import { getPublishedPost, listMorePosts, wrotePost } from "@/modules/blog/queries";
 import { blogPostingJsonLd, feedAlternates } from "@/modules/blog/seo";
 import { JsonLd } from "@/modules/site/components/json-ld";
 import { SiteHeading } from "@/modules/site/components/site-heading";
@@ -87,6 +87,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
   const { slug } = await params;
   const [post, viewer] = await Promise.all([getPublishedPost(slug), getCurrentUser()]);
   if (!post) notFound();
+  const canReport = viewer !== null && !(await wrotePost(viewer, post.id));
   const t = toneClasses(post.tone);
 
   return (
@@ -166,7 +167,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
               </p>
               <div className="flex shrink-0 items-center gap-1">
                 <ShareButton title={post.title} />
-                {viewer && <ReportButton targetType="blog_post" targetId={post.id} noun="post" />}
+                {canReport && <ReportButton targetType="blog_post" targetId={post.id} noun="post" />}
               </div>
             </div>
           </footer>

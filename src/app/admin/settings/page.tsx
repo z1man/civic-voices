@@ -36,7 +36,7 @@ const SWITCHES: { key: SwitchKey; title: string; description: string; onLabel: s
   {
     key: "leaderboardsEnabled",
     title: "Leaderboards",
-    description: "Shows opt-in leaderboards in the hub and games. Only members who turn on “Show me on club leaderboards” are ever listed.",
+    description: "Shows a podium after a live quiz: the best three of the members who turned on “Show me on club leaderboards”.",
     onLabel: "On for members who opt in",
     offLabel: "Hidden for everyone",
   },

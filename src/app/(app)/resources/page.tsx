@@ -14,6 +14,7 @@ import { CollectionCard } from "@/modules/resources/components/collection-card";
 import { KindChips, PicksSwitch, SortLinks, TopicChips } from "@/modules/resources/components/library-filters";
 import { LibraryHeader, ShareButton } from "@/modules/resources/components/library-header";
 import { ResourceCard, ResourceGrid } from "@/modules/resources/components/resource-card";
+import { SharingNotice } from "@/modules/resources/components/sharing-notice";
 import { KIND_META, TOPIC_META } from "@/modules/resources/constants";
 import { listCollections, listLibrary, listStaffPicks, type Library } from "@/modules/resources/queries";
 import { isFiltered, libraryHref, parseLibraryParams, type LibraryParams } from "@/modules/resources/service";
@@ -82,6 +83,8 @@ export default async function Page({ searchParams }: PageProps<"/resources">) {
         title="Resources"
         description="Links, guides, and templates for writing, speaking, and understanding how things work. What members share is approved by a club leader or the advisor first."
       />
+
+      <SharingNotice user={user} />
 
       <div className="grid gap-2.5">
         <SearchForm

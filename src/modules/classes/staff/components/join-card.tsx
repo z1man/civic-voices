@@ -5,6 +5,7 @@ import { Dialog as DialogPrimitive } from "radix-ui";
 import { Maximize, RefreshCw, X } from "lucide-react";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { CopyButton } from "@/components/shared/copy-button";
+import { WebAddress } from "@/components/shared/web-address";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { changeJoinCodeAction } from "../actions";
@@ -57,7 +58,7 @@ export function JoinCard({ classId, title, code, url, typedUrl, qr, draft }: Joi
           <p className="text-xs font-semibold tracking-[0.14em] text-muted-foreground uppercase">Class code</p>
           <Code code={code} className="mt-0.5 text-[1.75rem] leading-tight tracking-[0.1em]" />
           <p className="mt-1 text-xs break-words text-muted-foreground">
-            {draft ? "Starts working when you publish the class." : <>Students enter it at {typedUrl}</>}
+            {draft ? "Starts working when you publish the class." : <>Students enter it at <WebAddress>{typedUrl}</WebAddress></>}
           </p>
         </div>
       </div>
@@ -118,7 +119,7 @@ function JoinScreen({ title, code, typedUrl, qr }: Pick<JoinCardProps, "title" |
                 </div>
                 <ol className="grid gap-2 text-lg text-paper/85 sm:text-xl">
                   <li>
-                    <span className="font-semibold text-paper">1.</span> Scan the QR code, or go to <strong className="font-semibold break-words text-sun">{typedUrl}</strong>
+                    <span className="font-semibold text-paper">1.</span> Scan the QR code, or go to <strong className="font-semibold break-words text-sun"><WebAddress>{typedUrl}</WebAddress></strong>
                   </li>
                   <li>
                     <span className="font-semibold text-paper">2.</span> Sign in and enter the code

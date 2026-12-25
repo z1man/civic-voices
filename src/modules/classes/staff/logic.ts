@@ -54,6 +54,12 @@ export function canTakeAttendance(session: Timed, now: Date = new Date()): boole
   return session.status === "scheduled" && now.getTime() >= attendanceOpensAt(session).getTime();
 }
 
+/** The next moment a session changes for its teacher: attendance opens, it starts, or it ends. Null when none will. */
+export function staffRefreshAt(session: Timed & { endsAt: Date }, now: Date = new Date()): Date | null {
+  if (session.status !== "scheduled") return null;
+  return [attendanceOpensAt(session), session.startsAt, session.endsAt].find((moment) => moment.getTime() > now.getTime()) ?? null;
+}
+
 export type AttendanceCounts = Record<AttendanceStatus, number>;
 
 export const NO_ATTENDANCE: AttendanceCounts = { present: 0, late: 0, excused: 0, absent: 0 };

@@ -1,10 +1,10 @@
 import "server-only";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { RefreshAt } from "@/components/shared/refresh-at";
 import { Button } from "@/components/ui/button";
 import { HubCard, HubSection } from "@/modules/hub/components/hub-section";
 import type { HubWidgetProps } from "@/modules/hub/widgets";
-import { RefreshAt } from "../student/components/refresh-at";
 import { SessionHero } from "../student/components/session-hero";
 import { ReturnedList, TodoList } from "../student/components/todo-list";
 import { getClassesHome } from "../student/queries";

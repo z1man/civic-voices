@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Lock } from "lucide-react";
 import { PageHeader } from "@/components/shared/page-header";
 import { Section } from "@/components/shared/section";
+import { CLUB } from "@/config/club";
 import { can } from "@/lib/auth/permissions";
 import { requireUser } from "@/lib/auth/session";
 import {
@@ -54,13 +55,9 @@ export default async function AchievementsPage() {
       </Section>
 
       <Section id="levels" className="mt-14" chapter={{ number: ++chapter, label: "Levels", tone: "coral" }} title="How levels work">
-        <div className="grid gap-10 xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
-          <LevelLadder steps={levelLadder(data.stats.xp)} xp={data.stats.xp} />
-          <div>
-            <h3 className="mb-3 font-display text-lg font-semibold tracking-tight">Ways to earn XP</h3>
-            <XpGuide />
-          </div>
-        </div>
+        <LevelLadder steps={levelLadder(data.stats.xp)} xp={data.stats.xp} />
+        <h3 className="mt-10 mb-3 font-display text-lg font-semibold tracking-tight">Ways to earn XP</h3>
+        <XpGuide />
       </Section>
 
       {earns && (
@@ -72,7 +69,7 @@ export default async function AchievementsPage() {
           description={
             <span className="inline-flex items-center gap-1.5">
               <Lock aria-hidden className="size-3.5" />
-              Only you can see this.
+              Only you and {CLUB.advisor.name} can see this.
             </span>
           }
         >

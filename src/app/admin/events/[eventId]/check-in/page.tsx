@@ -5,7 +5,7 @@ import { Section } from "@/components/shared/section";
 import { Button } from "@/components/ui/button";
 import { clubDayKey } from "@/lib/time";
 import { qrMatrix } from "@/modules/admin/qr";
-import { RefreshEvery } from "@/modules/events/components/refresh-at";
+import { RefreshEvery } from "@/components/shared/refresh-every";
 import { AttendanceList } from "@/modules/events/components/staff/attendance-list";
 import { CheckInDesk } from "@/modules/events/components/staff/check-in-desk";
 import { eventDay, staffHref } from "@/modules/events/service";
@@ -79,7 +79,7 @@ export default async function CheckInPage({ params }: PageProps<"/admin/events/[
           blocked={cancelled ? "Attendance is closed for a cancelled event." : checkIn.canRecord ? null : `You can take attendance from ${day} on.`}
         />
       </Section>
-      {checkIn.open && <RefreshEvery seconds={15} />}
+      {checkIn.open && <RefreshEvery seconds={15} end={event.checkInClosesAt?.toISOString()} />}
     </div>
   );
 }

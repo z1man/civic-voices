@@ -15,7 +15,7 @@ export const practiceQuizzes = pgTable("practice_quizzes", {
   difficulty: text("difficulty").$type<QuizDifficulty>().notNull(),
   emoji: text("emoji").notNull().default("clipboard"),
   published: boolean("published").notNull().default(false),
-  createdBy: text("created_by").notNull().references(() => user.id, { onDelete: "cascade" }),
+  createdBy: text("created_by").references(() => user.id, { onDelete: "set null" }),
   createdAt: createdAt(),
   updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
 }, (table) => [

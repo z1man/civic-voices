@@ -4,6 +4,7 @@ import { KeyRound, Settings2 } from "lucide-react";
 import { DataList, DataListItem } from "@/components/shared/data-list";
 import { EmptyState } from "@/components/shared/empty-state";
 import { PageHeader } from "@/components/shared/page-header";
+import { RefreshAt } from "@/components/shared/refresh-at";
 import { Section } from "@/components/shared/section";
 import { Button } from "@/components/ui/button";
 import { can } from "@/lib/auth/permissions";
@@ -14,7 +15,6 @@ import { EnrolledClassCard, OpenClassCard, TaughtClassCard } from "@/modules/cla
 import { ClassesFlash } from "@/modules/classes/student/components/classes-flash";
 import { ForgetOldCopies } from "@/modules/classes/student/components/forget-old-copies";
 import { JoinCodeForm } from "@/modules/classes/student/components/membership";
-import { RefreshAt } from "@/modules/classes/student/components/refresh-at";
 import { SessionHero } from "@/modules/classes/student/components/session-hero";
 import { ReturnedList, TodoList } from "@/modules/classes/student/components/todo-list";
 import { getClassesHome } from "@/modules/classes/student/queries";

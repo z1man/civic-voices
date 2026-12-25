@@ -1,22 +1,33 @@
 /**
- * Meeting-schedule views for the public site, computed from `CLUB.schedule` (src/config/club.ts) in club
- * time (America/Los_Angeles). Pure and client-safe — pass `now` to make results deterministic.
+ * Meeting-schedule views for the public site in club time (America/Los_Angeles). Pure and client-safe: pages pass the
+ * meetings from `./meetings` (the database, with cancellations and extra meetings), and `now` makes results deterministic.
  */
 import { CLUB, listMeetingDates } from "@/config/club";
 import { clubDateTime, clubDayKey, formatClub } from "@/lib/time";
 
 export type ClubSchedule = typeof CLUB.schedule;
 
-/** `past` ended · `live` in progress · `next` the first one still ahead · `upcoming` the rest. */
-export type MeetingStatus = "past" | "live" | "next" | "upcoming";
-
-export type Meeting = {
-  /** 1-based number of the meeting within the term. */
-  number: number;
+/** What everyone on the internet may know about a meeting. */
+export type PublicMeeting = {
   /** Club-local date, e.g. "2027-01-05". */
   date: string;
   start: Date;
   end: Date;
+  /** Only when it isn't the usual club meeting. */
+  title: string | null;
+  /** An extra meeting, outside the weekly schedule. */
+  special: boolean;
+  cancelled: boolean;
+  /** Null when only members know the place. */
+  place: string | null;
+};
+
+/** `past` ended · `live` in progress · `next` the first one still ahead · `upcoming` the rest · `cancelled`. */
+export type MeetingStatus = "past" | "live" | "next" | "upcoming" | "cancelled";
+
+export type Meeting = PublicMeeting & {
+  /** 1-based number among the weekly meetings that take place, as members see it. Null when it's cancelled or an extra one. */
+  number: number | null;
   status: MeetingStatus;
 };
 
@@ -33,26 +44,42 @@ export type MeetingSchedule = {
   months: MeetingMonth[];
   /** The meeting in progress, or the next one; null once the term is over. */
   next: Meeting | null;
+  /** Meetings that take place, extra ones included. */
   total: number;
+  /** Weekly meetings that take place. */
+  weekly: number;
   /** Meetings that have ended. */
   completed: number;
 };
 
-/** Every meeting of the term with its status relative to `now`, plus a by-month grouping. */
-export function getMeetingSchedule(now: Date = new Date(), schedule: ClubSchedule = CLUB.schedule): MeetingSchedule {
+/** The term as planned in the config: for pages that can't read the database. */
+export function plannedMeetings(schedule: ClubSchedule = CLUB.schedule): PublicMeeting[] {
+  return listMeetingDates(schedule).map((date) => ({
+    date,
+    start: clubDateTime(date, schedule.startTime),
+    end: clubDateTime(date, schedule.endTime),
+    title: null,
+    special: false,
+    cancelled: false,
+    place: schedule.location,
+  }));
+}
+
+/** Every meeting (in date order) with its status relative to `now`, plus a by-month grouping. */
+export function getMeetingSchedule(now: Date = new Date(), list: readonly PublicMeeting[] = plannedMeetings()): MeetingSchedule {
   const nowMs = now.getTime();
   let foundNext = false;
-  const meetings: Meeting[] = listMeetingDates(schedule).map((date, index) => {
-    const start = clubDateTime(date, schedule.startTime);
-    const end = clubDateTime(date, schedule.endTime);
+  let weekly = 0;
+  const meetings: Meeting[] = list.map((meeting) => {
+    if (meeting.cancelled) return { ...meeting, number: null, status: "cancelled" };
     let status: MeetingStatus = "upcoming";
-    if (end.getTime() <= nowMs) {
+    if (meeting.end.getTime() <= nowMs) {
       status = "past";
     } else if (!foundNext) {
-      status = start.getTime() <= nowMs ? "live" : "next";
+      status = meeting.start.getTime() <= nowMs ? "live" : "next";
       foundNext = true;
     }
-    return { number: index + 1, date, start, end, status };
+    return { ...meeting, number: meeting.special ? null : ++weekly, status };
   });
 
   const months: MeetingMonth[] = [];
@@ -70,16 +97,17 @@ export function getMeetingSchedule(now: Date = new Date(), schedule: ClubSchedul
     meetings,
     months,
     next: meetings.find((m) => m.status === "live" || m.status === "next") ?? null,
-    total: meetings.length,
+    total: meetings.filter((m) => !m.cancelled).length,
+    weekly,
     completed: meetings.filter((m) => m.status === "past").length,
   };
 }
 
 export type NextMeeting = {
   meeting: Meeting;
-  /** First meeting of the term (the term hasn't started yet). */
+  /** First weekly meeting of the term. */
   isFirst: boolean;
-  /** Last meeting of the term. */
+  /** Nothing comes after it. */
   isLast: boolean;
   /** Club calendar days from today (0 = today). */
   daysAway: number;
@@ -93,8 +121,8 @@ function dayIndex(dayKey: string): number {
 }
 
 /** The meeting in progress or the next one, with a friendly relative label. Null after the term. */
-export function getNextMeeting(now: Date = new Date(), schedule: ClubSchedule = CLUB.schedule): NextMeeting | null {
-  const { meetings, next } = getMeetingSchedule(now, schedule);
+export function getNextMeeting(now: Date = new Date(), list: readonly PublicMeeting[] = plannedMeetings()): NextMeeting | null {
+  const { meetings, next } = getMeetingSchedule(now, list);
   if (!next) return null;
   const daysAway = dayIndex(next.date) - dayIndex(clubDayKey(now));
   const label =
@@ -102,7 +130,7 @@ export function getNextMeeting(now: Date = new Date(), schedule: ClubSchedule = 
   return {
     meeting: next,
     isFirst: next.number === 1,
-    isLast: next.number === meetings.length,
+    isLast: next === meetings.findLast((meeting) => !meeting.cancelled),
     daysAway,
     label,
   };

@@ -4,6 +4,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { isOutdatedPage } from "@/lib/actions";
+import { askPulse } from "@/lib/pulse";
 import { saveDraftAction } from "../actions";
 import { copyKey, deviceCopy, KEEP_HOURS } from "./device-copy";
 import { DraftSaver, type DraftSnapshot, type SaveResult, type ServerText } from "./draft-saver";
@@ -109,8 +110,10 @@ export function useDraft(options: UseDraftOptions): { saver: DraftSaver; draft: 
       const away = Date.now() - hiddenAt;
       // Perhaps they signed in again in another tab. Refreshing waits until nothing here is unsaved, except when there
       // are two versions: perhaps they chose in another tab, or the other version moved on.
-      void saver.flush().then((saved) => {
-        if (saver.getSnapshot().conflict || (saved && away > AWAY_MS)) router.refresh();
+      void saver.flush().then(async (saved) => {
+        const worthIt = saver.getSnapshot().conflict || (saved && away > AWAY_MS);
+        // A laptop that just woke up may not have a connection yet. A refresh would lead to the browser's error page then.
+        if (worthIt && (await askPulse())) router.refresh();
       });
     };
     window.addEventListener("online", save);

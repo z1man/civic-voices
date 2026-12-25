@@ -134,7 +134,7 @@ export default function GuidelinesPage() {
           <PolicySection id="moderation" number={6} title="How moderation works" emoji="shield" tone="grape">
             <PolicyList
               items={[
-                "A word filter checks new posts for unkind language and personal information.",
+                "A word filter checks new posts for swear words and personal information.",
                 <>
                   Depending on club settings, new posts may wait for a moderator before others can see them. You&apos;ll see{" "}
                   <strong>Awaiting approval</strong> on your own posts until then.

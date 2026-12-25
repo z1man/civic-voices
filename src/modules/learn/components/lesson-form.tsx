@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useId, useState } from "react";
+import { useActionState, useId, useRef, useState } from "react";
 import { ArrowRight, Plus, Trash2 } from "lucide-react";
 import { getFieldError } from "@/components/shared/form-message";
 import { MarkdownEditor } from "@/components/shared/markdown-editor";
 import { SubmitButton } from "@/components/shared/submit-button";
+import { useUnsavedText } from "@/components/shared/unsaved-guard";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -15,6 +16,7 @@ import { createLessonAction, updateLessonAction } from "../actions";
 import type { Lesson } from "../queries";
 import type { KnowledgeCheck } from "../types";
 import type { LessonInput } from "../validation";
+import { titleChange } from "./editor-address";
 import { EditorFeedback } from "./editor-feedback";
 import { useSavedVersion } from "./editor-version";
 
@@ -35,6 +37,8 @@ export function LessonForm({ courseId, lesson, position = 1, readOnly = false }:
   const action = lesson ? updateLessonAction.bind(null, courseId, lesson.id) : createLessonAction.bind(null, courseId);
   const [state, submit, pending] = useActionState(keepForm(action), null);
   useSavedVersion(state);
+  const formRef = useRef<HTMLFormElement>(null);
+  useUnsavedText(formRef, state);
   const locked = pending || readOnly;
   const prefix = useId();
   const change = <K extends keyof LessonInput>(key: K, value: LessonInput[K]) => setData((current) => ({ ...current, [key]: value }));
@@ -50,28 +54,29 @@ export function LessonForm({ courseId, lesson, position = 1, readOnly = false }:
   }
 
   return (
-    <form action={submit} onReset={(event) => event.preventDefault()} className="space-y-6">
+    <form ref={formRef} action={submit} onReset={(event) => event.preventDefault()} className="space-y-6">
       <fieldset disabled={locked} className="min-w-0 space-y-6">
         <legend className="sr-only">Lesson editor</legend>
         <div className="space-y-5 rounded-2xl bg-card p-5 shadow-xs ring-1 ring-foreground/8 sm:p-7">
           <h2 className="font-display text-xl font-semibold">Shape the lesson</h2>
           <div className="space-y-2">
             <Label htmlFor={`${prefix}-title`}>Lesson title</Label>
-            <Input id={`${prefix}-title`} name="title" value={data.title} onChange={(event) => change("title", event.target.value)}
+            <Input id={`${prefix}-title`} name="title" value={data.title}
+              onChange={(event) => setData((current) => ({ ...current, ...titleChange(current, event.target.value, !lesson) }))}
               required minLength={3} maxLength={180} aria-invalid={invalid("title")} />
           </div>
           <div className="grid gap-5 sm:grid-cols-2">
             <div className="space-y-2 sm:col-span-2">
-              <Label htmlFor={`${prefix}-slug`}>Lesson URL slug</Label>
+              <Label htmlFor={`${prefix}-slug`}>Lesson address</Label>
               <Input id={`${prefix}-slug`} name="slug" value={data.slug} onChange={(event) => change("slug", event.target.value)}
                 required maxLength={100} pattern="[a-z0-9]+(-[a-z0-9]+)*" spellCheck={false} aria-invalid={invalid("slug")} placeholder="calm-the-nerves" />
-              <p className="text-xs text-muted-foreground">Unique within this course. Use lowercase words separated by hyphens.</p>
+              <p className="text-xs text-muted-foreground">The last part of the lesson&apos;s link, in lowercase words with hyphens. {lesson ? "Old links stop working when you change it." : "It follows the title until you change it."}</p>
             </div>
             <div className="space-y-2">
               <Label htmlFor={`${prefix}-position`}>Position in course</Label>
               <Input id={`${prefix}-position`} name="position" type="number" min={1} max={10000} required
                 value={data.position || ""} onChange={(event) => change("position", Number(event.target.value))} aria-invalid={invalid("position")} />
-              <p className="text-xs text-muted-foreground">Lower numbers come first; ties sort by slug.</p>
+              <p className="text-xs text-muted-foreground">Lower numbers come first.</p>
             </div>
             <div className="space-y-2">
               <Label htmlFor={`${prefix}-minutes`}>Reading + activity minutes</Label>

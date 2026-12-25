@@ -4,10 +4,11 @@ import { isAPIError } from "better-auth/api";
 import { eq } from "drizzle-orm";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { CLUB } from "@/config/club";
 import { db } from "@/db";
 import { isUniqueViolation } from "@/db/errors";
 import { user as userTable } from "@/db/schema";
-import { fail, ok, parseForm, type ActionResult } from "@/lib/actions";
+import { fail, parseForm, type ActionResult } from "@/lib/actions";
 import { audit } from "@/lib/audit";
 import { awardBadge } from "@/lib/badges";
 import { checkText } from "@/lib/moderation/filter";
@@ -62,7 +63,7 @@ export async function signUpWithInviteAction(_prev: AuthFormState, formData: For
   if (!gate.ok) {
     return fail(
       gate.reason === "bad_invites"
-        ? `Too many invite codes didn't work from this network. Double-check your code with a club leader and try again in ${minutes(gate.retryAfterSec)}.`
+        ? `Too many invite codes didn't work from this network. Double-check your code with ${CLUB.advisor.name} and try again in ${minutes(gate.retryAfterSec)}.`
         : `Lots of new accounts were created from this network recently. Please try again in ${minutes(gate.retryAfterSec)}.`,
     );
   }
@@ -199,7 +200,7 @@ export async function signOutAction(): Promise<void> {
 
 /**
  * Change the signed-in user's password (also used after an advisor reset, which sets
- * `mustChangePassword`). Other sessions are signed out. Redirects to /hub after a forced change.
+ * `mustChangePassword`). Other sessions are signed out. Goes to /hub, which confirms the change.
  */
 export async function changePasswordAction(_prev: AuthFormState, formData: FormData): Promise<AuthFormState> {
   const current = await requireUser({ allowPasswordChange: true });
@@ -224,6 +225,5 @@ export async function changePasswordAction(_prev: AuthFormState, formData: FormD
 
   await db.update(userTable).set({ mustChangePassword: false }).where(eq(userTable.id, current.id));
   await audit(current.id, "auth.password_changed", { targetType: "user", targetId: current.id });
-  if (current.mustChangePassword) redirect("/hub?passwordChanged=1");
-  return ok(undefined, "Your password has been updated.");
+  redirect("/hub?passwordChanged=1");
 }

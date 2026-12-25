@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { useActionForm } from "@/components/auth/use-action-form";
 import { AvatarPicker } from "@/components/shared/avatar-picker";
 import { FormMessage, getFieldError } from "@/components/shared/form-message";
+import { useUnsavedChanges } from "@/components/shared/unsaved-guard";
 import { Button } from "@/components/ui/button";
 import { Field, FieldContent, FieldDescription, FieldError, FieldLabel, FieldLegend, FieldSet } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
@@ -39,6 +40,7 @@ export function ProfileForm({ displayName, avatar }: { displayName: string; avat
   }, [state]);
 
   const dirty = normalize(name) !== saved.displayName || !sameAvatar(pick, saved.avatar);
+  useUnsavedChanges(dirty && !pending);
   const nameError = getFieldError(state, "displayName");
   const avatarError = getFieldError(state, "avatar");
   const errorState = state && !state.ok ? state : null;
@@ -145,8 +147,8 @@ export function LeaderboardSetting({ optIn, enabled, canEarn }: LeaderboardSetti
             Show me on club leaderboards
           </FieldLabel>
           <FieldDescription id="leaderboard-opt-in-help">
-            Off unless you turn it on. When it&apos;s on, members can see your display name, avatar, and level on
-            club leaderboards. Your history always stays private.
+            Off unless you turn it on. After a live quiz, the podium shows the best three of the players who turned this on, with
+            their display name, username, and points. Everyone in the room sees it. Your level and history always stay private.
           </FieldDescription>
         </FieldContent>
         <Switch

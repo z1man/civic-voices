@@ -1,11 +1,11 @@
 import { ExternalLink, Video } from "lucide-react";
+import { RefreshAt } from "@/components/shared/refresh-at";
 import { Button } from "@/components/ui/button";
 import { formatClub } from "@/lib/time";
 import { urlHost } from "@/lib/text";
 import { Countdown } from "@/modules/meetings/components/countdown";
 import { ROOM_OPENS_MINUTES } from "../constants";
 import type { RoomAccess } from "../queries";
-import { RefreshAt } from "./refresh-at";
 
 /**
  * The online room. Its address is only in `room` while it's open for someone with a spot (the server decides), so

@@ -4,6 +4,7 @@ import sitemap from "@/app/sitemap";
 import { listPublicNewsEntries } from "@/modules/announcements/queries";
 import { listPublishedPosts, type PublicPostSummary } from "@/modules/blog/queries";
 import { listPublicEventPaths } from "@/modules/events/public";
+import { guidePaths } from "@/modules/guide/service";
 import { ADMIN_NAV, APP_NAV } from "@/modules/registry";
 import { absoluteUrl, PUBLIC_PAGES } from "../seo";
 
@@ -49,7 +50,8 @@ describe("sitemap.xml", () => {
     vi.mocked(listPublishedPosts).mockResolvedValue([post]);
     vi.mocked(listPublicEventPaths).mockResolvedValueOnce([{ path: "/events/open-house", updatedAt }]);
     const urls = (await sitemap()).map((entry) => entry.url);
-    expect(urls).toEqual([...PUBLIC_PAGES.map((p) => absoluteUrl(p.path)), absoluteUrl("/events/open-house"), absoluteUrl("/blog/our-first-meeting")]);
+    const always = [...PUBLIC_PAGES.map((page) => page.path), ...guidePaths()];
+    expect(urls).toEqual([...always, "/events/open-house", "/blog/our-first-meeting"].map((path) => absoluteUrl(path)));
   });
 
   it("still lists everything else when one list can't be read", async () => {
@@ -57,7 +59,7 @@ describe("sitemap.xml", () => {
     vi.mocked(listPublicNewsEntries).mockResolvedValueOnce([{ slug: "welcome", updatedAt }]);
     vi.spyOn(console, "error").mockImplementation(() => {});
     const urls = (await sitemap()).map((entry) => entry.url);
-    expect(urls).toHaveLength(PUBLIC_PAGES.length + 1);
+    expect(urls).toHaveLength(PUBLIC_PAGES.length + guidePaths().length + 1);
     expect(urls).toContain(absoluteUrl("/news/welcome"));
   });
 });

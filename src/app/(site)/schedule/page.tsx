@@ -10,7 +10,8 @@ import { CALENDAR_FEED, NextMeetingTicket } from "@/modules/site/components/next
 import { Reveal } from "@/modules/site/components/reveal";
 import { SiteHeading } from "@/modules/site/components/site-heading";
 import { SitePageHeader } from "@/modules/site/components/site-page-header";
-import { excludedMeetingDates, getMeetingSchedule, getNextMeeting, termName, termRangeLabel } from "@/modules/site/schedule";
+import { listPublicMeetings } from "@/modules/site/meetings";
+import { excludedMeetingDates, formatMeetingDate, getMeetingSchedule, getNextMeeting, termName, termRangeLabel, type MeetingSchedule } from "@/modules/site/schedule";
 import { pageMetadata } from "@/modules/site/seo";
 
 const { schedule: s } = CLUB;
@@ -21,11 +22,23 @@ export const metadata = pageMetadata({
   path: "/schedule",
 });
 
-export default function SchedulePage() {
+/** Everything that differs from "every Tuesday": days without a meeting, cancellations and extra meetings. */
+function changesTo(schedule: MeetingSchedule): { date: string; label: string; what: string }[] {
+  const listed = new Set(schedule.meetings.map((meeting) => meeting.date));
+  return [
+    ...excludedMeetingDates().filter((day) => !listed.has(day.date)).map((day) => ({ ...day, what: "No meeting" })),
+    ...schedule.meetings
+      .filter((meeting) => meeting.cancelled || meeting.special)
+      .map((meeting) => ({ date: meeting.date, label: formatMeetingDate(meeting, "long"), what: meeting.cancelled ? "Cancelled" : "Extra meeting" })),
+  ].sort((a, b) => a.date.localeCompare(b.date));
+}
+
+export default async function SchedulePage() {
   const now = new Date();
-  const schedule = getMeetingSchedule(now);
-  const next = getNextMeeting(now);
-  const excluded = excludedMeetingDates();
+  const meetings = await listPublicMeetings(now);
+  const schedule = getMeetingSchedule(now, meetings);
+  const next = getNextMeeting(now, meetings);
+  const changes = changesTo(schedule);
   const percent = schedule.total ? Math.round((schedule.completed / schedule.total) * 100) : 0;
 
   return (
@@ -92,10 +105,10 @@ export default function SchedulePage() {
           <SiteHeading
             id="all-dates-title"
             eyebrow="All dates"
-            title={`${schedule.total} ${s.weekdayLabel} this term`}
+            title={`${schedule.weekly} ${s.weekdayLabel} this term`}
             description={`From ${termRangeLabel()}. Past meetings are marked done; the next one is highlighted.`}
           />
-          {schedule.total === 0 ? (
+          {schedule.meetings.length === 0 ? (
             <p className="rounded-2xl border border-dashed border-border bg-card/40 px-6 py-12 text-center text-muted-foreground">
               Meeting dates will be posted here soon.
             </p>
@@ -121,16 +134,18 @@ export default function SchedulePage() {
                       </h3>
                     </div>
                     <p className="mt-3 text-[0.9375rem] text-muted-foreground">
-                      School-holiday exceptions will be posted here once they&apos;re confirmed with the school calendar.
+                      {changes.length > 0
+                        ? "These dates are different from the weekly schedule."
+                        : "No changes so far. Cancelled and extra meetings show up here."}
                     </p>
-                    {excluded.length > 0 && (
+                    {changes.length > 0 && (
                       <ul className="mt-4 space-y-2 text-sm">
-                        {excluded.map((day) => (
+                        {changes.map((day) => (
                           <li key={day.date} className="flex items-center justify-between gap-3 rounded-lg bg-muted/60 px-3 py-2">
                             <time dateTime={day.date} className="font-medium">
                               {day.label}
                             </time>
-                            <span className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">No meeting</span>
+                            <span className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">{day.what}</span>
                           </li>
                         ))}
                       </ul>

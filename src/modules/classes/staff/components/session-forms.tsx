@@ -6,6 +6,7 @@ import { useActionForm } from "@/components/auth/use-action-form";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { FormMessage, getFieldError } from "@/components/shared/form-message";
 import { MarkdownEditor } from "@/components/shared/markdown-editor";
+import { useUnsavedChanges } from "@/components/shared/unsaved-guard";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
@@ -258,10 +259,12 @@ const NOTES = {
 
 /** The plan or the recap of a session (Markdown). Saving an empty box removes it. */
 export function SessionNotesForm({ classId, sessionId, field, initial, disabled }: { classId: string; sessionId: string; field: "plan" | "recap"; initial: string; disabled: boolean }) {
-  const { state, pending, formProps } = useActionForm<SavedState>(updateSessionNotesAction, null);
+  const { state, pending, formProps } = useActionForm<SavedState>(updateSessionNotesAction, null, { guard: false });
   useSaved(state);
   const [saved, setSaved] = useState(initial);
   const [value, setValue] = useState(initial);
+  // Not by comparing texts: a co-teacher's edit changes the text, too.
+  useUnsavedChanges(value !== initial);
   // After a save, or a co-teacher's edit, the page sends the stored text again. Typed text is never replaced.
   if (saved !== initial) {
     setSaved(initial);

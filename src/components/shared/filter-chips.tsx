@@ -18,7 +18,7 @@ export type FilterChip = {
  */
 export function FilterChips({ label, chips, className }: { label: string; chips: FilterChip[]; className?: string }) {
   return (
-    <nav aria-label={label} className={cn("-mx-1 overflow-x-auto px-1 py-1", className)}>
+    <nav aria-label={label} className={cn("fade-more-x -mx-1 overflow-x-auto px-1 py-1", className)}>
       <ul className="flex w-max items-center gap-1.5">
         {chips.map((chip) => (
           <li key={chip.href}>

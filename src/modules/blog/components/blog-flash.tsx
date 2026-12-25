@@ -9,6 +9,7 @@ const MESSAGES: Record<string, { text: string; celebrate?: boolean }> = {
   submitted: { text: "Sent for review! We'll let you know when a reviewer replies.", celebrate: true },
   saved: { text: "Draft saved." },
   edited: { text: "Changes are live on the blog." },
+  takendown: { text: "Taken down, as the writer asked. It's their private draft again." },
 };
 
 function Flash() {
@@ -34,7 +35,7 @@ function Flash() {
 }
 
 /**
- * One-time confirmation after a redirect (`?submitted=1`, `?saved=1`, `?edited=1`): a toast (and a
+ * One-time confirmation after a redirect (`?submitted=1`, `?saved=1`, `?edited=1`, `?takendown=1`): a toast (and a
  * small celebration for submissions), then the flag is removed from the URL.
  */
 export function BlogFlash() {

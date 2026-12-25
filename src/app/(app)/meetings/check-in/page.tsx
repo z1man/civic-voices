@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CircleCheck, Clock3, Smartphone, UserCheck } from "lucide-react";
 import { EmptyState } from "@/components/shared/empty-state";
 import { PageHeader } from "@/components/shared/page-header";
+import { RefreshEvery } from "@/components/shared/refresh-every";
 import { Button } from "@/components/ui/button";
 import { can } from "@/lib/auth/permissions";
 import { requireUser } from "@/lib/auth/session";
@@ -91,6 +92,7 @@ export default async function CheckInPage({ searchParams }: PageProps<"/meetings
               No phone, or the code stopped working? A club leader can mark you present.
             </li>
           </ul>
+          {open.length === 0 && <RefreshEvery seconds={20} />}
         </div>
       )}
     </>

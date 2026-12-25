@@ -18,6 +18,7 @@ export type HubArrivalProps = {
   name: string;
   avatar: AvatarConfig;
   consentPending: boolean;
+  guest: boolean;
 };
 
 /**
@@ -26,7 +27,7 @@ export type HubArrivalProps = {
  * (success toast). The flags are removed from the URL right away so a refresh doesn't repeat them.
  * Always render this component (not conditionally) so the dialog survives server re-renders.
  */
-export function HubArrival({ welcome, denied, passwordChanged, name, avatar, consentPending }: HubArrivalProps) {
+export function HubArrival({ welcome, denied, passwordChanged, name, avatar, consentPending, guest }: HubArrivalProps) {
   const [welcomeOpen, setWelcomeOpen] = useState(welcome);
 
   useEffect(() => {
@@ -51,7 +52,7 @@ export function HubArrival({ welcome, denied, passwordChanged, name, avatar, con
   }, [welcome, denied, passwordChanged]);
 
   return (
-    <WelcomeDialog open={welcomeOpen} onOpenChange={setWelcomeOpen} name={name} avatar={avatar} consentPending={consentPending} />
+    <WelcomeDialog open={welcomeOpen} onOpenChange={setWelcomeOpen} name={name} avatar={avatar} consentPending={consentPending} guest={guest} />
   );
 }
 

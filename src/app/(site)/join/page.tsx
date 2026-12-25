@@ -200,8 +200,8 @@ export default async function JoinPage() {
                 </h2>
               </div>
               <p className="mt-2.5 text-[0.9375rem] text-muted-foreground">
-                Students under 13 can start learning and playing right away. Posting turns on after {advisor.name} confirms a parent or
-                guardian&apos;s permission.
+                Students under 13 can start learning right away. Posting and turning in class work open once {advisor.name} has a
+                parent&apos;s or guardian&apos;s permission in writing, by email or on a signed note.
               </p>
               <ul className="mt-4 space-y-2 text-sm font-semibold">
                 <li>
@@ -223,6 +223,8 @@ export default async function JoinPage() {
                   Email {advisor.name}
                 </a>
               </Button>
+              {/* On a shared computer without a mail program, the button does nothing. */}
+              <p className="mt-2.5 text-center text-sm break-words text-muted-foreground">{advisor.email}</p>
             </section>
           </aside>
         </div>

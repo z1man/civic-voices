@@ -74,12 +74,23 @@ function StatusCallout({ post }: { post: StudioPost }) {
   const hidden = post.moderationStatus === "hidden" || post.moderationStatus === "rejected";
   switch (post.status) {
     case "changes_requested":
-      return (
+      return post.reviewNote ? (
         <Callout icon={MessageSquareText} tone="coral" title="A reviewer asked for changes">
           <p>Make your edits below, then resubmit when you&apos;re ready.</p>
           <ReviewerNote post={post} />
         </Callout>
+      ) : (
+        <Callout icon={MessageSquareText} tone="coral" title="A reviewer took this post down from the blog">
+          <p>Ask a club leader what should change. You can edit it below and send it again.</p>
+        </Callout>
       );
+    // Withdrawn after a round of changes, or taken down because the writer asked for it.
+    case "draft":
+      return post.reviewNote ? (
+        <Callout icon={MessageSquareText} tone="muted" title="A note from the reviewer">
+          <ReviewerNote post={post} />
+        </Callout>
+      ) : null;
     case "in_review":
       return (
         <Callout
@@ -154,7 +165,7 @@ export default async function StudioPostPage({ params }: PageProps<"/studio/blog
       <PageHeader
         size="compact"
         title={post.title}
-        description={BLOG_STATUS_META[post.status].description}
+        description={post.status === "changes_requested" && !post.reviewNote ? "It isn't on the blog anymore." : BLOG_STATUS_META[post.status].description}
         emoji={post.coverEmoji}
         tone={post.tone}
         breadcrumb={[{ label: "Blog Studio", href: "/studio/blog" }, { label: post.title }]}

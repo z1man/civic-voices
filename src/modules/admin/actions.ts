@@ -103,7 +103,7 @@ export async function setConsentAction(input: z.input<typeof consentSchema>): Pr
         ? `Parent consent confirmed — ${target.displayName} can post now.`
         : parsed.data.status === "pending"
           ? `${target.displayName} is waiting for parent consent again (posting is paused).`
-          : `Parent consent marked as not needed for ${target.displayName}.`;
+          : `${target.displayName} doesn't need a parent's permission.`;
     return ok(undefined, message);
   });
 }

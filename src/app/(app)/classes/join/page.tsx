@@ -6,6 +6,7 @@ import { EmptyState } from "@/components/shared/empty-state";
 import { PageHeader } from "@/components/shared/page-header";
 import { UserChip } from "@/components/shared/user-chip";
 import { Button } from "@/components/ui/button";
+import { CLUB } from "@/config/club";
 import { can } from "@/lib/auth/permissions";
 import { requireUser } from "@/lib/auth/session";
 import { tone } from "@/lib/tones";
@@ -72,7 +73,8 @@ function Preview({ found, code }: { found: Extract<JoinPreview, { status: "found
           <div className="grid gap-3 sm:justify-items-start">
             <JoinClassButton classId={klass.id} code={code} />
             <p className="text-sm text-muted-foreground">
-              Your teachers and classmates will see that you joined. Your work, scores, and attendance stay between you and your teachers.
+              Your teachers and classmates will see that you joined. Your work, scores, and attendance stay
+              between you, your teachers, and {CLUB.advisor.name}.
             </p>
           </div>
         ) : (

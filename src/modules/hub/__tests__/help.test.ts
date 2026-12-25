@@ -2,6 +2,7 @@ import { readdirSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { parseSearchQuery } from "@/lib/search/types";
+import { guideEntries } from "@/modules/guide/service";
 import { matchPages, quickActions } from "@/modules/search/pages";
 import { helpFor, parseTopic, searchHelp } from "../help";
 
@@ -29,6 +30,11 @@ describe("help", () => {
     const admin = viewer("admin");
     const links = [...helpFor(admin).flatMap((group) => group.topics.flatMap((topic) => topic.links ?? [])), ...quickActions(admin)];
     for (const { href } of links) expect(PAGES.has(href.split(/[?#]/)[0]), href).toBe(true);
+  });
+
+  it("leads from every answer to a task of the user guide", () => {
+    const tasks = new Set(guideEntries().map((entry) => entry.href));
+    for (const topic of helpFor(viewer("admin")).flatMap((group) => group.topics)) expect(tasks.has(`/guide/${topic.guide}`), topic.id).toBe(true);
   });
 
   it("finds a topic by the words a student would type, question matches first", () => {

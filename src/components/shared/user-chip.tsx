@@ -78,7 +78,7 @@ export function UserChip({
           {user.role === "admin" ? "Advisor" : ROLE_LABELS[user.role].replace("Student ", "")}
         </span>
       )}
-      {children && <span className="flex min-w-0 items-center gap-1.5 text-muted-foreground">{children}</span>}
+      {children && <span className="flex min-w-0 flex-wrap items-center gap-x-1.5 text-muted-foreground">{children}</span>}
     </span>
   );
 }

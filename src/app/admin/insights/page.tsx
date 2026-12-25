@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { Download, EyeOff } from "lucide-react";
 import { BarChart } from "@/components/shared/bar-chart";
 import { Emoji } from "@/components/shared/emoji";
@@ -12,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { can } from "@/lib/auth/permissions";
 import { requireUser } from "@/lib/auth/session";
 import { plural } from "@/lib/text";
+import { NoAccess } from "@/modules/admin/components/no-access";
 import { getInsights } from "@/modules/insights/queries";
 import { durationLabel, parseRange, percent, periodFor, RANGE_LABELS, RANGES, total, weeklyAverage } from "@/modules/insights/service";
 import { ADMIN_NAV } from "@/modules/registry";
@@ -58,7 +58,7 @@ const orDash = (value: number | null, suffix = "") => (value === null ? "—" : 
 
 export default async function InsightsPage({ searchParams }: PageProps<"/admin/insights">) {
   const user = await requireUser();
-  if (!can(user, "insights.view")) notFound();
+  if (!can(user, "insights.view")) return <NoAccess item={nav} />;
   const range = parseRange((await searchParams).weeks);
   const data = await getInsights(user, periodFor(range));
   const { people, learning, classes, meetings, events, community } = data;

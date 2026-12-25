@@ -1,11 +1,11 @@
 import { Markdown } from "@/components/shared/markdown";
 import { ReportButton } from "@/components/shared/report-button";
-import { StatusBadge } from "@/components/shared/status-badge";
 import { Badge } from "@/components/ui/badge";
 import { formatClub } from "@/lib/time";
 import { EVALUATION_RUBRIC } from "../content";
 import type { FeedbackView } from "../queries";
 import { DeleteFeedbackButton } from "./delete-buttons";
+import { PrivateStatus } from "./private-status";
 
 export function FeedbackCard({ feedback, viewerId }: { feedback: FeedbackView; viewerId: string }) {
   return <article id={`feedback-${feedback.id}`} className="scroll-mt-24 space-y-5 rounded-xl bg-card p-5 shadow-xs ring-1 ring-foreground/8 sm:p-6">
@@ -14,7 +14,7 @@ export function FeedbackCard({ feedback, viewerId }: { feedback: FeedbackView; v
         <h3 className="font-display text-lg font-semibold">{feedback.authorName}&apos;s feedback</h3>
         <p className="mt-1 text-xs text-muted-foreground">@{feedback.authorUsername} · {formatClub(feedback.updatedAt, "MMM d, yyyy")}</p>
       </div>
-      <div className="flex flex-wrap items-center gap-2"><Badge variant="outline">Private review</Badge><StatusBadge status={feedback.status} /><ReportButton targetType="speech_feedback" targetId={feedback.id} noun="feedback" /></div>
+      <div className="flex flex-wrap items-center gap-2"><Badge variant="outline">Private review</Badge><PrivateStatus status={feedback.status} />{feedback.authorId !== viewerId && <ReportButton targetType="speech_feedback" targetId={feedback.id} noun="feedback" />}</div>
     </header>
     <dl className="grid gap-3 rounded-xl bg-muted/50 p-4 sm:grid-cols-2 lg:grid-cols-3">
       {EVALUATION_RUBRIC.criteria.map((criterion) => <div key={criterion.id}>

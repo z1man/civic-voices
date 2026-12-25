@@ -238,7 +238,7 @@ export async function saveQuiz(
     });
   } catch (error) {
     if (isUniqueViolation(error, "practice_quizzes_slug_idx")) {
-      throw new UserFacingError("That quiz address is already in use. Choose another slug.");
+      throw new UserFacingError("That quiz address is already in use. Choose another one.");
     }
     throw error;
   }

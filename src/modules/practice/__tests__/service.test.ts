@@ -2,6 +2,7 @@ import { and, eq } from "drizzle-orm";
 import { describe, expect, it } from "vitest";
 import { ledger, user, userBadges } from "@/db/schema";
 import { UserFacingError } from "@/lib/actions";
+import { deleteUser } from "@/lib/auth/admin";
 import { getStats } from "@/lib/economy";
 import { setupTestDb } from "@/test/db";
 import { createTestUser } from "@/test/factories";
@@ -48,15 +49,28 @@ async function firstQuestion(member: Awaited<ReturnType<typeof createTestUser>>,
   return { attemptId: started.attemptId, questionId: view.questions[0].id, view };
 }
 
+describe("a quiz whose author leaves", () => {
+  it("stays when the account is deleted", async () => {
+    const { editor, member, quiz } = await fixture();
+    const author = await createTestUser(t.db, { role: "leader" });
+    const other = await saveQuiz(author, definition({ slug: "strong-openings", title: "Strong Openings" }));
+    await deleteUser(editor, author.id);
+    expect((await listQuizzes(member)).map((row) => row.id).sort()).toEqual([quiz.id, other.id].sort());
+    expect((await startAttempt(member, { quizId: other.id, mode: "practice" }, { now })).attemptId).toBeTruthy();
+  });
+});
+
 describe("practice runs", () => {
   it("keeps private runs and answer keys out of another member's reach", async () => {
     const { editor, member, quiz } = await fixture();
     const other = await createTestUser(t.db);
+    const advisor = await createTestUser(t.db, { role: "admin" });
     const { attemptId, questionId, view } = await firstQuestion(member, quiz.id);
     expect(view.questions[0]).not.toHaveProperty("answer");
     expect(view.questions[0]).not.toHaveProperty("explanation");
     expect(view.feedback).toEqual([]);
     expect(await getAttempt(other, attemptId)).toBeNull();
+    expect(await getAttempt(advisor, attemptId)).toBeNull();
     await expect(answerQuestion(other, { attemptId, questionId, answer: "a" })).rejects.toThrow(UserFacingError);
     await expect(getQuizForHost(member, quiz.id)).rejects.toThrow(UserFacingError);
     expect((await getQuizForHost(editor, quiz.id))?.questions[0].answer).toBe("a");

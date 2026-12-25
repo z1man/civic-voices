@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { AppShell } from "@/components/app/app-shell";
+import { KeepFresh } from "@/components/app/keep-fresh";
 import { requireUser } from "@/lib/auth/session";
-import { getStats, levelForXp } from "@/lib/economy";
-import { getUnreadCount, listNotifications } from "@/lib/notifications";
-import { getSettings } from "@/lib/settings";
-import { currentBanner } from "@/modules/announcements/dispatch";
-import { countUnreadAnnouncements } from "@/modules/announcements/queries";
+import { levelForXp } from "@/lib/economy";
+import { listNotifications } from "@/lib/notifications";
 import { ForgetOldCopies } from "@/modules/classes/student/components/forget-old-copies";
+import { getShell } from "@/modules/hub/shell";
 
 export const metadata: Metadata = {
   title: { default: "My Hub", template: "%s · Civic Voices" },
@@ -17,12 +16,9 @@ export const metadata: Metadata = {
 /** Members-only area. Every page below is signed-in only (requireUser redirects to /login). */
 export default async function AppLayout({ children }: LayoutProps<"/">) {
   const user = await requireUser();
-  const [stats, unreadCount, notifications, banner, unreadAnnouncements, cookieStore] = await Promise.all([
-    getStats(user.id),
-    getUnreadCount(user.id),
+  const [{ stats, unreadCount, banner, unreadAnnouncements, pulse }, notifications, cookieStore] = await Promise.all([
+    getShell(user),
     listNotifications(user.id, { limit: 12 }),
-    getSettings().then((settings) => currentBanner(settings.announcement)),
-    countUnreadAnnouncements(user),
     cookies(),
   ]);
   const level = levelForXp(stats.xp);
@@ -44,6 +40,7 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
       navCounts={{ "/announcements": unreadAnnouncements }}
       defaultSidebarOpen={cookieStore.get("sidebar_state")?.value !== "false"}
     >
+      <KeepFresh state={pulse.state} />
       <ForgetOldCopies />
       {children}
     </AppShell>

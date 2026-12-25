@@ -29,7 +29,7 @@ function HowItWorks({ premoderation, canChangeSettings }: { premoderation: boole
         ? "Pre-moderation is on: new posts from members and alumni wait here until a moderator approves them."
         : "Pre-moderation is off: clean posts go live right away. Flagged posts and everything shared in the resource library wait here.",
     },
-    { icon: ShieldCheck, text: "The word filter also holds anything that looks unkind or shares personal info — even from leaders." },
+    { icon: ShieldCheck, text: "The word filter also holds swear words and personal info — even from leaders." },
     { icon: FilePenLine, text: "You only approve what you read: if the author edits a post in the meantime, you're asked to read it again." },
     { icon: BellRing, text: "Approving tells the author. Not approving sends a gentle, private notice." },
     { icon: ScrollText, text: "Every decision is saved in the audit log." },

@@ -1,5 +1,6 @@
-import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { askBeforeLeaving } from "@/components/shared/unsaved-guard";
 import { gradeWorkAction } from "../actions";
 import { GradingWorkspace, type GradingWork } from "../components/grading";
 import type { QueueEntry } from "../queries";
@@ -98,4 +99,22 @@ it("saves privately on the way out, and lets the teacher leave when that is refu
   expect(router.push).not.toHaveBeenCalled();
   fireEvent.click(question.getByRole("button", { name: "Leave without saving" }));
   expect(router.push).toHaveBeenCalledExactlyOnceWith(THEO_PAGE);
+});
+
+it("also saves when the teacher leaves with Back or the search, but asks when the student would see the change", async () => {
+  const back = vi.fn();
+  const page = render(<Page work={turnedIn} />);
+  expect(askBeforeLeaving(back)).toBe(false); // nothing typed
+  type("6");
+  grade.mockResolvedValue({ ok: true, data: { status: "saved" } } as Awaited<ReturnType<typeof gradeWorkAction>>);
+  await act(async () => void expect(askBeforeLeaving(back)).toBe(true));
+  await waitFor(() => expect(back).toHaveBeenCalledOnce());
+  expect(grade.mock.lastCall![0]).toMatchObject({ intent: "save", score: "6" });
+
+  page.unmount();
+  render(<Page work={{ ...turnedIn, returned: true, gradedAt: "2027-01-12T18:00:00.000Z", score: 7 }} />);
+  type("8");
+  act(() => void askBeforeLeaving(back));
+  await screen.findByRole("dialog", { name: "Update the returned work first?" });
+  expect([grade.mock.calls.length, back.mock.calls.length]).toEqual([1, 1]);
 });

@@ -5,6 +5,7 @@ import { ArrowRight, Award, Printer, ShieldCheck, UserRound } from "lucide-react
 import { CopyButton } from "@/components/shared/copy-button";
 import { EmptyState } from "@/components/shared/empty-state";
 import { PageHeader } from "@/components/shared/page-header";
+import { PrintButton } from "@/components/shared/print-button";
 import { Button } from "@/components/ui/button";
 import { can } from "@/lib/auth/permissions";
 import { requireUser } from "@/lib/auth/session";
@@ -13,7 +14,6 @@ import { qrMatrix } from "@/modules/admin/qr";
 import { certificateCheckPath } from "@/modules/learn/certificate-code";
 import { getCertificate } from "@/modules/learn/certificates";
 import { CertificateSheet } from "@/modules/learn/components/certificate-sheet";
-import { PrintButton } from "@/modules/learn/components/print-button";
 import { CERTIFICATE_PRINT_CSS } from "@/modules/learn/print";
 import { displayOrigin, siteOrigin } from "@/modules/meetings/origin";
 

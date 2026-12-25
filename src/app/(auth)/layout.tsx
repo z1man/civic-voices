@@ -103,7 +103,7 @@ export default function AuthLayout({ children }: LayoutProps<"/">) {
             ))}
           </ul>
           <p className="mt-3 text-center text-xs text-muted-foreground">
-            Need an invite or help signing in? Ask a club leader or {CLUB.advisor.name}.
+            Need an invite or help signing in? Ask {CLUB.advisor.name}, the club&apos;s advisor.
           </p>
         </footer>
       </div>

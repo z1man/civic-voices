@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, CalendarX2, Clock, MapPin, Video } from "lucide-react";
 import { EmptyState } from "@/components/shared/empty-state";
+import { RefreshAt } from "@/components/shared/refresh-at";
 import { Section } from "@/components/shared/section";
 import { Button } from "@/components/ui/button";
 import { clubTimeOfDay, formatDay, formatTimeRange, startsLabel } from "@/lib/dates";
@@ -14,7 +15,7 @@ import { AttendanceRoster } from "@/modules/classes/staff/components/attendance-
 import { CARD } from "@/modules/classes/staff/components/overview-panels";
 import { AssignmentStatusPill, SessionPill } from "@/modules/classes/staff/components/pills";
 import { SessionDetailsForm, SessionNotesForm, SessionStatusControls } from "@/modules/classes/staff/components/session-forms";
-import { attendanceOpensAt, canTakeAttendance } from "@/modules/classes/staff/logic";
+import { attendanceOpensAt, canTakeAttendance, staffRefreshAt } from "@/modules/classes/staff/logic";
 import { isId, managedClass } from "@/modules/classes/staff/page-data";
 import { getSession } from "@/modules/classes/staff/queries";
 import { dueText, sessionPhase } from "@/modules/classes/service";
@@ -109,6 +110,8 @@ export default async function SessionPage({ params }: Props) {
 
   return (
     <>
+      {/* Attendance and the recap appear by themselves on a page that was opened early. */}
+      <RefreshAt at={staffRefreshAt(session, now)?.toISOString() ?? null} />
       <div className="mb-6 space-y-3">
         <Link
           href={ended ? `${base}/sessions?view=past` : `${base}/sessions`}

@@ -17,7 +17,7 @@ import { clubDayKey } from "@/lib/time";
 import { requireApprover, requireVolunteer } from "./access";
 import { HOUR_BADGES, VOLUNTEER_LIMITS, type LogStatus } from "./constants";
 import { volunteerLogs, volunteerOpportunities } from "./schema";
-import { formatDay, formatHours, hoursLabel, rewardForHours, roundHours, servedOnError, slugify } from "./service";
+import { ageSummary, formatDay, formatHours, hoursLabel, rewardForHours, roundHours, servedOnError, slugify } from "./service";
 import {
   logIdSchema, logInputSchema, opportunityInputSchema, reviewInputSchema, setActiveSchema, type ParsedLogInput,
 } from "./validation";
@@ -289,7 +289,7 @@ export async function saveOpportunity(viewer: Pick<SessionUser, "id">, input: un
     title: data.title,
     description: data.description,
     category: data.category,
-    ageRequirement: data.ageRequirement,
+    ageRequirement: data.ageRequirement || ageSummary(data) || "Check with organization",
     minAge: data.minAge,
     maxAge: data.maxAge,
     withAdultUnder: data.withAdultUnder,

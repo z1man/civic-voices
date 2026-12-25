@@ -72,7 +72,7 @@ async function unpublishPost(admin: Page, postId: string) {
   const dialog = admin.getByRole("dialog", { name: "Unpublish this post?" });
   await dialog.getByRole("button", { name: "Unpublish", exact: true }).click();
   await expect(dialog).toBeHidden();
-  await expect(admin.getByText("Sent back to the writer with a note.", { exact: true })).toBeVisible();
+  await expect(admin.getByText("Taken down. It's back with the writer.", { exact: true })).toBeVisible();
 }
 
 async function deletePost(page: Page, postId: string) {

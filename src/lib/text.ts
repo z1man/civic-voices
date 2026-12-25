@@ -79,6 +79,27 @@ export function plainText(markdown: string): string {
     .join(" ");
 }
 
+/** One line without marks, but every address exactly as it was written: "https://…/_a_/b" is a different page than "…/a/b". */
+function readableLine(line: string): string {
+  const addresses: string[] = [];
+  const keep = (address: string) => `\uE000${addresses.push(address) - 1}\uE001`;
+  const marked = line
+    .replace(/[\uE000\uE001]/g, "")
+    .replace(/^ {0,3}#{1,6}[ \t]+/, "")
+    .replace(/^ {0,3}>[ \t]?/, "")
+    .replace(/!?\[([^\]]{0,500})\]\(([^)]{0,2000})\)/g, (_, label: string, address: string) => `${label} (${keep(address)})`)
+    .replace(/(?:\bhttps?:)?\/\/[^\s<>]+|\bwww\.[^\s<>]+/gi, keep);
+  return withoutEmphasis(marked).replace(/\uE000(\d+)\uE001/g, (_, index) => addresses[Number(index)]);
+}
+
+/**
+ * What someone wrote, line by line, without the marks for bold, headings and quotes. For people who have to judge a text
+ * before others see it, so the address behind a link stays visible: "[our park](https://…)" → "our park (https://…)".
+ */
+export function readableText(markdown: string): string {
+  return markdown.split(LINE_END).map(readableLine).join("\n");
+}
+
 /** `text` cut to `max` characters on a word boundary, with an ellipsis when shortened. */
 export function truncate(text: string, max: number): string {
   if (text.length <= max) return text;

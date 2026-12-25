@@ -8,6 +8,7 @@ import { audit } from "@/lib/audit";
 import { can, rolesWith } from "@/lib/auth/permissions";
 import type { SessionUser } from "@/lib/auth/types";
 import { awardBadge, type BadgeId } from "@/lib/badges";
+import { shortCodeHelp } from "@/lib/codes";
 import { award, REWARDS } from "@/lib/economy";
 import { checkText } from "@/lib/moderation";
 import { notifyMany } from "@/lib/notifications";
@@ -41,7 +42,7 @@ function validated<S extends z.ZodType>(schema: S, input: unknown): z.infer<S> {
 /** Wrong codes per account. */
 export const CODE_ATTEMPTS = { limit: 10, windowSec: 10 * 60 } as const;
 
-const ENTER_CODE = "Enter the 6-character code from your teacher.";
+const enterCode = (input: unknown) => shortCodeHelp(input, "your teacher");
 /** The same answer for a code nobody uses and for a class that doesn't take it. */
 const WRONG_CODE = "That code doesn't match a class you can join. Check it with your teacher and try again.";
 const NOT_OPEN = "That class isn't available.";
@@ -92,7 +93,7 @@ export async function previewClassByCode(viewer: Viewer, input: unknown): Promis
   try {
     const actor = await requireLearner(viewer);
     const code = toJoinCode(input);
-    if (!code) return { status: "refused", reason: ENTER_CODE };
+    if (!code) return { status: "refused", reason: enterCode(input) };
     const found = await lookUpCode(actor, code);
     if (found.status === "limited") return { status: "refused", reason: tooManyCodes(found.retryAfterSec) };
     if (found.status === "unknown") return { status: "refused", reason: WRONG_CODE };
@@ -126,7 +127,7 @@ export type JoinResult = {
 export async function joinClassWithCode(viewer: Viewer, input: unknown, opts: Opts = {}): Promise<JoinResult> {
   const actor = await requireLearner(viewer);
   const code = toJoinCode(input);
-  if (!code) throw new UserFacingError(ENTER_CODE);
+  if (!code) throw new UserFacingError(enterCode(input));
   const found = await lookUpCode(actor, code);
   if (found.status === "limited") throw new UserFacingError(tooManyCodes(found.retryAfterSec));
   if (found.status === "unknown") throw new UserFacingError(WRONG_CODE);

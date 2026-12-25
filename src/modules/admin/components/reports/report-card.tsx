@@ -48,13 +48,13 @@ function ReportedMember({ member, canManageUsers }: { member: UserBasics; canMan
   );
 }
 
-/** The words that were reported, when the author changed or deleted them afterwards. */
-function OriginalContent({ original, deleted }: { original: NonNullable<ReportView["original"]>; deleted: boolean }) {
+/** The words that were reported, when the author changed, deleted or took them back afterwards. */
+function OriginalContent({ original, gone }: { original: NonNullable<ReportView["original"]>; gone: boolean }) {
   return (
     <div>
       <p className="flex items-start gap-2 text-sm font-medium text-coral-ink">
         <History aria-hidden className="mt-0.5 size-4 shrink-0" />
-        {deleted ? "It was deleted after it was reported. This is what it said:" : "It was changed after it was reported. This is what it said:"}
+        {gone ? "It was deleted or taken back after it was reported. This is what it said:" : "It was changed after it was reported. This is what it said:"}
       </p>
       <p className="mt-2 text-xs text-muted-foreground">
         by <span className="font-medium text-foreground">{original.authorName || "a member"}</span>
@@ -118,7 +118,7 @@ export function ReportCard({
 
       <div className="mt-4 rounded-lg bg-muted/40 p-3.5 ring-1 ring-foreground/6">
         <p className={cn(EYEBROW, "mb-2")}>{isUserReport ? "Reported member" : "Reported content"}</p>
-        {report.original && <OriginalContent original={report.original} deleted={!report.item} />}
+        {report.original && <OriginalContent original={report.original} gone={!report.item} />}
         {report.original && report.item && <p className={cn(EYEBROW, "mt-4 mb-2 border-t border-border/70 pt-3")}>What it says now</p>}
         {report.item ? (
           <ContentPreview item={report.item} sourceLabel={report.sourceLabel ?? humanizeType(report.targetType)} showStatus />
@@ -129,7 +129,7 @@ export function ReportCard({
             <UserRound aria-hidden className="mt-0.5 size-4 shrink-0" />
             {isUserReport
               ? "This member's account no longer exists."
-              : `This ${humanizeType(report.targetType)} was deleted, or its section isn't connected to the console yet.`}
+              : `This ${humanizeType(report.targetType)} was deleted or taken back, so there is nothing to read here anymore.`}
           </p>
         )}
       </div>

@@ -6,6 +6,7 @@ import { EmptyState } from "@/components/shared/empty-state";
 import { RelativeTime } from "@/components/shared/relative-time";
 import { XpProgress } from "@/components/shared/xp-progress";
 import { Button } from "@/components/ui/button";
+import { CLUB } from "@/config/club";
 import type { EarnedBadge } from "@/lib/badges";
 import type { UserStats } from "@/lib/economy";
 import { formatClub } from "@/lib/time";
@@ -79,7 +80,7 @@ export function PrivateProgress({
     <HubCard className="p-0">
       <div className="flex items-center gap-2 border-b border-border/70 bg-muted/40 px-5 py-2.5 text-xs font-semibold text-muted-foreground">
         <Lock aria-hidden className="size-3.5" />
-        {isSelf ? "Only you can see this" : "Advisor view — private to this member and admins"}
+        {isSelf ? `Only you and ${CLUB.advisor.name} can see this` : "Advisor view — private to this member and admins"}
       </div>
       <div className="grid gap-6 p-5 sm:p-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <div className="space-y-4">

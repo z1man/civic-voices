@@ -1,3 +1,4 @@
+import { WebAddress } from "@/components/shared/web-address";
 import { LogoMark } from "@/components/site/logo";
 import { CLUB } from "@/config/club";
 import { ROLE_LABELS, type Role } from "@/lib/auth/types";
@@ -112,7 +113,7 @@ export function InviteCard({ data, size }: { data: InviteCardData; size: InviteC
           <QrSvg qr={data.qr} className="size-[5.5rem]" />
           <div className="min-w-0 flex-1 space-y-1.5">
             <p className="font-display text-sm leading-snug font-semibold">
-              You&apos;re invited! Scan, or visit <span className="font-sans font-bold [overflow-wrap:anywhere]">{data.typedUrl}</span>
+              You&apos;re invited! Scan, or visit <span className="font-sans font-bold [overflow-wrap:anywhere]"><WebAddress>{data.typedUrl}</WebAddress></span>
             </p>
             <Code code={data.code} size="sm" />
           </div>
@@ -144,7 +145,7 @@ export function InviteCard({ data, size }: { data: InviteCardData; size: InviteC
                 1
               </span>
               <span>
-                Scan the code with a camera, or go to <strong className="font-bold [overflow-wrap:anywhere]">{data.typedUrl}</strong>
+                Scan the code with a camera, or go to <strong className="font-bold [overflow-wrap:anywhere]"><WebAddress>{data.typedUrl}</WebAddress></strong>
               </span>
             </li>
             <li className="flex gap-2.5">

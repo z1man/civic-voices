@@ -1,11 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
 import { Dialog as DialogPrimitive } from "radix-ui";
 import { Maximize, X } from "lucide-react";
+import { WebAddress } from "@/components/shared/web-address";
 import { LogoMark } from "@/components/site/logo";
 import { Button } from "@/components/ui/button";
+import { useQuietRefresh } from "@/hooks/use-quiet-refresh";
 import { cn } from "@/lib/utils";
 import { formatCountdownClock } from "../service";
 import { useNow } from "./countdown";
@@ -50,7 +51,8 @@ function QrCode({ qr, className }: { qr: ProjectorQr; className?: string }) {
  */
 export function ProjectorView({ canLaunch = true, ...props }: ProjectorViewProps & { canLaunch?: boolean }) {
   const [open, setOpen] = useState(false);
-  const router = useRouter();
+  // The minutes on the page behind this screen may not be saved yet.
+  const quietRefresh = useQuietRefresh({ whileTyping: true });
   const enteredFullscreen = useRef(false);
 
   const close = useCallback(() => {
@@ -86,14 +88,12 @@ export function ProjectorView({ canLaunch = true, ...props }: ProjectorViewProps
       }
     };
     document.addEventListener("fullscreenchange", onFullscreenChange);
-    const refresh = window.setInterval(() => {
-      if (document.visibilityState === "visible") router.refresh();
-    }, 15_000);
+    const refresh = window.setInterval(() => void quietRefresh(), 15_000);
     return () => {
       document.removeEventListener("fullscreenchange", onFullscreenChange);
       window.clearInterval(refresh);
     };
-  }, [open, router]);
+  }, [open, quietRefresh]);
 
   useEffect(
     () => () => {
@@ -175,7 +175,7 @@ function ProjectorScreen({ title, dateLabel, code, closesAt, openedAt, serverNow
           </div>
           <ol className="grid gap-2 text-lg text-paper/85 sm:text-xl">
             <li>
-              <span className="font-semibold text-paper">1.</span> Scan the QR code, or go to <strong className="font-semibold text-sun">{typedUrl}</strong>
+              <span className="font-semibold text-paper">1.</span> Scan the QR code, or go to <strong className="font-semibold break-words text-sun"><WebAddress>{typedUrl}</WebAddress></strong>
             </li>
             <li>
               <span className="font-semibold text-paper">2.</span> Enter the code and tap <strong className="font-semibold text-paper">Check in</strong>

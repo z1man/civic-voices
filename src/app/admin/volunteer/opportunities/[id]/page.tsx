@@ -57,7 +57,7 @@ export default async function EditOpportunityPage({ params }: PageProps<"/admin/
         }
       >
         <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-          <Pill tone={listing.source === "content" ? "sky" : "grape"}>{listing.source === "content" ? "Content file" : "Added by staff"}</Pill>
+          <Pill tone={listing.source === "content" ? "sky" : "grape"}>{listing.source === "content" ? "Came with the site" : "Added by staff"}</Pill>
           {!listing.active && <Pill tone="coral">Archived</Pill>}
           <span>
             {listing.logCount} {listing.logCount === 1 ? "entry" : "entries"} logged
@@ -74,17 +74,14 @@ export default async function EditOpportunityPage({ params }: PageProps<"/admin/
 
       {listing.source === "content" && (
         <p className="mb-6 max-w-3xl rounded-xl bg-sky-soft/70 px-4 py-3 text-sm text-foreground ring-1 ring-sky/30">
-          This listing comes from <code className="font-mono text-[0.8125rem]">content/volunteer/opportunities.json</code> (id{" "}
-          <code className="font-mono text-[0.8125rem]">{listing.id}</code>).{" "}
           {listing.editedAt
-            ? "You've changed it here, so future content updates won't overwrite your version."
-            : "If you save changes here, future content updates will leave your version alone."}
+            ? "This listing came with the site and was changed here. Updates of the site leave your version alone."
+            : "This listing came with the site. Once you save a change here, updates of the site leave your version alone."}
         </p>
       )}
 
       <div className="max-w-3xl rounded-xl bg-card p-5 shadow-xs ring-1 ring-foreground/8 sm:p-7">
         <OpportunityForm
-          key={listing.updatedAt.toISOString()}
           defaultVerifiedAt={formatClub(new Date(), "yyyy-MM")}
           initial={{
             id: listing.id,

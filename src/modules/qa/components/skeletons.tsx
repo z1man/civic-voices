@@ -4,7 +4,7 @@ function CardSkeleton() {
   return (
     <div className="flex gap-4 rounded-xl bg-card p-4 ring-1 ring-foreground/8 sm:p-5">
       <Skeleton className="hidden h-[5.25rem] w-[4.5rem] shrink-0 rounded-xl sm:block" />
-      <div className="flex-1 space-y-2.5">
+      <div className="min-w-0 flex-1 space-y-2.5">
         <Skeleton className="h-5 w-4/5" />
         <Skeleton className="h-4 w-full" />
         <div className="flex gap-1.5 pt-1">

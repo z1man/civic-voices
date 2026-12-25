@@ -8,6 +8,10 @@ import { tryRevalidateBlog } from "./revalidate";
 import { blogPosts } from "./schema";
 import { effectiveExcerpt, isUuid, moderationItemStatus } from "./service";
 
+/**
+ * Null for a draft: what someone writes there is private, also when the post was reported or on the blog before. Reports keep
+ * a copy of the words they are about.
+ */
 async function getItem(id: string): Promise<ModerationItem | null> {
   if (!isUuid(id)) return null;
   const [row] = await db
@@ -29,7 +33,7 @@ async function getItem(id: string): Promise<ModerationItem | null> {
     .innerJoin(user, eq(user.id, blogPosts.authorId))
     .where(eq(blogPosts.id, id))
     .limit(1);
-  if (!row) return null;
+  if (!row || row.status === "draft") return null;
   return {
     id: row.id,
     type: "blog_post",

@@ -106,10 +106,12 @@ export function OpportunityForm({ initial, defaultVerifiedAt }: { initial?: Oppo
       </Field>
 
       <Field>
-        <FieldLabel htmlFor={`${id}-age`}>Age requirement</FieldLabel>
+        <FieldLabel htmlFor={`${id}-age`}>
+          Age requirement <span className="font-normal text-muted-foreground">(optional)</span>
+        </FieldLabel>
         <Input id={`${id}-age`} name="ageRequirement" defaultValue={initial?.ageRequirement} maxLength={L.listingAge} disabled={pending} className="h-10"
           placeholder="e.g. 15 and older" aria-invalid={!!error("ageRequirement")} aria-describedby={describe("ageRequirement", true)} />
-        <FieldDescription id={`${id}-ageRequirement-help`}>As the organization states it. Never guess — write “Check with organization” and explain in the notes.</FieldDescription>
+        <FieldDescription id={`${id}-ageRequirement-help`}>As the organization states it. Never guess: if its page doesn&apos;t say, leave this and “Youngest age” empty. Members then read “Check with organization”.</FieldDescription>
         <FieldError id={`${id}-ageRequirement-error`}>{error("ageRequirement")}</FieldError>
       </Field>
 

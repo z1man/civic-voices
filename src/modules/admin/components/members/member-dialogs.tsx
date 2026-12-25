@@ -226,7 +226,7 @@ function ConsentForm({ member, onDone }: { member: MemberTarget; onDone: () => v
         ))}
       </RadioGroup>
       {status === "granted" && member.consentStatus !== "granted" && (
-        <Callout tone="info">Only confirm after you have the parent or guardian&apos;s permission (for example, a signed form).</Callout>
+        <Callout tone="info">Only confirm after you have the parent&apos;s or guardian&apos;s permission in writing (an email or a signed note).</Callout>
       )}
       <FormMessage result={result} />
       <Footer pending={pending} submitLabel="Save" disabled={status === member.consentStatus} />
@@ -255,7 +255,7 @@ function ConfirmConsentForm({ member, onDone }: { member: MemberTarget; onDone: 
       <Who
         member={member}
         title="Confirm parent consent?"
-        description={`Only confirm after you've received permission from ${member.displayName}'s parent or guardian. They'll be able to post right away (still moderated), and we'll let them know.`}
+        description={`Only confirm after you have the permission of ${member.displayName}'s parent or guardian in writing (an email or a signed note). They'll be able to post right away (still moderated), and we'll let them know.`}
       />
       <FormMessage result={result} />
       <Footer pending={pending} submitLabel="Yes, consent received" />
@@ -478,8 +478,15 @@ function DeleteForm({ member, onDone }: { member: MemberTarget; onDone: () => vo
       <div className="grid gap-2 rounded-lg bg-destructive/8 px-3.5 py-3 text-sm ring-1 ring-destructive/20">
         <p className="font-semibold text-destructive">This can&apos;t be undone.</p>
         <p className="text-foreground">
-          Their profile, progress, badges, posts, and game data are deleted. Reports they filed are kept without their name, and the
-          audit log keeps a record that you deleted the account.
+          Their profile, posts, class work, progress, certificates, and volunteer hours are deleted. Discussions and questions they
+          started go together with everyone&apos;s replies and answers.
+        </p>
+        <p className="text-foreground">
+          Classes, courses, quizzes, events, and announcements they made stay.
+          {member.role === "leader" || member.role === "admin" ? " Do they teach a class? Add another teacher to it first." : ""}
+        </p>
+        <p className="text-foreground">
+          Reports they filed are kept without their name, and the audit log keeps a record that you deleted the account.
         </p>
         <p className="text-muted-foreground">Just need a break? Pause the account instead.</p>
       </div>

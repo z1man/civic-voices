@@ -94,6 +94,8 @@ describe("sign-up form validation", () => {
   });
   it("rejects personal info in names, bad usernames, and missing answers", () => {
     const errors = (input: Record<string, unknown>) => Object.keys(signUpSchema.safeParse(input).error?.flatten().fieldErrors ?? {});
+    // Everything that's missing at once, not the age only after the rest is right.
+    expect(errors({ ...valid, displayName: "", ageBand: undefined, agreeGuidelines: undefined }).sort()).toEqual(["ageBand", "agreeGuidelines", "displayName"]);
     expect(errors({ ...valid, displayName: "maya@example.com" })).toContain("displayName");
     expect(errors({ ...valid, displayName: "Call 425 555 0123" })).toContain("displayName");
     expect(errors({ ...valid, username: "no spaces" })).toContain("username");

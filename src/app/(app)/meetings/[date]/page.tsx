@@ -5,6 +5,7 @@ import { ArrowRight, CalendarPlus, CalendarX2, CircleCheck, Clock3, MapPin, Sett
 import { EmptyState } from "@/components/shared/empty-state";
 import { Markdown } from "@/components/shared/markdown";
 import { PageHeader } from "@/components/shared/page-header";
+import { RefreshEvery } from "@/components/shared/refresh-every";
 import { Section } from "@/components/shared/section";
 import { Button } from "@/components/ui/button";
 import { can } from "@/lib/auth/permissions";
@@ -86,6 +87,10 @@ export default async function MeetingPage({ params }: PageProps<"/meetings/[date
         </div>
       )}
 
+      {/* "Check in now" appears by itself when a leader opens check-in. */}
+      {canAttend && !meeting.attended && !checkInOpen && (phase === "today" || phase === "live") && (
+        <RefreshEvery seconds={20} start={meeting.startsAt.toISOString()} end={meeting.endsAt.toISOString()} />
+      )}
       {checkInOpen && canAttend && !meeting.attended && meeting.checkInClosesAt && (
         <div className="mb-8 flex flex-wrap items-center gap-4 rounded-xl bg-sun-soft px-4 py-4 ring-1 ring-sun/50 sm:px-5">
           <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-xl bg-sun-strong text-on-sun">

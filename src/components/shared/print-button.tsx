@@ -3,7 +3,7 @@
 import { Printer } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-/** Opens the print window. The page it sits on brings its own print styles (see `../print`). */
+/** Opens the print window. The page it sits on brings its own print styles. */
 export function PrintButton({ label, ...props }: { label: string } & Omit<React.ComponentProps<typeof Button>, "children" | "onClick" | "type">) {
   return (
     <Button type="button" onClick={() => window.print()} {...props}>

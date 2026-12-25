@@ -72,7 +72,7 @@ export function DeskSkeleton() {
           {Array.from({ length: 3 }, (_, index) => (
             <div key={index} className="flex items-center gap-4 px-5 py-4">
               <Skeleton className="size-12 rounded-full" />
-              <div className="flex-1 space-y-2">
+              <div className="min-w-0 flex-1 space-y-2">
                 <Skeleton className="h-4 w-1/2" />
                 <Skeleton className="h-3 w-2/3" />
               </div>

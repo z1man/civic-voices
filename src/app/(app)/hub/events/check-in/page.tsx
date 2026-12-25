@@ -3,11 +3,12 @@ import Link from "next/link";
 import { CircleCheck, Clock3, Smartphone, UserCheck } from "lucide-react";
 import { EmptyState } from "@/components/shared/empty-state";
 import { PageHeader } from "@/components/shared/page-header";
+import { RefreshAt } from "@/components/shared/refresh-at";
+import { RefreshEvery } from "@/components/shared/refresh-every";
 import { Button } from "@/components/ui/button";
 import { can } from "@/lib/auth/permissions";
 import { requireUser } from "@/lib/auth/session";
 import { CheckInForm } from "@/modules/events/components/check-in-form";
-import { RefreshAt } from "@/modules/events/components/refresh-at";
 import { getOpenCheckIns } from "@/modules/events/queries";
 import { codeFromParam } from "@/modules/events/service";
 import { Countdown } from "@/modules/meetings/components/countdown";
@@ -92,6 +93,7 @@ export default async function EventCheckInPage({ searchParams }: PageProps<"/hub
             </li>
           </ul>
           <RefreshAt at={nextChange?.toISOString() ?? null} />
+          {open.length === 0 && <RefreshEvery seconds={20} />}
         </div>
       )}
     </>

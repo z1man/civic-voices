@@ -8,6 +8,7 @@ import {
   HandHeart,
   Hourglass,
   LibraryBig,
+  Lightbulb,
   MessageSquareHeart,
   Newspaper,
   Presentation,
@@ -97,6 +98,22 @@ export function libraryAttentionItems(library: { dueForCheck: number } | null): 
       description: "Open them and confirm they still work and still fit our members.",
       href: "/admin/resources?view=check",
       cta: "Check",
+    },
+  ];
+}
+
+/** Members' event ideas that nobody has answered. Ideas waiting for approval are in the moderation queue. */
+export function ideaAttentionItems(open: number): AttentionItem[] {
+  if (open === 0) return [];
+  return [
+    {
+      key: "ideas",
+      icon: Lightbulb,
+      tone: "sun",
+      title: `${plural(open, "event idea")} without an answer`,
+      description: "Members can vote for ideas. Plan the good ones, or say kindly why not.",
+      href: "/admin/events/ideas",
+      cta: "Answer",
     },
   ];
 }

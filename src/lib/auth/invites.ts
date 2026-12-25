@@ -1,5 +1,6 @@
 import "server-only";
 import { eq, sql } from "drizzle-orm";
+import { CLUB } from "@/config/club";
 import { db as defaultDb, type Database } from "@/db";
 import { invites } from "@/db/schema";
 import { normalizeInviteCode } from "@/lib/codes";
@@ -13,10 +14,10 @@ export type InviteProblem = "not_found" | "revoked" | "expired" | "used_up";
 export type InviteStatus = "active" | "revoked" | "expired" | "used_up";
 
 export const INVITE_PROBLEM_MESSAGES: Record<InviteProblem, string> = {
-  not_found: "We couldn't find that invite code. Check it with your club leader and try again.",
-  revoked: "That invite code is no longer active. Ask your club leader for a new one.",
-  expired: "That invite code has expired. Ask your club leader for a new one.",
-  used_up: "That invite code has already been used. Ask your club leader for a new one.",
+  not_found: `We couldn't find that invite code. Check it with ${CLUB.advisor.name} and try again.`,
+  revoked: `That invite code is no longer active. Ask ${CLUB.advisor.name} for a new one.`,
+  expired: `That invite code has expired. Ask ${CLUB.advisor.name} for a new one.`,
+  used_up: `That invite code has already been used. Ask ${CLUB.advisor.name} for a new one.`,
 };
 
 type InviteLike = Pick<InviteRow, "revokedAt" | "expiresAt" | "uses" | "maxUses">;

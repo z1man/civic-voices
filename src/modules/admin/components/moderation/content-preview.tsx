@@ -4,7 +4,7 @@ import { RelativeTime } from "@/components/shared/relative-time";
 import { StatusBadge } from "@/components/shared/status-badge";
 import { TEXT_FLAG_LABELS, type TextFlag } from "@/lib/moderation/filter";
 import type { ModerationItem } from "@/lib/moderation/types";
-import { countWords, plural } from "@/lib/text";
+import { countWords, plural, readableText } from "@/lib/text";
 import { cn } from "@/lib/utils";
 import { humanizeType } from "../../service";
 
@@ -15,8 +15,9 @@ export function flagLabel(flag: string): string {
 /** Longer than this, the text starts folded with a clear way to read all of it before deciding. */
 const FOLD_AT = 420;
 
-export function PreviewText({ text }: { text: string }) {
+export function PreviewText({ text: written }: { text: string }) {
   const style = "text-sm break-words whitespace-pre-line text-foreground/85";
+  const text = readableText(written);
   if (text.length <= FOLD_AT) return <p className={cn("mt-1", style)}>{text}</p>;
   return (
     <details className="group/text mt-1">

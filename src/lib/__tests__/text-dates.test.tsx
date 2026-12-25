@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { render } from "@testing-library/react";
 import { Markdown } from "@/components/shared/markdown";
 import { dueLabel, formatSpan, relativeDay, startsLabel, addMonths, isMonthKey, weekdayOf } from "../dates";
-import { countWords, extractHeadings, highlightSegments, limitNesting, plainText, safeAppPath, safeHttpsUrl, slugify, urlHost } from "../text";
+import { countWords, extractHeadings, highlightSegments, limitNesting, plainText, readableText, safeAppPath, safeHttpsUrl, slugify, urlHost } from "../text";
 import { parseSearchQuery } from "../search/types";
 import { csvResponse } from "../csv";
 
@@ -29,6 +29,12 @@ describe("links people type", () => {
     expect(slugify("Ωδή", "event")).toBe("event");
     expect(slugify("a".repeat(80))).toHaveLength(60);
   });
+});
+
+it("shows moderators a text without its marks, but every address exactly as it was written", () => {
+  expect(readableText("# Our *park*\n> **Two** lamps, see [the plan](https://example.org/_lamps_/plan)")).toBe("Our park\nTwo lamps, see the plan (https://example.org/_lamps_/plan)");
+  expect(readableText("**Look at https://example.org/__a__/b now** and http://example.org/*c*/d")).toBe("Look at https://example.org/__a__/b now and http://example.org/*c*/d");
+  expect(readableText("_See_ www.example.org/_a_/b or [this](//example.org/_a_/b)")).toBe("See www.example.org/_a_/b or this (//example.org/_a_/b)");
 });
 
 it("links a table of contents to the headings Markdown renders", () => {

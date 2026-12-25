@@ -55,7 +55,7 @@ export function IdeaCard({ idea, canVote, staff = false, highlight = false }: { 
         )}
         {idea.flags.length > 0 && (
           <p className="mt-2 text-xs text-sun-ink">
-            Our filter noticed: {idea.flags.map(flagLabel).join(", ")}.{idea.isOwn && " You can edit it out while a moderator takes a look."}
+            Our filter noticed: {idea.flags.map(flagLabel).join(", ")}.{idea.isOwn && (idea.status === "pending" ? " You can edit it out while a moderator takes a look." : " Edit it out and save it. Then a moderator looks at it again.")}
           </p>
         )}
         {idea.staffNote && (

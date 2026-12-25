@@ -74,7 +74,7 @@ export default async function ReviewPostPage({ params }: PageProps<"/admin/blog/
         emoji={post.coverEmoji}
         tone={post.tone}
         breadcrumb={[{ label: "Blog review", href: "/admin/blog" }, { label: post.title }]}
-        description={REVIEWER_STATUS[post.status]}
+        description={post.status === "changes_requested" && !post.reviewNote ? "Taken down. It's back with the writer." : REVIEWER_STATUS[post.status]}
         actions={<BlogStatusBadge status={post.status} className="h-7 px-2.5 text-sm" />}
       />
 

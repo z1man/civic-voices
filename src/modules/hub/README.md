@@ -7,10 +7,11 @@ Milestones **M1** (core) and **M6** (new layout). Owns `src/app/(app)/hub/**` ex
 
 | Route | What it is |
 | --- | --- |
-| `/hub` | Dashboard, in the order a member needs things: greeting in club time → consent explainer (parent permission pending) → **Happening now** banner → next club meeting + **Your week** (next 7 days from every calendar source) → `top` widgets (announcements) → `main` and `rail` widgets → **Your progress** (private level, streak and next badge) → notifications → "Everything in the club" (`APP_NAV`, live modules only). Handles `?welcome=1` (3-step onboarding dialog), `?denied=1` (toast) and `?passwordChanged=1` (toast), then removes the flag from the URL. Claims the once-a-day check-in reward. |
-| `/hub/achievements` | Badge catalog (earned / locked with how-to-earn, only badges that can be earned today), level ladder, ways to earn XP (live `REWARDS` amounts), private XP history from the ledger. |
+| `/hub` | Dashboard, in the order a member needs things: greeting in club time → consent explainer (parent permission pending) → **Happening now** banner → next club meeting + **Your week** (next 7 days from every calendar source) → `top` widgets (announcements) → `main` and `rail` widgets → **Your progress** (private level, streak and next badge) → notifications → "Everything in the club" (`APP_NAV`, live modules only). Handles `?welcome=1` (3-step onboarding dialog; guests see what is open to them), `?denied=1` (toast) and `?passwordChanged=1` (toast), then removes the flag from the URL. Claims the once-a-day check-in reward. |
+| `/hub/achievements` | Badge catalog (earned / locked with how-to-earn, only badges that can be earned today), level ladder, every way to earn XP in groups (live `REWARDS` amounts), private XP history from the ledger. |
 | `/hub/notifications` | Full list grouped by club day, All / Unread filter (`?filter=unread`), mark one / mark all read (optimistic), keyset "Show older" pagination (`?before=<notification id>`). |
 | `/hub/settings` | Display name + avatar (`AvatarPicker`), leaderboard opt-in, theme, link to `/change-password`, account info (username, role, grade, consent status, member since), privacy note. `#avatar` anchors the picker. |
+| `/hub/help` | Short answers for the viewer's role (`help.ts`), searchable, each with a link to its task in the user guide. |
 | `/u/[username]` | Members-only profile: avatar, display name, @username, role, grade, joined date, badges. Level/XP/streak/recent XP only for the member themselves and admins (`users.manage`). Paused accounts 404 for everyone but admins. Never shows emails. |
 
 Every route has a `loading.tsx` skeleton; `/u/[username]` has a `not-found.tsx` that renders inside the shell.
@@ -30,6 +31,8 @@ No tables of its own (`schema.ts` is intentionally empty). Reads/writes the shar
 | `queries.ts` | Server-only DAL: `getHubDashboard`, `getAchievements`, `listNotificationsPage`, `getHubSettings`, `findPublicProfile`/`getPublicProfile` (cached), `getProfileView` (decides what a viewer may see), `hasClaimedDailyVisit`. |
 | `profile.ts` | Server-only write services: `saveProfile` (sign-up display-name rules + word filter, avatar allow-list, audit on name change), `setLeaderboardPreference`, `claimDailyVisit`. |
 | `actions.ts` | Server Actions: `updateProfileAction`, `setLeaderboardOptInAction`, `claimDailyVisitAction`. |
+| `shell.ts` | `getShell(user)`: what the frame around the members' pages shows (bell, banner, numbers), with a fingerprint (`state`). `/api/pulse` answers with it, and `KeepFresh` refreshes the page when it changed. |
+| `help.ts` | The help topics by role, and `HelpBrowser`'s search. |
 | `widgets.tsx` | `HUB_WIDGETS` / `PROFILE_WIDGETS` registries + renderers (see below). |
 | `seed.ts` | Dev only: gives the demo accounts the "Welcome Aboard" badge real members get at sign-up (idempotent). |
 

@@ -13,6 +13,7 @@ import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
+import { CLUB } from "@/config/club";
 import { cn } from "@/lib/utils";
 import { createFeedbackAction, type CreateFeedbackState } from "../actions";
 import { FEEDBACK_KIND_META, FEEDBACK_KINDS, FEEDBACK_LIMITS, type FeedbackKind } from "../constants";
@@ -175,8 +176,8 @@ export function FeedbackForm({ pagePath, defaultKind = "bug", onSuccess, onCance
         <p>
           <span className="font-semibold">Private.</span> Only you, the club advisor, and the{" "}
           <span className="inline-flex items-baseline gap-1 font-medium"><Bot aria-hidden className="size-3.5 self-center" />AI dev assistant</span>{" "}
-          that helps build this site can read it. Please leave out personal details like your full name, address, or phone number. To report a post
-          or a person, use the <span className="font-medium">Report</span> button on it instead.
+          that helps build this site can read it. Please leave out personal details like your full name, address, or phone number. To report a post,
+          use the <span className="font-medium">Report</span> button on it instead. If it&apos;s about a person, talk to {CLUB.advisor.name}.
         </p>
       </div>
 

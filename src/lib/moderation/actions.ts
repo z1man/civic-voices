@@ -2,9 +2,7 @@
 
 import { z } from "zod";
 import { fail, ok, type ActionResult } from "@/lib/actions";
-import { rolesWith } from "@/lib/auth/permissions";
 import { getCurrentUser } from "@/lib/auth/session";
-import { notifyRoles } from "@/lib/notifications";
 import { rateLimit } from "@/lib/rate-limit";
 import { getModerationSource } from "@/modules/moderation-sources";
 import { fileReport } from "./queue";
@@ -49,13 +47,5 @@ export async function createReportAction(input: {
   if (!limit.ok) return fail("You've sent a lot of reports recently. A moderator will look at them soon — please try again later.");
 
   const report = await fileReport({ reporterId: user.id, targetType, targetId, reason, details });
-  if (!report.duplicate) {
-    const label = REPORT_REASONS.find((r) => r.id === reason)?.label ?? reason;
-    await notifyRoles(
-      rolesWith("content.moderate"),
-      { type: "report", title: "New report to review", body: label, href: "/admin/reports", emoji: "triangular-flag" },
-      { exceptUserId: user.id },
-    );
-  }
   return ok({ id: report.id }, "Thanks for letting us know. A moderator will take a look — your report is private.");
 }

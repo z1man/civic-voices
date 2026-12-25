@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
+import { plural } from "@/lib/text";
 import { TABLE_TOPICS, TOPIC_CATEGORIES, TOPIC_LEVELS, type TableTopic } from "../content";
 import { drawTopic } from "../service";
 
@@ -59,7 +60,7 @@ export function TopicDeck() {
                 <Badge variant="outline">{TOPIC_CATEGORIES[current.category]}</Badge>
                 <Badge variant="outline">{TOPIC_LEVELS[current.level]}</Badge>
               </div>
-              <Bracketed tone="teal"><p className="mx-auto max-w-3xl text-center font-display text-2xl leading-snug sm:text-3xl">{current.prompt}</p></Bracketed>
+              <Bracketed tone="teal" className="mx-auto block w-fit"><p className="mx-auto max-w-3xl text-center font-display text-2xl leading-snug sm:text-3xl">{current.prompt}</p></Bracketed>
               <p className="text-center text-sm">One clear point. One example. One memorable closing line.</p>
             </div>
           ) : (
@@ -76,7 +77,7 @@ export function TopicDeck() {
         </Button>
         {current && <Button asChild size="lg" variant="secondary"><Link href={`/speech/timer?topic=${current.id}`}>Try it with the timer<ArrowRight aria-hidden /></Link></Button>}
       </div>
-      <p role="status" className="text-center text-sm text-muted-foreground">{notice || `${seen.length} cards explored this visit. No repeats until you reset, even when you change categories.`}</p>
+      <p role="status" className="text-center text-sm text-muted-foreground">{notice || `${plural(seen.length, "card")} explored this visit. No repeats until you reset, even when you change categories.`}</p>
       <p className="mx-auto max-w-2xl text-center text-sm leading-relaxed text-muted-foreground">A prompt is an invitation, not a demand. Skip anything you would rather not answer. Use made-up examples instead of sharing personal details.</p>
     </div>
   );

@@ -30,13 +30,22 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
       title="Welcome back"
       description="Sign in with the username and password you chose when you joined."
       footer={
-        <p>
-          New here? Joining is by invite —{" "}
-          <Link href="/signup" className="font-medium text-primary underline underline-offset-4">
-            create your account with a code
-          </Link>
-          .
-        </p>
+        <>
+          <p>
+            New here? Joining is by invite —{" "}
+            <Link href="/signup" className="font-medium text-primary underline underline-offset-4">
+              create your account with a code
+            </Link>
+            .
+          </p>
+          <p>
+            Need help? The{" "}
+            <Link href="/guide" className="font-medium text-primary underline underline-offset-4">
+              user guide
+            </Link>{" "}
+            shows every step.
+          </p>
+        </>
       }
     >
       {created ? (

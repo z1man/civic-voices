@@ -156,6 +156,7 @@ export function HubDashboardView({ user, data, now, arrival }: HubDashboardViewP
         name={greeting.name}
         avatar={user.avatar}
         consentPending={user.consentStatus === "pending"}
+        guest={!earns}
       />
       {data.canClaimDaily && <DailyCheckIn quiet={arrival.welcome} />}
     </>

@@ -1,10 +1,11 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowDown, ArrowUp, LoaderCircle, Plus, Save, Trash2 } from "lucide-react";
 import { z } from "zod";
 import { FormMessage } from "@/components/shared/form-message";
+import { useUnsavedText } from "@/components/shared/unsaved-guard";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -146,8 +147,26 @@ export function QuizEditor({ initial, allowed = true }: { initial?: HostQuiz & {
     initial?.questions.map((question) => ({ key: question.id, content: question })) ??
     [{ key: "first-question", content: blankQuestion("single") }]);
   const [result, setResult] = useState<ActionResult<{ id: string; slug: string }> | null>(null);
+  const formRef = useRef<HTMLFormElement>(null);
+  useUnsavedText(formRef, result);
   const [pending, startTransition] = useTransition();
+  const added = useRef<string | null>(null);
   const emojis = [...new Set([initial?.emoji ?? "clipboard", "clipboard", "microphone", "memo", "books", "newspaper", "classical-building", "handshake"])];
+
+  function addQuestion() {
+    added.current = crypto.randomUUID();
+    const question = { key: added.current, content: blankQuestion("single") };
+    setQuestions((current) => [...current, question]);
+  }
+
+  // Show the new question, ready to type.
+  useEffect(() => {
+    if (!added.current) return;
+    const card = document.getElementById(`question-${added.current}`);
+    added.current = null;
+    card?.scrollIntoView({ block: "start" });
+    card?.querySelector("textarea")?.focus({ preventScroll: true });
+  }, [questions]);
 
   function move(index: number, direction: -1 | 1) {
     setQuestions((current) => {
@@ -160,7 +179,7 @@ export function QuizEditor({ initial, allowed = true }: { initial?: HostQuiz & {
   }
 
   return (
-    <form className="space-y-6" onSubmit={(event) => {
+    <form ref={formRef} className="space-y-6" onSubmit={(event) => {
       event.preventDefault();
       const form = new FormData(event.currentTarget);
       const parsed = quizDefinitionSchema.safeParse({
@@ -226,13 +245,10 @@ export function QuizEditor({ initial, allowed = true }: { initial?: HostQuiz & {
           </label>
         </div>
         <section aria-labelledby="quiz-questions">
-          <div className="mb-4 flex items-center justify-between gap-3"><h2 id="quiz-questions" className="font-display text-2xl">Questions <span className="text-muted-foreground">({questions.length})</span></h2>
-            <Button type="button" variant="outline" disabled={questions.length >= 30} onClick={() => setQuestions((current) =>
-              [...current, { key: crypto.randomUUID(), content: blankQuestion("single") }])}><Plus aria-hidden />Add question</Button>
-          </div>
+          <h2 id="quiz-questions" className="mb-4 font-display text-2xl">Questions <span className="text-muted-foreground">({questions.length})</span></h2>
           <div className="space-y-5">
             {questions.map((entry, index) => (
-              <article key={entry.key} className="rounded-2xl bg-card p-5 shadow-xs ring-1 ring-border sm:p-6">
+              <article key={entry.key} id={`question-${entry.key}`} className="scroll-mt-24 rounded-2xl bg-card p-5 shadow-xs ring-1 ring-border sm:p-6">
                 <div className="mb-5 flex items-center justify-between gap-3">
                   <h3 className="font-display text-lg">Question {index + 1}</h3>
                   <div className="flex gap-1">
@@ -248,6 +264,7 @@ export function QuizEditor({ initial, allowed = true }: { initial?: HostQuiz & {
               </article>
             ))}
           </div>
+          <Button type="button" variant="outline" size="lg" className="mt-5" disabled={questions.length >= 30} onClick={addQuestion}><Plus aria-hidden />Add question</Button>
         </section>
         <Button type="submit" size="lg" disabled={pending || !allowed} aria-busy={pending}>
           {pending ? <LoaderCircle aria-hidden className="animate-spin motion-reduce:animate-none" /> : <Save aria-hidden />}

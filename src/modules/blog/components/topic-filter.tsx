@@ -13,7 +13,7 @@ export function TopicFilter({
 }) {
   const chips = [{ id: null, label: "All posts", count: total, href: "/blog" }, ...topics.map((topic) => ({ ...topic, href: `/blog?tag=${topic.id}` }))];
   return (
-    <nav aria-label="Filter posts by topic" className="relative -mx-4 overflow-x-auto px-4 py-1 sm:mx-0 sm:px-0">
+    <nav aria-label="Filter posts by topic" className="max-sm:fade-more-x relative -mx-4 overflow-x-auto px-4 py-1 sm:mx-0 sm:px-0">
       <ul className="flex w-max items-center gap-2 sm:w-auto sm:flex-wrap">
         {chips.map((chip) => {
           const current = chip.id === active;

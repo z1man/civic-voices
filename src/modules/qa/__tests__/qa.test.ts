@@ -191,6 +191,13 @@ describe("permissions", () => {
     expect(await getQuestionForEdit(asker, question.id)).toMatchObject({ id: question.id, tags: ["writing"] });
   });
 
+  it("tells authors what the safety filter noticed, so that they can take it out", async () => {
+    const member = await createTestUser(t.db);
+    const { id } = await ask(member, { body: PII });
+    expect((await getQuestion(member, id))?.flags).toContain("phone");
+    expect(await getQuestion(await createTestUser(t.db), id)).toBeNull();
+  });
+
   it("returns real authors to the queue and stops student leaders from moderating their own posts", async () => {
     const leader = await createTestUser(t.db, { role: "leader" });
     const otherLeader = await createTestUser(t.db, { role: "leader" });

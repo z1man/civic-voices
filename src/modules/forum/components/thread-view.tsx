@@ -126,7 +126,7 @@ export function ThreadArticle({ thread, viewer }: { thread: ThreadDetail; viewer
           noun="this discussion"
         />
         <div className="ml-auto flex items-center gap-0.5">
-          <ReportButton targetType={FORUM_THREAD_TYPE} targetId={thread.id} noun="discussion" />
+          {!isAuthor && <ReportButton targetType={FORUM_THREAD_TYPE} targetId={thread.id} noun="discussion" />}
           <ThreadMenu
             threadId={thread.id}
             title={thread.title}
@@ -178,14 +178,16 @@ export function ReplyCard({
           reply.status === "pending" && PENDING_RING,
         )}
       >
-        <header className="flex flex-wrap items-center justify-between gap-2">
+        <header className="flex flex-wrap items-center gap-x-2 gap-y-1">
           <UserChip user={reply.author} size="sm" showRole>
             {isOriginalPoster && (
               <span className="rounded-full bg-secondary px-1.5 py-px text-[0.6875rem] leading-4 font-semibold text-secondary-foreground">
                 Author
               </span>
             )}
-            <span aria-hidden>·</span>
+          </UserChip>
+          <p className="flex flex-wrap items-center gap-x-1.5 text-sm text-muted-foreground">
+            <span aria-hidden className="max-sm:hidden">·</span>
             <RelativeTime date={reply.createdAt} />
             {reply.editedAt && (
               <>
@@ -193,14 +195,19 @@ export function ReplyCard({
                 <EditedMark date={reply.editedAt} />
               </>
             )}
-          </UserChip>
-          {reply.status !== "published" && <StatusBadge status={reply.status} />}
+          </p>
+          {reply.status !== "published" && (
+            <span className="ml-auto">
+              <StatusBadge status={reply.status} />
+            </span>
+          )}
         </header>
         <VisibilityNote status={reply.status} flags={reply.flags} isAuthor={isAuthor} noun="reply" />
         <ReplyFrame
           replyId={reply.id}
           status={reply.status}
           authorName={reply.author.displayName}
+          isOwn={isAuthor}
           editableBody={isAuthor ? reply.body : undefined}
           canEdit={isAuthor && can(viewer, "content.post") && threadOpen && !thread.locked}
           canDelete={isAuthor}

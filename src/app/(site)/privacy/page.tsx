@@ -46,7 +46,7 @@ const VISIBILITY: { what: string; who: string }[] = [
     what: "Class assignments, scores, feedback, and class attendance",
     who: `You, the teachers of that class, and ${advisor.name}. Classmates only see that you're in the class`,
   },
-  { what: "Quiz scores and course progress", who: `Only you. ${advisor.name} sees totals, such as how many lessons you finished` },
+  { what: "Quiz scores and course progress", who: `Only you. ${advisor.name} sees totals, such as how many lessons you finished. The host of a live quiz sees how its players did` },
   { what: "Meeting attendance", who: `You, ${advisor.name}, and the student leaders` },
   { what: "Volunteer hours", who: `You and ${advisor.name}` },
   { what: "Speech logs and the feedback on them", who: "You, the classmates you invite, and the club's moderators" },
@@ -203,12 +203,13 @@ export default function PrivacyPage() {
           <PolicySection id="under-13" number={4} title="Students under 13" emoji="people-hugging" tone="berry">
             <p>
               When a student tells us they&apos;re under 13, their account starts with parent permission <strong>pending</strong>. They
-              can read and learn right away, but posting stays off until {advisor.name} confirms that a parent or guardian has
-              given permission.
+              can read and learn right away, but posting and turning in class work stay off until {advisor.name} has the permission
+              of a parent or guardian in writing.
             </p>
             <p>
               Parents and guardians can{" "}
-              <a href={advisorMailto("Parent permission")}>email {advisor.name}</a> to give permission or to ask questions at any time.
+              <a href={advisorMailto("Parent permission")}>email {advisor.name}</a> ({advisor.email}) or send a signed note to give
+              permission. They can also ask questions, or take the permission back, at any time.
             </p>
           </PolicySection>
 

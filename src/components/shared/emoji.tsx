@@ -17,6 +17,8 @@ export type EmojiProps = {
 };
 
 const ASCII = /^[\x20-\x7e]*$/;
+/** Nearly black pictures, which would disappear on a dark page. */
+const LIGHTER_IN_THE_DARK: ReadonlySet<string> = new Set(["busts"]);
 
 /**
  * A Microsoft Fluent Emoji 3D image (MIT). Server- and client-safe.
@@ -56,7 +58,7 @@ export function Emoji({ name, size = 32, decorative = false, label, priority = f
       draggable={false}
       loading={priority ? "eager" : "lazy"}
       fetchPriority={priority ? "high" : undefined}
-      className={cn("inline-block shrink-0 object-contain select-none", className)}
+      className={cn("inline-block shrink-0 object-contain select-none", LIGHTER_IN_THE_DARK.has(name) && "dark:brightness-[5.5] dark:saturate-[0.35]", className)}
     />
   );
 }

@@ -16,6 +16,7 @@ import { JoinBand } from "@/modules/site/components/join-band";
 import { JsonLd } from "@/modules/site/components/json-ld";
 import { PillarsSection } from "@/modules/site/components/pillars-section";
 import { SafetyPromise } from "@/modules/site/components/safety-promise";
+import { listPublicMeetings } from "@/modules/site/meetings";
 import { getMeetingSchedule, getNextMeeting } from "@/modules/site/schedule";
 import { organizationJsonLd } from "@/modules/site/seo";
 
@@ -35,15 +36,16 @@ async function orEmpty<T>(name: string, list: Promise<T[]>): Promise<T[]> {
 
 export default async function HomePage() {
   const now = new Date();
-  const [viewer, courses, events, news, posts] = await Promise.all([
+  const [viewer, meetings, courses, events, news, posts] = await Promise.all([
     getCurrentUser(),
+    listPublicMeetings(now),
     orEmpty("courses", listPublicCourses()),
     orEmpty("events", listPublicEvents({ limit: 3, now })),
     orEmpty("news", listPublicNews({ limit: 3, now })),
     orEmpty("blog posts", listPublishedPosts({ limit: 3 })),
   ]);
-  const schedule = getMeetingSchedule(now);
-  const next = getNextMeeting(now);
+  const schedule = getMeetingSchedule(now, meetings);
+  const next = getNextMeeting(now, meetings);
   const signedIn = Boolean(viewer);
 
   return (

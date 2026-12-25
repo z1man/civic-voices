@@ -14,6 +14,7 @@ import { Input } from "@/components/ui/input";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Spinner } from "@/components/ui/spinner";
+import { CLUB } from "@/config/club";
 import { signUpWithInviteAction } from "@/lib/auth/actions";
 import { DEFAULT_AVATAR, type AvatarConfig } from "@/lib/auth/types";
 import { DISPLAY_NAME_MAX, GRADES, PASSWORD_MIN, USERNAME_MAX, USERNAME_MIN } from "@/lib/auth/validation";
@@ -56,7 +57,7 @@ export function SignupForm({ initialCode }: { initialCode?: string }) {
             className="h-10 font-mono tracking-wider uppercase"
           />
           <FieldError id="su-inviteCode-error">{err("inviteCode")}</FieldError>
-          <FieldDescription id="su-inviteCode-help">From a club leader or the advisor. Joining is invite-only.</FieldDescription>
+          <FieldDescription id="su-inviteCode-help">You get it from {CLUB.advisor.name}, the club&apos;s advisor. Joining is invite-only.</FieldDescription>
         </Field>
       </FormSection>
 

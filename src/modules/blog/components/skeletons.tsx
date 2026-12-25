@@ -24,7 +24,7 @@ export function BlogIndexSkeleton() {
       <div className="border-b border-border/70">
         <Container className="flex items-center gap-5 pt-12 pb-12 sm:pt-16 sm:pb-14">
           <Skeleton className="size-16 shrink-0 rounded-2xl sm:size-20" />
-          <div className="flex-1 space-y-3">
+          <div className="min-w-0 flex-1 space-y-3">
             <Skeleton className="h-3 w-16" />
             <Skeleton className="h-10 w-96 max-w-[85%]" />
             <Skeleton className="h-4 w-[30rem] max-w-[90%]" />
@@ -82,8 +82,8 @@ export function StudioSkeleton({ editor = false }: { editor?: boolean }) {
     <div aria-busy="true" aria-live="polite" className="animate-in duration-300 fade-in">
       <span className="sr-only">Loading…</span>
       <div className="mb-8 flex items-center gap-5 border-b border-border/80 pb-8 sm:mb-10">
-        <Skeleton className="size-14 rounded-2xl sm:size-16" />
-        <div className="flex-1 space-y-3">
+        <Skeleton className="size-14 shrink-0 rounded-2xl sm:size-16" />
+        <div className="min-w-0 flex-1 space-y-3">
           <Skeleton className="h-3 w-24" />
           <Skeleton className="h-8 w-72 max-w-[70%]" />
           <Skeleton className="h-4 w-96 max-w-[85%]" />
@@ -112,7 +112,7 @@ export function StudioSkeleton({ editor = false }: { editor?: boolean }) {
             {Array.from({ length: 4 }, (_, i) => (
               <div key={i} className="flex items-center gap-4 px-5 py-4">
                 <Skeleton className="size-11 rounded-xl" />
-                <div className="flex-1 space-y-2">
+                <div className="min-w-0 flex-1 space-y-2">
                   <Skeleton className="h-4 w-1/2" />
                   <Skeleton className="h-3 w-1/3" />
                 </div>

@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { RotateCw } from "lucide-react";
 import { getFieldError } from "@/components/shared/form-message";
 import { MarkdownEditor } from "@/components/shared/markdown-editor";
-import { UnsavedGuard } from "@/components/shared/unsaved-guard";
+import { useUnsavedChanges } from "@/components/shared/unsaved-guard";
 import { Button } from "@/components/ui/button";
 import { useServerAction } from "@/hooks/use-server-action";
 import { saveRecapAction } from "../../actions";
@@ -32,6 +32,7 @@ export function RecapForm({
   const { pending, result, run } = useServerAction<{ version: number }>();
   useFocusInvalid(result, form);
   const dirty = text !== saved;
+  useUnsavedChanges(dirty, reloading);
   const conflict = getFieldError(result, "version") === "conflict";
   const posted = saved.trim() !== "";
   const removing = posted && text.trim() === "";
@@ -105,7 +106,6 @@ export function RecapForm({
           </BusyButton>
         )}
       </SaveBar>
-      <UnsavedGuard dirty={dirty} off={reloading} />
     </form>
   );
 }

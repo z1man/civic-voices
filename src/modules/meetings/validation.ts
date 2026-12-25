@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { shortCodeHelp } from "@/lib/codes";
 import {
   CHECK_IN_CODE_PATTERN,
   CHECK_IN_DURATIONS,
@@ -57,11 +58,12 @@ export const rsvpSchema = z.object({
 });
 export type RsvpInput = z.infer<typeof rsvpSchema>;
 
+const codeHelp = (issue: { input?: unknown }) => shortCodeHelp(issue.input, "the screen");
 export const checkInSchema = z.object({
   code: z
-    .string({ error: "Enter the 6-character code from the screen." })
+    .string({ error: codeHelp })
     .transform((value) => normalizeCheckInCode(value))
-    .pipe(z.string().regex(CHECK_IN_CODE_PATTERN, { error: "Enter the 6-character code from the screen." })),
+    .pipe(z.string().regex(CHECK_IN_CODE_PATTERN, { error: codeHelp })),
 });
 
 export const specialMeetingSchema = z

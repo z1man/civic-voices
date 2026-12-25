@@ -45,6 +45,8 @@ export function QuestionForm({ mode, id, defaultValues, defaultTag, about, cance
   const [title, setTitle] = useState(defaultValues?.title ?? "");
   const [tags, setTags] = useState<QaTag[]>(defaultValues?.tags ?? (defaultTag ? [defaultTag] : []));
   const handled = useRef<QuestionFormState>(null);
+  // The page can refresh by itself between a lost answer and the next try. The same id then keeps it from being posted twice.
+  const [questionId] = useState(id);
 
   useEffect(() => {
     if (!state?.ok || handled.current === state) return;
@@ -66,7 +68,7 @@ export function QuestionForm({ mode, id, defaultValues, defaultTag, about, cance
 
   return (
     <form {...formProps} className="grid gap-7" noValidate>
-      <input type="hidden" name="id" value={id} />
+      <input type="hidden" name="id" value={questionId} />
       <FormMessage result={generalError} />
 
       <Field data-invalid={!!titleError || undefined}>

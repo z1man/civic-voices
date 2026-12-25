@@ -16,7 +16,7 @@ export async function MeetingsProfileWidget({ profile, canSeePrivate, isSelf }: 
   return (
     <HubSection
       id="profile-meetings"
-      eyebrow={isSelf ? "Only you can see this" : "Advisor view"}
+      eyebrow={isSelf ? "Only you and the club team can see this" : "Advisor view"}
       emoji="calendar"
       tone="coral"
       title="Meeting attendance"

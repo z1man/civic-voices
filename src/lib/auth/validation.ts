@@ -99,10 +99,11 @@ export const signUpSchema = z
     avatarEmoji: z.string().optional(),
     avatarColor: z.string().optional(),
   })
-  .superRefine((value, ctx) => {
-    if (value.grade !== null && value.ageBand !== "teen" && value.ageBand !== "under13") {
-      ctx.addIssue({ code: "custom", path: ["ageBand"], message: "Let us know if you're 13 or older." });
-    }
+  .refine((value) => value.grade === null || value.ageBand === "teen" || value.ageBand === "under13", {
+    path: ["ageBand"],
+    error: "Let us know if you're 13 or older.",
+    // Together with the problems of the other fields, as soon as there is a grade.
+    when: ({ value }) => typeof (value as { grade?: unknown }).grade === "number",
   })
   .transform((value) => ({
     ...value,

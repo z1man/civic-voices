@@ -4,12 +4,12 @@ import { MessageSquareText } from "lucide-react";
 import { EmptyState } from "@/components/shared/empty-state";
 import { PageHeader } from "@/components/shared/page-header";
 import { ReportButton } from "@/components/shared/report-button";
-import { StatusBadge } from "@/components/shared/status-badge";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { requireUser } from "@/lib/auth/session";
 import { formatClub } from "@/lib/time";
 import { PostingNotice } from "@/modules/speech/components/posting-notice";
+import { PrivateStatus } from "@/modules/speech/components/private-status";
 import { SpeechNav } from "@/modules/speech/components/speech-nav";
 import { listReviewInvitations } from "@/modules/speech/queries";
 
@@ -28,8 +28,8 @@ export default async function Page() {
       <div className="min-w-0 flex-1 space-y-2">
         <p className="text-xs text-muted-foreground">{invitation.speakerName} · @{invitation.speakerUsername} · {formatClub(invitation.spokenAt, "MMM d, yyyy")}</p>
         <h2 className="font-display text-xl font-semibold break-words"><Link href={`/speech/log/${invitation.logId}`} className="rounded hover:text-primary focus-visible:outline-2 focus-visible:outline-ring">{invitation.title}</Link></h2>
-        <div className="flex flex-wrap gap-2"><StatusBadge status={invitation.status} /><Badge variant="outline">{invitation.feedbackStatus ? "Review saved" : "Ready for your feedback"}</Badge></div>
-        {invitation.feedbackStatus && <p className="text-xs text-muted-foreground">Your feedback: <StatusBadge status={invitation.feedbackStatus} /></p>}
+        <div className="flex flex-wrap gap-2"><PrivateStatus status={invitation.status} /><Badge variant="outline">{invitation.feedbackStatus ? "Review saved" : "Ready for your feedback"}</Badge></div>
+        {invitation.feedbackStatus && <p className="text-xs text-muted-foreground">Your feedback: <PrivateStatus status={invitation.feedbackStatus} /></p>}
       </div>
       <div className="flex flex-wrap items-center gap-2">
         <Button asChild variant="outline" size="lg"><Link href={`/speech/log/${invitation.logId}`}>{invitation.feedbackStatus ? "Open my review" : "Review this speech"}</Link></Button>

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CalendarSync, CalendarX2, Download, LockKeyhole, Settings2, Ticket } from "lucide-react";
 import { EmptyState } from "@/components/shared/empty-state";
 import { PageHeader } from "@/components/shared/page-header";
+import { RefreshEvery } from "@/components/shared/refresh-every";
 import { Section } from "@/components/shared/section";
 import { Button } from "@/components/ui/button";
 import { can } from "@/lib/auth/permissions";
@@ -72,6 +73,10 @@ export default async function MeetingsPage() {
         }
       />
 
+      {/* "Check in now" appears by itself when a leader opens check-in. */}
+      {canAttend && next && !next.attended && !next.checkInOpen && (next.phase === "today" || next.phase === "live") && (
+        <RefreshEvery seconds={20} start={next.meeting.startsAt.toISOString()} end={next.meeting.endsAt.toISOString()} />
+      )}
       {next?.cancelledBefore.map((cancelled) => (
         <div key={cancelled.id} role="note" className="mb-5 flex items-start gap-3 rounded-xl bg-coral-soft px-4 py-3.5 text-sm ring-1 ring-coral/30">
           <CalendarX2 aria-hidden className="mt-0.5 size-4 shrink-0 text-coral-ink" />

@@ -19,9 +19,13 @@ export function InvitationManager({ logId, status, reviewers, requests, canPost 
 }) {
   const { state, pending, formProps } = useActionForm<RequestActionState>(requestSpeechFeedbackAction, null);
   const [search, setSearch] = useState("");
+  const [reviewerId, setReviewerId] = useState("");
   const active = requests.filter((request) => !request.revokedAt);
   const available = reviewers.filter((reviewer) => !active.some((request) => request.reviewerId === reviewer.id)
     && `${reviewer.displayName} ${reviewer.username}`.toLocaleLowerCase().includes(search.trim().toLocaleLowerCase()));
+  // Nobody is chosen once this person is invited or searched away. The browser would pick the next one on the list, and one
+  // more click would share the speech with someone the speaker didn't choose.
+  const chosen = available.some((reviewer) => reviewer.id === reviewerId) ? reviewerId : "";
   const canInvite = canPost && status === "published" && active.length < 5;
 
   return <div className="space-y-5">
@@ -50,7 +54,7 @@ export function InvitationManager({ logId, status, reviewers, requests, canPost 
         </div>
         <div className="space-y-2">
           <Label htmlFor="reviewer-id">Choose who can read this log</Label>
-          <NativeSelect id="reviewer-id" name="reviewerId" defaultValue="" required disabled={pending || !available.length}
+          <NativeSelect id="reviewer-id" name="reviewerId" value={chosen} onChange={(event) => setReviewerId(event.target.value)} required disabled={pending || !available.length}
             className="w-full [&_select]:h-10" aria-invalid={!!getFieldError(state, "reviewerId")} aria-describedby="reviewer-error">
             <NativeSelectOption value="" disabled>{available.length ? "Select a member…" : "No eligible members match"}</NativeSelectOption>
             {available.map((reviewer) => <NativeSelectOption key={reviewer.id} value={reviewer.id}>{reviewer.displayName} (@{reviewer.username})</NativeSelectOption>)}

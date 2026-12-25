@@ -9,6 +9,7 @@ import { can } from "@/lib/auth/permissions";
 import { requireUser } from "@/lib/auth/session";
 import { FilterChips } from "@/modules/admin/components/filter-chips";
 import { NoAccess } from "@/modules/admin/components/no-access";
+import { BlogFlash } from "@/modules/blog/components/blog-flash";
 import { ReviewPostList } from "@/modules/blog/components/review-post-list";
 import { REVIEW_FILTERS, type ReviewFilter } from "@/modules/blog/constants";
 import { countReviewPosts, isReviewFilter, listReviewPosts } from "@/modules/blog/queries";
@@ -59,6 +60,7 @@ export default async function BlogReviewPage({ searchParams }: PageProps<"/admin
 
   return (
     <>
+      <BlogFlash />
       <PageHeader
         title={nav.label}
         description="Read member posts before they go on the public blog. Publish them, send them back with a kind note, or decline."

@@ -95,7 +95,7 @@ describe("moderation queue", () => {
     const sources = [{ ...fakeSource([item("a", author.id, "pending", 5)]), approvedNotice: { title: "Your log was approved", body: "Still private." } }];
     await setContentStatus(leader, "test_post", "a", "published", undefined, { sources });
     const [notice] = await t.db.select().from(notifications).where(eq(notifications.userId, author.id));
-    expect(notice).toMatchObject({ title: "Your log was approved", body: "Still private.", href: "/test/a" });
+    expect(notice).toMatchObject({ title: "Your log was approved", body: "“Post a” · Still private.", href: "/test/a" });
   });
 
   it("resolves a report by hiding the item and closes the other open reports on it", async () => {
@@ -165,6 +165,26 @@ describe("evidence", () => {
     expect(await countOpenReports(leader, { sources })).toBe(0);
     await expect(resolveReport(leader, id, { outcome: "dismissed" }, { sources })).rejects.toThrow(UserFacingError);
     expect(await listReports(admin, {}, { sources })).toHaveLength(1);
+  });
+});
+
+describe("who hears about a new report", () => {
+  it("tells the moderators who can handle it, never the leader it is about", async () => {
+    const admin = await createTestUser(t.db, { role: "admin" });
+    const author = await createTestUser(t.db, { role: "leader" });
+    const colleague = await createTestUser(t.db, { role: "leader" });
+    const reporter = await createTestUser(t.db, { role: "leader" });
+    const sources = [fakeSource([item("mine", author.id, "published", 5)])];
+    const told = async () => (await t.db.delete(notifications).returning()).map((notice) => notice.userId).sort();
+
+    await fileReport({ reporterId: reporter.id, targetType: "test_post", targetId: "mine", reason: "unkind" }, { sources });
+    expect(await told()).toEqual([admin.id, colleague.id].sort());
+    // Sending the same report again tells nobody.
+    await fileReport({ reporterId: reporter.id, targetType: "test_post", targetId: "mine", reason: "unkind" }, { sources });
+    expect(await told()).toEqual([]);
+    // Nobody knows who wrote this, so it goes to the advisor only.
+    await fileReport({ reporterId: reporter.id, targetType: "gone_type", targetId: "x", reason: "unkind" }, { sources });
+    expect(await told()).toEqual([admin.id]);
   });
 });
 

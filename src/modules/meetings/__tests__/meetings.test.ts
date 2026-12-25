@@ -379,7 +379,7 @@ describe("staff meeting tools", () => {
     const leader = await createTestUser(t.db, { role: "leader" });
     const [going, maybe, no] = await Promise.all([createTestUser(t.db), createTestUser(t.db), createTestUser(t.db)]);
     const now = at("2027-01-04", "17:00");
-    await expect(sendReminder(leader, { meetingId: meeting.id }, { now })).rejects.toThrow("Nobody has RSVP'd");
+    await expect(sendReminder(leader, { meetingId: meeting.id }, { now })).rejects.toThrow("Nobody has answered");
     await setRsvp(going, { meetingId: meeting.id, response: "going" }, { now });
     await setRsvp(maybe, { meetingId: meeting.id, response: "maybe" }, { now });
     await setRsvp(no, { meetingId: meeting.id, response: "not_going" }, { now });
@@ -401,7 +401,10 @@ describe("hub and overview data", () => {
     await addMeeting("2027-01-05", { status: "cancelled", cancelReason: "Snow day" });
     const next = await addMeeting("2027-01-12");
     await addMeeting("2026-12-01");
+    await addMeeting("2026-12-24", { kind: "special", title: "Story practice" });
     const member = await createTestUser(t.db);
+    // Only the weekly meetings have a number.
+    expect(await getNextMeetingForUser(member, at("2026-12-20", "12:00"))).toMatchObject({ meeting: { title: "Story practice" }, number: null, total: 2 });
     const result = await getNextMeetingForUser(member, at("2027-01-04", "12:00"));
     expect(result).toMatchObject({ meeting: { id: next.id }, number: 2, total: 2, attended: false, checkInOpen: false });
     expect(result?.cancelledBefore.map((meeting) => meeting.date)).toEqual(["2027-01-05"]);
@@ -409,7 +412,7 @@ describe("hub and overview data", () => {
 
     const leader = await createTestUser(t.db, { role: "leader" });
     const overview = await getTermOverview(leader, { now: at("2027-01-04", "12:00") });
-    expect(overview.stats).toMatchObject({ total: 2, held: 1, cancelled: 1 });
+    expect(overview.stats).toMatchObject({ total: 3, held: 2, cancelled: 1 });
   });
 });
 

@@ -64,7 +64,7 @@ export type MeetingDetail = MemberMeeting & {
   agenda: string;
   minutes: string;
   myAttendance: { method: AttendanceMethod; checkedInAt: Date } | null;
-  /** 1-based position among held (non-cancelled) meetings, null when cancelled. */
+  /** 1-based position among the weekly meetings that take place; null when it's cancelled or a special one. */
   number: number | null;
   total: number;
 };
@@ -107,12 +107,12 @@ async function goingCounts(database: Database, meetingIds?: readonly string[]): 
   return new Map(rows.map((row) => [row.meetingId, Number(row.n)]));
 }
 
-/** Position of each held (non-cancelled) meeting in date order, and how many there are. */
+/** The number of each weekly meeting that takes place, in date order, and how many there are. Special ones have none. */
 async function heldPositions(database: Database): Promise<{ order: Map<string, number>; total: number }> {
   const rows = await database
     .select({ id: meetingsMeetings.id })
     .from(meetingsMeetings)
-    .where(eq(meetingsMeetings.status, "scheduled"))
+    .where(and(eq(meetingsMeetings.status, "scheduled"), eq(meetingsMeetings.kind, "regular")))
     .orderBy(asc(meetingsMeetings.date));
   return { order: new Map(rows.map((row, index) => [row.id, index + 1])), total: rows.length };
 }
@@ -187,8 +187,8 @@ export type NextMeetingForUser = {
   goingCount: number;
   checkInOpen: boolean;
   attended: boolean;
-  /** 1-based position among held meetings, and how many there are. */
-  number: number;
+  /** 1-based position among the weekly meetings that take place (null for a special one), and how many there are. */
+  number: number | null;
   total: number;
   /** Cancelled meetings that fall before this one (so the UI can say "no meeting on …"). */
   cancelledBefore: Pick<MeetingSummary, "id" | "date" | "title" | "startsAt" | "cancelReason">[];
@@ -235,7 +235,7 @@ export async function getNextMeetingForUser(
     goingCount: going.get(next.id) ?? 0,
     checkInOpen: isCheckInOpen(next, now),
     attended: !!attendance,
-    number: positions.order.get(next.id) ?? 1,
+    number: positions.order.get(next.id) ?? null,
     total: positions.total,
     cancelledBefore: upcoming
       .filter((meeting) => meeting.status === "cancelled" && meeting.startsAt.getTime() < next.startsAt.getTime())

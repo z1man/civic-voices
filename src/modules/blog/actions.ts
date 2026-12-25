@@ -170,8 +170,10 @@ export async function unpublishPostAction(input: { id: string; note?: string }):
   const parsed = parseForm(unpublishSchema, input);
   if (!parsed.success) return parsed.result;
   return perform(REVIEW_RATE, reviewers, async (user) => {
-    const { id, slug } = await unpublishPost(user, parsed.data);
+    const { id, slug, asked } = await unpublishPost(user, parsed.data);
     revalidateBlog({ id, slug });
+    // It is the writer's private draft now, so the page the reviewer is on doesn't exist anymore.
+    if (asked) redirect("/admin/blog?takendown=1");
     return ok(undefined, "Unpublished — the post is back with its writer.");
   });
 }

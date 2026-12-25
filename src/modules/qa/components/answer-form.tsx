@@ -21,6 +21,8 @@ export function AnswerForm(props: CreateProps | EditProps) {
   const { state, pending, formProps } = useActionForm<AnswerFormState>(editing ? updateAnswerAction : createAnswerAction, null);
   const handled = useRef<AnswerFormState>(null);
   const [posted, setPosted] = useState(0);
+  // The page can refresh by itself between a lost answer and the next try. The same id then keeps it from being posted twice.
+  const [draftId, setDraftId] = useState(editing ? "" : props.draftId);
   const onDone = editing ? props.onDone : undefined;
 
   useEffect(() => {
@@ -29,6 +31,7 @@ export function AnswerForm(props: CreateProps | EditProps) {
     if (state.data.status === "pending") toast.info(state.message ?? "Saved.");
     else toast.success(state.message ?? "Saved.");
     setPosted((count) => count + 1);
+    setDraftId(crypto.randomUUID());
     onDone?.();
   }, [state, onDone]);
 
@@ -45,7 +48,7 @@ export function AnswerForm(props: CreateProps | EditProps) {
       {editing ? <input type="hidden" name="id" value={props.answerId} /> : (
         <>
           <input type="hidden" name="questionId" value={props.questionId} />
-          <input type="hidden" name="id" value={props.draftId} />
+          <input type="hidden" name="id" value={draftId} />
         </>
       )}
       <FormMessage result={generalError} />

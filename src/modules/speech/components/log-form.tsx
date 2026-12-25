@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { LockKeyhole } from "lucide-react";
@@ -18,12 +18,14 @@ import type { LogInput } from "../validation";
 export function LogForm({ initial, today, editing = false }: { initial: LogInput; today: string; editing?: boolean }) {
   const router = useRouter();
   const { state, pending, formProps } = useActionForm<LogActionState>(editing ? updateSpeechLogAction : createSpeechLogAction, null);
+  // The page can refresh by itself between a lost answer and the next try. The same id then keeps it from being posted twice.
+  const [id] = useState(initial.id);
   useEffect(() => {
     if (state?.ok) router.push(`/speech/log/${state.data.id}`);
   }, [state, router]);
 
   return <form {...formProps} className="space-y-6 rounded-xl bg-card p-5 shadow-xs ring-1 ring-foreground/8 sm:p-6">
-    <input type="hidden" name="id" value={initial.id} />
+    <input type="hidden" name="id" value={id} />
     <div className="flex gap-3 rounded-xl bg-secondary p-4 text-sm leading-relaxed text-secondary-foreground">
       <LockKeyhole aria-hidden className="mt-0.5 size-5 shrink-0" />
       <p>{editing ? "Only you can edit this log. Changes are checked again before invited reviewers can read them." : "Private by default. After saving, you can choose up to five reviewers for this speech. Moderators can review content for safety."} No recordings, photos, or personal contact details.</p>

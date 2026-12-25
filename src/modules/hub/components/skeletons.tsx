@@ -16,7 +16,7 @@ function HeaderSkeleton() {
   return (
     <div aria-hidden className="mb-8 flex items-center gap-5 border-b border-border/80 pb-8 sm:mb-10">
       <Skeleton className="size-14 shrink-0 rounded-2xl sm:size-16" />
-      <div className="flex-1 space-y-3">
+      <div className="min-w-0 flex-1 space-y-3">
         <Skeleton className="h-3 w-28" />
         <Skeleton className="h-8 w-64 max-w-[75%]" />
         <Skeleton className="h-4 w-96 max-w-[85%]" />
@@ -35,7 +35,7 @@ function RowsSkeleton({ rows }: { rows: number }) {
       {Array.from({ length: rows }, (_, i) => (
         <div key={i} className="flex items-center gap-4 px-5 py-4">
           <Skeleton className="size-10 shrink-0 rounded-lg" />
-          <div className="flex-1 space-y-2">
+          <div className="min-w-0 flex-1 space-y-2">
             <Skeleton className="h-4 w-1/2" />
             <Skeleton className="h-3 w-1/3" />
           </div>
@@ -63,7 +63,7 @@ export function DashboardSkeleton() {
           <Skeleton className="mb-5 h-6 w-48" />
           <CardSkeleton className="flex gap-5">
             <Skeleton className="h-24 w-16 rounded-xl" />
-            <div className="flex-1 space-y-3">
+            <div className="min-w-0 flex-1 space-y-3">
               <Skeleton className="h-5 w-28 rounded-full" />
               <Skeleton className="h-7 w-56 max-w-full" />
               <Skeleton className="h-4 w-40" />
@@ -118,7 +118,7 @@ export function AchievementsSkeleton() {
               <Skeleton className="h-7 w-28" />
             </div>
           </div>
-          <div className="flex-1 space-y-3">
+          <div className="min-w-0 flex-1 space-y-3">
             <Skeleton className="h-2.5 w-full rounded-full" />
             <Skeleton className="h-8 w-72 max-w-full rounded-full" />
           </div>
@@ -128,8 +128,8 @@ export function AchievementsSkeleton() {
           <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
             {Array.from({ length: 6 }, (_, i) => (
               <CardSkeleton key={i} className="flex gap-4 p-4">
-                <Skeleton className="size-14 rounded-2xl" />
-                <div className="flex-1 space-y-2">
+                <Skeleton className="size-14 shrink-0 rounded-2xl" />
+                <div className="min-w-0 flex-1 space-y-2">
                   <Skeleton className="h-4 w-28" />
                   <Skeleton className="h-3 w-full" />
                   <Skeleton className="h-3 w-2/3" />

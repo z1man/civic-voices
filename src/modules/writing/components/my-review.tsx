@@ -6,6 +6,7 @@ import { Pencil, Trash2 } from "lucide-react";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { FormMessage, getFieldError } from "@/components/shared/form-message";
 import { StatusBadge } from "@/components/shared/status-badge";
+import { useUnsavedText } from "@/components/shared/unsaved-guard";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Spinner } from "@/components/ui/spinner";
@@ -43,6 +44,7 @@ function ReviewForm({
   const { pending, result, run } = useServerAction<{ id: string; status: ContentStatus }>();
   const form = useRef<HTMLFormElement>(null);
   const boxes = useRef<Partial<Record<ReviewField, HTMLTextAreaElement | null>>>({});
+  useUnsavedText(form, result);
 
   // After a refused send, go on at the first box that needs attention.
   useEffect(() => {

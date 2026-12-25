@@ -83,7 +83,7 @@ export function MeetingDetailsForm({
           aria-describedby={`${id}-location-hint`}
         />
         <FieldDescription id={`${id}-location-hint`}>
-          Shown to members. The public calendar only lists the club&apos;s usual location.
+          Shown to members. The public schedule only names the club&apos;s usual place.
         </FieldDescription>
         <FieldError>{error("location")}</FieldError>
       </Field>

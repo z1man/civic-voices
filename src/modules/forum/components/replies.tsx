@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { FormMessage, getFieldError } from "@/components/shared/form-message";
 import { MarkdownEditor } from "@/components/shared/markdown-editor";
 import { ReportButton } from "@/components/shared/report-button";
+import { useUnsavedText } from "@/components/shared/unsaved-guard";
 import { UserAvatar } from "@/components/shared/user-avatar";
 import { Button } from "@/components/ui/button";
 import {
@@ -56,6 +57,7 @@ export function ReplyForm({
   const formRef = useRef<HTMLFormElement>(null);
   const [body, setBody] = useState("");
   const [result, setResult] = useState<ReplyActionState>(null);
+  useUnsavedText(formRef, result);
   const [pending, startTransition] = useTransition();
 
   useEffect(() => {
@@ -124,6 +126,7 @@ export type ReplyFrameProps = {
   replyId: string;
   status: ContentStatus;
   authorName: string;
+  isOwn: boolean;
   /** Raw Markdown for editing — only passed to the reply's author. */
   editableBody?: string;
   canEdit: boolean;
@@ -140,6 +143,7 @@ export function ReplyFrame({
   replyId,
   status,
   authorName,
+  isOwn,
   editableBody,
   canEdit,
   canDelete,
@@ -172,7 +176,7 @@ export function ReplyFrame({
           noun={`${authorName}'s reply`}
         />
         <div className="ml-auto flex items-center gap-0.5">
-          <ReportButton targetType={FORUM_POST_TYPE} targetId={replyId} noun="reply" iconOnly className="size-10 sm:size-8" />
+          {!isOwn && <ReportButton targetType={FORUM_POST_TYPE} targetId={replyId} noun="reply" iconOnly className="size-10 sm:size-8" />}
           <ReplyMenu
             replyId={replyId}
             status={status}
@@ -194,6 +198,7 @@ function ReplyEditForm({ replyId, initial, onDone }: { replyId: string; initial:
   const formRef = useRef<HTMLFormElement>(null);
   const [body, setBody] = useState(initial);
   const [result, setResult] = useState<ReplyActionState>(null);
+  useUnsavedText(formRef, result);
   const [pending, startTransition] = useTransition();
 
   useEffect(() => {

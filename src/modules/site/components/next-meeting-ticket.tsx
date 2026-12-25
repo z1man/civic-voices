@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, CalendarPlus, Clock, MapPin } from "lucide-react";
 import { Emoji } from "@/components/shared/emoji";
-import { CLUB } from "@/config/club";
+import { formatTimeRange } from "@/lib/dates";
 import { formatClub } from "@/lib/time";
 import { cn } from "@/lib/utils";
 import { formatMeetingDate, termName, type NextMeeting } from "../schedule";
@@ -28,7 +28,6 @@ export type NextMeetingTicketProps = {
  */
 export function NextMeetingTicket({ next, level = 2, titleId = "next-meeting-title", className }: NextMeetingTicketProps) {
   const Heading = level === 2 ? "h2" : "h3";
-  const { schedule } = CLUB;
 
   if (!next) {
     return (
@@ -97,14 +96,15 @@ export function NextMeetingTicket({ next, level = 2, titleId = "next-meeting-tit
           <p className="mt-1.5 font-display text-xl leading-tight font-semibold tracking-tight text-balance min-[400px]:text-[1.375rem]">
             <time dateTime={meeting.start.toISOString()}>{formatMeetingDate(meeting, "long")}</time>
           </p>
+          {meeting.title && <p className="mt-1 text-sm font-semibold break-words">{meeting.title}</p>}
           <ul className="mt-1.5 space-y-0.5 text-sm">
             <li className="flex items-center gap-1.5">
               <Clock aria-hidden className="size-3.5 shrink-0" />
-              <span className="font-semibold">{schedule.timeLabel}</span>
+              <span className="font-semibold">{formatTimeRange(meeting.start, meeting.end)}</span>
             </li>
             <li className="flex items-center gap-1.5">
               <MapPin aria-hidden className="size-3.5 shrink-0" />
-              <span>{schedule.location}</span>
+              <span>{meeting.place ?? "Place shared with members"}</span>
             </li>
           </ul>
           <a

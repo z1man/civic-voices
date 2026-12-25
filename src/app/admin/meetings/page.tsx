@@ -33,7 +33,7 @@ const VIEWS: { view: AdminView; label: string }[] = [
 const EMPTY: Record<AdminView, { title: string; description: string }> = {
   upcoming: { title: "No more meetings this term", description: "Add a special meeting, or add next term's dates to the club schedule." },
   past: { title: "No meetings have happened yet", description: "After the first meeting, attendance and minutes show up here." },
-  all: { title: "No meetings yet", description: "Meetings from the club schedule appear after the database is seeded. You can add a special meeting any time." },
+  all: { title: "No meetings yet", description: "The weekly meetings aren't set up yet. You can add a special meeting any time." },
 };
 
 function Counts({ meeting, now }: { meeting: StaffMeetingRow; now: Date }) {

@@ -286,22 +286,50 @@ export function levelLadder(xp: number, through = 10): LadderStep[] {
   return steps;
 }
 
-/** Ways to earn XP, shown on the achievements page with live amounts from `REWARDS`. */
-export const XP_GUIDE: readonly { reason: RewardReason; module: ModuleId | null; label: string; emoji: EmojiName }[] = [
-  { reason: "daily_login", module: null, label: "Visit your hub (once a day)", emoji: "house" },
-  { reason: "meeting_attend", module: "meetings", label: "Check in at a club meeting", emoji: "calendar" },
-  { reason: "class_attend", module: "classes", label: "Attend a class session", emoji: "school" },
-  { reason: "assignment_submitted", module: "classes", label: "Turn in an assignment", emoji: "bookmark-tabs" },
-  { reason: "event_attend", module: "events", label: "Attend a club event", emoji: "ticket" },
-  { reason: "lesson_complete", module: "learn", label: "Finish a lesson", emoji: "open-book" },
-  { reason: "quiz_complete", module: "practice", label: "Finish a practice quiz", emoji: "clipboard" },
-  { reason: "daily_challenge", module: "practice", label: "Complete the daily challenge", emoji: "bullseye" },
-  { reason: "speech_logged", module: "speech", label: "Log a practice speech", emoji: "microphone" },
-  { reason: "writing_submitted", module: "writing", label: "Share a draft in the Writing Lab", emoji: "memo" },
-  { reason: "resource_shared", module: "resources", label: "Share a resource that gets approved", emoji: "books" },
-  { reason: "qa_answer_accepted", module: "qa", label: "Have your answer accepted", emoji: "light-bulb" },
-  { reason: "blog_published", module: "blog", label: "Get a blog post published", emoji: "newspaper" },
-  { reason: "volunteer_hours", module: "volunteer", label: "Volunteer (per approved hour)", emoji: "handshake" },
+type XpWay = { reason: RewardReason; module: ModuleId | null; label: string; emoji: EmojiName };
+
+/** Every way to earn XP, shown on the achievements page with live amounts from `REWARDS`. */
+export const XP_GUIDE: readonly { title: string; ways: readonly XpWay[] }[] = [
+  {
+    title: "Learning",
+    ways: [
+      { reason: "class_attend", module: "classes", label: "Come to a class session", emoji: "school" },
+      { reason: "assignment_submitted", module: "classes", label: "Turn in an assignment", emoji: "bookmark-tabs" },
+      { reason: "lesson_complete", module: "learn", label: "Finish a lesson", emoji: "open-book" },
+      { reason: "course_complete", module: "learn", label: "Finish a whole course", emoji: "graduation-cap" },
+      { reason: "quiz_complete", module: "practice", label: "Finish a practice quiz", emoji: "clipboard" },
+      { reason: "quiz_perfect", module: "practice", label: "Get every answer right (extra)", emoji: "hundred" },
+      { reason: "daily_challenge", module: "practice", label: "Finish the daily challenge (extra)", emoji: "bullseye" },
+      { reason: "live_quiz", module: "live", label: "Play in a live quiz", emoji: "high-voltage" },
+      { reason: "speech_logged", module: "speech", label: "Log a practice speech", emoji: "microphone" },
+      { reason: "writing_submitted", module: "writing", label: "Share a piece in the Writing Lab", emoji: "memo" },
+    ],
+  },
+  {
+    title: "Club life",
+    ways: [
+      { reason: "daily_login", module: null, label: "Visit your hub (once a day)", emoji: "house" },
+      { reason: "meeting_attend", module: "meetings", label: "Come to a club meeting", emoji: "calendar" },
+      { reason: "meeting_rsvp", module: "meetings", label: "Say if you're coming to a meeting", emoji: "raising-hands" },
+      { reason: "event_attend", module: "events", label: "Come to a club event", emoji: "confetti-ball" },
+      { reason: "event_register", module: "events", label: "Sign up for an event", emoji: "ticket" },
+      { reason: "volunteer_hours", module: "volunteer", label: "Volunteer (per approved hour)", emoji: "handshake" },
+    ],
+  },
+  {
+    title: "Sharing and helping",
+    ways: [
+      { reason: "blog_published", module: "blog", label: "Get a blog post published", emoji: "newspaper" },
+      { reason: "resource_shared", module: "resources", label: "Share a resource that gets approved", emoji: "books" },
+      { reason: "qa_answer_accepted", module: "qa", label: "Have your answer accepted", emoji: "light-bulb" },
+      { reason: "qa_answer", module: "qa", label: "Answer a question", emoji: "light-bulb" },
+      { reason: "qa_question", module: "qa", label: "Ask a question", emoji: "red-question-mark" },
+      { reason: "forum_post", module: "forum", label: "Start a discussion", emoji: "speech-balloon" },
+      { reason: "forum_reply", module: "forum", label: "Reply in a discussion", emoji: "speech-balloon" },
+      { reason: "feedback_given", module: "speech", label: "Give feedback on a speech", emoji: "writing-hand" },
+      { reason: "peer_review", module: "writing", label: "Give feedback on someone's writing", emoji: "writing-hand" },
+    ],
+  },
 ];
 
 // ---------------------------------------------------------------------------------------------
@@ -455,7 +483,7 @@ export function joinedLabel(date: Date): string {
 }
 
 export const CONSENT_LABELS: Record<ConsentStatus, { label: string; description: string }> = {
-  not_required: { label: "Not needed", description: "You're 13 or older, so you can post right away." },
+  not_required: { label: "Not needed", description: "You're 13 or older, so you can post without it." },
   pending: {
     label: "Waiting for a parent or guardian",
     description: "Ms. Liu confirms permission with your family before you can post. You can read and learn meanwhile.",

@@ -2,20 +2,23 @@
 
 import Link from "next/link";
 import { useEffect, useId, useState } from "react";
-import { ArrowRight, Search, X } from "lucide-react";
+import { ArrowRight, BookOpen, Search, X } from "lucide-react";
 import { Emoji } from "@/components/shared/emoji";
 import { EmptyState } from "@/components/shared/empty-state";
 import { Markdown } from "@/components/shared/markdown";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { parseSearchQuery } from "@/lib/search/types";
+import { CLUB } from "@/config/club";
+import { SEARCH_MIN } from "@/lib/search/types";
+import { meaningfulWords } from "@/lib/search/words";
 import { plural } from "@/lib/text";
 import { tone } from "@/lib/tones";
 import { cn } from "@/lib/utils";
 import { topicMatches, type HelpGroup, type HelpTopic } from "../help";
 
 const anchor = (id: string) => `help-${id}`;
+const LINK = "inline-flex items-center gap-1 font-semibold text-primary no-underline! underline-offset-4 hover:underline!";
 
 function Topic({ topic }: { topic: HelpTopic }) {
   return (
@@ -23,16 +26,19 @@ function Topic({ topic }: { topic: HelpTopic }) {
       <AccordionTrigger className="gap-4 py-4 text-base leading-snug font-semibold hover:no-underline">{topic.question}</AccordionTrigger>
       <AccordionContent className="pb-5">
         <Markdown source={topic.answer} size="sm" className="max-w-2xl" />
-        {topic.links && topic.links.length > 0 && (
-          <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-sm">
-            {topic.links.map((link) => (
-              <Link key={link.href} href={link.href} className="inline-flex items-center gap-1 font-semibold text-primary no-underline! underline-offset-4 hover:underline!">
-                {link.label}
-                <ArrowRight aria-hidden className="size-3.5" />
-              </Link>
-            ))}
-          </p>
-        )}
+        <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-sm">
+          {topic.links?.map((link) => (
+            <Link key={link.href} href={link.href} className={LINK}>
+              {link.label}
+              <ArrowRight aria-hidden className="size-3.5" />
+            </Link>
+          ))}
+          <Link href={`/guide/${topic.guide}`} className={LINK}>
+            <BookOpen aria-hidden className="size-3.5" />
+            Step by step
+            <span className="sr-only">: {topic.question}</span>
+          </Link>
+        </p>
       </AccordionContent>
     </AccordionItem>
   );
@@ -42,7 +48,7 @@ function Topic({ topic }: { topic: HelpTopic }) {
  * Help topics in collapsible groups with an instant filter. `topic` (from `?topic=`, e.g. a search result) starts
  * open and in view.
  */
-export function HelpBrowser({ groups, topic }: { groups: HelpGroup[]; topic: string | null }) {
+export function HelpBrowser({ groups, topic, canAsk }: { groups: HelpGroup[]; topic: string | null; canAsk: boolean }) {
   const [filter, setFilter] = useState("");
   const [toggled, setToggled] = useState<Record<string, boolean>>({});
   const inputId = useId();
@@ -51,7 +57,7 @@ export function HelpBrowser({ groups, topic }: { groups: HelpGroup[]; topic: str
     if (topic) document.getElementById(anchor(topic))?.scrollIntoView({ block: "center" });
   }, [topic]);
 
-  const terms = parseSearchQuery(filter)?.terms ?? [];
+  const terms = filter.trim().length < SEARCH_MIN ? [] : meaningfulWords(filter);
   const shown = groups
     .map((group) => ({ ...group, topics: terms.length ? group.topics.filter((item) => topicMatches(item, terms)) : group.topics }))
     .filter((group) => group.topics.length > 0);
@@ -92,10 +98,10 @@ export function HelpBrowser({ groups, topic }: { groups: HelpGroup[]; topic: str
           emoji="thinking-face"
           tone="sky"
           title="No answer for that yet"
-          description="Try other words, ask the club in Q&A, or send us feedback so we can add it."
+          description={canAsk ? "Try other words, ask the club in Q&A, or send us feedback so we can add it." : `Try other words, look in the user guide, or ask ${CLUB.advisor.name}.`}
           action={
             <Button asChild>
-              <Link href="/qa/ask">Ask a question</Link>
+              <Link href={canAsk ? "/qa/ask" : "/guide"}>{canAsk ? "Ask a question" : "Open the user guide"}</Link>
             </Button>
           }
         />

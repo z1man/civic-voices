@@ -42,7 +42,7 @@ export function QaSearchForm({ params }: { params: QaListParams }) {
 /** All / Unanswered / Answered / Mine with live counts for the current topic + search. */
 export function QaFilterChips({ params, counts }: { params: QaListParams; counts: QaCounts }) {
   return (
-    <nav aria-label="Show questions" className="relative -mx-1 overflow-x-auto px-1 py-1">
+    <nav aria-label="Show questions" className="fade-more-x relative -mx-1 overflow-x-auto px-1 py-1">
       <ul className="flex w-max items-center gap-1.5">
         {QA_FILTERS.map((filter) => {
           const active = params.filter === filter;
@@ -83,7 +83,7 @@ export function QaFilterChips({ params, counts }: { params: QaListParams; counts
 /** Topic filter: "All topics" plus one chip per tag (emoji + label). Scrolls on phones, wraps on larger screens. */
 export function QaTopicChips({ params }: { params: QaListParams }) {
   return (
-    <nav aria-label="Topics" className="relative -mx-1 overflow-x-auto px-1 py-1 sm:overflow-visible">
+    <nav aria-label="Topics" className="max-sm:fade-more-x relative -mx-1 overflow-x-auto px-1 py-1 sm:overflow-visible">
       <ul className="flex w-max items-center gap-1.5 sm:w-auto sm:flex-wrap">
         <li>
           <Link

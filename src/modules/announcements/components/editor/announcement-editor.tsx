@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { CalendarClock, Rocket, Save } from "lucide-react";
 import { FormMessage } from "@/components/shared/form-message";
 import { MarkdownEditor } from "@/components/shared/markdown-editor";
-import { UnsavedGuard } from "@/components/shared/unsaved-guard";
+import { useUnsavedChanges } from "@/components/shared/unsaved-guard";
 import {
   AlertDialog,
   AlertDialogCancel,
@@ -121,6 +121,7 @@ export function AnnouncementEditor({
   const canAskAgain = values.needsAck && known > 0;
   const askingAgain = canAskAgain && confirmAgain;
   const dirty = askingAgain || !sameValues(values, saved);
+  useUnsavedChanges(dirty);
 
   // After a failed check or save, take the person to the first field that needs attention, or to the message on
   // top. (No toasts here: they would cover the buttons.)
@@ -563,7 +564,6 @@ export function AnnouncementEditor({
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
-      <UnsavedGuard dirty={dirty} />
     </form>
   );
 }

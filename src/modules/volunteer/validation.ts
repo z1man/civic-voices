@@ -98,9 +98,13 @@ export const opportunityContentSchema = z
   .refine(agesInOrder, { path: ["maxAge"], error: "The oldest age must be at least the youngest age." });
 export type OpportunityContent = z.output<typeof opportunityContentSchema>;
 
-/** Staff add/edit form. `id` is set when editing. */
+/** Staff add/edit form. `id` is set when editing. Not every organization posts an age, so that one can stay empty. */
 export const opportunityInputSchema = z
-  .object({ id: opportunityIdSchema.optional(), ...listingFields })
+  .object({
+    id: opportunityIdSchema.optional(),
+    ...listingFields,
+    ageRequirement: z.string().trim().max(L.listingAge, { error: `Keep it within ${L.listingAge} characters.` }).default(""),
+  })
   .refine(agesInOrder, { path: ["maxAge"], error: "The oldest age must be at least the youngest age." });
 export type OpportunityInput = z.input<typeof opportunityInputSchema>;
 

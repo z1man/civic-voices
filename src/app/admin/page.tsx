@@ -13,6 +13,7 @@ import {
   AttentionCard,
   attentionItems,
   feedbackAttentionItems,
+  ideaAttentionItems,
   libraryAttentionItems,
   teachingAttentionItems,
 } from "@/modules/admin/components/overview/attention";
@@ -23,6 +24,7 @@ import { greetingFor, plural } from "@/modules/admin/service";
 import { runAnnouncementDispatch } from "@/modules/announcements/dispatch";
 import { countReviewPosts } from "@/modules/blog/queries";
 import { listStaffClasses } from "@/modules/classes/staff/queries";
+import { countIdeas } from "@/modules/events/queries";
 import { getFeedbackAttention } from "@/modules/feedback/queries";
 import { getLibraryAttention } from "@/modules/resources/queries";
 import { getVolunteerAttention } from "@/modules/volunteer/queries";
@@ -34,7 +36,7 @@ export default async function AdminOverviewPage() {
   const isAdvisor = can(viewer, "users.manage");
   const now = new Date();
   await runAnnouncementDispatch(now);
-  const [overview, recent, feedback, blog, volunteer, teaching, library] = await Promise.all([
+  const [overview, recent, feedback, blog, volunteer, teaching, library, ideas] = await Promise.all([
     getAdminOverview(viewer),
     can(viewer, "audit.view") ? recentAuditEntries(viewer, 6) : Promise.resolve(null),
     getFeedbackAttention(viewer),
@@ -42,12 +44,14 @@ export default async function AdminOverviewPage() {
     getVolunteerAttention(viewer),
     listStaffClasses(viewer, { now }),
     getLibraryAttention(viewer, now),
+    can(viewer, "events.manage") ? countIdeas() : null,
   ]);
   const items = [
     ...teachingAttentionItems(teaching, now),
     ...feedbackAttentionItems(feedback),
     ...attentionItems(overview, { blog, volunteer }),
     ...libraryAttentionItems(library),
+    ...ideaAttentionItems(ideas?.open ?? 0),
   ];
   const { moderation, members, activeInvites } = overview;
 

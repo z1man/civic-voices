@@ -8,7 +8,9 @@ import { Emoji } from "@/components/shared/emoji";
 import { Section } from "@/components/shared/section";
 import { Button } from "@/components/ui/button";
 import { BADGE_MAP } from "@/lib/badges/catalog";
+import { formatDay } from "@/lib/dates";
 import { rewardText } from "@/lib/reward-text";
+import { formatClub } from "@/lib/time";
 import type { AssignmentKind } from "../../constants";
 import { takeBackWorkAction } from "../actions";
 import type { TurnedIn } from "../mutations";
@@ -70,6 +72,7 @@ export type WorkPanelProps = {
   today: string;
   /** The due date has passed (on the server, when the page was rendered). */
   pastDue: boolean;
+  allowLate: boolean;
   /** The stored text, rendered on the server. */
   children: React.ReactNode;
 };
@@ -78,7 +81,7 @@ export type WorkPanelProps = {
  * The student's side of an assignment: the editor while there is something to write, the work as it was handed in
  * otherwise. Taking work back or revising it opens the editor again.
  */
-export function WorkPanel({ classId, assignmentId, userId, kind, dueAt, work, blocked, today, pastDue, children }: WorkPanelProps) {
+export function WorkPanel({ classId, assignmentId, userId, kind, dueAt, work, blocked, today, pastDue, allowLate, children }: WorkPanelProps) {
   const [turnedIn, setTurnedIn] = useState<TurnedIn | null>(null);
   // Which returned version the student chose to revise.
   const [revising, setRevising] = useState<number | null>(null);
@@ -117,7 +120,13 @@ export function WorkPanel({ classId, assignmentId, userId, kind, dueAt, work, bl
   const handedIn = status === "submitted" || returned;
   const empty = !body.trim() && !linkUrl;
   const takeBackWarning =
-    pastDue && work.keepsLate === null ? " The due date has passed, so turning it in again will mark it late." : "";
+    work.keepsLate !== null || !dueAt
+      ? ""
+      : pastDue
+        ? " The due date has passed, so turning it in again will mark it late."
+        : allowLate
+          ? ""
+          : ` Do that before ${formatDay(dueAt, "long")} at ${formatClub(dueAt, "h:mm a")}: late work isn't accepted.`;
 
   return (
     <Section id="your-work" title="Your work" contentClassName="grid gap-4">

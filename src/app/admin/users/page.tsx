@@ -129,7 +129,7 @@ export default async function MembersPage({ searchParams }: PageProps<"/admin/us
             : users.length === 0
               ? `There ${totalPages === 1 ? "is only 1 page" : `are only ${totalPages} pages`} of results.`
               : total <= MEMBER_PAGE_SIZE
-                ? `Showing ${plural(total, "member")}${filtered ? " that match" : ""}.`
+                ? `Showing ${plural(total, "member")}${filtered ? (total === 1 ? " that matches" : " that match") : ""}.`
                 : `Showing ${firstShown}–${lastShown} of ${plural(total, "member")}.`}
         </p>
 

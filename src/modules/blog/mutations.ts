@@ -360,10 +360,11 @@ export async function reviewPost(viewer: Pick<SessionUser, "id">, input: unknown
   });
 }
 
-export const DEFAULT_UNPUBLISH_NOTE = "A reviewer took this post down from the blog. You can edit it and submit it again.";
-
-/** Take a live post down; it goes back to its writer as "changes requested" (slug and first date are kept). */
-export async function unpublishPost(viewer: Pick<SessionUser, "id">, input: unknown): Promise<{ id: string; slug: string | null }> {
+/**
+ * Take a live post down (slug and first date are kept). Did its writer ask for that? Then it is their private draft again,
+ * and reviewers can't open it anymore. Otherwise it goes back to them as "changes requested".
+ */
+export async function unpublishPost(viewer: Pick<SessionUser, "id">, input: unknown): Promise<{ id: string; slug: string | null; asked: boolean }> {
   const data = validated(unpublishSchema, input);
   return db.transaction(async (tx) => {
     const actor = await requireAccount(viewer, tx);
@@ -372,11 +373,14 @@ export async function unpublishPost(viewer: Pick<SessionUser, "id">, input: unkn
     assertCanReview(actor, post);
     if (post.status !== "published") throw new UserFacingError("This post isn't published.");
     const now = new Date();
+    const asked = !!post.takedownRequestedAt;
+    const back = asked ? "Done, as you asked. It's a private draft in your Blog Studio again." : "It's back in your Blog Studio.";
     await tx
       .update(blogPosts)
       .set({
-        status: "changes_requested",
-        reviewNote: data.note || DEFAULT_UNPUBLISH_NOTE,
+        status: asked ? "draft" : "changes_requested",
+        submittedAt: asked ? null : post.submittedAt,
+        reviewNote: data.note || null,
         reviewedBy: actor.id,
         reviewedAt: now,
         takedownRequestedAt: null,
@@ -389,7 +393,7 @@ export async function unpublishPost(viewer: Pick<SessionUser, "id">, input: unkn
         {
           type: "blog_unpublished",
           title: "Your post was taken down from the blog",
-          body: post.takedownRequestedAt ? "Done — it's back in your Blog Studio." : "Open it in Blog Studio to read the reviewer's note.",
+          body: `${back} ${data.note ? "The reviewer left you a note." : asked ? "" : "Ask a club leader what to change."}`.trim(),
           href: `/studio/blog/${post.id}`,
           emoji: "newspaper",
         },
@@ -399,10 +403,10 @@ export async function unpublishPost(viewer: Pick<SessionUser, "id">, input: unkn
     await audit(
       actor.id,
       "blog.unpublished",
-      { targetType: "blog_post", targetId: post.id, meta: { slug: post.slug, note: data.note.slice(0, 500) || undefined, takedownRequested: !!post.takedownRequestedAt } },
+      { targetType: "blog_post", targetId: post.id, meta: { slug: post.slug, note: data.note.slice(0, 500) || undefined, takedownRequested: asked } },
       { db: tx },
     );
-    return { id: post.id, slug: post.slug };
+    return { id: post.id, slug: post.slug, asked };
   });
 }
 

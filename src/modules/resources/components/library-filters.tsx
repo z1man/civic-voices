@@ -13,7 +13,7 @@ const CHIP =
 const OFF = "bg-card text-muted-foreground ring-foreground/10 hover:bg-muted hover:text-foreground";
 const ON = "bg-foreground text-background ring-foreground";
 // `relative` keeps the visually hidden text inside the scroller, or it would widen the page.
-const SCROLLER = "relative -mx-1 overflow-x-auto px-1 py-1 [scrollbar-width:none] sm:overflow-visible [&::-webkit-scrollbar]:hidden";
+const SCROLLER = "max-sm:fade-more-x relative -mx-1 overflow-x-auto px-1 py-1 [scrollbar-width:none] sm:overflow-visible [&::-webkit-scrollbar]:hidden";
 const ROW = "flex w-max items-center gap-1.5 sm:w-auto sm:flex-wrap";
 
 function Count({ n, active, noun = "resource" }: { n: number; active: boolean; noun?: string }) {

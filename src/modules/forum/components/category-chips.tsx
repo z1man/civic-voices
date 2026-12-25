@@ -10,7 +10,7 @@ export type CategoryChip = { label: string; href: string; active: boolean; emoji
  */
 export function CategoryChips({ label, chips, className }: { label: string; chips: CategoryChip[]; className?: string }) {
   return (
-    <nav aria-label={label} className={cn("-mx-1 overflow-x-auto px-1 py-1 sm:overflow-visible", className)}>
+    <nav aria-label={label} className={cn("max-sm:fade-more-x -mx-1 overflow-x-auto px-1 py-1 sm:overflow-visible", className)}>
       <ul className="flex w-max items-center gap-1.5 sm:w-auto sm:flex-wrap">
         {chips.map((chip) => (
           <li key={chip.href}>

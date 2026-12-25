@@ -56,7 +56,7 @@ export type ModerationSource = {
    * locking it (`assertSameVersion` in `version.ts`).
    */
   setStatus(id: string, status: ContentStatus, actorId: string, note?: string, expectedVersion?: string): Promise<void>;
-  /** What the author is told on approval, when "Your post is live" would be wrong (e.g. private speech logs). */
+  /** What the author is told on approval, after the item's title, when "Your post is live" would be wrong (e.g. private speech logs). */
   approvedNotice?: { title: string; body: string };
 };
 

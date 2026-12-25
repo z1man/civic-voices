@@ -18,6 +18,13 @@ const AREAS = [
   { emoji: "calendar", title: "Your calendar", text: "Everything that's coming up and due", tone: "bg-grape-soft" },
 ] as const;
 
+const GUEST_AREAS = [
+  { emoji: "open-book", title: "Courses & practice", text: "Take whole courses and try the quizzes", tone: "bg-teal-soft" },
+  { emoji: "high-voltage", title: "Live quizzes", text: "Play along with the PIN on the screen", tone: "bg-sun-soft" },
+  { emoji: "speech-balloon", title: "Community", text: "Read the forum, Q&A, and the library", tone: "bg-sky-soft" },
+  { emoji: "confetti-ball", title: "Meetings & events", text: "See what's coming up and what was decided", tone: "bg-coral-soft" },
+] as const;
+
 const SAFETY = [
   { emoji: "lock", text: "Keep personal info private — no full names, emails, phone numbers, or addresses." },
   { emoji: "speech-balloon", text: "There are no private messages. Every conversation happens in moderated club spaces." },
@@ -34,10 +41,12 @@ export type WelcomeDialogProps = {
   name: string;
   avatar: AvatarConfig;
   consentPending: boolean;
+  /** Parents and guest speakers look around: only show what is open to them. */
+  guest: boolean;
 };
 
 /** Three-step onboarding shown once after sign-up (`/hub?welcome=1`): what's here, safety, avatar. */
-export function WelcomeDialog({ open, onOpenChange, name, avatar, consentPending }: WelcomeDialogProps) {
+export function WelcomeDialog({ open, onOpenChange, name, avatar, consentPending, guest }: WelcomeDialogProps) {
   const [step, setStep] = useState(0);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const celebrated = useRef(false);
@@ -68,11 +77,13 @@ export function WelcomeDialog({ open, onOpenChange, name, avatar, consentPending
                   Welcome to Civic Voices, {name}!
                 </DialogTitle>
                 <DialogDescription className="text-[0.9375rem]">
-                  This is your hub — your home base between club meetings. Here&apos;s what you&apos;ll find.
+                  {guest
+                    ? "You're here as a guest. This is your hub, and here's what is open to you."
+                    : "This is your hub — your home base between club meetings. Here's what you'll find."}
                 </DialogDescription>
               </DialogHeader>
               <ul className="mt-6 grid grid-cols-2 gap-3">
-                {AREAS.map((area) => (
+                {(guest ? GUEST_AREAS : AREAS).map((area) => (
                   <li key={area.title} className="flex flex-col gap-2 rounded-xl bg-card p-3.5 ring-1 ring-foreground/8">
                     <span aria-hidden className={cn("grid size-10 place-items-center rounded-lg", area.tone)}>
                       <Emoji name={area.emoji} size={26} decorative />
@@ -82,7 +93,13 @@ export function WelcomeDialog({ open, onOpenChange, name, avatar, consentPending
                   </li>
                 ))}
               </ul>
-              <p className="mt-4 text-center text-xs text-muted-foreground">Looking for something? Press Ctrl + K (or the search button) on any page.</p>
+              <p className="mt-4 text-center text-xs text-muted-foreground">
+                Looking for something? Press Ctrl + K (or the search button) on any page. The{" "}
+                <Link href={guest ? "/guide/visitors/guest-account" : "/guide/students"} target="_blank" className="font-medium text-primary underline underline-offset-4">
+                  user guide
+                </Link>{" "}
+                shows you how everything works.
+              </p>
             </>
           )}
 

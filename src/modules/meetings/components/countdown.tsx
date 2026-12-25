@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useSyncExternalStore } from "react";
-import { useRouter } from "next/navigation";
+import { useSyncExternalStore } from "react";
+import { RefreshAt } from "@/components/shared/refresh-at";
 import { cn } from "@/lib/utils";
 import { formatCountdownClock, formatCountdownWords } from "../service";
 
@@ -47,7 +47,7 @@ export type CountdownProps = {
   format?: "words" | "clock";
   /** Shown once the target has passed. */
   endedText?: string;
-  /** Refresh the route once when the target passes (e.g. the meeting starts or check-in closes). */
+  /** Refresh the page when the target passes (e.g. the meeting starts or check-in closes). */
   refreshOnEnd?: boolean;
   className?: string;
 };
@@ -60,19 +60,11 @@ export function Countdown({ to, serverNow, format = "words", endedText, refreshO
   const now = useNow(serverNow);
   const remaining = Date.parse(to) - now;
   const ended = remaining <= 0;
-  const router = useRouter();
-  const refreshed = useRef(false);
-
-  useEffect(() => {
-    if (!ended || !refreshOnEnd || refreshed.current) return;
-    refreshed.current = true;
-    router.refresh();
-  }, [ended, refreshOnEnd, router]);
-
   const text = ended ? (endedText ?? (format === "clock" ? "0:00" : "now")) : format === "clock" ? formatCountdownClock(remaining) : formatCountdownWords(remaining);
   return (
     <span role="timer" aria-live="off" suppressHydrationWarning className={cn("tabular-nums", className)}>
       {text}
+      {refreshOnEnd && <RefreshAt at={to} whileTyping />}
     </span>
   );
 }

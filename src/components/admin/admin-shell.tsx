@@ -6,8 +6,10 @@ import { ArrowLeft } from "lucide-react";
 import { GROUP_LABEL_CLASS } from "@/components/app/app-sidebar";
 import { PageContextLabel, usePageContext } from "@/components/app/app-topbar";
 import { activeHref, groupNav, visibleNav } from "@/components/app/nav";
+import { StartAtTop } from "@/components/app/start-at-top";
 import { SidebarUserMenu, SignOutForm, UserMenu } from "@/components/app/user-menu";
 import { ThemeToggle } from "@/components/shared/theme-toggle";
+import { UnsavedDialog } from "@/components/shared/unsaved-guard";
 import { Logo } from "@/components/site/logo";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
@@ -30,6 +32,7 @@ import {
 import type { SessionUser } from "@/lib/auth/types";
 import { tone } from "@/lib/tones";
 import { cn } from "@/lib/utils";
+import { PageGuideLink } from "@/modules/guide/components/page-guide-link";
 import { ADMIN_NAV } from "@/modules/registry";
 import { SearchPalette } from "@/modules/search/components/search-palette";
 
@@ -139,9 +142,12 @@ export function AdminShell({ user, defaultSidebarOpen = true, children }: AdminS
           className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 outline-none sm:px-6 sm:py-8 lg:px-10 lg:py-10"
         >
           {children}
+          <PageGuideLink role={user.role} />
         </main>
       </div>
+      <StartAtTop />
       <SignOutForm />
+      <UnsavedDialog />
     </SidebarProvider>
   );
 }

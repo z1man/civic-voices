@@ -20,6 +20,7 @@ import {
 import { tryAction } from "@/lib/actions";
 import type { NotificationItem } from "@/lib/notifications";
 import { markAllNotificationsReadAction, markNotificationReadAction } from "@/lib/notifications-actions";
+import { askPulse } from "@/lib/pulse";
 import { cn } from "@/lib/utils";
 
 type OptimisticState = { unread: number; readIds: string[]; allRead: boolean };
@@ -56,7 +57,7 @@ export function NotificationsMenu({ items, unreadCount, className }: Notificatio
     const now = performance.now();
     if (now - lastRefresh.current > REFRESH_AFTER_MS) {
       lastRefresh.current = now;
-      router.refresh();
+      void askPulse().then((answer) => answer && router.refresh());
     }
   }
 
@@ -64,8 +65,8 @@ export function NotificationsMenu({ items, unreadCount, className }: Notificatio
     startTransition(async () => {
       apply({ type: "all" });
       const result = await tryAction(markAllNotificationsReadAction());
-      if (!result.ok) toast.error(result.error);
-      router.refresh();
+      if (result.ok) router.refresh();
+      else toast.error(result.error);
     });
   }
 
@@ -73,8 +74,8 @@ export function NotificationsMenu({ items, unreadCount, className }: Notificatio
     if (!isUnread(n)) return;
     startTransition(async () => {
       apply({ type: "one", id: n.id });
-      await tryAction(markNotificationReadAction(n.id));
-      router.refresh();
+      const result = await tryAction(markNotificationReadAction(n.id));
+      if (result.ok) router.refresh();
     });
   }
 

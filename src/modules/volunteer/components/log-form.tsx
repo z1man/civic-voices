@@ -5,6 +5,7 @@ import { ListChecks, LockKeyhole, Plus, Send } from "lucide-react";
 import { toast } from "sonner";
 import { Emoji } from "@/components/shared/emoji";
 import { FormMessage, getFieldError } from "@/components/shared/form-message";
+import { useUnsavedText } from "@/components/shared/unsaved-guard";
 import { Button } from "@/components/ui/button";
 import { Field, FieldDescription, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
@@ -56,6 +57,7 @@ export function LogHoursForm({ options, today, earliest, initial, defaultOpportu
   const id = useId();
   const [state, formAction, pending] = useActionState<LogFormState, FormData>(editing ? updateLog : logHours, null);
   const formRef = useRef<HTMLFormElement>(null);
+  useUnsavedText(formRef, state);
   const successRef = useRef<HTMLDivElement>(null);
   const handled = useRef<LogFormState>(null);
   const [dismissedAt, setDismissedAt] = useState(0);

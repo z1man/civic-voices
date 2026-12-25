@@ -110,7 +110,7 @@ async function slugConflict<T>(work: () => Promise<T>, kind: "course" | "lesson"
     return await work();
   } catch (error) {
     const constraint = kind === "course" ? "learn_courses_slug_unique" : "learn_lessons_course_slug_unique";
-    if (isUniqueViolation(error, constraint)) throw new UserFacingError(`That ${kind} URL is already in use. Choose another slug.`);
+    if (isUniqueViolation(error, constraint)) throw new UserFacingError(`That ${kind} address is already in use. Choose another one.`);
     throw error;
   }
 }
@@ -253,7 +253,7 @@ export async function setLessonPublication(
     if (status === "published" && isOnPublicWebsite(course)) assertSameVersion(opts.version, lessonVersion(lesson));
     if (status === "draft" && course.status === "published") {
       const published = await publishedLessons(tx, courseId);
-      if (published.length <= 1) throw new UserFacingError("Unpublish the course before hiding its last published lesson.");
+      if (published.length <= 1) throw new UserFacingError("This is the only published lesson, and a course can't be empty. Open the course and choose “Move course to draft” instead.");
       leftWebsite = isOnPublicWebsite(course) && published[0].id === lessonId && !canListCourses(account);
       if (leftWebsite) course = await saveListing(tx, viewer.id, course, false);
     }

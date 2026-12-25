@@ -12,6 +12,7 @@ export const SITE_NAV: readonly SiteLink[] = [
   { label: "Events", href: "/events" },
   { label: "Schedule", href: "/schedule" },
   { label: "News", href: "/news", also: ["/blog"] },
+  { label: "Guide", href: "/guide" },
   { label: "About", href: "/about", also: ["/faq"] },
   { label: "Join", href: "/join" },
 ];

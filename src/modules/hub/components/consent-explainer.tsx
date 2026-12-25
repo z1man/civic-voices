@@ -24,8 +24,8 @@ export function ConsentExplainer() {
               Almost ready to post
             </h2>
             <p className="max-w-2xl text-[0.9375rem] text-muted-foreground">
-              Because you&apos;re under 13, {advisor.name} checks with a parent or guardian before you can post. That usually
-              takes a few days — and you can do almost everything in the meantime.
+              Because you&apos;re under 13, {advisor.name} needs the permission of a parent or guardian before you can post. Ask them to
+              send her an email, or bring a signed note to a meeting. There&apos;s a lot you can do in the meantime.
             </p>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
@@ -53,9 +53,9 @@ export function ConsentExplainer() {
             </div>
           </div>
           <p className="text-sm text-muted-foreground">
-            Questions? Your parent or guardian can email{" "}
-            <a href={`mailto:${advisor.email}`} className="font-medium text-primary underline underline-offset-4">
-              {advisor.name}
+            For your parent or guardian: {advisor.name}&apos;s address is{" "}
+            <a href={`mailto:${advisor.email}`} className="font-medium break-words text-primary underline underline-offset-4">
+              {advisor.email}
             </a>
             . You&apos;ll get a notification as soon as posting is unlocked.
           </p>

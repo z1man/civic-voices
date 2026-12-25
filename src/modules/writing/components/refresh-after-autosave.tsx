@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { useRouter } from "next/navigation";
+import { useQuietRefresh } from "@/hooks/use-quiet-refresh";
 import { changeCount } from "./use-draft-autosave";
 
 /** Quiet changes this tab had made when each rendering of a list first appeared. */
@@ -12,11 +12,11 @@ const shown = new Map<string, number>();
  * word count. When that happens, ask for a fresh one. `renderId` identifies one server rendering of the list.
  */
 export function RefreshAfterAutosave({ renderId }: { renderId: string }) {
-  const router = useRouter();
+  const quietRefresh = useQuietRefresh();
   useEffect(() => {
     const before = shown.get(renderId);
     shown.set(renderId, changeCount());
-    if (before !== undefined && before !== changeCount()) router.refresh();
-  }, [renderId, router]);
+    if (before !== undefined && before !== changeCount()) void quietRefresh();
+  }, [renderId, quietRefresh]);
   return null;
 }

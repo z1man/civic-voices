@@ -185,7 +185,7 @@ export default async function Page({ params }: PageProps<"/qa/[questionId]">) {
               ) : (
                 <p className="text-sm text-muted-foreground italic">No extra details — the title says it all.</p>
               )}
-              <FilterFlags flags={question.flags} className="mt-4" />
+              <FilterFlags flags={question.flags} own={question.isOwn} className="mt-4" />
               {hasFooter && (
                 <div className="mt-5 flex flex-wrap items-center gap-1.5 border-t border-border/60 pt-3">
                   {!question.isOwn && <ReportButton targetType={QA_QUESTION_TYPE} targetId={question.id} noun="question" />}

@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { CalendarClock, DoorClosed, DoorOpen, Lock, Ticket } from "lucide-react";
 import { toast } from "sonner";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
+import { WebAddress } from "@/components/shared/web-address";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { tryAction } from "@/lib/actions";
@@ -90,7 +91,7 @@ export function CheckInPanel(props: CheckInPanelProps) {
           </div>
           <p className="text-sm text-muted-foreground">
             <span className="font-semibold text-foreground tabular-nums">{present}</span> of {active} members checked in · members enter the code at{" "}
-            <span className="font-medium text-foreground">{props.typedUrl}</span>
+            <span className="font-medium break-words text-foreground"><WebAddress>{props.typedUrl}</WebAddress></span>
           </p>
         </div>
       ) : (

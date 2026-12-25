@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Spinner } from "@/components/ui/spinner";
@@ -13,14 +12,6 @@ import { useActionForm } from "./use-action-form";
 /** Change password (also the forced step after an advisor reset). */
 export function ChangePasswordForm({ forced }: { forced: boolean }) {
   const { state, pending, formProps } = useActionForm(changePasswordAction, null);
-  // Clear the fields after a successful (non-forced) change.
-  const [formKey, setFormKey] = useState(0);
-  const [lastState, setLastState] = useState(state);
-  if (state !== lastState) {
-    setLastState(state);
-    if (state?.ok) setFormKey((k) => k + 1);
-  }
-
   const errors = {
     currentPassword: getFieldError(state, "currentPassword"),
     newPassword: getFieldError(state, "newPassword"),
@@ -30,7 +21,7 @@ export function ChangePasswordForm({ forced }: { forced: boolean }) {
     [errors[name] ? `cp-${name}-error` : null, help].filter(Boolean).join(" ") || undefined;
 
   return (
-    <form key={formKey} {...formProps} noValidate className="flex flex-col gap-6">
+    <form {...formProps} noValidate className="flex flex-col gap-6">
       <FormMessage result={state} />
       <FieldGroup className="gap-5">
         <Field data-invalid={errors.currentPassword ? true : undefined}>

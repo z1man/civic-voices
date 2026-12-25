@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useId, useState } from "react";
+import { useActionState, useId, useRef, useState } from "react";
 import { ArrowRight, Plus, Trash2 } from "lucide-react";
 import { getFieldError } from "@/components/shared/form-message";
 import { MarkdownEditor } from "@/components/shared/markdown-editor";
 import { SubmitButton } from "@/components/shared/submit-button";
+import { useUnsavedText } from "@/components/shared/unsaved-guard";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -17,6 +18,7 @@ import { createCourseAction, updateCourseAction } from "../actions";
 import type { Course } from "../queries";
 import { COURSE_EMOJIS, LEVELS, PILLARS, PILLAR_LABELS } from "../types";
 import type { CourseInput } from "../validation";
+import { titleChange } from "./editor-address";
 import { EditorFeedback } from "./editor-feedback";
 import { useSavedVersion } from "./editor-version";
 
@@ -35,6 +37,8 @@ export function CourseForm({ course, position = 1, readOnly = false }: {
   });
   const [state, action, pending] = useActionState(keepForm(course ? updateCourseAction.bind(null, course.id) : createCourseAction), null);
   useSavedVersion(state);
+  const formRef = useRef<HTMLFormElement>(null);
+  useUnsavedText(formRef, state);
   const locked = pending || readOnly;
   const prefix = useId();
   const change = <K extends keyof CourseInput>(key: K, value: CourseInput[K]) => setData((current) => ({ ...current, [key]: value }));
@@ -48,7 +52,7 @@ export function CourseForm({ course, position = 1, readOnly = false }: {
   }
 
   return (
-    <form action={action} onReset={(event) => event.preventDefault()} className="space-y-6">
+    <form ref={formRef} action={action} onReset={(event) => event.preventDefault()} className="space-y-6">
       <fieldset disabled={locked} className="min-w-0 space-y-6 rounded-2xl bg-card p-5 shadow-xs ring-1 ring-foreground/8 sm:p-7">
         <legend className="sr-only">Course details</legend>
         <div>
@@ -58,21 +62,22 @@ export function CourseForm({ course, position = 1, readOnly = false }: {
         <div className="grid gap-5 sm:grid-cols-2">
           <div className="space-y-2 sm:col-span-2">
             <Label htmlFor={`${prefix}-title`}>Course title</Label>
-            <Input id={`${prefix}-title`} name="title" value={data.title} onChange={(event) => change("title", event.target.value)}
+            <Input id={`${prefix}-title`} name="title" value={data.title}
+              onChange={(event) => setData((current) => ({ ...current, ...titleChange(current, event.target.value, !course) }))}
               required minLength={3} maxLength={180} aria-invalid={invalid("title")} />
           </div>
           <div className="space-y-2">
-            <Label htmlFor={`${prefix}-slug`}>URL slug</Label>
+            <Label htmlFor={`${prefix}-slug`}>Course address</Label>
             <Input id={`${prefix}-slug`} name="slug" value={data.slug} onChange={(event) => change("slug", event.target.value)}
               required maxLength={100} pattern="[a-z0-9]+(-[a-z0-9]+)*" spellCheck={false} aria-invalid={invalid("slug")} aria-describedby={`${prefix}-slug-help`}
               placeholder="public-speaking-101" />
-            <p id={`${prefix}-slug-help`} className="text-xs text-muted-foreground">Lowercase words with hyphens. Changing this also changes the course link.</p>
+            <p id={`${prefix}-slug-help`} className="text-xs text-muted-foreground">The last part of the course&apos;s link, in lowercase words with hyphens. {course ? "Old links stop working when you change it." : "It follows the title until you change it."}</p>
           </div>
           <div className="space-y-2">
             <Label htmlFor={`${prefix}-position`}>Library position</Label>
             <Input id={`${prefix}-position`} name="position" type="number" min={1} max={10000} required
               value={data.position || ""} onChange={(event) => change("position", Number(event.target.value))} aria-invalid={invalid("position")} />
-            <p className="text-xs text-muted-foreground">Lower numbers come first. Ties are sorted by URL slug.</p>
+            <p className="text-xs text-muted-foreground">Lower numbers come first.</p>
           </div>
           <div className="space-y-2">
             <Label htmlFor={`${prefix}-pillar`}>Pillar</Label>

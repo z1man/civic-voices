@@ -21,6 +21,8 @@ import type { PromptCard } from "../queries";
 export function NewDraftForm({ id, prompt }: { id: string; prompt: PromptCard | null }) {
   const fieldId = useId();
   const { state, pending, formProps } = useActionForm<NewDraftState>(createDraftAction, null);
+  // The page can refresh by itself between a lost answer and the next try. The same id then keeps it from being posted twice.
+  const [draftId] = useState(id);
   const [genre, setGenre] = useState<WritingGenre | null>(prompt?.genre ?? null);
   const [goal, setGoal] = useState<string | null>(prompt ? String(prompt.wordTarget) : null);
   // The suggested goal follows the kind of writing until the writer types their own.
@@ -31,7 +33,7 @@ export function NewDraftForm({ id, prompt }: { id: string; prompt: PromptCard | 
 
   return (
     <form {...formProps} noValidate className="grid gap-6">
-      <input type="hidden" name="id" value={id} />
+      <input type="hidden" name="id" value={draftId} />
       {prompt && <input type="hidden" name="promptId" value={prompt.id} />}
       {!prompt && (
         <fieldset className="grid gap-3">

@@ -89,6 +89,7 @@ export default async function ClassAssignmentPage({ params }: Props) {
               blocked={view.notice}
               today={clubDayKey(now)}
               pastDue={isPastDue(assignment, now)}
+              allowLate={allowLate}
             >
               <Markdown source={work.body} />
             </WorkPanel>

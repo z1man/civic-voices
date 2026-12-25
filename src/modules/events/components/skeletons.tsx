@@ -17,7 +17,7 @@ function HeaderLines({ tabs = false }: { tabs?: boolean }) {
     <>
       <div className="mb-6 flex items-center gap-5">
         <Skeleton className="size-14 shrink-0 rounded-2xl" />
-        <div className="flex-1 space-y-3">
+        <div className="min-w-0 flex-1 space-y-3">
           <Skeleton className="h-8 w-72 max-w-[80%]" />
           <Skeleton className="h-4 w-96 max-w-full" />
         </div>
@@ -39,7 +39,7 @@ function Rows({ count = 4 }: { count?: number }) {
       {Array.from({ length: count }, (_, index) => (
         <div key={index} className="flex items-center gap-4 px-5 py-4">
           <Skeleton className="h-16 w-12 rounded-xl" />
-          <div className="flex-1 space-y-2">
+          <div className="min-w-0 flex-1 space-y-2">
             <Skeleton className="h-4 w-1/2" />
             <Skeleton className="h-3 w-1/3" />
           </div>
@@ -55,7 +55,7 @@ export function EventsSkeleton() {
       <HeaderLines tabs />
       <div className="flex flex-col gap-6 rounded-2xl bg-card p-7 shadow-sm ring-1 ring-foreground/8 sm:flex-row">
         <Skeleton className="h-32 w-24 rounded-xl" />
-        <div className="flex-1 space-y-4">
+        <div className="min-w-0 flex-1 space-y-4">
           <Skeleton className="h-6 w-48 rounded-full" />
           <Skeleton className="h-10 w-3/4" />
           <Skeleton className="h-4 w-2/3" />

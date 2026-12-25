@@ -57,6 +57,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      // Which version of the site this page is from (`askPulse`).
+      data-release={process.env.APP_VERSION}
       suppressHydrationWarning
       className={cn(fraunces.variable, publicSans.variable, geistMono.variable)}
     >

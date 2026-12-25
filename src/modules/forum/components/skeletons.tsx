@@ -8,7 +8,7 @@ export function ThreadListSkeleton({ rows = 5, className }: { rows?: number; cla
       {Array.from({ length: rows }, (_, index) => (
         <div key={index} className="flex items-start gap-4 px-5 py-4">
           <Skeleton className="size-10 rounded-full" />
-          <div className="flex-1 space-y-2">
+          <div className="min-w-0 flex-1 space-y-2">
             <Skeleton className="h-4 w-2/3" />
             <Skeleton className="h-3 w-5/6" />
             <Skeleton className="h-3 w-40" />

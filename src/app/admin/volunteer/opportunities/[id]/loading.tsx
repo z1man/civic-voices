@@ -7,7 +7,7 @@ export default function Loading() {
         <Skeleton className="mb-4 h-4 w-72" />
         <div className="flex items-center gap-4">
           <Skeleton className="size-12 rounded-2xl" />
-          <div className="flex-1 space-y-2">
+          <div className="min-w-0 flex-1 space-y-2">
             <Skeleton className="h-3 w-40" />
             <Skeleton className="h-7 w-1/2" />
           </div>

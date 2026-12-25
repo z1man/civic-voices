@@ -1,10 +1,11 @@
 import { Archive, EyeOff } from "lucide-react";
 import { notFound } from "next/navigation";
+import { RefreshAt } from "@/components/shared/refresh-at";
+import { RefreshOnTabChange } from "@/components/shared/refresh-on-tab-change";
 import { requireUser } from "@/lib/auth/session";
 import { Notice } from "@/modules/classes/student/components/bits";
 import { ClassHeader } from "@/modules/classes/student/components/class-header";
 import { ForgetOldCopies } from "@/modules/classes/student/components/forget-old-copies";
-import { RefreshAt } from "@/modules/classes/student/components/refresh-at";
 import { getClassNav, getClassView } from "@/modules/classes/student/queries";
 import { nextRefreshAt } from "@/modules/classes/student/service";
 
@@ -27,6 +28,7 @@ export default async function ClassLayout({ children, params }: LayoutProps<"/cl
   return (
     <>
       <ForgetOldCopies />
+      <RefreshOnTabChange />
       <RefreshAt at={nextRefreshAt(nav.next ? [nav.next] : [], now)?.toISOString() ?? null} />
       <ClassHeader
         klass={{ id: klass.id, title: klass.title, emoji: klass.emoji, tone: klass.tone, scheduleNote: klass.scheduleNote }}

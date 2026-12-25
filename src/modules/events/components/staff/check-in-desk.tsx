@@ -4,6 +4,7 @@ import { useId, useRef, useState } from "react";
 import { CalendarClock, DoorClosed, DoorOpen, Lock, Ticket } from "lucide-react";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { CopyButton } from "@/components/shared/copy-button";
+import { WebAddress } from "@/components/shared/web-address";
 import { Button } from "@/components/ui/button";
 import { useServerAction } from "@/hooks/use-server-action";
 import { formatClub } from "@/lib/time";
@@ -73,7 +74,7 @@ export function CheckInDesk({ eventId, title, day, serverNow, open, session, blo
           </div>
           <p className="text-sm text-muted-foreground">
             <span className="font-semibold text-foreground tabular-nums">{present}</span> checked in, {expected} signed up. People enter the code at{" "}
-            <span className="font-medium break-words text-foreground">{typedUrl}</span>
+            <span className="font-medium break-words text-foreground"><WebAddress>{typedUrl}</WebAddress></span>
           </p>
         </div>
       ) : (

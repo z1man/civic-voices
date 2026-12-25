@@ -9,6 +9,7 @@ import { useActionForm } from "@/components/auth/use-action-form";
 import { Emoji } from "@/components/shared/emoji";
 import { FormMessage, getFieldError } from "@/components/shared/form-message";
 import { MarkdownEditor } from "@/components/shared/markdown-editor";
+import { useUnsavedChanges } from "@/components/shared/unsaved-guard";
 import { Button } from "@/components/ui/button";
 import { Field, FieldDescription, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
@@ -277,7 +278,11 @@ function LinkField({ value, onChange, exceptId, disabled, error, duplicate, staf
         inputMode="url"
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        onBlur={(event) => void lookUp(event.target.value)}
+        onBlur={(event) => {
+          // Someone who goes straight to the button gets the answer from the form itself.
+          if (event.relatedTarget instanceof HTMLButtonElement && event.relatedTarget.type === "submit") return;
+          void lookUp(event.target.value);
+        }}
         onPaste={(event) => {
           const input = event.currentTarget;
           setTimeout(() => void lookUp(input.value), 0);
@@ -292,7 +297,8 @@ function LinkField({ value, onChange, exceptId, disabled, error, duplicate, staf
         className="h-11 bg-card text-base md:text-sm"
       />
       <FieldDescription id={`${id}-help`} className="text-xs">Paste the exact page, not the site&apos;s home page.</FieldDescription>
-      <div id={`${id}-status`} aria-live="polite" className="text-sm empty:hidden">
+      {/* Always one line high, so the answer doesn't push the form down while someone clicks. */}
+      <div id={`${id}-status`} aria-live="polite" className="min-h-5 text-sm">
         {problem ? (
           <p className="flex items-start gap-2 text-destructive">
             <CircleAlert aria-hidden className="mt-0.5 size-4 shrink-0" />
@@ -332,7 +338,9 @@ function ResourceFields({ mode, id, version, initial, needsApproval, cancelHref,
   const [openedVersion, setOpenedVersion] = useState(version);
   const [pageVersion, setPageVersion] = useState(version);
   const [dirty, setDirty] = useState(false);
-  const { state, pending, formProps } = useActionForm<ResourceFormState>(ACTIONS[mode], null);
+  const { state, pending, formProps } = useActionForm<ResourceFormState>(ACTIONS[mode], null, { guard: false });
+  // A member's draft survives in this tab, so only staff would lose something.
+  useUnsavedChanges(dirty && !draftKey);
   const handled = useRef<ResourceFormState>(null);
   const editing = id !== undefined;
   const staff = mode === "staff";
@@ -345,13 +353,6 @@ function ResourceFields({ mode, id, version, initial, needsApproval, cancelHref,
     setDirty(true);
     if (draftKey) writeDraft(draftKey, isBlank(next) ? null : next);
   }
-
-  useEffect(() => {
-    if (!dirty || draftKey) return;
-    const warn = (event: BeforeUnloadEvent) => event.preventDefault();
-    window.addEventListener("beforeunload", warn);
-    return () => window.removeEventListener("beforeunload", warn);
-  }, [dirty, draftKey]);
 
   useEffect(() => {
     if (!state?.ok || handled.current === state) return;

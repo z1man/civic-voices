@@ -135,7 +135,7 @@ it("provides audited course/lesson drafts, edits, ordering and publication with 
   await updateLesson(leader, course.id, lesson.id, lessonInput({ position: 3, title: "A revised opening" }));
   await setLessonPublication(leader, course.id, lesson.id, "published");
   await setCoursePublication(leader, course.id, "published");
-  await expect(setLessonPublication(leader, course.id, lesson.id, "draft")).rejects.toThrow("last published lesson");
+  await expect(setLessonPublication(leader, course.id, lesson.id, "draft")).rejects.toThrow("only published lesson");
   expect((await getManagedCourse(leader, course.id))?.lessons[0]).toMatchObject({ position: 3, title: "A revised opening" });
   await setCoursePublication(leader, course.id, "draft");
   await setLessonPublication(leader, course.id, lesson.id, "draft");
@@ -270,8 +270,8 @@ it("rejects duplicate slugs, malformed check keys, and cross-course lesson mutat
   const leader = await createTestUser(t.db, { role: "leader" });
   const first = await publishedCourse(t.db, 1);
   const second = await publishedCourse(t.db, 1);
-  await expect(createCourse(leader, courseInput({ slug: first.course.slug }))).rejects.toThrow("URL is already in use");
-  await expect(createLesson(leader, first.course.id, lessonInput({ slug: first.lessons[0].slug }))).rejects.toThrow("URL is already in use");
+  await expect(createCourse(leader, courseInput({ slug: first.course.slug }))).rejects.toThrow("address is already in use");
+  await expect(createLesson(leader, first.course.id, lessonInput({ slug: first.lessons[0].slug }))).rejects.toThrow("address is already in use");
   await expect(updateLesson(leader, second.course.id, first.lessons[0].id, lessonInput())).rejects.toThrow("in this course");
   await expect(updateLesson(leader, first.course.id, first.lessons[0].id, lessonInput({
     checks: lessonInput().checks.map((check) => ({ ...check, answerIndex: 3 })),

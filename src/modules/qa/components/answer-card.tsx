@@ -15,13 +15,15 @@ import { HelpfulButton, HelpfulCount } from "./helpful-button";
 import { AuthorRoleBadge } from "./markers";
 import { ModerateButtons } from "./moderate-buttons";
 
-/** Word-filter flags, shown to moderators only (the query strips them for everyone else). */
-export function FilterFlags({ flags, className }: { flags: string[]; className?: string }) {
+/** What the safety filter noticed. The query strips it for everyone but moderators and the author. */
+export function FilterFlags({ flags, own, className }: { flags: string[]; own: boolean; className?: string }) {
   if (!flags.length) return null;
   return (
-    <p className={cn("flex items-center gap-1.5 text-xs font-medium text-coral-ink", className)}>
-      <Flag aria-hidden className="size-3.5" />
-      Filter flagged: {flags.map((flag) => TEXT_FLAG_LABELS[flag as TextFlag] ?? flag).join(", ")}
+    <p className={cn("flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground", className)}>
+      <Flag aria-hidden className="size-3.5 text-coral-ink" />
+      {own ? "Our safety filter noticed:" : "Flagged by the safety filter:"}
+      <span className="font-medium text-foreground">{flags.map((flag) => TEXT_FLAG_LABELS[flag as TextFlag] ?? flag).join(", ")}</span>
+      {own && <span>— editing it out helps a moderator approve it.</span>}
     </p>
   );
 }
@@ -67,7 +69,7 @@ export function AnswerCard({ answer, questionId, canPost }: { answer: AnswerView
       </header>
       <EditableAnswer answerId={answer.id} body={answer.body} canEdit={answer.isOwn && canPost} canDelete={answer.isOwn} footer={footer}>
         <Markdown source={answer.body} size="sm" className="mt-3 break-words" />
-        <FilterFlags flags={answer.flags} className="mt-3" />
+        <FilterFlags flags={answer.flags} own={answer.isOwn} className="mt-3" />
       </EditableAnswer>
     </article>
   );

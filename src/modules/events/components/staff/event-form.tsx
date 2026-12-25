@@ -8,7 +8,7 @@ import { DateTile } from "@/components/shared/date-tile";
 import { Emoji } from "@/components/shared/emoji";
 import { getFieldError } from "@/components/shared/form-message";
 import { MarkdownEditor } from "@/components/shared/markdown-editor";
-import { UnsavedGuard } from "@/components/shared/unsaved-guard";
+import { useUnsavedChanges } from "@/components/shared/unsaved-guard";
 import { Button } from "@/components/ui/button";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import { useServerAction } from "@/hooks/use-server-action";
@@ -80,6 +80,7 @@ export function EventForm({ initial, event, ideaId, canPublishPublicly, today, c
   useFocusInvalid(result, form);
 
   const dirty = !same(values, saved);
+  useUnsavedChanges(dirty, reloading);
   const draft = !event || event.status === "draft";
   const conflict = getFieldError(result, "version") === "conflict";
   const error = (field: keyof EventFormValues) => (tried && values[field] !== tried[field] ? undefined : getFieldError(result, field));
@@ -515,7 +516,6 @@ export function EventForm({ initial, event, ideaId, canPublishPublicly, today, c
           onLoadLatest={loadLatest}
         />
       )}
-      <UnsavedGuard dirty={dirty} off={reloading} />
     </div>
   );
 }

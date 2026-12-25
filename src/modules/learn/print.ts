@@ -1,3 +1,5 @@
+import { INK_ON_PAPER } from "@/components/shared/print-styles";
+
 /**
  * Print styles for members' pages. The app shell has none, so a printable page renders one of these in a
  * `<style>` element. Selectors match the shell's `data-slot` names (src/components/app/app-shell.tsx).
@@ -21,15 +23,6 @@ export const CERTIFICATE_PRINT_CSS = `
     box-shadow: none; overflow: hidden; break-inside: avoid;
   }
 }`;
-
-/** Dark mode prints like light mode: dark text on white paper. */
-const INK_ON_PAPER = `
-  html, html.dark {
-    color-scheme: light;
-    --background: #ffffff; --card: #ffffff; --foreground: #10283f; --card-foreground: #10283f; --muted: #f3f1ea;
-    --muted-foreground: #46566b; --border: #cfc9bb; --teal-ink: #146a6d; --coral: #e86c55; --primary: #146a6d; --primary-foreground: #ffffff;
-  }
-  body { background: white !important; }`;
 
 export const READING_PRINT_CSS = `
 @media print {

@@ -106,7 +106,7 @@ function Rows({ events, now }: { events: StaffEventRow[]; now: Date }) {
                   <Button asChild variant="outline" size="sm">
                     <Link href={staffHref(event.id, "recap")} aria-label={`Write a recap of ${event.title}`}>
                       <NotebookPen aria-hidden data-icon="inline-start" />
-                      <span className="hidden sm:inline">Write a </span>recap
+                      Write a recap
                     </Link>
                   </Button>
                 )

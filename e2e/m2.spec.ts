@@ -207,7 +207,7 @@ test.describe("M2 learning journeys", () => {
   test("staff publish a course and lesson completion remains saved on revisit", async ({}, info) => {
     await leader.goto("/admin/courses/new", { waitUntil: "load" });
     await leader.getByLabel("Course title", { exact: true }).fill(courseTitle);
-    await leader.getByLabel("URL slug", { exact: true }).fill(courseSlug);
+    await leader.getByLabel("Course address", { exact: true }).fill(courseSlug);
     await leader.getByLabel("Short summary", { exact: true }).fill("Practice a clear point, a useful example, and a thoughtful close.");
     await leader.locator('textarea[name="description"]').fill("Build a short message around one idea. Practice using a clear opening and a simple example.");
     await leader.getByRole("button", { name: "Create course draft", exact: true }).click();
@@ -218,7 +218,7 @@ test.describe("M2 learning journeys", () => {
     await editorLink.click();
     await leader.getByRole("link", { name: "Add lesson", exact: true }).click();
     await leader.getByLabel("Lesson title", { exact: true }).fill("One idea at a time");
-    await leader.getByLabel("Lesson URL slug", { exact: true }).fill("one-idea");
+    await leader.getByLabel("Lesson address", { exact: true }).fill("one-idea");
     await leader.getByLabel("One-sentence summary", { exact: true }).fill("Make a short message easier to follow.");
     await leader.locator('textarea[name="body"]').fill("## One idea at a time\n\nBegin with a clear question. Share one main idea, support it with a simple example, and finish with a useful takeaway.\n\n## Try it\n\nExplain a favorite hobby in three sentences.");
     const checks = [

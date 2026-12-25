@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { CLUB } from "@/config/club";
-import { getMeetingSchedule, getNextMeeting, meetingMinutes, termRangeLabel } from "../schedule";
+import { getMeetingSchedule, getNextMeeting, meetingMinutes, plannedMeetings, termRangeLabel } from "../schedule";
 
 // Club time is America/Los_Angeles: PST = UTC-8 (Jan–Mar 13), PDT = UTC-7 (from Mar 14, 2027).
 const pst = (local: string) => new Date(`${local}-08:00`);
@@ -40,10 +40,28 @@ describe("getMeetingSchedule", () => {
   });
 
   it("skips excluded dates", () => {
-    const schedule = getMeetingSchedule(pst("2026-12-04T12:00:00"), { ...CLUB.schedule, excludedDates: ["2027-03-23"] });
+    const schedule = getMeetingSchedule(pst("2026-12-04T12:00:00"), plannedMeetings({ ...CLUB.schedule, excludedDates: ["2027-03-23"] }));
     expect(schedule.total).toBe(20);
     expect(schedule.months.find((m) => m.key === "2027-03")?.meetings.map((m) => m.date)).not.toContain("2027-03-23");
     expect(schedule.meetings.at(-1)?.number).toBe(20);
+  });
+
+  it("keeps a cancelled meeting visible, but never as the next one, and shows an extra one without a number", () => {
+    const [first, second, ...rest] = plannedMeetings();
+    const extra = { ...first, date: "2027-01-07", start: pst("2027-01-07T15:00:00"), end: pst("2027-01-07T16:00:00"), title: "Guest speaker", special: true, place: null };
+    const list = [{ ...first, cancelled: true }, extra, second, ...rest];
+    const now = pst("2027-01-04T12:00:00");
+    const schedule = getMeetingSchedule(now, list);
+    expect(schedule.meetings.slice(0, 3).map((m) => [m.date, m.status, m.number])).toEqual([
+      ["2027-01-05", "cancelled", null],
+      ["2027-01-07", "next", null],
+      ["2027-01-12", "upcoming", 1],
+    ]);
+    expect([schedule.total, schedule.weekly, schedule.completed]).toEqual([21, 20, 0]);
+    expect(getNextMeeting(now, list)).toMatchObject({ isFirst: false, isLast: false, label: "In 3 days", meeting: { title: "Guest speaker", place: null } });
+    expect(getNextMeeting(pst("2027-01-08T12:00:00"), list)).toMatchObject({ isFirst: true, meeting: { date: "2027-01-12" } });
+    // A day after the cancelled one, nothing counts as done.
+    expect(getMeetingSchedule(pst("2027-01-06T12:00:00"), list).completed).toBe(0);
   });
 });
 
@@ -67,6 +85,11 @@ describe("getNextMeeting", () => {
   it("flags the last meeting and returns null after the term", () => {
     expect(getNextMeeting(pdt("2027-05-25T12:00:00"))).toMatchObject({ isLast: true, label: "Today" });
     expect(getNextMeeting(pdt("2027-05-25T17:21:00"))).toBeNull();
+    // An extra meeting after the last weekly one is the last.
+    const party = { ...plannedMeetings()[0], date: "2027-06-01", start: pdt("2027-06-01T16:20:00"), end: pdt("2027-06-01T17:20:00"), title: "Party", special: true };
+    const list = [...plannedMeetings(), party];
+    expect(getNextMeeting(pdt("2027-05-25T12:00:00"), list)).toMatchObject({ isLast: false, meeting: { number: 21 } });
+    expect(getNextMeeting(pdt("2027-05-26T12:00:00"), list)).toMatchObject({ isLast: true, meeting: { title: "Party" } });
   });
 });
 

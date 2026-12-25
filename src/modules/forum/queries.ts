@@ -226,7 +226,7 @@ export async function listCategories(viewer: ForumViewer): Promise<CategorySumma
     db
       .select({ categoryId: forumThreads.categoryId, value: count() })
       .from(forumThreads)
-      .where(visible)
+      .where(and(visible, isNull(forumThreads.deletedAt)))
       .groupBy(forumThreads.categoryId),
     db
       .selectDistinctOn([forumThreads.categoryId], {

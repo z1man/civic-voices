@@ -28,7 +28,8 @@ export default defineConfig({
           include: ["src/**/__tests__/**/*.test.ts"],
           globalSetup: ["./src/test/global-setup.ts"],
           testTimeout: 20_000,
-          hookTimeout: 30_000,
+          // Each file starts by compiling PGlite, which takes long on a busy machine.
+          hookTimeout: 120_000,
         },
       },
       {

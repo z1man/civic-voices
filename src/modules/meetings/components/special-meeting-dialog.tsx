@@ -119,7 +119,7 @@ export function SpecialMeetingDialog({ today, minDate, maxDate }: { today: strin
               aria-invalid={!!error("location") || undefined}
               aria-describedby={`${id}-location-hint`}
             />
-            <FieldDescription id={`${id}-location-hint`}>Pacific time. Other venues are shown to members only, not in the public calendar.</FieldDescription>
+            <FieldDescription id={`${id}-location-hint`}>Pacific time. Everyone can see the title, date, and time on the public schedule. Another place is shown to members only.</FieldDescription>
             <FieldError>{error("location")}</FieldError>
           </Field>
           <Field orientation="horizontal">

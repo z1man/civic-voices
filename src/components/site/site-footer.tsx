@@ -34,7 +34,7 @@ function FooterLink({ href, children }: { href: string; children: React.ReactNod
 export function SiteFooter() {
   const { schedule, advisor } = CLUB;
   return (
-    <footer className="relative mt-20 overflow-hidden border-t border-border/80 bg-card/50 sm:mt-28">
+    <footer className="relative mt-20 overflow-hidden border-t border-border/80 bg-card/50 sm:mt-28 print:hidden">
       <div aria-hidden className="pattern-dots pattern-fade-b pointer-events-none absolute inset-x-0 top-0 h-48 opacity-70" />
       <Container className="relative py-12 sm:py-16">
         <div className="grid gap-12 lg:grid-cols-[1.2fr_2fr] lg:gap-16">
@@ -80,6 +80,7 @@ export function SiteFooter() {
               <FooterLink href="/login">Sign in</FooterLink>
               <FooterLink href="/signup">Use an invite code</FooterLink>
               <FooterLink href="/hub">My Hub</FooterLink>
+              <FooterLink href="/guide">User guide</FooterLink>
             </FooterColumn>
             <FooterColumn title="Policies & contact">
               {SITE_POLICIES.map((l) => (

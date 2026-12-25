@@ -1,8 +1,8 @@
 import { expect, test } from "@playwright/test";
 
 /**
- * Smoke tests: the public site renders, the members area is protected, and a seeded demo member can
- * sign in. Needs `npm run db:seed` with SEED_DEMO_USERS=true (password from SEED_DEMO_PASSWORD).
+ * Smoke tests: the public site renders, the user guide works for everyone, the members area is protected, and a seeded
+ * demo member can sign in. Needs `npm run db:seed` with SEED_DEMO_USERS=true (password from SEED_DEMO_PASSWORD).
  */
 
 test("home page renders", async ({ page }) => {
@@ -43,4 +43,30 @@ test("member_demo can sign in and open the hub", async ({ page }) => {
   expect(response?.status()).toBe(200);
   await expect(page).toHaveURL(/\/hub$/);
   await expect(page.locator("main").first()).toBeVisible();
+});
+
+test("the user guide answers a question with steps and a picture, on a phone and on paper", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Guide", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "How to use Civic Voices", level: 1 })).toBeVisible();
+  await page.getByRole("textbox", { name: "Search the guide" }).fill("turn in homework");
+  await page.getByRole("link", { name: /Write your work and turn it in/ }).click();
+  await expect(page).toHaveURL(/\/guide\/students\/classes#turn-in$/);
+
+  const task = page.getByRole("region", { name: /^Write your work and turn it in/ });
+  await expect(task.getByRole("listitem").filter({ hasText: "Turn in" }).first()).toBeVisible();
+  const picture = task.getByRole("img").first();
+  await picture.scrollIntoViewIfNeeded();
+  await expect.poll(() => picture.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(500);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  await page.getByText("All topics for students").click();
+  await expect(page.getByRole("navigation", { name: "Guide topics" }).getByRole("link", { name: "Speech Studio" })).toBeVisible();
+
+  await page.goto("/guide/students/print");
+  await expect(page.getByRole("button", { name: "Print or save as PDF" })).toBeVisible();
+  await page.emulateMedia({ media: "print" });
+  await expect(page.getByRole("navigation", { name: "Main" })).toBeHidden();
+  await expect(page.getByRole("heading", { name: /Classes$/, level: 2 })).toBeVisible();
 });

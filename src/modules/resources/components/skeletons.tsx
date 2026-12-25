@@ -15,7 +15,7 @@ function HeaderSkeleton({ tabs = false, compact = false }: { tabs?: boolean; com
       {compact && <Skeleton className="mb-4 h-4 w-44" />}
       <div className={compact || !tabs ? "mb-8 flex items-center gap-5 border-b border-border/80 pb-8" : "mb-5 flex items-center gap-5"}>
         <Skeleton className={compact ? "size-12 rounded-2xl" : "size-14 rounded-2xl sm:size-16"} />
-        <div className="flex-1 space-y-3">
+        <div className="min-w-0 flex-1 space-y-3">
           <Skeleton className="h-8 w-64 max-w-[70%]" />
           <Skeleton className="h-4 w-96 max-w-[90%]" />
         </div>
@@ -34,7 +34,7 @@ function CardSkeleton() {
     <div className="space-y-3 rounded-xl bg-card p-5 shadow-xs ring-1 ring-foreground/8">
       <div className="flex items-center gap-3">
         <Skeleton className="size-9 rounded-lg" />
-        <div className="flex-1 space-y-1.5">
+        <div className="min-w-0 flex-1 space-y-1.5">
           <Skeleton className="h-3 w-16" />
           <Skeleton className="h-3 w-20" />
         </div>

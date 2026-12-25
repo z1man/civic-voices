@@ -1,3 +1,4 @@
+import { RefreshOnTabChange } from "@/components/shared/refresh-on-tab-change";
 import { StaffEventHeader } from "@/modules/events/components/staff/event-header";
 import { organizerPage } from "@/modules/events/staff-page";
 
@@ -6,6 +7,7 @@ export default async function StaffEventLayout({ children, params }: LayoutProps
   const data = await organizerPage((await params).eventId);
   return (
     <>
+      <RefreshOnTabChange />
       <StaffEventHeader data={data} now={new Date()} />
       {children}
     </>

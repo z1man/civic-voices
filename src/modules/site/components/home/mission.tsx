@@ -28,7 +28,7 @@ function Statement() {
 export function MissionSection({ schedule }: { schedule: MeetingSchedule }) {
   const { grades } = CLUB;
   const facts = [
-    { value: String(schedule.total), label: `${CLUB.schedule.weekdayLabel.replace(/s$/, "")} meetings`, hint: CLUB.schedule.termLabel.split("·")[1]?.trim() },
+    { value: String(schedule.weekly), label: `${CLUB.schedule.weekdayLabel.replace(/s$/, "")} meetings`, hint: CLUB.schedule.termLabel.split("·")[1]?.trim() },
     { value: String(meetingMinutes()), label: "minutes each", hint: CLUB.schedule.timeLabel },
     { value: `${grades.min}–${grades.max}`, label: "grades", hint: CLUB.school },
     { value: String(CLUB.pillars.length), label: "pillars", hint: CLUB.pillars.map((p) => p.label).join(" · ") },

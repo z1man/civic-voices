@@ -148,6 +148,12 @@ export const getPublishedPost = cache(async (slug: string): Promise<PublicPost |
   return { ...toCard({ ...row, lead: row.body }), id: row.id, body: row.body };
 });
 
+/** Did this reader write the post? The public data above never says who did. */
+export async function wrotePost(viewer: Pick<SessionUser, "id">, postId: string): Promise<boolean> {
+  const [own] = await db.select({ id: blogPosts.id }).from(blogPosts).where(and(eq(blogPosts.id, postId), eq(blogPosts.authorId, viewer.id))).limit(1);
+  return !!own;
+}
+
 export type PublicPostsPage = {
   posts: PublicPostCard[];
   total: number;
@@ -477,7 +483,7 @@ export type BlogHubSummary = {
   drafts: number;
   changesRequested: number;
   inReview: number;
-  latestDraft: { id: string; title: string; status: BlogPostStatus; updatedAt: Date; coverEmoji: string; tone: Tone } | null;
+  latestDraft: { id: string; title: string; status: BlogPostStatus; updatedAt: Date; coverEmoji: string; tone: Tone; hasReviewNote: boolean } | null;
   latestPost: PublicPostSummary | null;
 };
 
@@ -492,6 +498,7 @@ export async function getBlogHubSummary(viewer: Pick<SessionUser, "id" | "role" 
         updatedAt: blogPosts.updatedAt,
         coverEmoji: blogPosts.coverEmoji,
         tone: blogPosts.tone,
+        hasReviewNote: sql<boolean>`${blogPosts.reviewNote} is not null`,
       })
       .from(blogPosts)
       .where(and(eq(blogPosts.authorId, viewer.id), inArray(blogPosts.status, ["draft", "changes_requested", "in_review"])))

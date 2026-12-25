@@ -657,7 +657,7 @@ export async function sendReminder(viewer: Pick<SessionUser, "id">, input: unkno
       throw new UserFacingError(`A reminder already went out on ${formatClub(meeting.reminderSentAt, "MMM d 'at' h:mm a")}. One per meeting keeps notifications calm.`);
     }
     const recipients = await rsvpRecipients(tx, meeting.id, actor.id);
-    if (recipients.length === 0) throw new UserFacingError("Nobody has RSVP'd going or maybe yet, so there's no one to remind.");
+    if (recipients.length === 0) throw new UserFacingError("Nobody has answered “Going” or “Maybe” yet, so there's no one to remind.");
     const updated = await tx
       .update(meetingsMeetings)
       .set({ reminderSentAt: now })

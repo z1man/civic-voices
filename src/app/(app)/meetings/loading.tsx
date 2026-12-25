@@ -8,7 +8,7 @@ export default function Loading() {
       <div className="overflow-hidden rounded-2xl bg-card shadow-sm ring-1 ring-foreground/8">
         <div className="flex flex-col gap-5 p-5 sm:flex-row sm:p-7">
           <Skeleton className="h-28 w-20 rounded-xl sm:w-24" />
-          <div className="flex-1 space-y-3">
+          <div className="min-w-0 flex-1 space-y-3">
             <Skeleton className="h-6 w-48 rounded-full" />
             <Skeleton className="h-10 w-72 max-w-full" />
             <Skeleton className="h-4 w-80 max-w-full" />
@@ -28,7 +28,7 @@ export default function Loading() {
             {[1, 2, 3, 4].map((item) => (
               <div key={item} className="flex items-center gap-4 px-5 py-4">
                 <Skeleton className="h-16 w-12 rounded-xl" />
-                <div className="flex-1 space-y-2">
+                <div className="min-w-0 flex-1 space-y-2">
                   <Skeleton className="h-4 w-1/2" />
                   <Skeleton className="h-3 w-1/3" />
                 </div>

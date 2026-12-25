@@ -7,6 +7,7 @@ import { ArrowRight, ChevronLeft, ChevronRight, CircleCheck, EyeOff, History, Pe
 import { FormMessage, getFieldError } from "@/components/shared/form-message";
 import { Markdown } from "@/components/shared/markdown";
 import { MarkdownEditor } from "@/components/shared/markdown-editor";
+import { useSaveBeforeLeaving } from "@/components/shared/unsaved-guard";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -97,8 +98,8 @@ function OtherGrade({
 /**
  * One student's work beside its score and feedback. The work can change while the teacher types: students take it back,
  * co-teachers grade it. So every save says what was on screen when the typing started, and the server refuses when that
- * isn't true anymore. What was typed isn't lost: following a link saves it privately first, and asks when that would
- * change what the student sees or can't be done.
+ * isn't true anymore. What was typed isn't lost: leaving saves it privately first, and asks when that would change what
+ * the student sees or can't be done.
  */
 export function GradingWorkspace(props: GradingProps) {
   const { classId, assignmentId, points, student, work, queue, previous, next, nextWaiting, waitingLeft, breadcrumb, header, children } = props;
@@ -111,9 +112,9 @@ export function GradingWorkspace(props: GradingProps) {
   const [kept, setKept] = useState<Grade | null>(null);
   const [done, setDone] = useState<GradeResult["status"] | null>(null);
   /** The question on the way out. Its text is null when the changes would show up for the student. */
-  const [leaving, setLeaving] = useState<{ open: boolean; href: string; text: string | null }>({ open: false, href: "", text: null });
-  /** A link pressed while a save was still running: followed as soon as it is done. */
-  const afterSave = useRef<string | null>(null);
+  const [leaving, setLeaving] = useState<{ open: boolean; leave: () => void; text: string | null }>({ open: false, leave: () => {}, text: null });
+  /** The way out, chosen while a save was still running: taken as soon as it is done. */
+  const afterSave = useRef<(() => void) | null>(null);
   const goOn = useRef<HTMLAnchorElement>(null);
 
   const stored: Grade = work && !work.fromEarlierVersion ? { score: scoreText(work.score), feedback: work.feedback } : BLANK;
@@ -180,52 +181,31 @@ export function GradingWorkspace(props: GradingProps) {
     });
   }
 
-  const ask = (href: string, text: string | null) => setLeaving({ open: true, href, text });
+  const ask = (leave: () => void, text: string | null) => setLeaving({ open: true, leave, text });
   const stay = () => setLeaving((current) => ({ ...current, open: false }));
-  const askAfter = (href: string) => (problem: string) => ask(href, `${problem} If you leave now, what you typed is gone.`);
+  const askAfter = (leave: () => void) => (problem: string) => ask(leave, `${problem} If you leave now, what you typed is gone.`);
 
-  function go(href: string) {
-    if (pending) afterSave.current = href;
-    else if (!unsaved) router.push(href);
-    else if (!changed) ask(href, "What you typed before isn't saved. If you leave now, it's gone.");
-    else if (seen?.returned) ask(href, null);
-    else submit("save", { onSaved: () => router.push(href), onRefused: askAfter(href) });
+  function go(leave: () => void) {
+    if (pending) afterSave.current = leave;
+    else if (!unsaved) leave();
+    else if (!changed) ask(leave, "What you typed before isn't saved. If you leave now, it's gone.");
+    else if (seen?.returned) ask(leave, null);
+    else submit("save", { onSaved: leave, onRefused: askAfter(leave) });
   }
+  // Links (the breadcrumb and the menu, too), Back, and the search.
+  useSaveBeforeLeaving(unsaved, go);
 
   const saveFinished = useEffectEvent(() => {
-    const href = afterSave.current;
+    const leave = afterSave.current;
     afterSave.current = null;
-    if (!href) return;
-    if (result && !result.ok) askAfter(href)(result.error);
-    else go(href);
+    if (!leave) return;
+    if (result && !result.ok) askAfter(leave)(result.error);
+    else go(leave);
   });
 
   useEffect(() => {
     if (!pending) saveFinished();
   }, [pending]);
-
-  const leave = useEffectEvent((event: MouseEvent) => {
-    const link = event.target instanceof Element ? event.target.closest("a") : null;
-    if (!link || link.target || link.hasAttribute("download") || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    const url = new URL(link.href);
-    if (url.origin !== window.location.origin || url.pathname === window.location.pathname) return;
-    event.preventDefault();
-    event.stopPropagation();
-    go(url.pathname + url.search + url.hash);
-  });
-
-  useEffect(() => {
-    if (!unsaved) return;
-    const ask = (event: BeforeUnloadEvent) => event.preventDefault();
-    const click = (event: MouseEvent) => leave(event);
-    window.addEventListener("beforeunload", ask);
-    // While capturing, so it runs before the links' own handlers: the breadcrumb and the sidebar are covered too.
-    document.addEventListener("click", click, true);
-    return () => {
-      window.removeEventListener("beforeunload", ask);
-      document.removeEventListener("click", click, true);
-    };
-  }, [unsaved]);
 
   function shortcuts(event: React.KeyboardEvent) {
     if (!(event.ctrlKey || event.metaKey) || event.altKey) return;
@@ -281,7 +261,10 @@ export function GradingWorkspace(props: GradingProps) {
             aria-label="Go to a student"
             value={student.userId}
             disabled={pending}
-            onChange={(event) => go(hrefFor(event.target.value))}
+            onChange={(event) => {
+              const href = hrefFor(event.target.value);
+              go(() => router.push(href));
+            }}
             className="min-w-0 flex-1 @2xl:w-60 @2xl:flex-none"
           >
             {queue.map((entry) => (
@@ -453,7 +436,14 @@ export function GradingWorkspace(props: GradingProps) {
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
-            <Button type="button" variant="outline" onClick={() => router.push(leaving.href)}>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => {
+                stay();
+                leaving.leave();
+              }}
+            >
               {leaving.text ? "Leave without saving" : "Leave without updating"}
             </Button>
             {leaving.text ? (
@@ -465,7 +455,7 @@ export function GradingWorkspace(props: GradingProps) {
                 type="button"
                 onClick={() => {
                   stay();
-                  submit("return", { onSaved: () => router.push(leaving.href), onRefused: askAfter(leaving.href) });
+                  submit("return", { onSaved: leaving.leave, onRefused: askAfter(leaving.leave) });
                 }}
               >
                 Update and go on

@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 import { useActionForm } from "@/components/auth/use-action-form";
 import { Emoji } from "@/components/shared/emoji";
 import { FormMessage, getFieldError } from "@/components/shared/form-message";
@@ -28,6 +29,7 @@ export function UpdateForm({ initial, linkable }: { initial: UpdateFormValues; l
   useEffect(() => {
     if (!state?.ok || handled.current === state) return;
     handled.current = state;
+    toast.success(state.message ?? "Saved.");
     router.push(`/admin/feedback/updates?saved=${state.data.id}`);
   }, [state, router]);
 

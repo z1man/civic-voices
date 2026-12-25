@@ -1,3 +1,4 @@
+import { RefreshOnTabChange } from "@/components/shared/refresh-on-tab-change";
 import { Flash } from "@/modules/classes/staff/components/flash";
 import { StaffClassHeader } from "@/modules/classes/staff/components/class-header";
 import { managedClass } from "@/modules/classes/staff/page-data";
@@ -11,6 +12,7 @@ export default async function ManagedClassLayout({ children, params }: LayoutPro
   return (
     <>
       <Flash />
+      <RefreshOnTabChange />
       <StaffClassHeader {...header} />
       {/* Pages lay out by the space they get (`@xl:`…), not by the window: the sidebar takes a third of a tablet. */}
       <div className="@container">{children}</div>

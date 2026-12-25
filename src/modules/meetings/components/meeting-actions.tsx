@@ -170,12 +170,16 @@ export function ReminderButton({
   }
   if (blockedReason) return <p className="text-sm text-muted-foreground">{blockedReason}</p>;
   if (recipients === 0) {
-    return <p className="text-sm text-muted-foreground">Nobody has RSVP&apos;d going or maybe yet. Reminders go only to members who did.</p>;
+    return (
+      <p className="text-sm text-muted-foreground">
+        Nobody has answered “Going” or “Maybe” yet. The button for a reminder appears here as soon as someone does.
+      </p>
+    );
   }
   return (
     <ConfirmDialog
       title={`Send a reminder to ${recipients} ${recipients === 1 ? "member" : "members"}?`}
-      description="Members who RSVP'd going or maybe get one in-app notification with the time and place. You can send one reminder per meeting."
+      description="Members who answered “Going” or “Maybe” get one notification with the time and place. You can send one reminder per meeting."
       confirmLabel="Send reminder"
       emoji="alarm-clock"
       onConfirm={() => sendReminderAction(meetingId)}

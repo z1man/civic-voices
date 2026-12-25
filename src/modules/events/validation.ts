@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { normalizeShortCode, SHORT_CODE_PATTERN } from "@/lib/codes";
+import { normalizeShortCode, SHORT_CODE_PATTERN, shortCodeHelp } from "@/lib/codes";
 import { clubDayKey } from "@/lib/time";
 import { daysBetween, isDateKey, isTimeOfDay } from "@/lib/dates";
 import { safeHttpsUrl } from "@/lib/text";
@@ -258,12 +258,12 @@ export const ideaModerationSchema = z.object({ ideaId, status: z.enum(CONTENT_ST
 
 export const helpingSchema = z.object({ eventId, roleId, helping: z.boolean() });
 
-const CODE_ERROR = "Enter the 6-character code from the screen.";
+const codeHelp = (issue: { input?: unknown }) => shortCodeHelp(issue.input, "the screen");
 export const checkInSchema = z.object({
   code: z
-    .string({ error: CODE_ERROR })
+    .string({ error: codeHelp })
     .transform((value) => normalizeShortCode(value))
-    .pipe(z.string().regex(SHORT_CODE_PATTERN, { error: CODE_ERROR })),
+    .pipe(z.string().regex(SHORT_CODE_PATTERN, { error: codeHelp })),
 });
 
 const ideaFields = {

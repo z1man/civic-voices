@@ -4,11 +4,14 @@ import { AppSidebar } from "@/components/app/app-sidebar";
 import { AppTopbar } from "@/components/app/app-topbar";
 import type { ShellStats } from "@/components/app/progress-pills";
 import { AnnouncementBanner, ConsentPendingBanner } from "@/components/app/shell-banners";
+import { StartAtTop } from "@/components/app/start-at-top";
 import { SignOutForm } from "@/components/app/user-menu";
+import { UnsavedDialog } from "@/components/shared/unsaved-guard";
 import { SidebarProvider } from "@/components/ui/sidebar";
 import type { SessionUser } from "@/lib/auth/types";
 import type { NotificationItem } from "@/lib/notifications";
 import type { Announcement } from "@/lib/settings";
+import { PageGuideLink } from "@/modules/guide/components/page-guide-link";
 import { APP_NAV } from "@/modules/registry";
 
 export type { ShellStats } from "@/components/app/progress-pills";
@@ -53,9 +56,12 @@ export function AppShell({
           className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 outline-none sm:px-6 sm:py-8 lg:px-10 lg:py-10"
         >
           {children}
+          <PageGuideLink role={user.role} />
         </main>
       </div>
+      <StartAtTop />
       <SignOutForm />
+      <UnsavedDialog />
     </SidebarProvider>
   );
 }

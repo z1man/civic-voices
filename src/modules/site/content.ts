@@ -185,6 +185,12 @@ export const FAQ_GROUPS: FaqGroup[] = [
         ],
       },
       {
+        id: "how-to-use",
+        question: "How do I use the website?",
+        answer: "The user guide shows every step with pictures. It has a part for families, for students, for student leaders, and for the advisor.",
+        links: [{ label: "User guide", href: "/guide" }],
+      },
+      {
         id: "families",
         question: "I'm a parent or guardian. How can I learn more?",
         answer: `The privacy notice explains, in plain language, what we collect and who can see it. For anything else, email ${advisor.name}.`,
@@ -265,7 +271,8 @@ export const FAQ_GROUPS: FaqGroup[] = [
       {
         id: "under-13",
         question: "What about students under 13?",
-        answer: `They can read and learn right away. Posting turns on after ${advisor.name} confirms that a parent or guardian has given permission.`,
+        answer: `They can read and learn right away. Posting and turning in class work open once ${advisor.name} has a parent's or guardian's permission in writing: an email or a signed note.`,
+        links: [{ label: `Email ${advisor.name}`, href: advisorMailto("Parent permission") }],
       },
       {
         id: "report",

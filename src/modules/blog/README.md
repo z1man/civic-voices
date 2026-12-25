@@ -46,8 +46,10 @@ writer's **display name only**. Readers can't comment, and covers are emoji, so 
 - Writers can **withdraw** a post from review back to draft, and **delete** any unpublished post.
   A live post can't be deleted. Writers **ask to take it down** (once), which notifies reviewers and
   shows a banner.
-- **Unpublish** moves a live post to `changes_requested` with a note, so the writer can fix and resubmit.
-  Republishing keeps the slug and the first `published_at`.
+- **Unpublish** moves a live post to `changes_requested`, so the writer can fix and resubmit. The note is
+  optional; nothing is written in the reviewer's name. Did the writer ask for it? Then the post is their
+  private `draft` again, reviewers can't open it anymore, and the reviewer lands on
+  `/admin/blog?takendown=1`. Republishing keeps the slug and the first `published_at`.
 - **Publish** carries the `updatedAt` the reviewer read (`version`, required from the review console): if
   the writer withdrew and resubmitted in between, it's refused with "This post changed since you opened it".
 - Slugs are made from the title at first publish (`uniqueSlug`, retried on a unique-constraint race).

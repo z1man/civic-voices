@@ -1,5 +1,6 @@
 /** Pages and quick actions for the search palette and results page (client-safe). */
 import {
+  BookOpenText,
   CalendarPlus,
   LifeBuoy,
   Megaphone,
@@ -33,7 +34,8 @@ const toLink = (item: NavItem, admin: boolean): PageLink => ({
 /** Pages that live in the account menu instead of the sidebar. */
 const ACCOUNT_PAGES: Pick<PageLink, "label" | "href" | "icon" | "description" | "keywords">[] = [
   { label: "Settings", href: "/hub/settings", icon: Settings, description: "Your display name, avatar, theme, and password.", keywords: "settings profile avatar display name password theme dark mode account" },
-  { label: "Help", href: "/hub/help", icon: LifeBuoy, description: "Short answers for getting things done.", keywords: "help how to guide support faq questions" },
+  { label: "Help", href: "/hub/help", icon: LifeBuoy, description: "Short answers for getting things done.", keywords: "help how to support faq questions" },
+  { label: "User guide", href: "/guide", icon: BookOpenText, description: "Every task step by step, with pictures.", keywords: "user guide manual handbook help how to instructions tutorial" },
 ];
 
 /** Every page the viewer can open from a menu, members' pages first. */

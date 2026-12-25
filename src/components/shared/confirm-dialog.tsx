@@ -66,8 +66,11 @@ export function ConfirmDialog({
   onOpenChange,
 }: ConfirmDialogProps) {
   const [openState, setOpenState] = useState(false);
+  /** Something that fills the screen hides everything outside of it, so the question opens inside. */
+  const [container, setContainer] = useState<Element | null>(null);
   const open = openProp ?? openState;
   const setOpen = (next: boolean) => {
+    if (next) setContainer(document.fullscreenElement ?? null);
     if (openProp === undefined) setOpenState(next);
     onOpenChange?.(next);
   };
@@ -93,7 +96,7 @@ export function ConfirmDialog({
   return (
     <AlertDialog open={open} onOpenChange={(next) => !pending && setOpen(next)}>
       <AlertDialogTrigger asChild>{trigger}</AlertDialogTrigger>
-      <AlertDialogContent>
+      <AlertDialogContent container={container}>
         <AlertDialogHeader>
           {emoji && (
             <AlertDialogMedia className="bg-muted/70">

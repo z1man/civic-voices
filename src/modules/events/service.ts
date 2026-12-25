@@ -192,13 +192,18 @@ export function momentLabel(date: Date): string {
 /** In person, online, or both (`null` until staff add a place or a room). */
 export type EventFormat = "in_person" | "online" | "hybrid";
 
+/** Some organizers write "Online" into the box for the place. */
+const isOnlineOnly = (location: string) => /^online\.?$/i.test(location.trim());
+
 export function eventFormat(event: { location: string; hasRoom: boolean }): EventFormat | null {
+  if (isOnlineOnly(event.location)) return "online";
   if (event.location) return event.hasRoom ? "hybrid" : "in_person";
   return event.hasRoom ? "online" : null;
 }
 
 /** "School library" · "School library, and online" · "Online" · "Place to be announced" */
 export function placeLabel(event: { location: string; hasRoom: boolean }): string {
+  if (isOnlineOnly(event.location)) return "Online";
   if (event.location) return event.hasRoom ? `${event.location}, and online` : event.location;
   return event.hasRoom ? "Online" : "Place to be announced";
 }

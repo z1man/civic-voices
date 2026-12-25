@@ -36,6 +36,13 @@
       "when": 1798143816228,
       "tag": "0004_m6_learning_platform",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798158676405,
+      "tag": "0005_keep_quizzes",
+      "breakpoints": true
     }
   ]
 }

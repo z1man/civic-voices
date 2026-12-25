@@ -17,6 +17,9 @@ import {
  */
 test.use({ trace: "off" });
 
+/** Sessions and events end on the day they start. */
+const LAST_MINUTE = 23 * 60 + 55;
+
 /** Takes a live announcement down if needed, then deletes it for good (only the advisor can, once people have seen it). */
 async function removeAnnouncement(admin: Page, postId: string) {
   await admin.goto(`/admin/announcements/${postId}`, { waitUntil: "load" });
@@ -186,7 +189,7 @@ test.describe("M6 learning platform", () => {
 
   test("classes: a leader teaches a live session, grades an assignment, and only its student sees the grade", async ({}, info) => {
     const now = clubNow();
-    test.skip(now.minutes > 21 * 60, "Too close to midnight (club time) for a session that is live now.");
+    test.skip(now.minutes > LAST_MINUTE - 15, "Too close to midnight (club time) for a session that is live now.");
     const title = `Browser check ${run}: debate basics`;
     const work = "My claim is that every park needs a water fountain, because people stay longer when they can drink.";
     const feedback = "Clear claim. Add one fact from the city's parks page to make it stronger.";
@@ -213,7 +216,7 @@ test.describe("M6 learning platform", () => {
     await form.getByLabel("Title", { exact: true }).fill("Openings that work");
     await form.getByLabel("Date", { exact: true }).fill(now.day);
     await form.getByLabel("Starts", { exact: true }).fill(clock(Math.max(0, Math.floor((now.minutes - 20) / 5) * 5)));
-    await form.getByLabel("Ends", { exact: true }).fill(clock(Math.floor((now.minutes + 120) / 5) * 5));
+    await form.getByLabel("Ends", { exact: true }).fill(clock(Math.min(LAST_MINUTE, Math.floor((now.minutes + 120) / 5) * 5)));
     await form.getByLabel(/^Online room/).fill(`https://meet.example.org/${run}`);
     await form.getByRole("button", { name: "Add session", exact: true }).click();
     await expect(form).toBeHidden();
@@ -331,7 +334,7 @@ test.describe("M6 learning platform", () => {
 
   test("events: a member's idea becomes an event with one spot, a waitlist and check-in", async ({}, info) => {
     const now = clubNow();
-    test.skip(now.minutes > 21 * 60, "Too close to midnight (club time) for an event later today.");
+    test.skip(now.minutes > LAST_MINUTE - 75, "Too close to midnight (club time) for an event later today.");
     const title = `Browser check ${run}: mock town hall`;
 
     await member.goto("/hub/events/ideas", { waitUntil: "load" });
@@ -353,7 +356,7 @@ test.describe("M6 learning platform", () => {
     await leader.getByRole("textbox", { name: "Summary", exact: true }).fill("Play one part in a short town hall and make your case.");
     await leader.getByLabel("Date", { exact: true }).fill(now.day);
     await leader.getByLabel("Starts", { exact: true }).fill(clock(Math.ceil((now.minutes + 60) / 5) * 5));
-    await leader.getByLabel("Ends", { exact: true }).fill(clock(Math.ceil((now.minutes + 120) / 5) * 5));
+    await leader.getByLabel("Ends", { exact: true }).fill(clock(Math.min(LAST_MINUTE, Math.ceil((now.minutes + 120) / 5) * 5)));
     await leader.getByRole("textbox", { name: "Where", exact: true }).fill("School library");
     await expect(leader.getByRole("radio", { name: /^Public/ })).toBeDisabled();
     await leader.getByRole("spinbutton", { name: /^Spots/ }).fill("1");
@@ -426,7 +429,8 @@ test.describe("M6 learning platform", () => {
     await alumni.goto(lessons[0], { waitUntil: "load" });
     const note = alumni.getByRole("textbox", { name: "Notes for this lesson" });
     await note.fill(`Browser check ${run}: ask what a neighborhood needs first.`);
-    await expect(alumni.getByText(/^Saved /).first()).toBeVisible();
+    // Only the note's own status counts: a lesson that is done also has a line that starts with "Saved".
+    await expect(alumni.getByRole("region", { name: "My notes" }).getByText(/^Saved /)).toBeVisible();
     await alumni.goto(`/learn/notes?q=${run}`, { waitUntil: "load" });
     await expect(alumni.getByText(`Browser check ${run}`, { exact: false }).first()).toBeVisible();
     await alumni.getByRole("button", { name: /^Delete note on / }).first().click();
@@ -520,6 +524,8 @@ test.describe("M6 learning platform", () => {
     const question = "How long is the line on a pizza day?";
     const saved = member.locator('[data-save-state="saved"]');
 
+    // On a phone the button is far down the page. The editor still opens at its top.
+    await member.setViewportSize({ width: 390, height: 844 });
     await member.goto("/writing/new", { waitUntil: "load" });
     await choose(member.getByRole("radio", { name: /^Persuasive/ }));
     await member.getByRole("textbox", { name: /^Title/ }).fill(title);
@@ -528,6 +534,8 @@ test.describe("M6 learning platform", () => {
     draftId = lastSegment(member);
     const editor = member.getByRole("textbox", { name: "Your draft", exact: true });
     await expect(saved).toBeVisible();
+    expect(await member.evaluate(() => window.scrollY)).toBe(0);
+    await member.setViewportSize({ width: 1280, height: 900 });
     await editor.fill(text);
     await expect(saved).toBeVisible();
     await member.reload({ waitUntil: "load" });
@@ -578,7 +586,8 @@ test.describe("M6 learning platform", () => {
     await sharing.getByRole("button", { name: "Take it back", exact: true }).click();
     await confirm(member, "Take this piece back?", "Take it back");
     await expect(sharing).toHaveCount(0);
-    await expectUnavailable(alumni, `/writing/review/${draftId}`, "This draft isn't shared right now", title);
+    // The reader's own notification about their feedback still names the piece. The piece itself is private again.
+    await expectUnavailable(alumni, `/writing/review/${draftId}`, "This draft isn't shared right now", text.slice(0, 48));
     await deleteDraft(member, draftId!);
     draftId = undefined;
   });

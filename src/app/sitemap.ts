@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { listPublicNewsEntries } from "@/modules/announcements/queries";
 import { listPublishedPosts } from "@/modules/blog/queries";
 import { listPublicEventPaths } from "@/modules/events/public";
+import { guidePaths } from "@/modules/guide/service";
 import { listPublicCourses } from "@/modules/learn/public";
 import { absoluteUrl, PUBLIC_PAGES } from "@/modules/site/seo";
 
@@ -31,7 +32,7 @@ const DETAILS: { name: string; rules: Rules; list: () => Promise<{ path: string;
   },
 ];
 
-/** sitemap.xml — the public pages plus every published course, public event, news item and blog post. */
+/** sitemap.xml — the public pages and the user guide, plus every published course, public event, news item and blog post. */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const pages = PUBLIC_PAGES.map((page): Entry => ({ url: absoluteUrl(page.path), changeFrequency: page.changeFrequency, priority: page.priority }));
   const details = await Promise.all(
@@ -44,5 +45,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       }
     }),
   );
-  return [...pages, ...details.flat()];
+  const guide = guidePaths().map((path): Entry => ({ url: absoluteUrl(path), changeFrequency: "monthly", priority: 0.5 }));
+  return [...pages, ...guide, ...details.flat()];
 }

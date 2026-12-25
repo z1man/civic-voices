@@ -12,7 +12,7 @@ export default function Loading() {
         {[1, 2, 3].map((item) => (
           <div key={item} className="flex gap-4 rounded-xl bg-card p-6 ring-1 ring-foreground/8">
             <Skeleton className="hidden size-14 rounded-2xl sm:block" />
-            <div className="flex-1 space-y-3">
+            <div className="min-w-0 flex-1 space-y-3">
               <Skeleton className="h-3 w-48" />
               <Skeleton className="h-6 w-2/3" />
               <Skeleton className="h-4 w-full" />

@@ -5,6 +5,7 @@ import { searchSources as blog } from "@/modules/blog/search";
 import { searchSources as classes } from "@/modules/classes/search";
 import { searchSources as events } from "@/modules/events/search";
 import { searchSources as forum } from "@/modules/forum/search";
+import { searchSources as guide } from "@/modules/guide/search";
 import { searchSources as hub } from "@/modules/hub/search";
 import { searchSources as learn } from "@/modules/learn/search";
 import { searchSources as meetings } from "@/modules/meetings/search";
@@ -29,4 +30,5 @@ export const SEARCH_SOURCES: readonly SearchSource[] = [
   ...meetings,
   ...volunteer,
   ...hub,
+  ...guide,
 ];

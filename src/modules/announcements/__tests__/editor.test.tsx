@@ -1,6 +1,6 @@
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { askBeforeLeaving } from "@/components/shared/unsaved-guard";
+import { askBeforeLeaving, UnsavedDialog } from "@/components/shared/unsaved-guard";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import type { SessionUser } from "@/lib/auth/types";
 import { saveAnnouncementAction } from "../actions";
@@ -8,7 +8,7 @@ import { EditorScreen } from "../components/editor/editor-screen";
 import type { StaffPostDetail } from "../queries";
 
 const push = vi.hoisted(() => vi.fn());
-vi.mock("next/navigation", () => ({ useRouter: () => ({ push, refresh: vi.fn() }) }));
+vi.mock("next/navigation", () => ({ usePathname: () => "/admin/announcements/new", useRouter: () => ({ push, refresh: vi.fn() }) }));
 vi.mock("../actions", () => ({ saveAnnouncementAction: vi.fn() }));
 vi.mock("../queries", () => {
   const nobody = { total: 0, byRole: {} };
@@ -21,7 +21,14 @@ const [A, B] = ["11111111-1111-4111-8111-111111111111", "22222222-2222-4222-8222
 const viewer = { id: "leader-1", role: "leader", banned: false, consentStatus: "not_required" } as SessionUser;
 
 const editor = (id: string, post: Partial<StaffPostDetail> | null = null) => EditorScreen({ viewer, id, post: post as StaffPostDetail | null, now: NOW });
-const show = (screenOf: React.ReactNode) => render(screenOf, { wrapper: TooltipProvider });
+/** What the editor needs from the page around it. */
+const Shell = ({ children }: { children: React.ReactNode }) => (
+  <TooltipProvider>
+    {children}
+    <UnsavedDialog />
+  </TooltipProvider>
+);
+const show = (screenOf: React.ReactNode) => render(screenOf, { wrapper: Shell });
 const title = () => screen.getByLabelText<HTMLInputElement>("Title");
 const click = (element: HTMLElement) => act(async () => void fireEvent.click(element));
 

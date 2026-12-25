@@ -35,7 +35,7 @@ function goingText(going: number, mine: RsvpResponse | null): string {
   if (mine === "going") {
     if (going <= 1) return "You're the first one going — nice!";
     const others = going - 1;
-    return `You and ${others} other ${others === 1 ? "member is" : "members are"} going`;
+    return `You and ${others} other ${others === 1 ? "member" : "members"} are going`;
   }
   if (going === 0) return "Be the first to RSVP";
   return `${going} ${going === 1 ? "member is" : "members are"} going`;

@@ -6,7 +6,7 @@ import { COURSE_EMOJIS, LEVELS, PILLARS, PUBLICATION_STATUSES } from "./types";
 export const slugSchema = z.string().trim().min(1).max(100)
   .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Use lowercase words separated by hyphens.");
 const unreservedSlug = (reserved: readonly string[]) =>
-  slugSchema.refine((slug) => !reserved.includes(slug), "That word is already used by another page. Choose a different URL slug.");
+  slugSchema.refine((slug) => !reserved.includes(slug), "That address is already used by another page. Choose another one.");
 export const idSchema = z.uuid({ error: "That item could not be found." });
 export const statusSchema = z.enum(PUBLICATION_STATUSES);
 export const sourceSchema = z.object({

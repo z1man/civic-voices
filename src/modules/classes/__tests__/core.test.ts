@@ -18,9 +18,18 @@ import {
   toJoinCode,
   workState,
 } from "../service";
+import { staffRefreshAt } from "../staff/logic";
 
 const at = (iso: string) => new Date(iso);
 const session = { status: "scheduled" as const, startsAt: at("2027-01-06T00:30:00Z"), endsAt: at("2027-01-06T01:30:00Z") };
+
+it("tells an open page of the teacher when attendance opens, and when the session starts and ends", () => {
+  expect(staffRefreshAt(session, at("2027-01-05T12:00:00Z"))).toEqual(at("2027-01-06T00:00:00Z"));
+  expect(staffRefreshAt(session, at("2027-01-06T00:00:00Z"))).toEqual(session.startsAt);
+  expect(staffRefreshAt(session, session.startsAt)).toEqual(session.endsAt);
+  expect(staffRefreshAt(session, session.endsAt)).toBeNull();
+  expect(staffRefreshAt({ ...session, status: "cancelled" }, at("2027-01-05T12:00:00Z"))).toBeNull();
+});
 
 describe("session room", () => {
   it("opens the online room 15 minutes before the start and closes it at the end", () => {

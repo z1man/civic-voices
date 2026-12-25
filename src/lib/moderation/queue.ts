@@ -4,9 +4,9 @@ import { db as defaultDb, type Database } from "@/db";
 import { reports, user } from "@/db/schema";
 import { UserFacingError } from "@/lib/actions";
 import { audit } from "@/lib/audit";
-import { can } from "@/lib/auth/permissions";
+import { can, rolesWith } from "@/lib/auth/permissions";
 import type { SessionUser } from "@/lib/auth/types";
-import { notify } from "@/lib/notifications";
+import { notify, notifyMany } from "@/lib/notifications";
 import { truncate } from "@/lib/text";
 import { MODERATION_SOURCES, getModerationSource } from "@/modules/moderation-sources";
 import { createReport, type NewReport } from "./index";
@@ -24,12 +24,15 @@ import { assertSameVersion } from "./version";
  * never learn who filed a report.
  */
 
+/** What the rules below need to know about a moderator. */
+type Moderator = Pick<SessionUser, "id" | "role">;
+
 function assertModerator(actor: SessionUser): void {
   if (!can(actor, "content.moderate")) throw new UserFacingError("Only moderators can do that.");
 }
 
 /** Only the advisor may moderate anything, including items that involve themselves. */
-function isUnrestricted(actor: SessionUser): boolean {
+function isUnrestricted(actor: Moderator): boolean {
   return actor.role === "admin";
 }
 
@@ -50,7 +53,7 @@ function sourceFor(type: string, opts: SourceOpts): ModerationSource {
 }
 
 /** A restricted moderator wrote this item, or it is about their work. */
-function isOwnItem(actor: SessionUser, item: { authorId: string | null; subjectId?: string } | null | undefined): boolean {
+function isOwnItem(actor: Moderator, item: { authorId: string | null; subjectId?: string } | null | undefined): boolean {
   return !isUnrestricted(actor) && !!item && (item.authorId === actor.id || item.subjectId === actor.id);
 }
 
@@ -92,7 +95,7 @@ async function loadTargets(targets: readonly ReportTarget[], opts: SourceOpts): 
  * deleted item without a snapshot) the report goes to the advisor.
  */
 function canHandleReport(
-  actor: SessionUser,
+  actor: Moderator,
   target: ReportTarget & { snapshot: Pick<ReportSnapshot, "authorId" | "subjectId"> | null },
   info: TargetInfo | undefined,
 ): boolean {
@@ -108,15 +111,28 @@ const textOf = (item: ModerationItem) => item.fullText ?? item.excerpt;
 /**
  * File a report with a copy of what it is about, so changing or deleting the item later doesn't hide it from moderators.
  * The report comes first: some sources only show an item that was taken back while a report about it is open.
+ * Notifies the moderators who can handle it, so a leader never hears of a report about their own posts.
  */
 export async function fileReport(input: NewReport, opts: SourceOpts & { db?: Database } = {}): Promise<{ id: string; duplicate: boolean }> {
-  const report = await createReport(input, { db: opts.db });
+  const database = opts.db ?? defaultDb;
+  const report = await createReport(input, { db: database });
   if (report.duplicate) return report;
-  const item = (await loadTargets([input], opts)).get(targetKey(input))?.item;
-  if (item) {
-    const snapshot: ReportSnapshot = { title: item.title, text: textOf(item), authorId: item.authorId, authorName: item.authorName, subjectId: item.subjectId };
-    await (opts.db ?? defaultDb).update(reports).set({ snapshot }).where(eq(reports.id, report.id));
-  }
+  const info = (await loadTargets([input], opts)).get(targetKey(input));
+  const item = info?.item;
+  const snapshot: ReportSnapshot | null = item
+    ? { title: item.title, text: textOf(item), authorId: item.authorId, authorName: item.authorName, subjectId: item.subjectId }
+    : null;
+  if (snapshot) await database.update(reports).set({ snapshot }).where(eq(reports.id, report.id));
+
+  const moderators = await database
+    .select({ id: user.id, role: user.role })
+    .from(user)
+    .where(and(inArray(user.role, rolesWith("content.moderate")), eq(user.banned, false)));
+  await notifyMany(
+    moderators.filter((person) => person.id !== input.reporterId && canHandleReport(person, { ...input, snapshot }, info)).map((person) => person.id),
+    { type: "report", title: "New report to review", body: reasonLabel(input.reason), href: "/admin/reports", emoji: "triangular-flag" },
+    { db: database },
+  );
   return report;
 }
 
@@ -188,7 +204,9 @@ export async function countQueue(actor: SessionUser, opts: SourceOpts = {}): Pro
 /** What the author is told. Authors can open and edit their own items in every module, whatever the status. */
 function authorMessage(status: ContentStatus, source: ModerationSource, item: ModerationItem): { title: string; body: string; emoji: string } | null {
   if (status === "published") {
-    return { title: "Your post is live", body: "A moderator approved it — thanks for sharing!", ...source.approvedNotice, emoji: "check-mark" };
+    const { title, body } = source.approvedNotice ?? { title: "Your post is live", body: "A moderator approved it — thanks for sharing!" };
+    const name = truncate(item.title, 100);
+    return { title, body: name ? `${name.includes("“") ? name : `“${name}”`} · ${body}` : body, emoji: "check-mark" };
   }
   if (status === "rejected") {
     return {

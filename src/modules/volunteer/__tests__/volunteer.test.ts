@@ -97,6 +97,15 @@ describe("listings", () => {
     expect((await listOpportunities({ age: 16 })).items.map((item) => item.id)).toContain("hopelink-food-markets");
   });
 
+  it("says whom to ask when the organization doesn't post an age", async () => {
+    const admin = await createTestUser(t.db, { role: "admin" });
+    const ageOf = async (minAge: number | null) => {
+      const { id } = await saveOpportunity(admin, { ...listing, ageRequirement: "", minAge, maxAge: null, withAdultUnder: null }, clock);
+      return (await t.db.select().from(volunteerOpportunities).where(eq(volunteerOpportunities.id, id)))[0].ageRequirement;
+    };
+    expect([await ageOf(null), await ageOf(16)]).toEqual(["Check with organization", "Ages 16+"]);
+  });
+
   it("lets only the advisor add, edit and archive listings, without contact details", async () => {
     const admin = await createTestUser(t.db, { role: "admin" });
     const leader = await createTestUser(t.db, { role: "leader" });

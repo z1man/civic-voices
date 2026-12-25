@@ -6,6 +6,7 @@ import { EmptyState } from "@/components/shared/empty-state";
 import { ProgressRing } from "@/components/shared/progress-ring";
 import { Section } from "@/components/shared/section";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { CLUB } from "@/config/club";
 import { formatDay } from "@/lib/dates";
 import { plural } from "@/lib/text";
 import { scorePercent } from "@/modules/classes/service";
@@ -54,13 +55,13 @@ export default async function ClassGradesPage({ params }: PageProps<"/classes/[c
           </ProgressRing>
           <div className="min-w-0">
             <h2 id="attended-title" className="font-display text-lg font-semibold">
-              {attendance.expected === 0 ? "No attendance yet" : `Attended ${attendance.attended} of ${attendance.expected}`}
+              {attendance.expected > 0 ? `Attended ${attendance.attended} of ${attendance.expected}` : attendance.excused > 0 ? "Nothing to count yet" : "No attendance yet"}
             </h2>
             <p className="mt-0.5 text-sm text-muted-foreground">
-              {attendance.expected === 0
-                ? "Your teacher marks it at each session."
-                : attendance.excused > 0
-                  ? `${plural(attendance.excused, "excused session")} not counted.`
+              {attendance.excused > 0
+                ? `${plural(attendance.excused, "excused session")} not counted.`
+                : attendance.expected === 0
+                  ? "Your teacher marks it at each session."
                   : "Sessions your teacher has marked so far."}
             </p>
           </div>
@@ -68,7 +69,7 @@ export default async function ClassGradesPage({ params }: PageProps<"/classes/[c
       </div>
       <p className="-mt-6 flex items-center gap-2 text-sm text-muted-foreground">
         <LockKeyhole aria-hidden className="size-4 shrink-0" />
-        Only you and this class&apos;s teachers can see this page.
+        Only you, this class&apos;s teachers, and {CLUB.advisor.name} can see this page.
       </p>
 
       <Section id="scores" title="Assignments">

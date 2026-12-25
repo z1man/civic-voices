@@ -180,8 +180,8 @@ export default async function OpportunityPage({ params }: PageProps<"/volunteer/
             <section aria-labelledby="staff-title" className="rounded-xl bg-card p-5 shadow-xs ring-1 ring-foreground/8">
               <h2 id="staff-title" className="font-display text-lg font-semibold">Advisor tools</h2>
               <p className="mt-1 text-sm text-muted-foreground">
-                {listing.source === "content" ? "From the verified content file." : "Added by staff."}
-                {listing.editedAt ? " Edited here, so the content file won't overwrite it." : ""}
+                {listing.source === "content" ? "This listing came with the site." : "Added by staff."}
+                {listing.source === "content" && listing.editedAt ? " It was changed here." : ""}
               </p>
               <Button asChild size="sm" variant="outline" className="mt-3">
                 <Link href={`/admin/volunteer/opportunities/${encodeURIComponent(listing.id)}`}>

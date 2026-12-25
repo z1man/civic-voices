@@ -39,7 +39,7 @@ export default async function OpportunitiesManagerPage({ searchParams }: PagePro
     <>
       <PageHeader
         title="Opportunities"
-        description="The verified listings members browse. Listings from content/volunteer/opportunities.json update when the file is re-verified — unless you edit them here, which keeps your version."
+        description="The places members find under Volunteer. Every listing is based on the organization's own page, so look through them now and then: dates and rules change."
         emoji={nav.emoji}
         tone={nav.tone}
         breadcrumb={[{ label: "Volunteer hours", href: "/admin/volunteer" }, { label: "Opportunities" }]}
@@ -87,7 +87,7 @@ export default async function OpportunitiesManagerPage({ searchParams }: PagePro
                     </h2>
                     <div className="mt-2 flex flex-wrap items-center gap-1.5">
                       <CategoryPill category={listing.category} />
-                      <Pill tone={listing.source === "content" ? "sky" : "grape"}>{listing.source === "content" ? "Content file" : "Added by staff"}</Pill>
+                      <Pill tone={listing.source === "content" ? "sky" : "grape"}>{listing.source === "content" ? "Came with the site" : "Added by staff"}</Pill>
                       {listing.source === "content" && listing.editedAt && <Pill tone="sun">Edited here</Pill>}
                       {!listing.active && <Pill tone="coral">Archived</Pill>}
                       <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">

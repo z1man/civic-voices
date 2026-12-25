@@ -33,9 +33,11 @@ export function NextMeetingHero({ next, now, rsvpDisabledReason }: { next: NextM
             <PhasePill phase={phase} label={countdownLabel(meeting, now)} />
             {meeting.kind === "special" && <SpecialPill />}
             {next.checkInOpen && <CheckInOpenPill />}
-            <span className="text-xs font-semibold tracking-[0.14em] text-muted-foreground uppercase">
-              Meeting {next.number} of {next.total}
-            </span>
+            {next.number && (
+              <span className="text-xs font-semibold tracking-[0.14em] text-muted-foreground uppercase">
+                Meeting {next.number} of {next.total}
+              </span>
+            )}
           </div>
           <div className="space-y-1">
             <p className="text-xs font-semibold tracking-[0.16em] text-coral-ink uppercase">{live ? "Happening now" : "Next meeting"}</p>

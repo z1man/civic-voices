@@ -59,7 +59,7 @@ and stored as its UTC instant, not as an exact claimed start time. Duration is a
 - User changes, invitations, and defensive source-level moderation are audited transactionally without
   copying private text into audit metadata. The shared queue additionally records its standard audit
   entry and moderator note. Notifications are generic, never copies of private or unapproved content.
-- Every log/review view has a status badge and the shared `ReportButton`.
+- Every log/review view has a status badge, and the shared `ReportButton` unless it's the viewer's own.
 
 ## Actions and services
 

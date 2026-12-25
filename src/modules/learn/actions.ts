@@ -105,7 +105,7 @@ export async function updateCourseAction(courseId: string, _previous: EditorStat
 
 export async function createLessonAction(courseId: string, _previous: EditorState, form: FormData): Promise<EditorState> {
   return manage(lessonInputSchema.extend({ courseId: idSchema }), { ...lessonFields(form), courseId },
-    (viewer, data) => createLesson(viewer, data.courseId, data), "Lesson draft created. Review it, then publish when you're ready.");
+    (viewer, data) => createLesson(viewer, data.courseId, data), "Lesson draft created. Members can't see it until it's published.");
 }
 
 export async function updateLessonAction(

@@ -40,7 +40,6 @@ export default async function EditUpdatePage({ params }: PageProps<"/admin/feedb
       </div>
       <div className="max-w-3xl">
         <UpdateForm
-          key={update.updatedAt.toISOString()}
           initial={{ id: update.id, title: update.title, body: update.body, kind: update.kind, items: update.items.map((item) => item.number) }}
           linkable={options}
         />

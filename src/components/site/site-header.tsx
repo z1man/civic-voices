@@ -15,7 +15,7 @@ import { getCurrentUser } from "@/lib/auth/session";
 export async function SiteHeader() {
   const user = await getCurrentUser();
   return (
-    <header className="elevate-on-scroll sticky top-0 z-40 border-b border-transparent surface-glass">
+    <header className="elevate-on-scroll sticky top-0 z-40 border-b border-transparent surface-glass print:hidden">
       <Container className="flex h-16 items-center gap-4 lg:gap-8">
         <Logo />
         <SiteNav className="hidden lg:flex" />

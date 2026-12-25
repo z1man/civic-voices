@@ -42,7 +42,7 @@ export function AccountCard({ user, joinedAt }: { user: SessionUser; joinedAt: D
         ))}
       </dl>
       <p className="border-t border-border/70 bg-muted/40 px-5 py-3 text-xs text-muted-foreground">
-        Need a different username or grade? Ask {CLUB.advisor.name} to update them.
+        Is your grade wrong? Ask {CLUB.advisor.name} to correct it. Your username always stays the same.
       </p>
     </HubCard>
   );

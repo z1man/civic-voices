@@ -45,6 +45,14 @@ export function normalizeShortCode(input: unknown): string {
   return typeof value === "string" ? value.slice(0, 40).toUpperCase().replace(/[^A-Z0-9]/g, "") : "";
 }
 
+/** What to tell someone whose text can't be a 6-character code. `from`: where the code is ("your teacher"). */
+export function shortCodeHelp(input: unknown, from: string): string {
+  const code = normalizeShortCode(input);
+  return code.length === 6 && !SHORT_CODE_PATTERN.test(code)
+    ? "Codes never have a 0, 1, I, L, or O, because those look alike. Look at the code again."
+    : `Enter the 6-character code from ${from}.`;
+}
+
 /** Numeric PIN (default 6 digits, may start with 0), e.g. for live-quiz rooms. */
 export function numericPin(length = 6): string {
   return customAlphabet("0123456789", length)();

@@ -273,13 +273,17 @@ export function ReviewActions({ post, canModerate }: { post: ReviewPanelPost; ca
         key="unpublish"
         emoji="newspaper"
         title="Unpublish this post?"
-        description="It disappears from the public blog, the home page and the feed, and goes back to the writer's Blog Studio. The link stays reserved if it's published again."
+        description={
+          post.takedownRequested
+            ? "It disappears from the public blog, the home page and the feed, and becomes the writer's private draft again."
+            : "It disappears from the public blog, the home page and the feed, and goes back to the writer's Blog Studio. The link stays reserved if it's published again."
+        }
         confirmLabel="Unpublish"
         destructive
         note={{
           required: false,
           label: "Note to the writer",
-          placeholder: post.takedownRequested ? "Done — taken down as you asked." : "What should change before it goes back up?",
+          placeholder: post.takedownRequested ? "A kind word, if you like." : "What should change before it goes back up?",
           hint: "The writer sees this note.",
         }}
         trigger={

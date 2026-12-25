@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { Emoji } from "@/components/shared/emoji";
 import { FormMessage, getFieldError } from "@/components/shared/form-message";
 import { MarkdownEditor } from "@/components/shared/markdown-editor";
+import { useUnsavedChanges } from "@/components/shared/unsaved-guard";
 import {
   AlertDialog,
   AlertDialogCancel,
@@ -46,18 +47,6 @@ export type EditorValues = {
 const savePost = keepForm(savePostAction);
 const saveStaffEdit = keepForm(staffEditPostAction);
 const INVALID = 'input[aria-invalid="true"], textarea[aria-invalid="true"]';
-
-/** Warn before leaving the page with unsaved changes (reloads, closing the tab). */
-function useLeaveWarning(dirty: boolean) {
-  useEffect(() => {
-    if (!dirty) return;
-    const warn = (event: BeforeUnloadEvent) => {
-      event.preventDefault();
-    };
-    window.addEventListener("beforeunload", warn);
-    return () => window.removeEventListener("beforeunload", warn);
-  }, [dirty]);
-}
 
 /** After a failed save: toast the error and move focus to the first invalid field. */
 function useFailureFocus(state: ActionResult<unknown> | null, form: React.RefObject<HTMLFormElement | null>) {
@@ -270,7 +259,7 @@ function useEditorState(initial: EditorValues, saved: boolean) {
   const [version, setVersion] = useState(0);
   const [sentVersion, setSentVersion] = useState(0);
   const dirty = version !== (saved ? sentVersion : 0);
-  useLeaveWarning(dirty);
+  useUnsavedChanges(dirty);
   const onChange = (patch: Partial<EditorValues>) => {
     setValues((current) => ({ ...current, ...patch }));
     setVersion((current) => current + 1);

@@ -7,6 +7,7 @@ const STATUS_TEXT: Record<MeetingStatus, string> = {
   live: "happening now",
   next: "next meeting",
   upcoming: "upcoming",
+  cancelled: "cancelled",
 };
 
 function DateChip({ meeting }: { meeting: Meeting }) {
@@ -17,7 +18,8 @@ function DateChip({ meeting }: { meeting: Meeting }) {
       <span
         className={cn(
           "relative grid size-10 place-items-center rounded-xl font-display text-base font-semibold tabular-nums sm:size-11 sm:text-lg",
-          status === "past" && "bg-muted text-muted-foreground",
+          (status === "past" || status === "cancelled") && "bg-muted text-muted-foreground",
+          status === "cancelled" && "line-through",
           status === "upcoming" && "bg-card text-foreground shadow-xs ring-1 ring-foreground/10",
           status === "next" && "bg-coral-strong text-on-coral shadow-md ring-4 ring-coral/20",
           status === "live" && "bg-leaf-strong text-on-leaf shadow-md ring-4 ring-leaf/25",
@@ -44,6 +46,7 @@ function DateChip({ meeting }: { meeting: Meeting }) {
 
 /** Compact term calendar: one column per month with every meeting date and its status. */
 export function TermCalendar({ months, className }: { months: MeetingMonth[]; className?: string }) {
+  const cancelled = months.some((month) => month.meetings.some((meeting) => meeting.cancelled));
   return (
     <div className={className}>
       <ol
@@ -80,6 +83,12 @@ export function TermCalendar({ months, className }: { months: MeetingMonth[]; cl
           <span aria-hidden className="size-3 rounded-[4px] bg-card ring-1 ring-foreground/15" />
           Upcoming
         </li>
+        {cancelled && (
+          <li className="flex items-center gap-1.5">
+            <span aria-hidden className="grid size-4 place-items-center rounded-[4px] bg-muted text-[0.625rem] leading-none line-through ring-1 ring-foreground/10">7</span>
+            Cancelled
+          </li>
+        )}
       </ul>
     </div>
   );

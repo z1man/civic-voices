@@ -7,7 +7,6 @@ import { Markdown } from "@/components/shared/markdown";
 import { PageHeader } from "@/components/shared/page-header";
 import { ReportButton } from "@/components/shared/report-button";
 import { Section } from "@/components/shared/section";
-import { StatusBadge } from "@/components/shared/status-badge";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { can } from "@/lib/auth/permissions";
@@ -19,6 +18,7 @@ import { FeedbackCard } from "@/modules/speech/components/feedback-card";
 import { FeedbackForm } from "@/modules/speech/components/feedback-form";
 import { InvitationManager } from "@/modules/speech/components/invitation-manager";
 import { PostingNotice } from "@/modules/speech/components/posting-notice";
+import { PrivateStatus } from "@/modules/speech/components/private-status";
 import { SpeechNav } from "@/modules/speech/components/speech-nav";
 import { getReviewRequest, getSpeechLog, listEligibleReviewers, listSpeechFeedback, listSpeechRequests } from "@/modules/speech/queries";
 import { formatDuration } from "@/modules/speech/service";
@@ -44,7 +44,7 @@ export default async function Page({ params }: PageProps<"/speech/log/[logId]">)
     <SpeechNav current={owner ? "/speech/log" : "/speech/feedback"} />
     <PostingNotice user={user} />
     <div className="mb-6 flex flex-wrap items-center gap-2">
-      <Badge variant="outline"><LockKeyhole aria-hidden />Private by default</Badge><StatusBadge status={log.status} /><ReportButton targetType="speech_log" targetId={log.id} noun="speech log" />
+      <Badge variant="outline"><LockKeyhole aria-hidden />Private by default</Badge><PrivateStatus status={log.status} />{!owner && <ReportButton targetType="speech_log" targetId={log.id} noun="speech log" />}
     </div>
     {!owner && can(user, "content.moderate") && <p className="mb-6 rounded-xl bg-sun-soft p-4 text-sm text-sun-ink">You have moderator access to this private context. Use the shared moderation queue for approval, hiding, or rejection.</p>}
     <Section title={owner ? "Your reflection" : "The speaker’s reflection"}>
@@ -61,7 +61,7 @@ export default async function Page({ params }: PageProps<"/speech/log/[logId]">)
           description={owner ? "When invited reviewers' feedback is approved, you will find their encouragement and ideas here." : "Your own feedback will appear here. No one else's review is shared with you."} size="sm" />}
     </Section>
     {invitation && <Section title={ownFeedback ? "Refine your feedback" : "Give kind, specific feedback"} className="mt-10">
-      <FeedbackForm key={ownFeedback?.id ?? "new-feedback"} logId={log.id} existing={ownFeedback} />
+      <FeedbackForm logId={log.id} existing={ownFeedback} />
     </Section>}
     {owner && <div className="mt-10 border-t pt-6"><DeleteLogButton id={log.id} /></div>}
   </>;

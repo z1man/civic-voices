@@ -34,7 +34,7 @@ export async function BlogHubWidget({ user }: HubWidgetProps) {
                 <>
                   <h3 className="mt-1 line-clamp-2 font-display text-lg leading-snug font-semibold">{draft.title}</h3>
                   {draft.status === "changes_requested" ? (
-                    <p className="mt-1 text-sm font-medium text-coral-ink">A reviewer left you a note.</p>
+                    <p className="mt-1 text-sm font-medium text-coral-ink">{draft.hasReviewNote ? "A reviewer left you a note." : "A reviewer took it down from the blog."}</p>
                   ) : (
                     <p className="mt-1 flex items-center gap-1.5 text-sm text-muted-foreground">
                       <Clock3 aria-hidden className="size-3.5" />
@@ -50,7 +50,7 @@ export async function BlogHubWidget({ user }: HubWidgetProps) {
           {draft && (
             <Button asChild size="sm" className="w-fit">
               <Link href={`/studio/blog/${draft.id}`}>
-                {draft.status === "changes_requested" ? "Read the note" : "Continue writing"}
+                {draft.status !== "changes_requested" ? "Continue writing" : draft.hasReviewNote ? "Read the note" : "Open it"}
                 <ArrowRight aria-hidden data-icon="inline-end" />
               </Link>
             </Button>
