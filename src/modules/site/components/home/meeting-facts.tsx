@@ -5,7 +5,7 @@ import { Emoji } from "@/components/shared/emoji";
 import { Highlight } from "@/components/shared/highlight";
 import { Button } from "@/components/ui/button";
 import { CLUB } from "@/config/club";
-import { termName, termRangeLabel, type MeetingSchedule } from "../../schedule";
+import { daysOffLabel, termName, termRangeLabel, type MeetingSchedule } from "../../schedule";
 import { CALENDAR_FEED } from "../next-meeting-ticket";
 import { Reveal } from "../reveal";
 import { SiteHeading } from "../site-heading";
@@ -14,6 +14,7 @@ import { TermCalendar } from "../term-calendar";
 /** Meeting facts (time, term, place, grades) with an add-to-calendar link and the term calendar. */
 export function MeetingFacts({ schedule }: { schedule: MeetingSchedule }) {
   const { schedule: s, grades } = CLUB;
+  const daysOff = daysOffLabel();
   const facts = [
     { Icon: Clock, label: "When", value: `${s.weekdayLabel} · ${s.timeLabel}` },
     { Icon: Sun, label: "Term", value: termName(), hint: termRangeLabel() },
@@ -33,7 +34,7 @@ export function MeetingFacts({ schedule }: { schedule: MeetingSchedule }) {
               See you on <Highlight tone="sun">{s.weekdayLabel.replace(/s$/, "")}</Highlight>
             </>
           }
-          description={`Meetings run weekly through the ${termName()} term. School-holiday exceptions will be posted on the schedule.`}
+          description={`Meetings run weekly through the ${termName()} term${daysOff ? `, except on ${daysOff}` : ""}.`}
         />
 
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">

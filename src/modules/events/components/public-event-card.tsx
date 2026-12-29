@@ -96,7 +96,7 @@ export function WeeklyMeetingsCard({ level: Heading = "h3" }: { level?: "h2" | "
           </Link>
         </Heading>
         <p className="mt-2 text-[0.9375rem] text-paper/75">
-          {schedule.timeLabel} at {schedule.location}. Writing, speaking, and discussion for {CLUB.grades.label.toLowerCase()}.
+          {schedule.timeLabel} at {schedule.location}. Speaking, debate, and service for {CLUB.grades.label.toLowerCase()}.
         </p>
       </div>
       <p className="relative inline-flex items-center gap-1.5 text-sm font-semibold text-sun">

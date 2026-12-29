@@ -15,10 +15,10 @@ export const meetings: GuideSection = {
     {
       id: "prepare",
       title: "Prepare a meeting",
-      intro: "The regular meetings are already in the list. You only fill in the agenda: the plan for the meeting.",
+      intro: "The regular meetings are already in the list, and each one has an agenda: the plan for the meeting. Read it, and change it if you want.",
       steps: [
         "In the admin console, choose **Meetings**, and open the meeting.",
-        "Go to **Agenda & minutes**. Under **Agenda**, type what you'll do, and how long each part takes.",
+        "Go to **Agenda & minutes**. Under **Agenda**, type or change what you'll do, and how long each part takes.",
         "Choose **Save agenda**.",
         "A day before the meeting, go to **Reminder** and choose **Send reminder**. Choose **Send reminder** again to confirm.",
       ],

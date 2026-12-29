@@ -57,7 +57,7 @@ Dashboard callers pass the signed-in member's own ID to private aggregate querie
 
 ## Content and verification
 
-The idempotent seed loads the 10 original quiz files (120 questions) in `content/quizzes`.
+The idempotent seed loads the 14 original quiz files (168 questions) in `content/quizzes`.
 It creates missing quizzes in a transaction and does not overwrite staff edits on subsequent runs.
 
 Focused checks:

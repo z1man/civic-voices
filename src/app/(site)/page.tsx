@@ -16,6 +16,7 @@ import { JoinBand } from "@/modules/site/components/join-band";
 import { JsonLd } from "@/modules/site/components/json-ld";
 import { PillarsSection } from "@/modules/site/components/pillars-section";
 import { SafetyPromise } from "@/modules/site/components/safety-promise";
+import { TermPlanOverview } from "@/modules/site/components/term-plan";
 import { listPublicMeetings } from "@/modules/site/meetings";
 import { getMeetingSchedule, getNextMeeting } from "@/modules/site/schedule";
 import { organizationJsonLd } from "@/modules/site/seo";
@@ -54,6 +55,7 @@ export default async function HomePage() {
       <HomeHero next={next} />
       <MissionSection schedule={schedule} />
       <PillarsSection />
+      <TermPlanOverview schedule={schedule} />
       <CoursesSection courses={courses.slice(0, 6)} />
       <HappeningSection events={events} news={news} />
       <MeetingFacts schedule={schedule} />

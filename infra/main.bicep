@@ -39,6 +39,9 @@ param seedAdminPassword string
 @description('SHA-256 (hex) of the AI dev assistant API token. Empty disables /api/agent/** (it answers 404).')
 param agentApiTokenSha256 string = ''
 
+@description('Room of the weekly meeting, shown to members only. Keep it out of the public repository.')
+param meetingRoom string = ''
+
 @description('Minimum replicas (0 = scale to zero, cheaper but cold starts).')
 param minReplicas int = 1
 
@@ -210,6 +213,8 @@ resource app 'Microsoft.App/containerApps@2024-03-01' = {
             { name: 'RUN_SEED', value: 'true' }
           ], empty(agentApiTokenSha256) ? [] : [
             { name: 'AGENT_API_TOKEN_SHA256', secretRef: 'agent-api-token-sha256' }
+          ], empty(meetingRoom) ? [] : [
+            { name: 'CLUB_MEETING_ROOM', value: meetingRoom }
           ])
           probes: enableProbes
             ? [

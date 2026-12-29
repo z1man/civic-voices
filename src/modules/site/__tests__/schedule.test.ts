@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { CLUB } from "@/config/club";
-import { getMeetingSchedule, getNextMeeting, meetingMinutes, plannedMeetings, termRangeLabel } from "../schedule";
+import { TERM_PLAN } from "@/config/term-plan";
+import { daysOffLabel, getMeetingSchedule, getNextMeeting, meetingMinutes, plannedMeetings, termRangeLabel, termUnits } from "../schedule";
 
 // Club time is America/Los_Angeles: PST = UTC-8 (Jan–Mar 13), PDT = UTC-7 (from Mar 14, 2027).
 const pst = (local: string) => new Date(`${local}-08:00`);
@@ -9,12 +10,12 @@ const pdt = (local: string) => new Date(`${local}-07:00`);
 describe("getMeetingSchedule", () => {
   it("lists the spring term by month with every meeting still ahead before the term", () => {
     const schedule = getMeetingSchedule(pst("2026-12-04T12:00:00"));
-    expect(schedule.total).toBe(21);
+    expect(schedule.total).toBe(18);
     expect(schedule.months.map((m) => [m.label, m.meetings.length])).toEqual([
       ["January", 4],
-      ["February", 4],
+      ["February", 2],
       ["March", 5],
-      ["April", 4],
+      ["April", 3],
       ["May", 4],
     ]);
     expect(schedule.completed).toBe(0);
@@ -44,6 +45,7 @@ describe("getMeetingSchedule", () => {
     expect(schedule.total).toBe(20);
     expect(schedule.months.find((m) => m.key === "2027-03")?.meetings.map((m) => m.date)).not.toContain("2027-03-23");
     expect(schedule.meetings.at(-1)?.number).toBe(20);
+    expect(daysOffLabel()).toBe("February 2, February 16, and April 13");
   });
 
   it("keeps a cancelled meeting visible, but never as the next one, and shows an extra one without a number", () => {
@@ -57,7 +59,7 @@ describe("getMeetingSchedule", () => {
       ["2027-01-07", "next", null],
       ["2027-01-12", "upcoming", 1],
     ]);
-    expect([schedule.total, schedule.weekly, schedule.completed]).toEqual([21, 20, 0]);
+    expect([schedule.total, schedule.weekly, schedule.completed]).toEqual([18, 17, 0]);
     expect(getNextMeeting(now, list)).toMatchObject({ isFirst: false, isLast: false, label: "In 3 days", meeting: { title: "Guest speaker", place: null } });
     expect(getNextMeeting(pst("2027-01-08T12:00:00"), list)).toMatchObject({ isFirst: true, meeting: { date: "2027-01-12" } });
     // A day after the cancelled one, nothing counts as done.
@@ -88,8 +90,33 @@ describe("getNextMeeting", () => {
     // An extra meeting after the last weekly one is the last.
     const party = { ...plannedMeetings()[0], date: "2027-06-01", start: pdt("2027-06-01T16:20:00"), end: pdt("2027-06-01T17:20:00"), title: "Party", special: true };
     const list = [...plannedMeetings(), party];
-    expect(getNextMeeting(pdt("2027-05-25T12:00:00"), list)).toMatchObject({ isLast: false, meeting: { number: 21 } });
+    expect(getNextMeeting(pdt("2027-05-25T12:00:00"), list)).toMatchObject({ isLast: false, meeting: { number: 18 } });
     expect(getNextMeeting(pdt("2027-05-26T12:00:00"), list)).toMatchObject({ isLast: true, meeting: { title: "Party" } });
+  });
+});
+
+describe("termUnits", () => {
+  it("plans every meeting of the term exactly once, in order", () => {
+    expect(TERM_PLAN.flatMap((unit) => unit.sessions.map((session) => session.date))).toEqual(plannedMeetings().map((meeting) => meeting.date));
+    expect(termUnits(getMeetingSchedule()).map((unit) => unit.dates)).toEqual([
+      "January 5 – 26",
+      "February 9 – March 2",
+      "March 9 – 30",
+      "April 6 – 27",
+      "May 4 – 25",
+    ]);
+  });
+
+  it("follows what staff changed: another title drops the planned description, a cancelled meeting stays visible", () => {
+    const list = plannedMeetings().map((meeting) =>
+      meeting.date === "2027-01-26" ? { ...meeting, title: "Improv night" } : meeting.date === "2027-01-12" ? { ...meeting, cancelled: true } : meeting,
+    );
+    const [first] = termUnits(getMeetingSchedule(pst("2026-12-04T12:00:00"), list.filter((meeting) => meeting.date !== "2027-01-19")));
+    expect(first.sessions.map(({ title, summary, guest, meeting }) => [title, summary !== null, guest, meeting.cancelled])).toEqual([
+      ["Kickoff and quick debates", true, false, false],
+      ["Slide karaoke", true, false, true],
+      ["Improv night", false, false, false],
+    ]);
   });
 });
 

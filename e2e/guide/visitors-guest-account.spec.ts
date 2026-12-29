@@ -19,6 +19,7 @@ async function auditCleaner(sql: Sql) {
 async function hostQuiz(leader: Page, sql: Sql) {
   await sql(`DELETE FROM rate_limits WHERE key LIKE 'live:%'`);
   await leader.goto("/live/host");
+  await leader.getByRole("combobox", { name: "Choose a published quiz" }).selectOption({ label: "Community and Service · 12 questions" });
   await leader.getByRole("combobox", { name: "Time for each question" }).selectOption({ label: "120 seconds" });
   await leader.getByRole("button", { name: "Create a lobby" }).click();
   await expect(leader).toHaveURL(/\/live\/[0-9a-f-]{36}$/);

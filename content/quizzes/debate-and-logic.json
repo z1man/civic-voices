@@ -1,0 +1,155 @@
+{
+  "slug": "debate-and-logic",
+  "title": "Debate and Logic",
+  "description": "Test your debate skills: solid reasoning, clear notes, fair rebuttals and the errors that weaken an argument.",
+  "category": "speaking",
+  "difficulty": "medium",
+  "emoji": "speech-balloon",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "'The pool should open earlier on Saturdays. Last Saturday, 18 people were already in line when it opened.' Which sentence adds the missing reasoning?",
+      "choices": [
+        { "id": "a", "text": "The pool should really think about opening earlier." },
+        { "id": "b", "text": "The pool also has a new diving board." },
+        { "id": "c", "text": "A line that long suggests that people would use the pool if it opened sooner." },
+        { "id": "d", "text": "There were 18 people, and I counted them twice." }
+      ],
+      "answer": "c",
+      "explanation": "Reasoning explains how the evidence supports the claim. The other choices repeat the claim, change the subject or repeat the evidence."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Your claim is, 'The water fountain at the park is often broken.' Which evidence supports it best?",
+      "choices": [
+        { "id": "a", "text": "A log showing that it did not work on 11 of the last 20 days" },
+        { "id": "b", "text": "A friend who says that fountains are old-fashioned" },
+        { "id": "c", "text": "A photo of the fountain on the one day it was broken" },
+        { "id": "d", "text": "A list of other things the park needs" }
+      ],
+      "answer": "a",
+      "explanation": "'Often' is a claim about many days, so a record of many days fits it best. One photo shows only one day."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Debaters take notes on a page called a flow, with one column for each speech. What does each row show?",
+      "choices": [
+        { "id": "a", "text": "Everything one person said" },
+        { "id": "b", "text": "One argument and the answers to it" },
+        { "id": "c", "text": "The score after each speech" },
+        { "id": "d", "text": "One minute of the debate" }
+      ],
+      "answer": "b",
+      "explanation": "Reading across a row shows what happened to one argument: who made it, who answered it and what came next."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "What does it mean when a debater says, 'They dropped our second argument'?",
+      "choices": [
+        { "id": "a", "text": "The other side made fun of it." },
+        { "id": "b", "text": "The judge said it did not count." },
+        { "id": "c", "text": "The team decided to stop using it." },
+        { "id": "d", "text": "The other side never answered it." }
+      ],
+      "answer": "d",
+      "explanation": "A dropped argument is one that got no reply. Good notes help you notice it and remind the judge."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "'They say a book swap is too hard to organize. But it can be simple, because we only need two tables and one hour.' Which step of a four-step rebuttal is missing?",
+      "choices": [
+        { "id": "a", "text": "They say: repeat the other side's argument" },
+        { "id": "b", "text": "But: give your answer" },
+        { "id": "c", "text": "Because: give your reason or evidence" },
+        { "id": "d", "text": "Therefore: explain what this means for the debate" }
+      ],
+      "answer": "d",
+      "explanation": "The speaker could finish with, 'Therefore, the work is not a good reason to say no.' That last step shows why the reply matters."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "'I wore green socks, and our team won. If I wear them to every game, we will keep winning.' What is the main error?",
+      "choices": [
+        { "id": "a", "text": "It attacks a person instead of an idea." },
+        { "id": "b", "text": "It treats something that happened first as the cause." },
+        { "id": "c", "text": "It gives only two choices." },
+        { "id": "d", "text": "It twists what the other side said." }
+      ],
+      "answer": "b",
+      "explanation": "This is a false cause error. The socks came before the win, but nothing shows that they caused it."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "'I tried one soup in the cafeteria and did not like it, so all the food there must be bad.' Which fallacy is this?",
+      "choices": [
+        { "id": "a", "text": "Hasty generalization" },
+        { "id": "b", "text": "Circular reasoning" },
+        { "id": "c", "text": "Ad hominem" },
+        { "id": "d", "text": "False dilemma" }
+      ],
+      "answer": "a",
+      "explanation": "A hasty generalization makes a big claim from too few examples. One soup cannot tell you about the whole menu."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "'This trail is the most beautiful one in the city because no other trail is as beautiful.' Why is this argument weak?",
+      "choices": [
+        { "id": "a", "text": "It relies on too many statistics." },
+        { "id": "b", "text": "It predicts a disaster without evidence." },
+        { "id": "c", "text": "Its reason only repeats the claim in different words." },
+        { "id": "d", "text": "It assumes that popular things are good." }
+      ],
+      "answer": "c",
+      "explanation": "This is circular reasoning. A separate reason, such as the views or the wildflowers, would give listeners something to consider."
+    },
+    {
+      "id": "q9",
+      "type": "multi",
+      "prompt": "Which responses question the argument without attacking the person? Select all that apply.",
+      "choices": [
+        { "id": "a", "text": "'What else could have caused that change?'" },
+        { "id": "b", "text": "'You never think before you speak.'" },
+        { "id": "c", "text": "'Would that also be true on weekends?'" },
+        { "id": "d", "text": "'Is there an option between those two?'" }
+      ],
+      "answer": ["a", "c", "d"],
+      "explanation": "Three of these test the cause, the examples or the options. The other one is about the speaker, so it does nothing to answer the argument."
+    },
+    {
+      "id": "q10",
+      "type": "truefalse",
+      "prompt": "If an argument contains a fallacy, its conclusion must be false.",
+      "answer": false,
+      "explanation": "A weak argument can still have a true conclusion. Finding a fallacy shows that the claim needs better support, so the question stays open."
+    },
+    {
+      "id": "q11",
+      "type": "short",
+      "prompt": "A straw man is a weak, twisted version of the other side's argument. What is the name for the opposite: the strongest, fairest version?",
+      "answer": "steelman",
+      "acceptable": ["steel man", "steel-man", "a steelman", "a steel man", "a steel-man", "the steelman", "steelmanning", "steel manning", "steel-manning", "steelman argument", "steel man argument"],
+      "explanation": "Building a steelman before you reply shows that you understand the other side, and it makes your answer more useful."
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "prompt": "Which comment from a debate judge is the most useful?",
+      "choices": [
+        { "id": "a", "text": "'Con wins because I have always agreed with Con.'" },
+        { "id": "b", "text": "'Con wins because Pro never answered the cost argument. Pro, save 20 seconds for it next time.'" },
+        { "id": "c", "text": "'Con wins. Everybody did a really great job today.'" },
+        { "id": "d", "text": "'Con wins because Pro sounded nervous.'" }
+      ],
+      "answer": "b",
+      "explanation": "It gives a reason from the debate itself and a clear next step. A judge's own opinion or a speaker's nerves should not decide the result."
+    }
+  ]
+}

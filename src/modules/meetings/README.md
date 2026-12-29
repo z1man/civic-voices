@@ -1,6 +1,6 @@
 # Meetings module
 
-Club meetings end to end: the term schedule (seeded from `CLUB.schedule`), RSVPs, check-in codes with a QR
+Club meetings end to end: the term schedule (seeded from `CLUB.schedule` and the plan in `src/config/term-plan.ts`), RSVPs, check-in codes with a QR
 projector view, attendance, agendas and minutes, reminders, and the public `/calendar.ics` feed. Shipped as M3.
 
 ## Routes
@@ -37,6 +37,8 @@ refreshes every 15 s, closes with Esc, and respects `prefers-reduced-motion`. Th
   ("3 going"); the roster, CSV and term overview are staff-only (`assertMeetingStaff`). Member-facing types never
   include the check-in code. Agendas, minutes and non-default locations are members-only; the public calendar lists
   titles and times only.
+- **Room.** The database stores the school only. `placeForMembers()` (`place.ts`) adds the room from `CLUB_MEETING_ROOM` for people
+  who are signed in, so pages for visitors can't contain it.
 - **Who.** RSVP and check-in need `rewards.earn` (members, leaders, alumni, admins — consent-pending members
   included, guests and paused accounts excluded). Staff pages need `meetings.manage`; staff text (titles, locations,
   agendas, minutes, cancel reasons) also needs `content.post` and is rejected if the word/PII filter flags it.
@@ -91,16 +93,16 @@ All validate with zod, authorize in the service, rate-limit per member and retur
 
 ## Seed (`seed.ts`, all environments, idempotent)
 
-Every `listMeetingDates()` date becomes a regular "Club meeting" at the `CLUB.schedule` time and location (insert
-by date, skip existing). Future regular meetings that staff never edited are kept in sync with `CLUB.schedule`
-(times, location; a date that leaves the schedule is cancelled with "No club meeting this week (school
-calendar)."; a date that returns is restored). Staff-edited rows and past meetings are never touched. Dev only: a
-sample agenda on the next meeting and a "going" RSVP from member_demo (no XP).
+Every `listMeetingDates()` date becomes a regular meeting at the `CLUB.schedule` time and location, with its title from
+`src/config/term-plan.ts` and its agenda from `content/meetings/<date>.md` (`content.ts`; insert by date, skip existing). Future
+regular meetings that staff never edited are kept in sync (times, location, title, agenda; a date that leaves the schedule is cancelled with "No club meeting this week (school
+calendar)." and people who wanted to come get one notification; a date that returns is restored). Past meetings are never touched. Neither are staff-edited rows, except that
+"Club meeting", a title nobody chose, becomes the planned one. The log names edited meetings that still take place on a day off. Dev only: a
+"going" RSVP from member_demo for the next meeting (no XP).
 
 ## Calendar feed (`calendar.ts`)
 
-UIDs stay `civic-voices-meeting-<date>@civicvoices`. Events: "Civic Voices club meeting" (or "Civic Voices:
-<title>" for special titles), times in UTC, the location only when it is the club's usual venue, cancelled
+UIDs stay `civic-voices-meeting-<date>@civicvoices`. Events: "Civic Voices club meeting: <title>" (or "Civic Voices: <title>" for special meetings), times in UTC, the location only when it is the club's usual venue, cancelled
 meetings as `STATUS:CANCELLED` with a "Cancelled: " prefix. Never agendas, minutes, reasons or member data.
 `SEQUENCE` follows `updated_at` so calendar apps pick up changes. Falls back to `CLUB.schedule` when the database
 is empty or unavailable. `?date=` returns one event (404 when there is no meeting that day).

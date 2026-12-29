@@ -9,12 +9,15 @@ export const CLUB = {
   city: "Bellevue, WA",
   grades: { min: 6, max: 11, label: "Grades 6–11" },
   category: "Recreational",
+  /** What the club practices, for sentences such as "a student club for …". */
+  focus: "public speaking, critical thinking, and community engagement",
   description:
-    "Civic Voices helps students build confidence in writing, public speaking, and community engagement. Through workshops featuring guests from the AWS technical writing team, speeches, and group discussions, members can learn to better express their ideas and consider different perspectives. Members will also explore volunteering opportunities in Bellevue city through connections with former mayor of Bellevue Conrad Lee. The club provides a supportive space for students to strengthen communication skills, explore the issues that matter to them, and use their voices to make a positive impact in our community.",
+    "Civic Voices helps students build confidence in public speaking, critical thinking, and community engagement. Through debates, simulations, speeches, practical writing, and workshops featuring guests from the AWS technical writing team, members learn to express their ideas clearly and consider different perspectives. Members also explore volunteering opportunities in Bellevue through connections with former Bellevue Mayor Conrad Lee. The club provides a supportive space for students to strengthen communication skills, explore the issues that matter to them, and use their voices to make a positive impact in our community.",
   pillars: [
-    { id: "write", label: "Write", summary: "Shape ideas into clear, persuasive writing." },
-    { id: "speak", label: "Speak", summary: "Build confidence presenting and speaking up." },
-    { id: "engage", label: "Engage", summary: "Explore issues and serve our Bellevue community." },
+    { id: "speak", label: "Speak", summary: "Find the words, and say them with confidence." },
+    { id: "think", label: "Think", summary: "Weigh the evidence, and see more than one side." },
+    { id: "connect", label: "Connect", summary: "Learn from people who lead, build, and help." },
+    { id: "serve", label: "Serve", summary: "Put your voice to work for our community." },
   ],
   advisor: { name: "Ms. Liu", title: "Advisor", email: "zxyanliu@gmail.com" },
   studentLeader: { name: "Neoson Z.", title: "Student Leader" },
@@ -33,8 +36,9 @@ export const CLUB = {
     firstDate: "2027-01-05",
     lastDate: "2027-05-25",
     termLabel: "Spring 2027 · Jan 5 – May 25",
-    /** YYYY-MM-DD dates without a meeting (school holidays). Confirm with the advisor. */
-    excludedDates: [] as string[],
+    /** YYYY-MM-DD dates without a meeting (school calendar). What happens on the others: `./term-plan.ts`. */
+    excludedDates: ["2027-02-02", "2027-02-16", "2027-04-13"] as string[],
+    /** The public name of the place. The room is only for members: see `usualPlace()` in the meetings module. */
     location: "BASIS Independent Bellevue",
   },
 } as const;

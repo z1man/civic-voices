@@ -205,12 +205,12 @@ describe("quiz management and content", () => {
     const context = { db: t.db, adminId: admin.id, env: "test" as const, demo: {}, log: () => {} };
     await seed(context);
     const quizzes = await t.db.select().from(practiceQuizzes);
-    expect(quizzes).toHaveLength(10);
-    expect(await t.db.select().from(practiceQuestions)).toHaveLength(120);
+    expect(quizzes).toHaveLength(14);
+    expect(await t.db.select().from(practiceQuestions)).toHaveLength(168);
     await t.db.update(practiceQuizzes).set({ title: "An editor's revised title" }).where(eq(practiceQuizzes.id, quizzes[0].id));
     await seed(context);
-    expect(await t.db.select().from(practiceQuizzes)).toHaveLength(10);
-    expect(await t.db.select().from(practiceQuestions)).toHaveLength(120);
+    expect(await t.db.select().from(practiceQuizzes)).toHaveLength(14);
+    expect(await t.db.select().from(practiceQuestions)).toHaveLength(168);
     const [edited] = await t.db.select().from(practiceQuizzes).where(eq(practiceQuizzes.id, quizzes[0].id));
     expect(edited.title).toBe("An editor's revised title");
     expect(await t.db.select().from(practiceAttempts)).toEqual([]);

@@ -70,9 +70,9 @@ walk("course", async ({ as, step, sql }) => {
   });
   await step(2, async () => {
     await page.getByRole("textbox", { name: "Course title" }).fill("Speaking Without Notes");
-    const pillar = page.getByRole("combobox", { name: "Pillar" });
-    await expect(pillar.locator("option")).toHaveText(["Write", "Speak", "Engage"]);
-    await pillar.selectOption({ label: "Speak" });
+    const subject = page.getByRole("combobox", { name: "Subject" });
+    await expect(subject.locator("option")).toHaveText(["Write", "Speak", "Engage"]);
+    await subject.selectOption({ label: "Speak" });
     await page.getByRole("combobox", { name: "Level" }).selectOption({ label: "Beginner" });
   });
   await step(3, async () => {

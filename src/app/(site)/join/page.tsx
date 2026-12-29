@@ -138,8 +138,7 @@ export default async function JoinPage() {
                 ))}
               </ul>
               <p className="mt-5 text-[0.9375rem] text-muted-foreground">
-                No experience needed — the club is a supportive space to build confidence in writing, public speaking, and community
-                engagement.
+                No experience needed — the club is a supportive space to build confidence in {CLUB.focus}.
               </p>
             </section>
 

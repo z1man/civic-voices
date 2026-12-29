@@ -3,6 +3,7 @@ import { and, asc, eq, gt, lt } from "drizzle-orm";
 import { db } from "@/db";
 import type { CalendarItem, CalendarSource } from "@/lib/calendar/types";
 import { DEFAULT_MEETING_TITLE, RSVP_META } from "./constants";
+import { placeForMembers } from "./place";
 import { meetingsAttendance, meetingsMeetings, meetingsRsvps } from "./schema";
 
 /** Every club meeting, with the viewer's own RSVP or attendance. */
@@ -12,6 +13,7 @@ export const calendarSource: CalendarSource = {
     const rows = await db
       .select({
         date: meetingsMeetings.date,
+        kind: meetingsMeetings.kind,
         title: meetingsMeetings.title,
         status: meetingsMeetings.status,
         startsAt: meetingsMeetings.startsAt,
@@ -32,11 +34,11 @@ export const calendarSource: CalendarSource = {
       (row): CalendarItem => ({
         key: `meeting:${row.date}`,
         kind: "meeting",
-        title: row.title === DEFAULT_MEETING_TITLE ? "Weekly club meeting" : row.title,
+        title: row.title === DEFAULT_MEETING_TITLE ? "Weekly club meeting" : row.kind === "special" ? row.title : `${row.title} (club meeting)`,
         startsAt: row.startsAt,
         endsAt: row.endsAt,
         href: `/meetings/${row.date}`,
-        detail: row.location,
+        detail: placeForMembers(row.location),
         status: row.status === "cancelled" ? "cancelled" : "scheduled",
         badge: row.status === "cancelled" ? null : row.attendanceId ? "Attended" : row.rsvp ? RSVP_META[row.rsvp].label : null,
       }),

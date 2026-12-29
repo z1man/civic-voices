@@ -9,15 +9,19 @@ import { courseSeedSchema } from "../validation";
 
 const t = setupTestDb();
 
-it("imports all six validated courses and thirty Markdown lessons, preserving editor changes and renamed slugs on reseed", async () => {
+it("imports all ten validated courses and fifty Markdown lessons, preserving editor changes and renamed slugs on reseed", async () => {
   const admin = await createTestUser(t.db, { role: "admin" });
   const ctx = { db: t.db, env: "test" as const, adminId: admin.id, demo: {}, log: () => {} };
   await seed(ctx);
   const courses = await t.db.select().from(learnCourses);
   const lessons = await t.db.select().from(learnLessons);
-  expect(courses).toHaveLength(6);
-  expect(courses.every((course) => course.status === "published" && course.publicListed)).toBe(true);
-  expect(lessons).toHaveLength(30);
+  expect(courses).toHaveLength(10);
+  expect(courses.every((course) => course.status === "published")).toBe(true);
+  // Only the first six are on the public website; the advisor decides about the others.
+  expect(courses.filter((course) => !course.publicListed).map((course) => course.slug).sort()).toEqual([
+    "ai-and-society", "debate-and-critical-thinking", "interviewing-and-connecting", "negotiation-and-diplomacy",
+  ]);
+  expect(lessons).toHaveLength(50);
   expect(lessons.every((lesson) => lesson.checks.length === 3 && lesson.body.includes("## Try it"))).toBe(true);
   const editedCourse = courses[0];
   const editedLesson = lessons.find((lesson) => lesson.courseId === editedCourse.id)!;
@@ -26,8 +30,8 @@ it("imports all six validated courses and thirty Markdown lessons, preserving ed
   await t.db.update(learnLessons).set({ body: "An editor's carefully reviewed replacement lesson.", status: "draft" })
     .where(eq(learnLessons.id, editedLesson.id));
   await seed(ctx);
-  expect(await t.db.select().from(learnCourses)).toHaveLength(6);
-  expect(await t.db.select().from(learnLessons)).toHaveLength(30);
+  expect(await t.db.select().from(learnCourses)).toHaveLength(10);
+  expect(await t.db.select().from(learnLessons)).toHaveLength(50);
   expect((await t.db.select().from(learnCourses).where(eq(learnCourses.id, editedCourse.id)))[0])
     .toMatchObject({ slug: "editor-renamed-course", title: "Editor-managed curriculum", status: "draft", publicListed: false });
   expect((await t.db.select().from(learnLessons).where(eq(learnLessons.id, editedLesson.id)))[0])

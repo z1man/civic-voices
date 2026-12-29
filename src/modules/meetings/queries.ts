@@ -9,6 +9,7 @@ import { ROLES, type AvatarConfig, type Role, type SessionUser } from "@/lib/aut
 import { clubDayKey } from "@/lib/time";
 import { assertMeetingStaff } from "./access";
 import type { AttendanceMethod, MeetingKind, MeetingStatus, RsvpResponse } from "./constants";
+import { placeForMembers } from "./place";
 import { meetingsAttendance, meetingsMeetings, meetingsRsvps } from "./schema";
 import {
   canOpenCheckIn,
@@ -138,6 +139,7 @@ export async function listMeetingsForMember(viewer: Pick<SessionUser, "id">, opt
   ]);
   return rows.map(({ myAttendanceId, ...row }) => ({
     ...row,
+    location: placeForMembers(row.location),
     attended: myAttendanceId !== null,
     goingCount: row.status === "scheduled" ? (going.get(row.id) ?? 0) : 0,
   }));
@@ -170,6 +172,7 @@ export async function getMeetingForMember(
   const { attendanceMethod, checkedInAt, ...meeting } = row;
   return {
     ...meeting,
+    location: placeForMembers(meeting.location),
     attended: attendanceMethod !== null,
     myAttendance: attendanceMethod && checkedInAt ? { method: attendanceMethod, checkedInAt } : null,
     goingCount: meeting.status === "scheduled" ? (going.get(meeting.id) ?? 0) : 0,
@@ -229,7 +232,7 @@ export async function getNextMeetingForUser(
   ]);
 
   return {
-    meeting: next,
+    meeting: { ...next, location: placeForMembers(next.location) },
     phase: meetingPhase(next, now),
     rsvp: rsvp?.response ?? null,
     goingCount: going.get(next.id) ?? 0,
@@ -573,7 +576,7 @@ export async function getNextMeetingOverview(now: Date = new Date(), opts: DbOpt
   const counts = await countsByMeeting(database, [next.id]);
   const meetingCounts = counts.get(next.id) ?? EMPTY_COUNTS;
   return {
-    meeting: next,
+    meeting: { ...next, location: placeForMembers(next.location) },
     phase: meetingPhase(next, now),
     goingCount: meetingCounts.going,
     attendedCount: meetingCounts.attended,

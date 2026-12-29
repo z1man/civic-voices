@@ -2,8 +2,8 @@ import Link from "next/link";
 import { ChevronDown, FileText } from "lucide-react";
 import { DataList, DataListItem } from "@/components/shared/data-list";
 import { Button } from "@/components/ui/button";
-import { CLUB } from "@/config/club";
 import { DEFAULT_MEETING_TITLE } from "../constants";
+import { usualPlace } from "../place";
 import type { MemberMeeting } from "../queries";
 import { formatMeetingDate, formatTimeRange, groupByMonth, isCheckInOpen, meetingPhase } from "../service";
 import { DateTile } from "./date-tile";
@@ -11,7 +11,7 @@ import { AttendedPill, CheckInOpenPill, PhasePill, RsvpPill, SpecialPill } from 
 
 function describe(meeting: MemberMeeting): string {
   const parts = [formatTimeRange(meeting.startsAt, meeting.endsAt)];
-  if (meeting.location !== CLUB.schedule.location) parts.push(meeting.location);
+  if (meeting.location !== usualPlace()) parts.push(meeting.location);
   return parts.join(" · ");
 }
 

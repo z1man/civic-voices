@@ -28,3 +28,14 @@ it("shows visitors what the club changed, but not why or where", async () => {
   ]);
   expect(JSON.stringify(meetings)).not.toMatch(/ill|room 2/);
 });
+
+it("leaves out days that were never planned, but shows one that takes place after all", async () => {
+  const [first] = plannedMeetings();
+  await t.db.insert(meetingsMeetings).values([
+    { date: first.date, title: "Kickoff", startsAt: first.start, endsAt: first.end, location: CLUB.schedule.location },
+    { date: "2027-02-16", title: DEFAULT_MEETING_TITLE, startsAt: new Date("2027-02-17T00:20:00Z"), endsAt: new Date("2027-02-17T01:20:00Z"), location: CLUB.schedule.location },
+    { date: "2027-02-02", title: DEFAULT_MEETING_TITLE, status: "cancelled", startsAt: new Date("2027-02-03T00:20:00Z"), endsAt: new Date("2027-02-03T01:20:00Z"), location: CLUB.schedule.location },
+  ]);
+  const meetings = await listPublicMeetings(now);
+  expect(meetings.map(({ date }) => date)).toEqual([first.date, "2027-02-16"]);
+});

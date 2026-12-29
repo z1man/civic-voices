@@ -1,0 +1,271 @@
+{
+  "slug": "debate-and-critical-thinking",
+  "title": "Debate and Critical Thinking",
+  "summary": "Build arguments that hold up, answer the other side with respect, spot weak reasoning, and run a short debate with your club.",
+  "description": "Debate is practice in thinking clearly while other people are thinking, too. In five lessons, you'll test your own arguments, take debate notes called a flow, reply with a four-step rebuttal, and repair common reasoning errors. You'll also argue a side you disagree with and learn to run and judge a short debate. Topics stay light and everyday, and every activity works with a small group.",
+  "level": "intermediate",
+  "emoji": "megaphone",
+  "tone": "grape",
+  "pillar": "speak",
+  "lessons": [
+    {
+      "slug": "claim-evidence-reasoning",
+      "title": "Claim, Evidence, Reasoning: Build an Argument That Stands Up",
+      "summary": "Put an argument together for listeners, find its hidden assumption, and choose words your evidence can support.",
+      "minutes": 15,
+      "file": "01-claim-evidence-reasoning.md",
+      "checks": [
+        {
+          "id": "q1",
+          "prompt": "A speaker says, 'The bus stop on Oak Street needs a bench. On Tuesday, I counted nine people waiting there.' What should the speaker add next?",
+          "choices": [
+            "A claim about what the bus stop needs",
+            "A second topic, so the speech sounds longer",
+            "Reasoning that explains why nine people waiting shows a need for a bench",
+            "A promise that the count was correct"
+          ],
+          "answerIndex": 2,
+          "explanation": "The speaker already has a claim and evidence, but hasn't explained how the count supports the claim."
+        },
+        {
+          "id": "q2",
+          "prompt": "'The gym should open at lunch because 20 students signed a card asking for it.' Which hidden assumption does this argument depend on?",
+          "choices": [
+            "Every student in the school signed the card",
+            "Students who signed the card would really use the gym at lunch",
+            "Gym class is the most popular class",
+            "The gym has never been open at lunch before"
+          ],
+          "answerIndex": 1,
+          "explanation": "The signatures support opening the gym only if the people who signed would actually go, so that's the link to check."
+        },
+        {
+          "id": "q3",
+          "prompt": "You asked 10 classmates about a homework club, and 7 said they would go. Which claim fits your evidence best?",
+          "choices": [
+            "Most of the classmates I asked said they would go to a homework club",
+            "Everyone at our school wants a homework club",
+            "A homework club will raise grades at our school",
+            "Students at other schools need a homework club, too"
+          ],
+          "answerIndex": 0,
+          "explanation": "This claim reaches only as far as the evidence does: seven of the ten people you asked."
+        }
+      ]
+    },
+    {
+      "slug": "take-notes-and-answer",
+      "title": "Take Notes and Answer: Flowing and Rebuttal",
+      "summary": "Track every argument with debate notes called a flow, then reply in four clear steps.",
+      "minutes": 15,
+      "file": "02-take-notes-and-answer.md",
+      "checks": [
+        {
+          "id": "q1",
+          "prompt": "You're taking notes in a flow. Con answers Pro's second point. Where do you write Con's answer?",
+          "choices": [
+            "At the bottom of the page, below everything else",
+            "In Pro's column, on top of the second point",
+            "In the next column, on the same row as Pro's second point",
+            "On a separate page that only has Con's ideas"
+          ],
+          "answerIndex": 2,
+          "explanation": "Keeping an answer on the same row as the argument lets you read across and see the whole exchange."
+        },
+        {
+          "id": "q2",
+          "prompt": "Your flow shows that the other side never replied to your point about cost. What's the best move in your next speech?",
+          "choices": [
+            "Leave it out, since that part of the debate is over",
+            "Remind listeners that the point wasn't answered, and explain why it matters",
+            "Say that the other side now agrees with everything you've said",
+            "Repeat your whole opening speech from the beginning"
+          ],
+          "answerIndex": 1,
+          "explanation": "An unanswered argument helps your side only if listeners remember it and understand why it's important."
+        },
+        {
+          "id": "q3",
+          "prompt": "The other side says, 'A school garden is too much work.' Which reply uses all four rebuttal steps?",
+          "choices": [
+            "'They say it's too much work, but that's wrong, because gardens are great and everyone knows it.'",
+            "'They say it's too much work. Our next point is that flowers would look nice by the front door.'",
+            "'It isn't too much work, and people who say that haven't tried gardening.'",
+            "'They say it's too much work, but we can share it, because 12 people signed up. Therefore, each person has only a small job.'"
+          ],
+          "answerIndex": 3,
+          "explanation": "It repeats the argument, answers it, gives evidence, and explains what that means for the debate."
+        }
+      ]
+    },
+    {
+      "slug": "spot-the-fallacy",
+      "title": "Spot the Fallacy and Repair the Argument",
+      "summary": "Recognize six common reasoning errors, fix weak arguments, and point out problems without putting anyone down.",
+      "minutes": 13,
+      "file": "03-spot-the-fallacy.md",
+      "checks": [
+        {
+          "id": "q1",
+          "prompt": "'The library got round tables, and the next month people checked out more books. The tables must be the reason.' Which error is this?",
+          "choices": [
+            "Circular reasoning",
+            "False cause",
+            "False choice",
+            "Attacking the person"
+          ],
+          "answerIndex": 1,
+          "explanation": "The change came after the tables, but that alone doesn't show that the tables caused it. Something else, such as a reading contest, could explain it."
+        },
+        {
+          "id": "q2",
+          "prompt": "'The skate park is great because it's an excellent park.' Which version repairs the argument?",
+          "choices": [
+            "'The skate park is great because everyone knows how excellent it is.'",
+            "'The skate park is great, and people who disagree have never been there.'",
+            "'The skate park is great for beginners because it has a separate area with low ramps.'",
+            "'The skate park is the greatest because no other park is better.'"
+          ],
+          "answerIndex": 2,
+          "explanation": "The first argument is circular. This version gives a separate reason that people can check."
+        },
+        {
+          "id": "q3",
+          "prompt": "A speaker asked three friends about lunch and then made a claim about the whole school. Which response fits the lesson best?",
+          "choices": [
+            "'Three people is a small group. Could we ask more students before we decide?'",
+            "'That's a fallacy, so your side loses.'",
+            "'You asked only three people, so your claim has to be false.'",
+            "'You don't understand how evidence works.'"
+          ],
+          "answerIndex": 0,
+          "explanation": "It explains the problem and suggests a repair. The claim might still be true, and the speaker deserves respect."
+        }
+      ]
+    },
+    {
+      "slug": "switch-sides",
+      "title": "Switch Sides and Stay Open",
+      "summary": "Argue a view you don't hold, check that you've understood it fairly, and change your mind when you hear a good reason.",
+      "minutes": 16,
+      "file": "04-switch-sides.md",
+      "checks": [
+        {
+          "id": "q1",
+          "prompt": "In the 1984 experiments, what reduced bias more than asking people to be fair and unbiased?",
+          "choices": [
+            "Letting people choose the topic",
+            "Giving people a reward for the right answer",
+            "Having people repeat their own opinion",
+            "Getting people to consider the opposite"
+          ],
+          "answerIndex": 3,
+          "explanation": "Considering the opposite worked better in both experiments, which is one reason to practice arguing the other side."
+        },
+        {
+          "id": "q2",
+          "prompt": "You say a classmate's argument back to her, and she answers, 'Not exactly.' What should you do next?",
+          "choices": [
+            "Ask what you missed, and fix your version before you reply",
+            "Reply to your version anyway, since it was close enough",
+            "Replace her reason with a stronger one that you thought of",
+            "Move on to a different topic"
+          ],
+          "answerIndex": 0,
+          "explanation": "You can only answer her argument fairly after you know what it is, so let her correct your version first."
+        },
+        {
+          "id": "q3",
+          "prompt": "Which statement is the best example of changing your mind for a good reason?",
+          "choices": [
+            "'My side lost the debate, so my opinion must be wrong.'",
+            "'Fine, I agree. Can we be done now?'",
+            "'I wanted later club meetings. Now I'd keep the time, because two members would miss their bus.'",
+            "'Most of my friends disagree with me, so I'll switch.'"
+          ],
+          "answerIndex": 2,
+          "explanation": "The speaker names the old view, the new view, and the reason for the change. Losing a debate or being outnumbered isn't a reason by itself."
+        }
+      ]
+    },
+    {
+      "slug": "run-a-short-club-debate",
+      "title": "Run a Short Club Debate",
+      "summary": "Set up roles and times for three to eight people, keep the debate respectful, and judge it fairly.",
+      "minutes": 18,
+      "file": "05-run-a-short-club-debate.md",
+      "checks": [
+        {
+          "id": "q1",
+          "prompt": "Six people want to debate. Which setup matches the lesson's plan?",
+          "choices": [
+            "Three for Pro and three for Con",
+            "Two for Pro, two for Con, one chair who keeps time, and one judge",
+            "One for Pro, one for Con, and four judges",
+            "Two for Pro, two for Con, and two timekeepers"
+          ],
+          "answerIndex": 1,
+          "explanation": "This setup gives everyone a job, and there's still a neutral person to run the debate and another to judge it."
+        },
+        {
+          "id": "q2",
+          "prompt": "Why should speakers avoid new arguments in their last speech?",
+          "choices": [
+            "Judges stop taking notes before the last speeches",
+            "The last speech is only for thanking the audience",
+            "New arguments are usually weaker than old ones",
+            "The other side may not get a chance to answer them"
+          ],
+          "answerIndex": 3,
+          "explanation": "A debate is fair when both sides can respond, so the last speeches should build on arguments that everyone has already heard."
+        },
+        {
+          "id": "q3",
+          "prompt": "A judge loves the idea of outdoor lunch. In the debate, Con answered every Pro argument, and Pro left two strong Con arguments unanswered. What should the judge do?",
+          "choices": [
+            "Choose Con, and explain the decision with examples from the notes",
+            "Choose Pro, because outdoor lunch is still a good idea",
+            "Call it a tie, so nobody feels bad",
+            "Choose the side with the smoothest speakers"
+          ],
+          "answerIndex": 0,
+          "explanation": "Judges set their own opinions aside and decide from the arguments they heard, and Con handled those better."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Purdue OWL: Toulmin Argument (claim, grounds, warrant, and qualifiers)",
+      "url": "https://owl.purdue.edu/owl/general_writing/academic_writing/historical_perspectives_on_argumentation/toulmin_argument.html"
+    },
+    {
+      "title": "Charlotte Urban Debate League: How to Flow a Debate Round",
+      "url": "https://cltdebateleague.org/resources/flowing.html"
+    },
+    {
+      "title": "LibreTexts, Imperial Valley College: Clash, the Art of Refutation and Rebuttal (four-step refutation)",
+      "url": "https://socialsci.libretexts.org/Courses/Imperial_Valley_College/Introduction_to_Oral_Argumentation_and_Debate/04%3A_ClashThe_Art_of_Refutation_and_Rebuttal"
+    },
+    {
+      "title": "Internet Encyclopedia of Philosophy: Fallacies",
+      "url": "https://iep.utm.edu/fallacy/"
+    },
+    {
+      "title": "PubMed: Considering the Opposite, a Corrective Strategy for Social Judgment (Lord, Lepper, and Preston, 1984)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/6527215/"
+    },
+    {
+      "title": "Center for American Civics, Arizona State University: Structured Academic Controversies",
+      "url": "https://civics.asu.edu/sac"
+    },
+    {
+      "title": "Middle School Public Debate Program: Official Rules and Clarifications",
+      "url": "https://highschooldebate.org/middle-school/official-rules-and-clarifications/"
+    },
+    {
+      "title": "National Speech & Debate Association: Judges",
+      "url": "https://www.speechanddebate.org/judges/"
+    }
+  ]
+}

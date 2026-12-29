@@ -1,0 +1,271 @@
+{
+  "slug": "negotiation-and-diplomacy",
+  "title": "Negotiation and Diplomacy",
+  "summary": "Learn to find out what people really need, prepare for a tough conversation, and build agreements that work for both sides, from a shared microphone to a shared river.",
+  "description": "You negotiate more often than you might think: over a group project, a practice space, or the last seat on the bus. This course gives you a clear method. You'll separate positions from interests, prepare your goals and your backup plan, and practice listening, trading, and making offers. Then you'll see how countries make treaties, explore the real Columbia River Treaty, and run a river negotiation at the club.",
+  "level": "intermediate",
+  "emoji": "globe",
+  "tone": "sky",
+  "pillar": "engage",
+  "lessons": [
+    {
+      "slug": "positions-and-interests",
+      "title": "Positions and Interests",
+      "summary": "Tell the difference between what people say they want and why they want it, and ask questions that uncover the reasons.",
+      "minutes": 14,
+      "file": "01-positions-and-interests.md",
+      "checks": [
+        {
+          "id": "q1",
+          "prompt": "A dance group and a study group are arguing about a room. Which statement is an interest rather than a position?",
+          "choices": [
+            "\"We want the gym on Tuesday.\"",
+            "\"We need a place where our music won't bother anyone.\"",
+            "\"We won't accept any day except Tuesday.\"",
+            "\"The study group should move to another room.\""
+          ],
+          "answerIndex": 1,
+          "explanation": "It explains the need behind the request, and more than one room or day might meet that need. The other statements are demands."
+        },
+        {
+          "id": "q2",
+          "prompt": "Sam says, \"I have to present first.\" Which question is most likely to uncover Sam's interest?",
+          "choices": [
+            "\"Why do you always get to go first?\"",
+            "\"Would you agree to go second?\"",
+            "\"What would going first help you with?\""
+          ],
+          "answerIndex": 2,
+          "explanation": "It asks for the reason behind the request in a friendly way. The first question sounds like an accusation, and the second only bargains over the position."
+        },
+        {
+          "id": "q3",
+          "prompt": "Two teams both need the only gym for a full practice on the same day. They've shared their interests, and the clash is real. What does the lesson suggest?",
+          "choices": [
+            "Agree on a fair standard, such as taking turns",
+            "Keep asking questions until one team gives in",
+            "Give the gym to the team that wants it more loudly",
+            "Cancel both practices so nobody feels left out"
+          ],
+          "answerIndex": 0,
+          "explanation": "When something is truly scarce, a standard that both sides accept can lead to a result that both see as fair."
+        }
+      ]
+    },
+    {
+      "slug": "prepare-before-you-talk",
+      "title": "Prepare: Goals, Limits, and Your Backup Plan",
+      "summary": "Write down your goal, your limit, your best alternative (BATNA), and questions about the other side before you start talking.",
+      "minutes": 16,
+      "file": "02-prepare-before-you-talk.md",
+      "checks": [
+        {
+          "id": "q1",
+          "prompt": "Your club wants to borrow a projector. If the answer is no, you'll hand out printed copies instead. What are the printed copies in this negotiation?",
+          "choices": [
+            "Your goal",
+            "Your limit",
+            "Your BATNA",
+            "Your position"
+          ],
+          "answerIndex": 2,
+          "explanation": "A BATNA is your best alternative if there's no deal. Printing copies is what you'll do if you can't borrow the projector."
+        },
+        {
+          "id": "q2",
+          "prompt": "You get an offer that is worse than your goal but better than your BATNA and within your limit. You've tried to improve it, and this is the final offer. What makes sense?",
+          "choices": [
+            "Turn it down, because it doesn't match your goal",
+            "Accept it, because it's better than what you'd do without a deal",
+            "Turn it down, because a final offer is always unfair",
+            "Accept it, because any deal is better than no deal"
+          ],
+          "answerIndex": 1,
+          "explanation": "Compare the offer with your best alternative. This one is better, so it's worth taking. A deal that is worse than your BATNA would not be."
+        },
+        {
+          "id": "q3",
+          "prompt": "The other side asks, \"What's the least you would accept?\" You don't want to share your limit yet. What should you say?",
+          "choices": [
+            "\"Another club has already offered us a better deal,\" even though it hasn't",
+            "\"We won't take less than everything we asked for,\" even though you would",
+            "\"That's none of your business.\"",
+            "\"I'd rather not share that yet.\""
+          ],
+          "answerIndex": 3,
+          "explanation": "You can keep your limit private and still be honest and polite. False claims can cost you the other side's trust."
+        }
+      ]
+    },
+    {
+      "slug": "in-the-room",
+      "title": "In the Room: Listen, Trade, and Make an Offer",
+      "summary": "Show that you heard the other side, trade things you value differently, and make a clear offer that works for both.",
+      "minutes": 16,
+      "file": "03-in-the-room.md",
+      "checks": [
+        {
+          "id": "q1",
+          "prompt": "The yearbook team says, \"We can't lend you the camera. You returned it late last time.\" Which reply best shows that you heard them?",
+          "choices": [
+            "\"That only happened once.\"",
+            "\"Fine, we'll ask someone else.\"",
+            "\"So you need to know it will come back on time. Is that right?\"",
+            "\"We really need that camera on Monday.\""
+          ],
+          "answerIndex": 2,
+          "explanation": "It says their concern back to them and checks that you understood. The other replies defend, give up, or repeat your own need."
+        },
+        {
+          "id": "q2",
+          "prompt": "Which of these is the clearest offer?",
+          "choices": [
+            "\"Can we work something out about the camera soon?\"",
+            "\"If you lend us the camera on Monday, then we'll return it by 4:00 and take two photos for your page. What would you change?\"",
+            "\"If you lend us the camera, then we'll owe you a favor.\""
+          ],
+          "answerIndex": 1,
+          "explanation": "It says who will do what and when, connects both halves with \"if\" and \"then,\" and invites a response. The others leave out important details."
+        },
+        {
+          "id": "q3",
+          "prompt": "Why can it help to discuss several topics at once instead of only one?",
+          "choices": [
+            "Each side can give something easy for it and get something it values more",
+            "The other side may get tired and agree to anything",
+            "Both sides are sure to get everything they want",
+            "It keeps the other side from noticing your goal"
+          ],
+          "answerIndex": 0,
+          "explanation": "People often rank topics differently. That makes trades possible that leave both sides better off."
+        }
+      ]
+    },
+    {
+      "slug": "how-countries-negotiate",
+      "title": "How Countries Negotiate",
+      "summary": "See what diplomats do, how the United States makes treaties, and what the Columbia River Treaty teaches about sharing a river.",
+      "minutes": 15,
+      "file": "04-how-countries-negotiate.md",
+      "checks": [
+        {
+          "id": "q1",
+          "prompt": "What does the U.S. Constitution require before the president can make a treaty final?",
+          "choices": [
+            "A yes vote from more than half of the House of Representatives",
+            "A yes vote from every senator who is present",
+            "A yes vote from a majority of the states",
+            "A yes vote from two-thirds of the senators present"
+          ],
+          "answerIndex": 3,
+          "explanation": "The president makes treaties with the advice and consent of the Senate, and two-thirds of the senators present must agree."
+        },
+        {
+          "id": "q2",
+          "prompt": "Under the original Columbia River Treaty, what did Canada receive for storing water behind three new dams?",
+          "choices": [
+            "Payment for flood protection and an equal share of the extra power benefits",
+            "Ownership of several dams in Washington",
+            "A detailed plan to bring back salmon",
+            "All of the electricity made on the river"
+          ],
+          "answerIndex": 0,
+          "explanation": "Canada's stored water reduced floods and helped U.S. dams make more power, so the United States paid for flood protection and shared the extra power benefits equally."
+        },
+        {
+          "id": "q3",
+          "prompt": "Leaders signed the Columbia River Treaty in January 1961, but it didn't take effect until September 1964. What does this show?",
+          "choices": [
+            "The U.S. Senate rejected the treaty the first time",
+            "After signing, countries may still need approval and agreement at home",
+            "Every treaty has a three-year waiting period"
+          ],
+          "answerIndex": 1,
+          "explanation": "The U.S. Senate approved the treaty in March 1961, but Canada still had to work out its plans with British Columbia."
+        }
+      ]
+    },
+    {
+      "slug": "run-a-river-negotiation",
+      "title": "Run a River Negotiation at the Club",
+      "summary": "Play a made-up summit in which three countries share a river during a drought, then write a short agreement.",
+      "minutes": 45,
+      "file": "05-run-a-river-negotiation.md",
+      "checks": [
+        {
+          "id": "q1",
+          "prompt": "The river has 70 units of water. The countries can accept no less than 20, 25, and 20 units. What does this tell the leader?",
+          "choices": [
+            "No deal is possible, because the countries normally use 100 units",
+            "A deal is possible, because the limits add up to 65 units",
+            "The only fair deal is to split the water into three equal parts"
+          ],
+          "answerIndex": 1,
+          "explanation": "20 + 25 + 20 = 65, which is less than 70. Every country's limit can be met, with 5 units left to negotiate over."
+        },
+        {
+          "id": "q2",
+          "prompt": "Which sentence is specific enough for the agreement?",
+          "choices": [
+            "\"All three countries will share the water fairly.\"",
+            "\"Highmere will release more water when it is needed.\"",
+            "\"Highmere will release 25 units to Midfield by June 15, and both countries will check the river gauge every Friday.\"",
+            "\"Midfield and Baywick will do their best to fix the canals soon.\""
+          ],
+          "answerIndex": 2,
+          "explanation": "It says who does what, how much, by when, and how everyone will check. The others could mean different things to different people."
+        },
+        {
+          "id": "q3",
+          "prompt": "Baywick offers to help pay for repairs to Midfield's leaky canals. How could this help both countries?",
+          "choices": [
+            "The repairs would save water, so there would be more to share",
+            "Baywick would take control of Midfield's farms",
+            "Midfield would no longer need any water from the river",
+            "The countries could skip writing an agreement"
+          ],
+          "answerIndex": 0,
+          "explanation": "The repairs would save 5 units. Midfield gets better canals, and there's more water available for a deal that also helps Baywick."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Program on Negotiation at Harvard Law School: Principled Negotiation: Focus on Interests to Create Value",
+      "url": "https://www.pon.harvard.edu/daily/negotiation-skills-daily/principled-negotiation-focus-interests-create-value/"
+    },
+    {
+      "title": "Program on Negotiation at Harvard Law School: A Negotiation Preparation Checklist",
+      "url": "https://www.pon.harvard.edu/daily/negotiation-skills-daily/negotiation-preparation-checklist/"
+    },
+    {
+      "title": "Program on Negotiation at Harvard Law School: Negotiation Skills for Win-Win Negotiations (active listening)",
+      "url": "https://www.pon.harvard.edu/daily/negotiation-skills-daily/listening-skills-for-maximum-success/"
+    },
+    {
+      "title": "Council on Foreign Relations Education: What Is Diplomacy?",
+      "url": "https://www.cfr.org/education/learn/reading/what-diplomacy"
+    },
+    {
+      "title": "U.S. Senate: About Treaties",
+      "url": "https://www.senate.gov/about/powers-procedures/treaties.htm"
+    },
+    {
+      "title": "United Nations Treaty Collection: Glossary of terms relating to Treaty actions",
+      "url": "https://treaties.un.org/pages/overview.aspx?path=overview/glossary/page1_en.xml"
+    },
+    {
+      "title": "Northwest Power and Conservation Council: Columbia River Treaty",
+      "url": "https://www.nwcouncil.org/reports/columbia-river-history/columbiarivertreaty/"
+    },
+    {
+      "title": "Province of British Columbia: Columbia River Treaty Agreement-in-Principle (status checked December 2026)",
+      "url": "https://engage.gov.bc.ca/columbiarivertreaty/agreement-in-principle/"
+    },
+    {
+      "title": "UN-Water: Transboundary Waters",
+      "url": "https://www.unwater.org/water-facts/transboundary-waters"
+    }
+  ]
+}

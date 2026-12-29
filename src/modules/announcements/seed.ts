@@ -70,7 +70,7 @@ The full list is in the [community guidelines](/guidelines).`,
 
 ## Who can join
 
-Civic Voices is a student club for ${CLUB.grades.label.toLowerCase()}. Members practice writing, public speaking, and getting involved in the Bellevue community. No experience is needed.
+Civic Voices is a student club for ${CLUB.grades.label.toLowerCase()}. Members practice speaking, thinking critically, and getting involved in the Bellevue community. No experience is needed.
 
 ## How to join
 

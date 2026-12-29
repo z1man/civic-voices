@@ -64,9 +64,14 @@ export function MonthCard({ month }: { month: MeetingMonth }) {
                   <time dateTime={meeting.start.toISOString()}>{formatMeetingDate(meeting, "long")}</time>
                 </p>
                 <p className="text-xs break-words text-muted-foreground">
-                  {meeting.cancelled
-                    ? "This meeting doesn't take place."
-                    : [meeting.title ?? (meeting.number ? `Meeting ${meeting.number}` : "Special meeting"), formatTimeRange(meeting.start, meeting.end)].join(" · ")}
+                  {meeting.cancelled ? (
+                    "This meeting doesn't take place."
+                  ) : (
+                    <>
+                      {meeting.title ?? (meeting.number ? `Meeting ${meeting.number}` : "Special meeting")} ·{" "}
+                      <span className="whitespace-nowrap">{formatTimeRange(meeting.start, meeting.end)}</span>
+                    </>
+                  )}
                 </p>
               </div>
               <StatusPill status={meeting.status} />

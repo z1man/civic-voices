@@ -1,0 +1,268 @@
+{
+  "slug": "interviewing-and-connecting",
+  "title": "Interviewing and Connecting with Professionals",
+  "summary": "Invite a guest speaker, ask questions that lead to real stories, quote people fairly, and follow up in a professional and safe way.",
+  "description": "When a guest speaker visits the club, students run the conversation. This course takes you through the whole visit: researching a guest and sharing out the jobs, writing questions that open people up, listening and following up, taking notes and quoting fairly, and saying thank you. You'll also learn how to stay in touch with professionals safely, with your advisor and a parent or guardian involved. Every activity works with a group of four.",
+  "level": "beginner",
+  "emoji": "handshake",
+  "tone": "sun",
+  "pillar": "speak",
+  "lessons": [
+    {
+      "slug": "invite-and-prepare",
+      "title": "Invite and Prepare",
+      "summary": "Research a guest's public work, give everyone on the team a job, and draft a short invitation for your advisor to approve.",
+      "minutes": 16,
+      "file": "01-invite-and-prepare.md",
+      "checks": [
+        {
+          "id": "q1",
+          "prompt": "A made-up guest's website says she tests playground designs with children. Which question shows that you did your research?",
+          "choices": [
+            "What is your job, and what kind of place do you work for?",
+            "Do you like playgrounds, and did you like them as a child?",
+            "When children test a design, what do they notice first?",
+            "Do you have children of your own, and how old are they?"
+          ],
+          "answerIndex": 2,
+          "explanation": "It builds on something you read beforehand and asks about a part the website doesn't explain, without getting personal."
+        },
+        {
+          "id": "q2",
+          "prompt": "Your team has drafted an invitation to a guest speaker. What should happen next?",
+          "choices": [
+            "The strongest writer sends it from a personal account",
+            "The advisor approves it, then sends it or is copied on it",
+            "Every member sends a copy so the guest is sure to notice",
+            "The club posts it online and tags the guest"
+          ],
+          "answerIndex": 1,
+          "explanation": "Students can do the writing, but contact with a guest always includes the advisor."
+        },
+        {
+          "id": "q3",
+          "prompt": "Only four students can come on the day of the interview. Which plan fits the lesson best?",
+          "choices": [
+            "Everyone asks whatever comes to mind, so nobody needs to prepare",
+            "Cancel the visit, because an interview needs a bigger team",
+            "One student does every job while the others watch",
+            "Each student takes one job, and the host helps ask questions"
+          ],
+          "answerIndex": 3,
+          "explanation": "Host, interviewer, timekeeper, and note taker make four jobs, so a team of four can run a whole interview."
+        }
+      ]
+    },
+    {
+      "slug": "questions-that-open-people-up",
+      "title": "Questions That Open People Up",
+      "summary": "Write open, fair questions, put them in a smart order, and fit them to your guest.",
+      "minutes": 14,
+      "file": "02-questions-that-open-people-up.md",
+      "checks": [
+        {
+          "id": "q1",
+          "prompt": "Which prompt is most likely to lead to a story?",
+          "choices": [
+            "Walk us through a day when your plan had to change.",
+            "Did your plan ever have to change last year?",
+            "Was last year busier for you than this year?",
+            "How many plans does your office make each year?"
+          ],
+          "answerIndex": 0,
+          "explanation": "The other three can be answered with yes, no, or a number, while this one asks the guest to describe what happened."
+        },
+        {
+          "id": "q2",
+          "prompt": "What is the main problem with asking, 'Why does the city ignore students?'",
+          "choices": [
+            "It asks two different questions at the same time",
+            "It can be answered with only yes or no",
+            "It treats a claim as true before anyone has shown that it is",
+            "It is too short to count as a real question"
+          ],
+          "answerIndex": 2,
+          "explanation": "This is a loaded question. 'How does the city hear from students?' lets the guest answer without first accepting the claim."
+        },
+        {
+          "id": "q3",
+          "prompt": "When is usually the best time to ask your hardest fair question?",
+          "choices": [
+            "First, before the guest has settled in",
+            "After a few easier questions have built some trust",
+            "After the visit, in a private message to the guest"
+          ],
+          "answerIndex": 1,
+          "explanation": "Easier questions help the guest feel comfortable, so a hard one is more likely to get a thoughtful answer."
+        }
+      ]
+    },
+    {
+      "slug": "in-the-conversation",
+      "title": "In the Conversation",
+      "summary": "Introduce your guest, listen for follow-ups, use pauses, keep time, and handle tricky moments with respect.",
+      "minutes": 16,
+      "file": "03-in-the-conversation.md",
+      "checks": [
+        {
+          "id": "q1",
+          "prompt": "A guest says, 'Our first plan nearly failed.' The next question on your list is about office hours. What's the best move?",
+          "choices": [
+            "Read the next question so you stay on schedule",
+            "Tell a story about a plan of your own that failed",
+            "Stop the interview until the note taker catches up",
+            "Ask, 'What happened with that first plan?'"
+          ],
+          "answerIndex": 3,
+          "explanation": "A follow-up that uses the guest's own words shows that you listened and invites the story behind the answer."
+        },
+        {
+          "id": "q2",
+          "prompt": "You ask how a decision was made, and the guest talks about something else. What should you do first?",
+          "choices": [
+            "Thank them and ask once more in simpler words",
+            "Tell the group that the guest is hiding something",
+            "Keep repeating the question until they give in",
+            "Write down your best guess about the answer"
+          ],
+          "answerIndex": 0,
+          "explanation": "The guest may have misunderstood, so one polite second try is fair. If there's still no answer, move on."
+        },
+        {
+          "id": "q3",
+          "prompt": "Your guest finishes a sentence and looks thoughtful. Why wait about three seconds before you speak?",
+          "choices": [
+            "It lets the guest know the answer was too short",
+            "It gives the guest time to think and maybe add more",
+            "It fills time when you've run out of questions"
+          ],
+          "answerIndex": 1,
+          "explanation": "A short silence leaves room for the guest to keep thinking, and the extra thought is sometimes the most interesting part."
+        }
+      ]
+    },
+    {
+      "slug": "quote-people-fairly",
+      "title": "Quote People Fairly",
+      "summary": "Ask before you record, take notes you can trust, choose between a quote and a paraphrase, and correct mistakes openly.",
+      "minutes": 16,
+      "file": "04-quote-people-fairly.md",
+      "checks": [
+        {
+          "id": "q1",
+          "prompt": "Your notes have a guest's idea, but you aren't sure of the exact words. What should you do?",
+          "choices": [
+            "Put quotation marks around your best guess",
+            "Use the idea without saying whose it is",
+            "Paraphrase the idea and say who said it",
+            "Join it to another answer to make a full quote"
+          ],
+          "answerIndex": 2,
+          "explanation": "Quotation marks promise exact words. A paraphrase with the speaker's name is honest when you only have the idea."
+        },
+        {
+          "id": "q2",
+          "prompt": "What is the right way to start recording an interview?",
+          "choices": [
+            "Explain how you'll use it, and record only if everyone agrees",
+            "Start quietly, so that the guest sounds natural",
+            "Record first, then ask for permission at the end",
+            "Assume the answer is yes, since the guest agreed to visit"
+          ],
+          "answerIndex": 0,
+          "explanation": "Agreeing to visit isn't the same as agreeing to be recorded, so ask everyone clearly before you begin."
+        },
+        {
+          "id": "q3",
+          "prompt": "Your published write-up gives the wrong year for a project. What should you do?",
+          "choices": [
+            "Change the year quietly and hope nobody noticed",
+            "Wait to see whether a reader complains",
+            "Delete the whole write-up",
+            "Fix it soon and add a short correction note"
+          ],
+          "answerIndex": 3,
+          "explanation": "A quick, open correction gives readers the right fact and shows them that you care about accuracy."
+        }
+      ]
+    },
+    {
+      "slug": "thank-share-stay-in-touch",
+      "title": "Thank, Share, and Stay in Touch Safely",
+      "summary": "Send a specific thank-you note, write a short post for the club blog, and keep every contact visible to trusted adults.",
+      "minutes": 16,
+      "file": "05-thank-share-stay-in-touch.md",
+      "checks": [
+        {
+          "id": "q1",
+          "prompt": "Which line makes a thank-you note feel specific?",
+          "choices": [
+            "Thank you for coming to our meeting and for everything you said to us.",
+            "Your story about testing a model bridge made us add a test day to our project.",
+            "You were the best guest speaker in the whole world!"
+          ],
+          "answerIndex": 1,
+          "explanation": "It names one thing the guest shared and what the club did because of it."
+        },
+        {
+          "id": "q2",
+          "prompt": "After a visit, a guest sends you a friendly private message with career advice. What should you do?",
+          "choices": [
+            "Reply, because the guest is a professional",
+            "Suggest a time to meet so you can learn more",
+            "Don't reply; show a parent or guardian and tell the advisor",
+            "Delete it and don't mention it to anyone"
+          ],
+          "answerIndex": 2,
+          "explanation": "The same rule applies to every guest: contact goes through the advisor, and a parent or guardian knows about it."
+        },
+        {
+          "id": "q3",
+          "prompt": "Which of these belongs in a write-up for the club blog?",
+          "choices": [
+            "The guest's job title and one checked quote",
+            "The guest's phone number, so readers can call",
+            "A family story the guest asked you to leave out",
+            "The full names of all the students in the room"
+          ],
+          "answerIndex": 0,
+          "explanation": "A job title and an accurate quote help readers understand the visit without sharing anyone's private details."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Purdue Online Writing Lab: Interviewing (setting up an interview, preparing, following up, respecting limits)",
+      "url": "https://owl.purdue.edu/owl/research_and_citation/conducting_research/conducting_primary_research/interviewing.html"
+    },
+    {
+      "title": "Purdue Online Writing Lab: Creating Good Interview and Survey Questions (biased and double-barreled questions)",
+      "url": "https://owl.purdue.edu/owl/research_and_citation/conducting_research/conducting_primary_research/interview_and_survey_questions.html"
+    },
+    {
+      "title": "Utah State University Libraries: Interview Techniques (question types, listening, follow-ups, silence, sensitive topics)",
+      "url": "https://libguides.usu.edu/c.php?g=1428499&p=10708290"
+    },
+    {
+      "title": "University of Arkansas, Journalistic Skills for Grammar, Spelling and Punctuation: Quotations and Attributions",
+      "url": "https://uark.pressbooks.pub/journalismgsp/chapter/quotations/"
+    },
+    {
+      "title": "Society of Professional Journalists: Code of Ethics (accuracy, corrections, private people)",
+      "url": "https://www.spj.org/spj-code-of-ethics/"
+    },
+    {
+      "title": "Washington State Legislature: RCW 9.73.030, consent to record private conversations",
+      "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=9.73.030"
+    },
+    {
+      "title": "University of California, Berkeley, Career Engagement: Informational Interviews (respecting time, thank-you notes)",
+      "url": "https://career.berkeley.edu/start-exploring/informational-interviews/"
+    },
+    {
+      "title": "Nemours KidsHealth for Teens: Internet Safety (private information, messages, meeting in person)",
+      "url": "https://www.nemours.org/kidshealth/teens/articles/internet-safety.html"
+    }
+  ]
+}

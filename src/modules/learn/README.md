@@ -276,12 +276,13 @@ Callers pass only the signed-in `user.id`. Schema exports and seed aggregators i
 ## Seed behavior
 
 `seed(ctx)` loads and validates every `content/courses/*/course.json` and referenced Markdown file:
-six courses, thirty lessons, ninety checks. Validation covers unique slugs/question IDs, three
+ten courses, fifty lessons, 150 checks. Validation covers unique slugs/question IDs, three
 checks per lesson, choice/answer bounds, safe bare filenames matching lesson slugs, content sizes,
 and HTTPS source links. Resolved file paths must remain in the course folder; symlink escapes are
 rejected. All input is validated before importing.
 
-A course and all its lessons import atomically as published content on the public website (`public_listed`).
+A course and all its lessons import atomically as published content. The first six are on the public website (`public_listed`)
+from the start; courses added later begin members-only, and the advisor decides (`PUBLIC_FROM_START` in `seed.ts`).
 Stable `seedKey` and slug uniqueness make repeat/concurrent seeds idempotent, including after editor URL changes.
 **Existing courses are never updated, republished, or supplemented by routine reseeding.**
 Existing editor-created courses sharing a content slug are also left alone. Later curriculum

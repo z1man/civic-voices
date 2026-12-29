@@ -263,7 +263,7 @@ Workshops, talks, trips and projects.
 
 ### Resources (`/admin/resources`)
 
-The library of links, guides and templates (38 starter items). Approve what members share, **Add a club pick**, choose staff
+The library of links, guides and templates (102 starter items in 11 collections). Approve what members share, **Add a club pick**, choose staff
 picks, build collections, and open **Links to check** now and then.
 
 ### Insights (`/admin/insights`, admins only)
@@ -331,14 +331,14 @@ special meeting** for an extra meeting, and **Calendar feed** for the subscripti
 2. **Add lesson** adds lessons, each with short checks.
 3. Publish the lessons and the course.
 
-**Preview course** and **Preview lesson** show them as members will. 6 courses and 30 lessons are already published. The advisor's
+**Preview course** and **Preview lesson** show them as members will. 10 courses and 50 lessons are already published. The advisor's
 switch **Show on the public website** decides which courses anyone can see at `/courses` (outline and first lesson). While a
 course is public, only the advisor can change what visitors read; leaders can still write draft lessons and take things down.
 
 ### Quizzes (`/admin/quizzes`)
 
 **Create quiz** supports four question types, with explanations and sources. Published quizzes appear in Practice and
-can be used for Live Quiz. 10 quizzes with 120 questions are already published.
+can be used for Live Quiz. 14 quizzes with 168 questions are already published.
 
 ### Blog review (`/admin/blog`)
 
@@ -429,10 +429,10 @@ page** at the bottom of every page opens the matching part of the user guide (`/
 - **Classes** (`/classes`): join with the teacher's code under **Join a class**, or join an open class. A class has its sessions (with
   **Join class** for online ones), materials, assignments and grades. Work saves by itself; **Turn in** hands it in, and **Take it
   back** undoes that before it's graded. Scores and feedback appear once the teacher returns the work.
-- **Courses** (`/learn`): 6 short courses (writing, speaking, civics). Each lesson has private notes and ends with 3 short checks;
+- **Courses** (`/learn`): 10 short courses (writing, speaking, debate, civics, AI). Each lesson has private notes and ends with 3 short checks;
   progress saves automatically. Finishing a course gives a printable certificate. Anyone can check its code at `/certificates`,
   which confirms the course and date but never shows the name. **My learning** collects progress, notes and certificates.
-- **Practice** (`/practice`): 10 quizzes. You can reload in the middle of a quiz and pick up where you left off. The
+- **Practice** (`/practice`): 14 quizzes. You can reload in the middle of a quiz and pick up where you left off. The
   daily challenge is at `/practice/daily`, and your history at `/practice/history` (only you can see it).
 - **Live Quiz** (`/live`): a Kahoot-style quiz played together at meetings.
   - **Students** enter the 6-digit PIN from the big screen under **Join your room**.
@@ -520,7 +520,7 @@ page** at the bottom of every page opens the matching part of the user guide (`/
 4. The roster updates live. Use **Mark present** for anyone without a phone.
 5. Click **Close check-in** at the end, and export the **Attendance CSV** if you need it.
 
-The term starts 2027-01-05: Tuesdays 4:20–5:20 PM, 21 meetings. To try check-in before the term starts, **Add a special
+The term starts 2027-01-05: Tuesdays 4:20–5:20 PM, 18 meetings (none on 2/2, 2/16 and 4/13). Every meeting has a title and an agenda already; what you change on the site stays. To try check-in before the term starts, **Add a special
 meeting** for today, then delete it afterward.
 
 **7.2 A holiday or a last-minute cancellation**

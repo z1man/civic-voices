@@ -483,11 +483,11 @@ describe("collections", () => {
     const own = await saveCollection(leader, input);
     await moveCollection(leader, { id: own.id, direction: "up" });
     const order = (await listCollectionsForStaff(leader)).map((collection) => collection.slug);
-    expect(order).toEqual([...library.collections.slice(0, 3).map((collection) => collection.slug), "budget-season", library.collections[3].slug]);
+    expect(order).toEqual([...library.collections.slice(0, -1).map((collection) => collection.slug), "budget-season", library.collections.at(-1)?.slug]);
     const [starter] = await listCollectionsForStaff(leader);
     await expect(deleteCollection(leader, starter.id)).rejects.toThrow("Unpublish");
     await deleteCollection(leader, own.id);
-    expect(await listCollectionsForStaff(leader)).toHaveLength(4);
+    expect(await listCollectionsForStaff(leader)).toHaveLength(library.collections.length);
   });
 });
 
@@ -498,7 +498,7 @@ describe("seed", () => {
     const { member } = await people();
     const first = await syncResources(t.db, library.resources, NOW);
     expect(first).toMatchObject({ added: library.resources.length, updated: 0, archived: 0, skipped: [] });
-    expect(await syncCollections(t.db, library.collections, first.ids, NOW)).toEqual({ added: 4, updated: 0 });
+    expect(await syncCollections(t.db, library.collections, first.ids, NOW)).toEqual({ added: library.collections.length, updated: 0 });
     const again = await syncResources(t.db, library.resources);
     expect(again).toMatchObject({ added: 0, updated: 0, archived: 0, skipped: [] });
     expect(await syncCollections(t.db, library.collections, again.ids)).toEqual({ added: 0, updated: 0 });

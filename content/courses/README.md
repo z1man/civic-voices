@@ -14,7 +14,7 @@ content/courses/
 
 ## Current courses
 
-| Folder | Course | Pillar |
+| Folder | Course | Subject (`pillar`) |
 | --- | --- | --- |
 | `public-speaking-101` | Public Speaking 101 | speak |
 | `persuasive-writing` | Persuasive Writing | write |
@@ -22,6 +22,12 @@ content/courses/
 | `how-local-government-works` | How Local Government Works (Bellevue & Washington) | engage |
 | `media-literacy` | Media Literacy: Thinking Clearly About Information | engage |
 | `community-engagement` | Community Engagement & Service | engage |
+| `debate-and-critical-thinking` | Debate and Critical Thinking | speak |
+| `interviewing-and-connecting` | Interviewing and Connecting with Professionals | speak |
+| `negotiation-and-diplomacy` | Negotiation and Diplomacy | engage |
+| `ai-and-society` | AI and Society | engage |
+
+The first six are on the public website. The last four, added in December 2026, are for members until the advisor turns on **Show on the public website** in `/admin/courses`.
 
 ## course.json
 

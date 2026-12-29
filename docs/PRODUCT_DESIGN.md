@@ -25,7 +25,8 @@ Related docs: [`ARCHITECTURE.md`](./ARCHITECTURE.md) (technical contracts & serv
 
 ## 1. Vision
 
-Civic Voices helps students build confidence in **writing, public speaking, and community engagement**.
+Civic Voices helps students build confidence in **public speaking, critical thinking, and community engagement**. Its four pillars
+are **Speak, Think, Connect, Serve**; writing is practical (speeches, op-eds, letters) and part of all four.
 The platform extends the weekly club meeting (Tuesdays 4:20–5:20 PM, Jan 5 – May 25, 2027, BASIS Independent
 Bellevue) into a safe, professional online home where members **learn, attend class, share, organize and serve** together.
 
@@ -86,7 +87,7 @@ advisor confirms parent/guardian permission.
 | Community | `qa` | `/qa/**` | P0 | Questions, answers, helpful votes, accepted answer, "ask the advisor" |
 | Community | `resources` | `/resources/**`, `/admin/resources/**` | P1 | Library of checked links, guides and templates: collections, club picks, member shares (always approved first), save and helpful marks |
 | Community | `yearbook` | `/yearbook/**` | P2 | Planned. Yearbook: class pages, member entries, moderated signatures, alumni |
-| Club | `meetings` | `/meetings/**`, `/admin/meetings`, `/calendar.ics` | P0 | 21 scheduled meetings, agenda/minutes, RSVP, code/QR check-in, attendance export |
+| Club | `meetings` | `/meetings/**`, `/admin/meetings`, `/calendar.ics` | P0 | 18 planned meetings in five units with agendas, minutes, RSVP, code/QR check-in, attendance export |
 | Club | `events` | `/hub/events/**`, `/events/**`, `/admin/events/**` | P0 | Workshops, talks, projects and trips: sign-up with waitlist, helper roles, check-in, reminders, recaps, event ideas with votes; public pages for open events |
 | Club | `volunteer` | `/volunteer/**`, `/admin/volunteer` | P1 | Verified Bellevue opportunities, hours log, advisor approval, service summary |
 | Play | `farm` | `/farm/**` | On hold | Farming: real-time crops, watering, harvest, shop, help classmates' farms |
@@ -228,10 +229,11 @@ Details and service APIs: [`ARCHITECTURE.md`](./ARCHITECTURE.md).
 
 All learning and game content lives in [`content/`](../content) as Markdown/JSON and is loaded by module seeds:
 courses & lessons, quiz banks (with sources for factual questions), speech timing presets, 150 Table Topics,
-evaluation rubric, writing prompts, a resource library of checked links plus original club guides, and verified Bellevue
+evaluation rubric, writing prompts, a resource library of checked links plus original club guides, the agenda of every meeting, and verified Bellevue
 volunteer opportunities (Civicle words and typing passages wait on a branch for the games). The user guide lives in
 `src/modules/guide/content`; its pictures are taken by the same browser runs that prove its steps. Content must be original, accurate, age-appropriate, non-partisan, and English.
-Club facts (schedule, advisor, leader) live only in [`src/config/club.ts`](../src/config/club.ts).
+Club facts (schedule, advisor, leader) live only in [`src/config/club.ts`](../src/config/club.ts), the plan of the term in
+[`src/config/term-plan.ts`](../src/config/term-plan.ts).
 
 ---
 
@@ -294,13 +296,18 @@ Club facts (schedule, advisor, leader) live only in [`src/config/club.ts`](../sr
 | 53 | When a writer asks to take a blog post down, it becomes their private draft again. Nothing is ever written in a reviewer's name | "Changes requested" is the wrong answer to "please remove it", and a made-up note puts words in someone's mouth | 2026-12-24 |
 | 54 | A sentence about privacy names everyone who can look, also the advisor | "Only you can see this" wasn't true for the advisor's member pages. Students and parents have to be able to rely on it | 2026-12-24 |
 | 55 | Independent readers check the user guide: they do exactly what a task says, with nothing but the text | The people who write a guide don't notice what they left out | 2026-12-24 |
+| 56 | Four pillars (Speak, Think, Connect, Serve) replace Write, Speak, Engage. Courses keep their three subjects | The owner's revised plan for spring 2027: less creative writing, more debate, civic life, guests and service | 2026-12-28 |
+| 57 | The term plan is part of the code (`src/config/term-plan.ts`, `content/meetings`) and flows into meetings nobody has edited. Titles are public, agendas are for members | One plan feeds the schedule, the home page, the calendar feed and the members' area, and the advisor still has the last word on the site | 2026-12-28 |
+| 58 | Public pages say "Guest planned" and never who, until a guest has confirmed | None of the partnerships in the plan is agreed yet, and a name on a school club's website is a promise | 2026-12-28 |
+| 59 | The room is a server setting (`CLUB_MEETING_ROOM`) that only members see | The repository and the schedule are public, and most members are minors | 2026-12-28 |
+| 60 | Courses added by a release start members-only | The advisor decides what visitors read (decision 39) | 2026-12-28 |
 
 ---
 
 ## 11. Open questions
 
-1. School-calendar **excluded meeting dates** (spring break, holidays) — add to `CLUB.schedule.excludedDates`
-   (since M3 the advisor can also cancel a single meeting with a reason in `/admin/meetings`; members who RSVP'd are notified).
+1. ~~School-calendar excluded meeting dates~~ — answered 2026-12-28: no meeting on February 2, February 16 and April 13
+   (`CLUB.schedule.excludedDates`). The advisor can still cancel a single meeting in `/admin/meetings`.
 2. School review of privacy notice / parental-consent process; who confirms consent (advisor).
 3. Custom domain (e.g. `civicvoices.org`) and whether to move to a paid (non-dev/test) Azure subscription.
    Interim: the free short link `https://civicvoices.azurewebsites.net` (decision 17).

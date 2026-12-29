@@ -80,7 +80,7 @@ export function CourseForm({ course, position = 1, readOnly = false }: {
             <p className="text-xs text-muted-foreground">Lower numbers come first.</p>
           </div>
           <div className="space-y-2">
-            <Label htmlFor={`${prefix}-pillar`}>Pillar</Label>
+            <Label htmlFor={`${prefix}-pillar`}>Subject</Label>
             <NativeSelect className="w-full" id={`${prefix}-pillar`} name="pillar" value={data.pillar}
               onChange={(event) => change("pillar", event.target.value as CourseInput["pillar"])}>
               {PILLARS.map((pillar) => <NativeSelectOption key={pillar} value={pillar}>{PILLAR_LABELS[pillar]}</NativeSelectOption>)}

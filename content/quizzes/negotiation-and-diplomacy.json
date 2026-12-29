@@ -1,0 +1,167 @@
+{
+  "slug": "negotiation-and-diplomacy",
+  "title": "Negotiation and Diplomacy",
+  "description": "Interests, backup plans, fair trades, treaties and the river that the United States and Canada share.",
+  "category": "civics",
+  "difficulty": "medium",
+  "emoji": "globe",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Two siblings disagree about dinner. Which statement tells you an interest, the reason behind what someone wants?",
+      "choices": [
+        { "id": "a", "text": "\"We have to order pizza.\"" },
+        { "id": "b", "text": "\"I won't eat soup tonight.\"" },
+        { "id": "c", "text": "\"I need something quick because practice starts at 6:00.\"" },
+        { "id": "d", "text": "\"You picked last time, so I get to pick.\"" }
+      ],
+      "answer": "c",
+      "explanation": "Needing a quick meal is the reason, and several dinners could meet that need. The other statements are demands or arguments about who gets to decide.",
+      "source": "https://www.pon.harvard.edu/daily/negotiation-skills-daily/principled-negotiation-focus-interests-create-value/"
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Negotiators talk about knowing their BATNA. What is it?",
+      "choices": [
+        { "id": "a", "text": "The first offer you make" },
+        { "id": "b", "text": "The best thing you can do if you don't reach a deal" },
+        { "id": "c", "text": "The result you would get in a perfect world" },
+        { "id": "d", "text": "A list of the other side's weaknesses" }
+      ],
+      "answer": "b",
+      "explanation": "BATNA stands for best alternative to a negotiated agreement. Comparing an offer with your BATNA helps you decide whether to accept it.",
+      "source": "https://www.pon.harvard.edu/daily/batna/translate-your-batna-to-the-current-deal/"
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "The garden club cares most about getting Saturday. The art club cares most about getting the bigger room. Which proposal makes the best use of that difference?",
+      "choices": [
+        { "id": "a", "text": "Both clubs give up Saturday and the bigger room" },
+        { "id": "b", "text": "The clubs flip a coin, and the winner gets both" },
+        { "id": "c", "text": "Each club gets half of Saturday in half of the bigger room" },
+        { "id": "d", "text": "The garden club gets Saturday, and the art club gets the bigger room on another day" }
+      ],
+      "answer": "d",
+      "explanation": "When two sides rank topics differently, they can trade across topics. Here each club gets the thing it cares about most.",
+      "source": "https://www.pon.harvard.edu/daily/negotiation-skills-daily/what-is-negotiation/"
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Your teammate says, \"I'm tired of doing all the slides by myself.\" Which reply is an example of paraphrasing?",
+      "choices": [
+        { "id": "a", "text": "\"It sounds like the work feels uneven, and you want help with the slides. Is that right?\"" },
+        { "id": "b", "text": "\"I'm tired too, and I did the research.\"" },
+        { "id": "c", "text": "\"The slides don't take that long.\"" },
+        { "id": "d", "text": "\"You should have said something sooner.\"" }
+      ],
+      "answer": "a",
+      "explanation": "Paraphrasing means putting what you heard into your own words and checking that you got it right. It's one of the main skills of active listening.",
+      "source": "https://www.pon.harvard.edu/daily/negotiation-skills-daily/listening-skills-for-maximum-success/"
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "Which of these are forms of diplomacy? Select all that apply.",
+      "choices": [
+        { "id": "a", "text": "Formal talks between countries to settle a dispute" },
+        { "id": "b", "text": "The day-to-day work of an embassy" },
+        { "id": "c", "text": "Using military force to make another country agree" },
+        { "id": "d", "text": "A summit where national leaders meet" }
+      ],
+      "answer": ["a", "b", "d"],
+      "explanation": "Diplomacy covers the ways countries communicate, from summits to everyday embassy work. Military force is a different foreign policy tool, one that relies on pressure instead of communication and compromise.",
+      "source": "https://www.cfr.org/education/learn/reading/what-diplomacy"
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "Why does it help when countries that share a river make agreements about it?",
+      "choices": [
+        { "id": "a", "text": "A river can legally belong to only one country" },
+        { "id": "b", "text": "What one country does can change the river for another" },
+        { "id": "c", "text": "The United Nations decides how much water each country gets" },
+        { "id": "d", "text": "Shared rivers are too small to supply more than one country" }
+      ],
+      "answer": "b",
+      "explanation": "A new dam or pollution in one country can affect the water in another. UN-Water says that cooperation helps countries balance the needs of people and nature.",
+      "source": "https://www.unwater.org/water-facts/transboundary-waters"
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "Suppose 90 U.S. senators are present for a vote on a treaty. How many must vote yes for the Senate to approve it?",
+      "choices": [
+        { "id": "a", "text": "46" },
+        { "id": "b", "text": "54" },
+        { "id": "c", "text": "60" },
+        { "id": "d", "text": "67" }
+      ],
+      "answer": "c",
+      "explanation": "The Constitution requires two-thirds of the senators present, and two-thirds of 90 is 60. If all 100 senators were present, 67 would be needed.",
+      "source": "https://www.archives.gov/founding-docs/constitution-transcript"
+    },
+    {
+      "id": "q8",
+      "type": "truefalse",
+      "prompt": "According to the U.S. Senate's website, the Senate itself ratifies treaties.",
+      "answer": false,
+      "explanation": "The Senate approves or rejects a resolution of ratification. The treaty is ratified when the United States and the other country or countries formally exchange the documents.",
+      "source": "https://www.senate.gov/about/powers-procedures/treaties.htm"
+    },
+    {
+      "id": "q9",
+      "type": "short",
+      "prompt": "What two-word term describes an international agreement that a president makes without sending it to the Senate for approval? (Hint: the first word also names the president's branch of government.)",
+      "answer": "executive agreement",
+      "acceptable": ["executive agreements", "an executive agreement", "the executive agreement"],
+      "explanation": "Executive agreements don't go to the Senate for approval, but they are still binding under international law.",
+      "source": "https://www.senate.gov/about/powers-procedures/treaties.htm"
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "The original Columbia River Treaty between the United States and Canada was designed mainly for which two purposes?",
+      "choices": [
+        { "id": "a", "text": "Flood control and hydropower" },
+        { "id": "b", "text": "Salmon recovery and recreation" },
+        { "id": "c", "text": "Shipping and border security" },
+        { "id": "d", "text": "Drinking water and irrigation" }
+      ],
+      "answer": "a",
+      "explanation": "The treaty led to dams that stored water to reduce floods and produce more electricity. It had no specific provision for salmon.",
+      "source": "https://www.nwcouncil.org/reports/columbia-river-history/columbiarivertreaty/"
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "Under the Columbia River Treaty, water stored in Canada helps U.S. dams produce more electricity. How does the treaty divide that extra power benefit?",
+      "choices": [
+        { "id": "a", "text": "The United States keeps all of it" },
+        { "id": "b", "text": "Canada receives all of it" },
+        { "id": "c", "text": "It goes to whichever country had more rain that year" },
+        { "id": "d", "text": "The two countries share it equally" }
+      ],
+      "answer": "d",
+      "explanation": "Canada's half is called the Canadian Entitlement. It was a key part of what Canada received for storing water.",
+      "source": "https://www.nwcouncil.org/reports/columbia-river-history/columbiarivertreaty/"
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "prompt": "In July 2024, the United States and Canada reached an \"agreement in principle\" about updating the Columbia River Treaty. What is an agreement like this?",
+      "choices": [
+        { "id": "a", "text": "A final treaty that replaced the old one right away" },
+        { "id": "b", "text": "A court decision that both countries must follow" },
+        { "id": "c", "text": "An outline that guides the writing of a new treaty but isn't legally binding" },
+        { "id": "d", "text": "A notice that both countries are ending the treaty" }
+      ],
+      "answer": "c",
+      "explanation": "British Columbia's government describes it as a framework for drafting an updated treaty. The existing treaty stays in place until an updated one is final.",
+      "source": "https://engage.gov.bc.ca/columbiarivertreaty/agreement-in-principle/"
+    }
+  ]
+}

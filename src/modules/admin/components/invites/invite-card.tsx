@@ -134,7 +134,7 @@ export function InviteCard({ data, size }: { data: InviteCardData; size: InviteC
             Join <em className="font-medium">Civic Voices</em>
           </h2>
           <p className={cn("mt-1.5 text-midnight/75", lg ? "text-sm" : "text-xs")}>
-            The {CLUB.school} club for writing, public speaking, and community engagement.
+            The {CLUB.school} club for {CLUB.focus}.
           </p>
         </div>
         <div className={cn("grid grid-cols-[auto_minmax(0,1fr)] items-center", lg ? "gap-5" : "gap-3.5")}>

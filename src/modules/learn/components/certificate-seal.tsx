@@ -12,7 +12,7 @@ function scallopedEdge(waves: number, outer: number, inner: number): string {
 
 const EDGE = scallopedEdge(26, 51.5, 45.5);
 
-/** The club's seal: the voice wave from the logo, with the three pillars around it. `--seal` recolors it. Decorative. */
+/** The club's seal: the voice wave from the logo, with the pillars around it. `--seal` recolors it. Decorative. */
 export function CertificateSeal({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 100 100" aria-hidden focusable="false" className={cn("shrink-0", className)}>
@@ -22,9 +22,9 @@ export function CertificateSeal({ className }: { className?: string }) {
       <path d={EDGE} className="fill-(--seal,var(--color-midnight))" />
       <circle cx="50" cy="50" r="41.5" fill="none" strokeWidth="0.8" className="stroke-sun" />
       <circle cx="50" cy="50" r="27" fill="none" strokeWidth="0.8" className="stroke-sun" />
-      <text className="fill-paper font-sans text-[7.1px] font-bold">
+      <text className="fill-paper font-sans text-[6.1px] font-bold">
         <textPath href="#certificate-seal-ring" textLength="201" lengthAdjust="spacing">
-          CIVIC VOICES · WRITE · SPEAK · ENGAGE ·
+          CIVIC VOICES · SPEAK · THINK · CONNECT · SERVE ·
         </textPath>
       </text>
       <g strokeLinecap="round" strokeWidth="4.6" fill="none">

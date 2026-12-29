@@ -75,13 +75,13 @@ walk("calendar", async ({ as, step, shot, sql }) => {
   await page.goto(`/hub/calendar?month=${meeting!.split("/").at(-1)!.slice(0, 7)}`);
   const kinds = page.getByRole("navigation", { name: "Show on the calendar" });
   const view = page.getByRole("group", { name: "View" });
-  const entry = page.getByRole("table").getByRole("link", { name: /^Weekly club meeting/ }).first();
+  const entry = page.getByRole("table").getByRole("link", { name: /\(club meeting\)/ }).first();
   await shot(page, "calendar", { focus: [title, view, kinds, page.getByRole("table")], pad: 32, height: 1300, marks: { 2: [months, "right"], 3: kinds.getByRole("list"), 4: view, 5: entry } });
   await step(3, async () => {
     for (const kind of ["Classes", "Events", "Due dates", "Everything"]) await expect(kinds.getByRole("link", { name: kind, exact: true })).toBeVisible();
     await kinds.getByRole("link", { name: "Meetings", exact: true }).click();
     await expect(page).toHaveURL(/kind=meeting/);
-    await expect(page.getByRole("table").getByRole("link", { name: /^Weekly club meeting/ }).first()).toBeVisible();
+    await expect(page.getByRole("table").getByRole("link", { name: /\(club meeting\)/ }).first()).toBeVisible();
   });
   await step(4, async () => {
     await expect(view.getByRole("link", { name: "Month", exact: true })).toHaveAttribute("aria-current", "page");
@@ -89,7 +89,7 @@ walk("calendar", async ({ as, step, shot, sql }) => {
     await expect(page).toHaveURL(/view=list/);
   });
   await step(5, async () => {
-    await page.locator("#main-content").getByRole("link", { name: /^Weekly club meeting/ }).first().click();
+    await page.locator("#main-content").getByRole("link", { name: /\(club meeting\)/ }).first().click();
     await expect(page).toHaveURL(/\/meetings\/\d{4}-\d{2}-\d{2}/);
   });
   // The note: the list says where you stand.

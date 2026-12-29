@@ -126,7 +126,8 @@ learn and play, but `content.post`, `blog.write` and `feedback.submit` are denie
    to people in the class or signed up, shortly before the start.
 10. **Audit.** Admin/moderation actions call `audit()`.
 11. Content written for the site must be original, age-appropriate, factual, and in English. Do not invent facts
-    about real people. Club facts live in `src/config/club.ts`.
+    about real people. Club facts live in `src/config/club.ts`, the plan of the term in `src/config/term-plan.ts`.
+    The public plan never names a guest who hasn't confirmed.
 12. **AI access.** The AI dev assistant reads and answers feedback only through `/api/agent/**` (bearer token; the
     server keeps the SHA-256). Responses never include usernames, display names or emails: authors appear as
     `role-xxxxxx` pseudonyms. Its replies are labeled "AI dev assistant", admins can hide them, and its update posts
@@ -240,7 +241,7 @@ Confident, welcoming and student-led — not childish, not corporate.
   (Tailwind: `bg-sun`, `text-leaf`, …).
 - Type: **Fraunces** for display headings (`font-display`), **Public Sans** for UI/body (`font-sans`).
 - Shape: 4px spacing rhythm, 12px card radius, restrained borders, soft shadows. Numbered chapter labels
-  ("01 — Write"), speech-bracket motifs, highlighted underlines on key words.
+  ("01 — Speak"), speech-bracket motifs, highlighted underlines on key words.
 - Playful areas (farm, kitchen, arcade, achievements) may be more colorful and use Fluent Emoji 3D art via
   `<Emoji name="carrot" />` (`src/components/shared/emoji.tsx`).
 - Accessibility: WCAG 2.2 AA contrast, visible focus, keyboard support, labels, `aria-live` for timers/scores,
@@ -268,6 +269,7 @@ Confident, welcoming and student-led — not childish, not corporate.
 | `SEED_ADMIN_USERNAME`, `SEED_ADMIN_PASSWORD` | bootstrap admin (created only if no admin exists) |
 | `SEED_DEMO_USERS`, `SEED_DEMO_PASSWORD` | dev-only demo accounts (`member_demo`, `leader_demo`, `alumni_demo`, `guest_demo`, `waiting_demo` = waiting for parent consent) |
 | `SEED_ADMIN_DISPLAY_NAME`, `SEED_DEV_INVITE_CODE` | optional: admin display name (default "Club Advisor"); fixed dev invite code |
+| `CLUB_MEETING_ROOM` | optional: the room of the weekly meetings (e.g. "Room 1"). Members see it after the school's name, visitors never do (`src/modules/meetings/place.ts`). Not in the code, because the repository is public. Production: GitHub secret of the same name, set on the app by the deploy job (Bicep param `meetingRoom`) |
 | `BETTER_AUTH_TRUSTED_ORIGINS` | optional comma-separated extra origins (e.g. a staging host) |
 | `DATABASE_POOL_MAX`, `MIGRATIONS_DIR` | optional: pg pool size (default 10); migrations folder for `db:migrate` (default `./drizzle`) |
 | `AGENT_API_TOKEN_SHA256` | optional: SHA-256 (hex) of the AI dev assistant token; unset → `/api/agent/**` answers 404. Production: Container App secret from the Bicep param `agentApiTokenSha256` |

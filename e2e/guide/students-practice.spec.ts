@@ -38,7 +38,7 @@ walk("take-quiz", async ({ as, step, shot, sql }) => {
     await expect(topics.getByRole("option", { name: "All topics" })).toHaveAttribute("value", "all");
     await topics.selectOption({ label: "Speaking" });
     await library.getByRole("button", { name: "Find quizzes" }).click();
-    await expect(library.getByRole("link", { name: /12 questions/ })).toHaveCount(1);
+    await expect(library.getByRole("link", { name: /Community and Service/ })).toHaveCount(0);
     await library.getByRole("link", { name: /Public Speaking Skills/ }).click();
   });
   await step(2, () => page.getByRole("button", { name: "Start practice" }).click());

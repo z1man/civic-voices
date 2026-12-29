@@ -57,6 +57,53 @@
       "file": "project-one-pager.md"
     },
     {
+      "key": "pitch-planner",
+      "kind": "template",
+      "topic": "speaking",
+      "title": "Pitch planner: two minutes to win people over",
+      "description": "Name the problem, explain your idea, and ask for something specific. Includes a two-minute plan, a worked example, and the questions investors like to ask.",
+      "audience": "Anyone pitching an idea at a meeting, in class, or for a contest.",
+      "file": "pitch-planner.md"
+    },
+    {
+      "key": "debate-sheet",
+      "kind": "template",
+      "topic": "speaking",
+      "title": "Debate sheet: prepare, follow, and judge",
+      "description": "One page to plan your two best points, one to keep track of every argument and its answer, and one to decide who argued better.",
+      "audience": "Speakers and listeners in a club debate. Print one per person.",
+      "file": "debate-sheet.md",
+      "featured": true
+    },
+    {
+      "key": "guest-conversation-planner",
+      "kind": "template",
+      "topic": "speaking",
+      "title": "Guest conversation planner",
+      "description": "Share the jobs, get to know the guest, and write questions that lead to real answers. Ends with what to do after the visit.",
+      "audience": "Members who welcome and interview a guest. Our advisor sends the invitation.",
+      "file": "guest-conversation-planner.md"
+    },
+    {
+      "key": "city-budget-challenge",
+      "kind": "guide",
+      "topic": "civics",
+      "title": "City budget challenge: a game for a meeting",
+      "description": "Run a made-up city with 10 million dollars and 15 million dollars of wishes. With roles, a wish list, surprise cards, and questions for afterward.",
+      "audience": "Groups of 4 to 25 people with about 45 minutes. One person leads the game.",
+      "file": "city-budget-challenge.md",
+      "featured": true
+    },
+    {
+      "key": "contest-planner",
+      "kind": "template",
+      "topic": "study",
+      "title": "Contest planner: count backward from the deadline",
+      "description": "Check whether a contest fits you, note the rules that matter, and plan every step back from the last day.",
+      "audience": "Anyone thinking about entering a contest. Fill it in with a parent or guardian.",
+      "file": "contest-planner.md"
+    },
+    {
       "key": "unc-argument",
       "kind": "article",
       "topic": "writing",
@@ -377,6 +424,596 @@
       "audience": "Anyone writing or speaking about Bellevue.",
       "url": "https://www.historylink.org/File/313",
       "verifiedAt": "2026-12"
+    },
+    {
+      "key": "bellevue-budget-101",
+      "kind": "article",
+      "topic": "civics",
+      "title": "Budget 101: how Bellevue plans its spending",
+      "description": "The city explains its own budget: how the two-year plan is written, reviewed, and adopted, where the money comes from, and what the different funds pay for.",
+      "audience": "Grades 8 and up. Read it before a budget hearing or a budget simulation, one section at a time.",
+      "url": "https://bellevuewa.gov/city-government/departments/finance/budget-and-performance/budgets/budget-101",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "bellevue-council-meetings",
+      "kind": "website",
+      "topic": "civics",
+      "title": "Bellevue City Council meetings: agendas and videos",
+      "description": "See when the council meets, how to watch live, and where to find agendas, minutes, and recordings of past meetings. Pick one agenda item and follow how it gets decided.",
+      "audience": "Anyone following a city decision. Past videos don't play in Microsoft Edge. To attend in person, go with a parent or guardian.",
+      "url": "https://bellevuewa.gov/city-government/city-council/council-meetings",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "king-county-council-participate",
+      "kind": "guide",
+      "topic": "civics",
+      "title": "Take part in King County Council decisions",
+      "description": "Follow an issue through the county council: find the right meeting, read the staff report, watch the discussion, and share your view in person or online.",
+      "audience": "Grades 7 and up who care about county issues such as bus service or regional trails. Comment with a parent or guardian.",
+      "url": "https://kingcounty.gov/en/dept/council/governance-leadership/county-council/participate",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "wa-testify-committee",
+      "kind": "guide",
+      "topic": "civics",
+      "title": "How to testify at a state committee meeting",
+      "description": "The Washington State Legislature walks you through speaking up on a bill: sign in, plan a short message, join in person or online, and handle questions. It also covers written testimony.",
+      "audience": "Anyone with something to say about a state bill. No training needed. Prepare and sign in with a parent or guardian.",
+      "url": "https://leg.wa.gov/bills-meetings-and-session/session/how-to-testify-at-a-committee-meeting/",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "icivics-counties-work",
+      "kind": "tool",
+      "topic": "civics",
+      "title": "Counties Work",
+      "description": "Run a county in this free browser game from iCivics: send residents to the right department, deal with emergencies, and keep the budget balanced if you want to be reelected.",
+      "audience": "Grades 6 and up. Takes 15 to 30 minutes, and you can play as a guest without an account.",
+      "url": "https://ed.icivics.org/resources/game/35917/counties-work",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "mock-city-council-guide",
+      "kind": "guide",
+      "topic": "civics",
+      "title": "Run a mock city council meeting",
+      "description": "Everything a group needs to act out a council meeting: roles from mayor to resident, a sample issue, an agenda with lines to read, and a list of local government terms. From the Florida League of Cities.",
+      "audience": "Groups in grades 6 to 8 with an adult to help. Written for Florida, so some terms differ in Washington. Opens as a PDF.",
+      "url": "https://www.flcities.com/wp-content/uploads/2025/06/mock-city-council-meeting-for-middle-school-students.pdf",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "wa-budget-balancing-exercise",
+      "kind": "tool",
+      "topic": "civics",
+      "title": "Budget balancing exercise",
+      "description": "Teams with different priorities have to agree on one state budget that adds up. The Washington State Legislature offers a realistic version and one played by mythical creatures.",
+      "audience": "Groups in grades 8 to 12. Plan about four hours, or split it over several meetings. The materials are files to download.",
+      "url": "https://leg.wa.gov/learn-and-participate/educational-resources/classroom-and-learning-materials/lesson-plan-budgeting-balance-exercise/",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "ymca-wa-mock-trial",
+      "kind": "website",
+      "topic": "speaking",
+      "title": "YMCA Mock Trial in Washington",
+      "description": "Student teams play the attorneys and witnesses in an invented court case. Download this season's case, cases from earlier years, the rules, and a short guide to starting a team.",
+      "audience": "Grades 8 to 12. Teams need adult coaches, so contact the program or join a team with a parent or guardian.",
+      "url": "https://www.seattleymca.org/programs/youthprograms/washington-youth-government/mock-trial",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "diplomacy-decision-points",
+      "kind": "tool",
+      "topic": "civics",
+      "title": "Diplomacy Decision Points: Crisis After the Hurricane",
+      "description": "Play the U.S. Secretary of State after a storm hits an imaginary island country. Each choice changes what happens next, and you can ask your ambassador for advice. From the National Museum of American Diplomacy.",
+      "audience": "Grades 7 and up, alone or with a partner. Runs in a web browser without an account.",
+      "url": "https://diplomacy.state.gov/diplomacy-decision-points/",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "nmad-diplomacy-simulations",
+      "kind": "tool",
+      "topic": "civics",
+      "title": "Diplomacy simulations for groups",
+      "description": "Eight role-play scenarios, from overfishing to a nuclear crisis, in which teams speak for different countries and organizations and try to reach a deal. The guides, fact sheets, and name tags are free.",
+      "audience": "Middle and high school groups of about 15 to 30 with an adult to lead. Materials download as PDF and ZIP files.",
+      "url": "https://diplomacy.state.gov/education/diplomacy-simulations/",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "cfr-six-international-orgs",
+      "kind": "article",
+      "topic": "civics",
+      "title": "Six international organizations to know",
+      "description": "A short introduction to the UN, NATO, the EU, the WTO, the G20, and the International Criminal Court: what each one is for, how many countries belong, and what critics question. From CFR Education.",
+      "audience": "Grades 8 and up. Good background before Model UN or a diplomacy simulation.",
+      "url": "https://www.cfr.org/education/learn/reading/six-essential-international-organizations-you-need-know",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "un-model-un-preparation",
+      "kind": "guide",
+      "topic": "civics",
+      "title": "How to prepare as a Model UN delegate",
+      "description": "The United Nations explains what to find out about your country and topic, how to choose sources you can trust, and what to put in a short position paper.",
+      "audience": "Grades 8 and up getting ready for a first conference. It's detailed, so take one section at a time.",
+      "url": "https://www.un.org/en/model-united-nations/delegate-preparation",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "learning-to-give-project-plan",
+      "kind": "guide",
+      "topic": "service",
+      "title": "Planning a service-learning project",
+      "description": "Two pages that take a team from checking that a need is real to sharing the results, with questions to answer along the way. The reflection questions also work after a single day of service. From Learning to Give.",
+      "audience": "Teams in any grade working with a teacher or adult leader. Opens as a PDF.",
+      "url": "https://www.learningtogive.org/sites/default/files/Guide%20Planning_SL_Project_3.pdf",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "lifespring-snack-hygiene-kits",
+      "kind": "guide",
+      "topic": "service",
+      "title": "Pack snack or hygiene kits for Bellevue students",
+      "description": "A drive your group can run with Bellevue LifeSpring, a local nonprofit. Two short toolkits explain what to collect, which snacks schools can't accept, and how delivery works.",
+      "audience": "Clubs, families, and youth groups in Bellevue. Fill in the form and arrange delivery with a parent or guardian.",
+      "url": "https://www.bellevuelifespring.org/snack-hygiene-kits/",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "reading-rockets-tutor-tips",
+      "kind": "article",
+      "topic": "service",
+      "title": "Tips for reading tutors",
+      "description": "A quick checklist for helping someone learn to read: praise what goes well, fix mistakes kindly, give clear directions, and arrive prepared. It also covers what tutors gain.",
+      "audience": "Teens who read with younger students at a school or library. Set up visits with a parent or guardian.",
+      "url": "https://www.readingrockets.org/topics/tutoring-and-volunteering/articles/tips-reading-tutors",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "ggie-tech-help-older-adults",
+      "kind": "guide",
+      "topic": "service",
+      "title": "Helping older adults with technology",
+      "description": "How a group can get ready to visit a senior center: practice fixing common problems, learn about scams, make slides that are easy to read, and look back on what changed your mind. From Greater Good in Education.",
+      "audience": "Middle and high school groups. Written for teachers, so read it with one. Contact a center with a parent or guardian.",
+      "url": "https://ggie.berkeley.edu/practice/teaching-senior-citizens-about-technology/",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "ctb-letters-to-officials",
+      "kind": "guide",
+      "topic": "writing",
+      "title": "Writing letters to elected officials",
+      "description": "Find out who can act on your issue, say what you want right away, back it up with facts or experience, and ask for one specific thing. From the University of Kansas Community Tool Box.",
+      "audience": "Grades 9 and up. The Checklist tab is the quickest way in. Send your message with a parent or guardian.",
+      "url": "https://ctb.ku.edu/en/table-of-contents/advocacy/direct-action/letters-to-elected-officials/main",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "uscourts-civil-discourse-rules",
+      "kind": "guide",
+      "topic": "speaking",
+      "title": "Ground rules for talking about hard topics",
+      "description": "The federal courts share rules for discussing issues people disagree on, along with rules students wrote and calm things to say when someone breaks them. Mark the ones that matter to you, then add your own.",
+      "audience": "Grades 7 and up. Use it before a debate or a club discussion.",
+      "url": "https://www.uscourts.gov/about-federal-courts/educational-resources/educational-activities/civil-discourse-and-difficult-decisions/setting-ground-rules-civil-discourse-and-difficult-decisions",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "mrsc-youth-local-government",
+      "kind": "article",
+      "topic": "civics",
+      "title": "Youth councils and student seats in Washington",
+      "description": "Examples of youth councils, youth commissions, and board seats for students in cities and counties across the state, including Redmond, Kirkland, and Seattle, with notes on what members do. From MRSC.",
+      "audience": "Middle and high school students looking for a role in local government. Written for city staff. Apply with a parent or guardian.",
+      "url": "https://mrsc.org/explore-topics/engagement/volunteers/youth-participation",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "towson-impromptu-speaking",
+      "kind": "guide",
+      "topic": "speaking",
+      "title": "Impromptu speaking: steps, games, and topics",
+      "description": "An appendix from a free Towson University textbook: what to do when you are asked to speak without warning, three practice activities, and a long list of topics to draw from.",
+      "audience": "Grades 6 and up, alone or at a meeting. A few topics joke about bosses or ask about college classes, so swap those out.",
+      "url": "https://pressbooks.towson.edu/towsonpublicspeaking/chapter/appendix-a/",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "kuow-seven-sentence-story",
+      "kind": "template",
+      "topic": "speaking",
+      "title": "The Seven Sentence Story",
+      "description": "A four-page activity from RadioActive, the teen journalism program at KUOW in Seattle, that turns an idea into a story with seven sentence starters. It includes a worked example and practice with real audio stories.",
+      "audience": "Grades 6 and up planning a personal story or the opening of a speech. Opens as a PDF. The listening part is optional.",
+      "url": "https://story-maker.org/uploads/documents/SoundBites_1_-_Seven_Sentence_Story_Structure.pdf",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "national-theatre-vocal-warm-up",
+      "kind": "video",
+      "topic": "speaking",
+      "title": "Vocal warm-up videos from the National Theatre",
+      "description": "A former head of voice at the UK's National Theatre leads short exercises in four videos: breathing, resonance, opening up the voice, and clear articulation.",
+      "audience": "Anyone who wants to be heard at the back of the room. Made for actors, but speakers can use every exercise. The videos play through YouTube.",
+      "url": "https://www.nationaltheatre.org.uk/learn-explore/resources/vocal-warm-up-voice-training-acting-resource/",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "slides-that-support-the-speaker",
+      "kind": "guide",
+      "topic": "speaking",
+      "title": "Designing slides that support the speaker",
+      "description": "A chapter from a free Canadian college textbook on giving each slide one job, cutting text, and writing titles that make a point. Weak and stronger versions sit next to each other.",
+      "audience": "Grades 8 and up who already have an outline. Read it before you open your slide program.",
+      "url": "https://ecampusontario.pressbooks.pub/gccommdevelopment/chapter/slidesvisuals/",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "excelsior-modes-of-persuasion",
+      "kind": "article",
+      "topic": "speaking",
+      "title": "Ethos, pathos, and logos: three ways to persuade",
+      "description": "Excelsior University's online writing lab explains credibility, emotion, and logic in plain words, and warns how leaning too hard on emotion can cost you trust.",
+      "audience": "Grades 8 and up. Written for essays, but the same three ideas work in a speech or a pitch.",
+      "url": "https://owl.excelsior.edu/rhetorical-styles/argumentative-essay/argumentative-essay-modes-of-persuasion/",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "uccs-motivated-sequence",
+      "kind": "guide",
+      "topic": "speaking",
+      "title": "Monroe's Motivated Sequence on one page",
+      "description": "Five steps for a speech that asks people to act: attention, need, satisfaction, visualization, and action. This handout from the University of Colorado Colorado Springs gives a sample line for each one.",
+      "audience": "Grades 8 and up writing a persuasive speech. Opens as a one-page PDF.",
+      "url": "https://wcc.uccs.edu/sites/default/files/2025-06/The%20Five%20Steps%20of%20Monroe%E2%80%99s%20Motivated%20Sequence.pdf",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "flc-two-minute-pitch",
+      "kind": "guide",
+      "topic": "speaking",
+      "title": "How to pitch an idea in two minutes",
+      "description": "A short lesson from the student-led Financial Literacy Club in Austin, Texas: hook, problem, solution, proof, business model, and ask. Read a 60-second sample pitch, then try a three-question quiz.",
+      "audience": "Grades 7 and up, no account needed. The examples are small businesses; for a service project, swap the money part for what your project needs.",
+      "url": "https://learnwithflc.org/courses/entrepreneurship/pitching",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "technovation-preparing-to-pitch",
+      "kind": "guide",
+      "topic": "speaking",
+      "title": "Preparing to pitch in front of judges",
+      "description": "A Technovation lesson for teams about to pitch live: six ways to open, a ten-slide plan, and advice for answering judges, including what to say when you don't know.",
+      "audience": "Teams in grades 7 and up. It was written for Technovation's own pitch events, so skip the slides on technology and finances if they don't fit your project.",
+      "url": "https://technovationchallenge.org/courses/junior-division-curriculum/lessons/preparing-to-pitch/",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "cudl-debate-formats",
+      "kind": "article",
+      "topic": "speaking",
+      "title": "Speech and debate formats compared",
+      "description": "One table from the Charlotte Urban Debate League puts ten events side by side: team size, kind of topic, speech times, and who each event suits.",
+      "audience": "Beginners choosing an event. The times follow National Speech & Debate Association rules for 2026-27, so check again next season.",
+      "url": "https://cltdebateleague.org/formats",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "cudl-how-to-flow",
+      "kind": "guide",
+      "topic": "speaking",
+      "title": "How to flow a debate round",
+      "description": "Flowing is how debaters take notes so that no argument gets lost. This guide shows how to set up the page, what to write, and which abbreviations save time, then lays out a week of practice.",
+      "audience": "Grades 7 and up before a first debate. The sample notes use competition jargon, so start with the page setup and the table of symbols.",
+      "url": "https://cltdebateleague.org/resources/flowing.html",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "cudl-judging-guide",
+      "kind": "guide",
+      "topic": "speaking",
+      "title": "Judging your first debate round",
+      "description": "How to decide which side argued better without letting your own opinion in, and how to write feedback a debater can use. Includes a sample ballot and a list of common mistakes.",
+      "audience": "Anyone judging a practice debate, including parents. Written for volunteers with no debate experience.",
+      "url": "https://cltdebateleague.org/resources/judging-guide.html",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "debatery-middle-school-topics",
+      "kind": "guide",
+      "topic": "speaking",
+      "title": "100 debate topics for grades 6 to 8",
+      "description": "Yes-or-no questions in ten themes, from phones at school to living on Mars, plus advice on running a short, respectful debate. Some topics link to a guide with arguments for both sides.",
+      "audience": "Grades 6 to 8, or any group that needs a warm-up topic. Free to print, no account needed.",
+      "url": "https://debatery.org/blog/middle-school-debate-topics",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "unr-logical-fallacies",
+      "kind": "article",
+      "topic": "speaking",
+      "title": "Logical fallacies: a quick list",
+      "description": "Ten common mistakes in reasoning from the University of Nevada, Reno's Writing & Speaking Center, each with a question or two for testing your own argument.",
+      "audience": "Grades 7 and up checking a speech, an essay, or the other side's case. A quick read.",
+      "url": "https://www.unr.edu/writing-speaking-center/writing-speaking-resources/logical-fallacies",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "baker-negotiation-workshop",
+      "kind": "guide",
+      "topic": "speaking",
+      "title": "Negotiation Workshop: 22 lessons for grades 6 to 12",
+      "description": "Lessons on conflict styles, listening, I-messages, and win-win deals, written by a dispute resolution center at the University of Maryland's law school. Try the Orange Exercise, where two people need the same orange.",
+      "audience": "Leaders planning a club session. Lessons download as PDF or Word files, and some use clips from a documentary about James Baker, a former secretary of state.",
+      "url": "https://jamesbaker.thinkport.org/Teacher-Resources/Negotiation-Workshop.html",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "kidshealth-respectful-disagreement",
+      "kind": "article",
+      "topic": "speaking",
+      "title": "5 ways to (respectfully) disagree",
+      "description": "Nemours KidsHealth gives five habits that keep a disagreement useful, such as starting with \"I\" instead of \"you\" and repeating the other person's main points before you answer.",
+      "audience": "Grades 6 and up. A quick read before a hard talk with a friend, a parent, or a teammate.",
+      "url": "https://www.nemours.org/kidshealth/teens/articles/tips-disagree.html",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "kuow-interviewing-tips",
+      "kind": "guide",
+      "topic": "speaking",
+      "title": "Interviewing tips from KUOW's RadioActive",
+      "description": "Two pages from the teen journalism program at Seattle's KUOW: prepare, ask open-ended questions, follow up on the answers, and leave room for silence. Ends with two questions to close every interview.",
+      "audience": "Grades 6 and up interviewing someone for a story, a podcast, or a school project. Opens as a PDF.",
+      "url": "https://story-maker.org/uploads/documents/Interviewing_Workshop_Handout_-_RadioActive.pdf",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "storycorps-conversation-tips",
+      "kind": "guide",
+      "topic": "speaking",
+      "title": "Tips for a great conversation",
+      "description": "Ten tips from StoryCorps for a relaxed, meaningful interview with someone you know, from warm-up questions to what to ask in the last few minutes.",
+      "audience": "Grades 6 and up interviewing a relative or a mentor. No account needed to read it; an archive account needs a parent's consent if you are under 18.",
+      "url": "https://storycorps.org/participate/tips-for-a-great-conversation/",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "edutopia-guest-speakers",
+      "kind": "article",
+      "topic": "speaking",
+      "title": "Making the most of guest speakers",
+      "description": "A teacher explains what to do before and after a visit: learn about the guest, draft good questions, give the speaker a few tips about the audience, and put what you heard to use.",
+      "audience": "Leaders and members planning a guest speaker. Written for teachers, so read \"class\" as \"club.\"",
+      "url": "https://www.edutopia.org/article/making-most-guest-speakers-high-school",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "skillsusa-guest-speaker-checklist",
+      "kind": "template",
+      "topic": "speaking",
+      "title": "Guest speaker checklist",
+      "description": "One page of steps from SkillsUSA: agree on the details and test the equipment beforehand, introduce the guest and watch the time on the day, then reflect and send a thank-you note.",
+      "audience": "Whoever is organizing the visit. Opens as a PDF made for SkillsUSA middle school groups, so ignore the last step about their own program.",
+      "url": "https://www.skillsusa.org/wp-content/uploads/2026/04/SkillsUSA-Guest-Speaker-Checklist.pdf",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "how-ai-works-videos",
+      "kind": "video",
+      "topic": "media",
+      "title": "How AI Works: a video series",
+      "description": "Nine short videos on machine learning, training data, neural networks, and chatbots, ending with privacy, jobs, and bias. From CodeAI, the nonprofit that used to be called Code.org.",
+      "audience": "Grades 6 and up. Scroll past the lesson plans to the videos, which play without an account.",
+      "url": "https://code.org/en-US/curriculum/how-artificial-intelligence-works",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "codehs-chatbot-privacy",
+      "kind": "guide",
+      "topic": "media",
+      "title": "What happens to what you tell a chatbot?",
+      "description": "Follow a message from your screen to the company's computers, then practice taking the private details out of one. Covers what never to share and what to do if you already did. From CodeHS.",
+      "audience": "Grades 6 and up, before you use any chatbot. No account needed. Ask a parent or guardian which age rules apply to you.",
+      "url": "https://codehs.com/tut/what-happens-to-what-you-tell-a-chatbot",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "mla-citing-ai",
+      "kind": "guide",
+      "topic": "writing",
+      "title": "How to cite AI in MLA style",
+      "description": "The MLA shows how to credit an AI tool when you quote it, paraphrase it, or use an image it made, with a sample entry for each. A linked post explains how to describe other kinds of AI help.",
+      "audience": "Grades 8 and up. Check your teacher's or contest's rules first, because some do not allow AI at all.",
+      "url": "https://style.mla.org/citing-generative-ai-updated-revised/",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "wa-ai-guidance-schools",
+      "kind": "guide",
+      "topic": "study",
+      "title": "Washington's guidance on AI in schools",
+      "description": "The state education office explains its human-AI-human approach: people come first and last whenever AI is used for learning. Links to key terms, a list of common questions, and the full guidance.",
+      "audience": "Grades 9 and up, and parents. It was written for schools, so start with the key terms and the FAQ. Your own school's rules come first.",
+      "url": "https://ospi.k12.wa.us/student-success/resources-subject-area/human-centered-artificial-intelligence-schools",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "student-first-act",
+      "kind": "article",
+      "topic": "civics",
+      "title": "STUDENT FIRST Act: AI rules written by students",
+      "description": "In July 2026, a student senate with members from all 50 states passed a mock bill on AI in schools: when to allow it, how to protect privacy, and how to appeal. It is not a real law, so it is good material for a debate.",
+      "audience": "Grades 8 and up preparing a speech or a debate on AI. It shows what one group decided, so look for other views too.",
+      "url": "https://dayofai.org/news/student-senate-student-first-act",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "newslit-charts-graphs",
+      "kind": "article",
+      "topic": "media",
+      "title": "Making sense of charts and graphs",
+      "description": "See how the same numbers tell a different story when the axis is cut short, the years are trimmed, or the scale changes. Worked examples from the News Literacy Project and its partner SAS.",
+      "audience": "Grades 8 and up. Two of the charts compare causes of death, shown as plain statistics.",
+      "url": "https://newslit.org/news-and-research/making-sense-of-data-diving-into-charts-and-graphs/",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "mediasmarts-deepfakes",
+      "kind": "guide",
+      "topic": "media",
+      "title": "Spotting deepfakes",
+      "description": "Counting fingers no longer works. This tip sheet from MediaSmarts, a Canadian nonprofit, shows what does: search for the image, see what fact-checkers found, and trace it back to its source.",
+      "audience": "Grades 6 and up. A quick read before you share a surprising photo or video.",
+      "url": "https://mediasmarts.ca/teacher-resources/spotting-deepfakes",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "newslit-news-opinion-propaganda",
+      "kind": "article",
+      "topic": "media",
+      "title": "News, opinion, or propaganda?",
+      "description": "The News Literacy Project explains what separates a news report from an opinion piece, and an honest opinion from propaganda: the purpose behind it and the way it treats evidence.",
+      "audience": "Grades 8 and up. Written for teachers, but useful to anyone who writes op-eds or speaks up for a cause.",
+      "url": "https://newslit.org/news-and-research/distinguishing-among-news-opinion-and-propaganda/",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "icivics-newsfeed-defenders",
+      "kind": "tool",
+      "topic": "media",
+      "title": "NewsFeed Defenders",
+      "description": "Run a made-up social media site and catch hidden ads, false reports, and posts designed to go viral. A free browser game from iCivics that you can play without an account.",
+      "audience": "Grades 6 and up. Allow at least 30 minutes.",
+      "url": "https://ed.icivics.org/resources/game/2563177/newsfeed-defenders",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "pew-polling-basics",
+      "kind": "guide",
+      "topic": "media",
+      "title": "Public Opinion Polling Basics",
+      "description": "Six short lessons from the Pew Research Center: how a poll of about 1,000 people can speak for a whole country, why the sample matters, and what to look for before you quote a result.",
+      "audience": "Grades 9 and up who want to use survey numbers in a speech or an op-ed. Everything is on one long page, with no sign-up.",
+      "url": "https://www.pewresearch.org/course/public-opinion-polling-basics/",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "world-citizen-contest",
+      "kind": "website",
+      "topic": "writing",
+      "title": "World Citizen Engagement Contest",
+      "description": "Pick a global issue that deserves more attention and make your case in an essay, a photo essay, a video, or a podcast. Run by the World Affairs Council in Seattle. The 2027 deadline is March 22, 2027.",
+      "audience": "Washington students in grades 3-12. Work made with generative AI is not allowed. Submit it with a parent or guardian.",
+      "url": "https://www.world-affairs.org/program/introducing-the-2027-world-citizen-engagement-contest/",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "cspan-studentcam",
+      "kind": "website",
+      "topic": "media",
+      "title": "StudentCam: C-SPAN's documentary contest",
+      "description": "Make a documentary of five to six minutes, alone or in a team of up to three, about the issue you would raise in your first speech in Congress. Entries must include C-SPAN clips. The 2027 deadline is January 20, 2027.",
+      "audience": "Grades 6-12. A parent or guardian must sign a release form if you are under 18. Read the rule on AI before you start.",
+      "url": "https://www.studentcam.org/rules/",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "ninth-circuit-civics-contest",
+      "kind": "website",
+      "topic": "civics",
+      "title": "Ninth Circuit Civics Contest",
+      "description": "An essay and video contest run by the federal courts. The 2027 theme asks what a disagreement in American history can teach us about debate and compromise today. Entries open January 6 and close March 5, 2027.",
+      "audience": "Grades 9-12. Students in King County enter through the Western District of Washington. Submit with a parent or guardian.",
+      "url": "https://www.ce9.uscourts.gov/civics-contest",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "washington-history-day",
+      "kind": "website",
+      "topic": "study",
+      "title": "Washington History Day",
+      "description": "Research a topic in history and present it as a paper, an exhibit, a documentary, a performance, or a website. Bellevue schools start at the East Puget Sound regional contest, where registration closes February 3, 2027.",
+      "audience": "Grades 6-12, alone or in a group. The regional contest costs $20 per student. Register with a parent or guardian.",
+      "url": "https://ospi.k12.wa.us/student-success/resources-subject-area/social-studies/washington-history-day",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "national-civics-bee",
+      "kind": "website",
+      "topic": "civics",
+      "title": "National Civics Bee",
+      "description": "Write short answers to four prompts about an idea that would improve your community. Finalists go on to live quiz rounds at regional and state events. Entry is free, and 2027 applications close February 2, 2027.",
+      "audience": "Grades 6-8 only. Apply with a parent or guardian.",
+      "url": "https://civics.uschamberfoundation.org/ncb-how-it-works/",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "wa-constitutional-speech-contest",
+      "kind": "website",
+      "topic": "speaking",
+      "title": "Washington Constitutional Speech Contest",
+      "description": "Give a prepared speech of 8 to 10 minutes on the U.S. Constitution, then a shorter one on a topic drawn that day. Run by the American Legion. Applications are due February 1, and the state contest is April 2-3, 2027.",
+      "audience": "Grades 9-12, U.S. citizens and lawful permanent residents. A Legion sponsor pays the entry fee. Apply with a parent or guardian.",
+      "url": "https://waconstitutionalspeechcontest.org/",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "optimist-oratorical-contest",
+      "kind": "website",
+      "topic": "speaking",
+      "title": "Optimist International Oratorical Contest",
+      "description": "Write and give a speech on the year's topic, starting at a local Optimist Club. Each club sets its own deadline, and most club contests finish by late March. The page has this season's topic and an application.",
+      "audience": "Students under 19 who have not finished high school, with no minimum age. Email the organizer with a parent or guardian to find a club.",
+      "url": "https://www.optimist.org/member/scholarships4.cfm",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "ymca-youth-government",
+      "kind": "website",
+      "topic": "civics",
+      "title": "Washington YMCA Youth & Government",
+      "description": "Two statewide programs for teens. In Youth Legislature you write bills and debate them in Olympia in May. In Mock Trial your team argues a case in tournaments through the winter and early spring.",
+      "audience": "Middle and high school students, through a local group or team. Ask about dates and costs with a parent or guardian.",
+      "url": "https://www.seattleymca.org/programs/youthprograms/washington-youth-government",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "wa-legislature-page-program",
+      "kind": "website",
+      "topic": "civics",
+      "title": "Be a page at the Washington State Legislature",
+      "description": "Spend a week in Olympia delivering messages, helping on the floor of the House or Senate, and going to Page School. Applications for 2027 close March 15, 2027, or earlier if all the places are filled.",
+      "audience": "Ages 14 to 16. You need permission from a parent or guardian, a teacher's recommendation, and a legislator as your sponsor.",
+      "url": "https://leg.wa.gov/learn-and-participate/civic-education-programs/page-program/",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "hamilton-spoken-vs-written",
+      "kind": "article",
+      "topic": "speaking",
+      "title": "Spoken vs. written language",
+      "description": "Why a speech should not sound like an essay read aloud. A side-by-side list from Hamilton College's Oral Communication Center: shorter thoughts, familiar words, contractions, and more repetition.",
+      "audience": "Anyone turning a draft into a speech. A one-minute read. Say your lines out loud as you check them.",
+      "url": "https://www.hamilton.edu/academics/centers/oralcommunication/guides/spoken-language-vs-written-language",
+      "verifiedAt": "2026-12"
+    },
+    {
+      "key": "wisconsin-professional-email",
+      "kind": "article",
+      "topic": "writing",
+      "title": "How to write a professional email",
+      "description": "What a formal email needs from the subject line to the sign-off: who you are, why you are writing, and what happens next. From the Writing Center at the University of Wisconsin-Madison.",
+      "audience": "Grades 8 and up writing to a teacher, an official, or a guest speaker. Show a parent or guardian before you email someone new.",
+      "url": "https://writing.wisc.edu/handbook/professionalwriting/advice-for-students-writing-a-professional-email/",
+      "verifiedAt": "2026-12"
     }
   ],
   "collections": [
@@ -386,7 +1023,14 @@
       "description": "Five stops from a blank page to a talk you are glad you gave. Work through them in order, or start with whatever worries you most.",
       "emoji": "microphone",
       "tone": "coral",
-      "items": ["toastmasters-write-deliver", "speech-outline", "hamilton-speech-anxiety", "feedback-guide", "voices-of-democracy"]
+      "items": [
+        "toastmasters-write-deliver",
+        "speech-outline",
+        "hamilton-speech-anxiety",
+        "feedback-guide",
+        "voices-of-democracy",
+        "hamilton-spoken-vs-written"
+      ]
     },
     {
       "slug": "write-an-op-ed",
@@ -394,7 +1038,14 @@
       "description": "Plan an argument, back it up, answer the other side, and say it in plain words. By the end you will have a draft worth sending.",
       "emoji": "writing-hand",
       "tone": "berry",
-      "items": ["cfr-op-ed", "op-ed-planner", "unc-argument", "source-checklist", "digital-gov-plain-language", "ctb-letters-to-editor"]
+      "items": [
+        "cfr-op-ed",
+        "op-ed-planner",
+        "unc-argument",
+        "source-checklist",
+        "digital-gov-plain-language",
+        "ctb-letters-to-editor"
+      ]
     },
     {
       "slug": "speak-up-at-city-hall",
@@ -402,7 +1053,19 @@
       "description": "Learn how decisions get made in Bellevue and Washington State, then plan what you will say when it is your turn at the microphone.",
       "emoji": "classical-building",
       "tone": "teal",
-      "items": ["tvw-civics-101", "wa-bill-becomes-law", "bellevue-council-comments", "public-comment-planner", "bellevue-youth-link", "wa-future-voter"]
+      "items": [
+        "tvw-civics-101",
+        "wa-bill-becomes-law",
+        "bellevue-council-comments",
+        "public-comment-planner",
+        "bellevue-youth-link",
+        "wa-future-voter",
+        "bellevue-council-meetings",
+        "king-county-council-participate",
+        "wa-testify-committee",
+        "ctb-letters-to-officials",
+        "mrsc-youth-local-government"
+      ]
     },
     {
       "slug": "check-before-you-share",
@@ -410,7 +1073,140 @@
       "description": "Quick habits for telling solid information from shaky claims. Start with the video, then keep the checklist open while you research.",
       "emoji": "newspaper",
       "tone": "sky",
-      "items": ["cor-lateral-reading", "source-checklist", "mediasmarts-whats-true", "rumorguard", "newslit-levels-of-evidence", "crash-course-digital-info"]
+      "items": [
+        "cor-lateral-reading",
+        "source-checklist",
+        "mediasmarts-whats-true",
+        "rumorguard",
+        "newslit-levels-of-evidence",
+        "crash-course-digital-info",
+        "mediasmarts-deepfakes",
+        "icivics-newsfeed-defenders",
+        "newslit-charts-graphs",
+        "newslit-news-opinion-propaganda",
+        "pew-polling-basics"
+      ]
+    },
+    {
+      "slug": "contests-to-enter",
+      "title": "Contests to enter",
+      "description": "Speaking, writing, history, and video contests and programs for students in Washington, sorted by this season's deadlines. Start with the planner, and read the organizer's rules with a parent or guardian.",
+      "emoji": "bullseye",
+      "tone": "sun",
+      "items": [
+        "contest-planner",
+        "cspan-studentcam",
+        "wa-constitutional-speech-contest",
+        "national-civics-bee",
+        "washington-history-day",
+        "ninth-circuit-civics-contest",
+        "wa-legislature-page-program",
+        "world-citizen-contest",
+        "optimist-oratorical-contest",
+        "ymca-youth-government"
+      ]
+    },
+    {
+      "slug": "pitch-and-persuade",
+      "title": "Pitch an idea and win people over",
+      "description": "From a first thought to two minutes that people remember: tell a story, make your case, and ask for something specific.",
+      "emoji": "light-bulb",
+      "tone": "coral",
+      "items": [
+        "pitch-planner",
+        "kuow-seven-sentence-story",
+        "excelsior-modes-of-persuasion",
+        "uccs-motivated-sequence",
+        "flc-two-minute-pitch",
+        "slides-that-support-the-speaker",
+        "technovation-preparing-to-pitch",
+        "towson-impromptu-speaking",
+        "national-theatre-vocal-warm-up"
+      ]
+    },
+    {
+      "slug": "debate-toolkit",
+      "title": "Debate toolkit",
+      "description": "Everything for a fair and lively club debate: topics, notes, answers, common mistakes in reasoning, and how to judge.",
+      "emoji": "speech-balloon",
+      "tone": "grape",
+      "items": [
+        "debate-sheet",
+        "debatery-middle-school-topics",
+        "cudl-how-to-flow",
+        "hamilton-debating",
+        "unr-logical-fallacies",
+        "cudl-judging-guide",
+        "uscourts-civil-discourse-rules",
+        "kidshealth-respectful-disagreement",
+        "cudl-debate-formats"
+      ]
+    },
+    {
+      "slug": "interview-a-guest",
+      "title": "Interview a guest",
+      "description": "Turn a visit into a conversation: prepare together, ask questions that open people up, and say thank you well.",
+      "emoji": "microphone",
+      "tone": "berry",
+      "items": [
+        "guest-conversation-planner",
+        "kuow-interviewing-tips",
+        "storycorps-conversation-tips",
+        "edutopia-guest-speakers",
+        "skillsusa-guest-speaker-checklist",
+        "wisconsin-professional-email"
+      ]
+    },
+    {
+      "slug": "serve-your-community",
+      "title": "Serve your community",
+      "description": "Find out what is needed, plan something small, and do it with the people it is for. Start with the one-page plan.",
+      "emoji": "handshake",
+      "tone": "leaf",
+      "items": [
+        "project-one-pager",
+        "learning-to-give-project-plan",
+        "lifespring-snack-hygiene-kits",
+        "ggie-tech-help-older-adults",
+        "reading-rockets-tutor-tips",
+        "ysa-toolkits",
+        "ctb-action-plan",
+        "bellevue-youth-link"
+      ]
+    },
+    {
+      "slug": "negotiate-and-lead",
+      "title": "Run a city, negotiate a deal",
+      "description": "Games and guides for hard decisions: divide a budget, hold a council meeting, and reach an agreement between countries.",
+      "emoji": "globe",
+      "tone": "sky",
+      "items": [
+        "city-budget-challenge",
+        "bellevue-budget-101",
+        "icivics-counties-work",
+        "mock-city-council-guide",
+        "baker-negotiation-workshop",
+        "diplomacy-decision-points",
+        "nmad-diplomacy-simulations",
+        "cfr-six-international-orgs",
+        "un-model-un-preparation",
+        "wa-budget-balancing-exercise"
+      ]
+    },
+    {
+      "slug": "ai-and-society",
+      "title": "AI and society",
+      "description": "How AI works, what to keep private, and what is fair at school. Short videos, guides, and one mock law to argue about.",
+      "emoji": "brain",
+      "tone": "teal",
+      "items": [
+        "how-ai-works-videos",
+        "codehs-chatbot-privacy",
+        "mediasmarts-deepfakes",
+        "wa-ai-guidance-schools",
+        "mla-citing-ai",
+        "student-first-act"
+      ]
     }
   ]
 }

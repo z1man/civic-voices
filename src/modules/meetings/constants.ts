@@ -30,6 +30,7 @@ export const CHECK_IN_ATTEMPTS = { limit: 10, windowSec: 10 * 60 } as const;
 /** A month needs at least this many held meetings before "Perfect Attendance" can be earned. */
 export const PERFECT_MONTH_MIN_MEETINGS = 2;
 
+/** Title of a meeting without a plan (see `src/config/term-plan.ts`). */
 export const DEFAULT_MEETING_TITLE = "Club meeting";
 
 /** Reason the seed uses when a date disappears from `CLUB.schedule` (e.g. a new school holiday). */

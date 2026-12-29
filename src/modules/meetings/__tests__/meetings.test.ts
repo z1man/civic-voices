@@ -1,5 +1,5 @@
 import { and, eq } from "drizzle-orm";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { auditLog, ledger, notifications, userBadges } from "@/db/schema";
 import { CLUB } from "@/config/club";
 import { clubDateTime } from "@/lib/time";
@@ -417,6 +417,27 @@ describe("hub and overview data", () => {
 });
 
 describe("calendar feed", () => {
+  afterEach(() => vi.unstubAllEnvs());
+
+  it("names the school; only people who are signed in see the room", async () => {
+    vi.stubEnv("CLUB_MEETING_ROOM", "Room 7");
+    const now = at("2027-01-04", "12:00");
+    await addMeeting("2027-01-05", { title: "Kickoff" });
+    await addMeeting("2027-01-12", { location: "School library" });
+    const feed = await buildCalendarFeed({ site: "" });
+    expect(feed.ok && feed.body).toContain(`LOCATION:${CLUB.schedule.location}`);
+    expect(feed.ok && feed.body).not.toMatch(/Room 7|library/);
+
+    const member = await createTestUser(t.db);
+    const withRoom = `${CLUB.schedule.location}, Room 7`;
+    expect((await listMeetingsForMember(member)).map((meeting) => meeting.location)).toEqual([withRoom, "School library"]);
+    expect((await getMeetingForMember(member, "2027-01-05"))?.location).toBe(withRoom);
+    expect((await getNextMeetingForUser(member, now))?.meeting.location).toBe(withRoom);
+    // Staff edit the stored place, so the room never ends up in the database.
+    const leader = await createTestUser(t.db, { role: "leader" });
+    expect((await getMeetingForStaff(leader, "2027-01-05", { now }))?.meeting.location).toBe(CLUB.schedule.location);
+  });
+
   it("is public-safe: titles, times and cancellations only", async () => {
     await addMeeting("2027-01-05", { agenda: "Secret agenda item", minutes: "Private minutes" });
     await addMeeting("2027-01-12", { status: "cancelled", cancelReason: "Snow day at the school" });
@@ -441,7 +462,8 @@ describe("calendar feed", () => {
   it("falls back to the club schedule before the meetings are seeded", async () => {
     const feed = await buildCalendarFeed({ site: "" });
     expect(feed.ok && feed.source).toBe("schedule");
-    expect(feed.ok && feed.body.match(/BEGIN:VEVENT/g)?.length).toBe(21);
+    expect(feed.ok && feed.body.match(/BEGIN:VEVENT/g)?.length).toBe(18);
+    expect(feed.ok && feed.body).toContain("Civic Voices club meeting: Slide karaoke");
   });
 });
 
@@ -479,6 +501,22 @@ describe("seed", () => {
     expect(jan19).toMatchObject({ status: "scheduled", cancelReason: null });
   });
 
+  it("tells people who wanted to come, once, when a date leaves the schedule", async () => {
+    const admin = await createTestUser(t.db, { role: "admin" });
+    const [going, no] = await Promise.all([createTestUser(t.db), createTestUser(t.db)]);
+    const base = { ...ctx(), adminId: admin.id };
+    await seedMeetings(base, { schedule, now });
+    const [jan12] = await t.db.select().from(meetingsMeetings).where(eq(meetingsMeetings.date, "2027-01-12"));
+    await setRsvp(going, { meetingId: jan12.id, response: "going" }, { now });
+    await setRsvp(no, { meetingId: jan12.id, response: "not_going" }, { now });
+
+    const shorter = { ...schedule, dates: ["2027-01-05", "2027-01-19"] };
+    await seedMeetings(base, { schedule: shorter, now });
+    await seedMeetings(base, { schedule: shorter, now });
+    expect(await notificationsFor(going.id, "meeting_cancelled")).toMatchObject([{ title: "No meeting on Tue, Jan 12", body: SCHEDULE_CANCEL_REASON }]);
+    expect(await notificationsFor(no.id, "meeting_cancelled")).toHaveLength(0);
+  });
+
   it("adds demo data only in development", async () => {
     const admin = await createTestUser(t.db, { role: "admin" });
     const member = await createTestUser(t.db);
@@ -488,7 +526,21 @@ describe("seed", () => {
     await seedMeetings({ ...ctx("development", member.id), adminId: admin.id }, { schedule, now });
     expect(await t.db.select().from(meetingsRsvps)).toHaveLength(1);
     const [first] = await t.db.select().from(meetingsMeetings).where(eq(meetingsMeetings.date, "2027-01-05"));
-    expect(first.agenda).toContain("Table Topics");
     expect(await ledgerFor(member.id, "meeting_rsvp")).toHaveLength(0);
+    expect(first).toMatchObject({ title: "Kickoff and quick debates", agenda: expect.stringContaining("Mini-debates (30 min)") });
+  });
+
+  it("brings a new plan to meetings nobody edited, and leaves the others alone", async () => {
+    const admin = await createTestUser(t.db, { role: "admin" });
+    const base = { ...ctx(), adminId: admin.id };
+    await seedMeetings(base, { schedule: { ...schedule, plan: () => ({ title: DEFAULT_MEETING_TITLE, agenda: "" }) }, now });
+    const [jan12] = await t.db.select().from(meetingsMeetings).where(eq(meetingsMeetings.date, "2027-01-12"));
+    await updateMeetingNotes(admin, { meetingId: jan12.id, field: "agenda", body: "Our own agenda" }, { now });
+
+    await seedMeetings(base, { schedule, now: at("2027-01-06", "12:00") });
+    const rows = Object.fromEntries((await t.db.select().from(meetingsMeetings)).map((row) => [row.date, row]));
+    expect(rows["2027-01-05"]).toMatchObject({ title: DEFAULT_MEETING_TITLE, agenda: "" }); // already over
+    expect(rows["2027-01-12"]).toMatchObject({ title: "Slide karaoke", agenda: "Our own agenda" }); // nobody chose the old title
+    expect(rows["2027-01-19"]).toMatchObject({ title: "Pitch challenge", agenda: expect.stringContaining("Sell me this") });
   });
 });

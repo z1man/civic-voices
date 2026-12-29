@@ -105,7 +105,7 @@ export default async function MeetingsPage() {
               emoji="party-popper"
               tone="coral"
               title="That's a wrap for this term"
-              description="Thanks for a great season of writing, speaking, and serving. Minutes from every meeting are below."
+              description="Thanks for a great season of speaking, thinking, and serving. Minutes from every meeting are below."
             />
           )}
 

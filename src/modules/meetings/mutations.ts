@@ -1,8 +1,7 @@
 import "server-only";
-import { and, count, desc, eq, gt, inArray, like, sql } from "drizzle-orm";
+import { and, count, desc, eq, gt, like, sql } from "drizzle-orm";
 import { z } from "zod";
 import { db, type Database } from "@/db";
-import { user } from "@/db/schema";
 import { isUniqueViolation } from "@/db/errors";
 import { UserFacingError } from "@/lib/actions";
 import { audit } from "@/lib/audit";
@@ -24,7 +23,9 @@ import {
   type AttendanceMethod,
   type RsvpResponse,
 } from "./constants";
+import { placeForMembers } from "./place";
 import { loadRoster } from "./queries";
+import { rsvpRecipients } from "./recipients";
 import { meetingsAttendance, meetingsMeetings, meetingsRsvps } from "./schema";
 import {
   canOpenCheckIn,
@@ -90,22 +91,6 @@ function assertCleanText(label: string, text: string): void {
   }
 }
 
-/** Active accounts with a going/maybe RSVP for a meeting (reminder, cancellation and change notices). */
-async function rsvpRecipients(database: Database, meetingId: string, exceptUserId?: string): Promise<string[]> {
-  const rows = await database
-    .select({ id: user.id })
-    .from(meetingsRsvps)
-    .innerJoin(user, eq(user.id, meetingsRsvps.userId))
-    .where(
-      and(
-        eq(meetingsRsvps.meetingId, meetingId),
-        inArray(meetingsRsvps.response, ["going", "maybe"]),
-        eq(user.banned, false),
-        inArray(user.role, [...rolesWith("rewards.earn")]),
-      ),
-    );
-  return rows.map((row) => row.id).filter((id) => id !== exceptUserId);
-}
 
 // ---------------------------------------------------------------------------------------------
 // Attendance + rewards (shared by code check-in and staff marking)
@@ -302,7 +287,7 @@ export async function createSpecialMeeting(
           {
             type: "meeting_special",
             title: `New special meeting: ${data.title}`,
-            body: `${formatMeetingDate(startsAt, "short")} · ${formatTimeRange(startsAt, endsAt)} · ${data.location}`,
+            body: `${formatMeetingDate(startsAt, "short")} · ${formatTimeRange(startsAt, endsAt)} · ${placeForMembers(data.location)}`,
             href: `/meetings/${created.date}`,
             emoji: "calendar",
           },
@@ -358,7 +343,7 @@ export async function updateMeetingDetails(viewer: Pick<SessionUser, "id">, inpu
         {
           type: "meeting_updated",
           title: `${logistics.includes("time") ? "New time" : "New place"} for ${dayLabel(meeting)}: ${data.title}`,
-          body: `${formatTimeRange(startsAt, endsAt)} · ${data.location}`,
+          body: `${formatTimeRange(startsAt, endsAt)} · ${placeForMembers(data.location)}`,
           href: `/meetings/${meeting.date}`,
           emoji: "calendar",
         },
@@ -478,7 +463,7 @@ export async function restoreMeeting(viewer: Pick<SessionUser, "id">, input: unk
         {
           type: "meeting_restored",
           title: `Back on: ${meeting.title} on ${dayLabel(meeting)}`,
-          body: `${formatTimeRange(meeting.startsAt, meeting.endsAt)} · ${meeting.location}`,
+          body: `${formatTimeRange(meeting.startsAt, meeting.endsAt)} · ${placeForMembers(meeting.location)}`,
           href: `/meetings/${meeting.date}`,
           emoji: "party-popper",
         },
@@ -669,7 +654,7 @@ export async function sendReminder(viewer: Pick<SessionUser, "id">, input: unkno
       {
         type: "meeting_reminder",
         title: `Reminder: ${meeting.title} on ${dayLabel(meeting)} at ${formatClub(meeting.startsAt, "h:mm a")}`,
-        body: `${formatTimeRange(meeting.startsAt, meeting.endsAt)} · ${meeting.location}. See you there!`,
+        body: `${formatTimeRange(meeting.startsAt, meeting.endsAt)} · ${placeForMembers(meeting.location)}. See you there!`,
         href: `/meetings/${meeting.date}`,
         emoji: "alarm-clock",
       },

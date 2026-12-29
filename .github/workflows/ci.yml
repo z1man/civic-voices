@@ -1,11 +1,12 @@
 name: CI / Deploy
 
 on:
+  # Documentation skips the checks and the deploy. Lessons, library pages and agendas are Markdown, too, but part of the site.
   push:
     branches: [main]
-    paths-ignore: ["docs/**", "**/*.md"]
+    paths: ["**", "!docs/**", "!**/*.md", "content/**/*.md"]
   pull_request:
-    paths-ignore: ["docs/**", "**/*.md"]
+    paths: ["**", "!docs/**", "!**/*.md", "content/**/*.md"]
   workflow_dispatch:
 
 permissions:
@@ -59,6 +60,9 @@ jobs:
         run: npm test
       - name: Migrate & seed
         run: npm run db:migrate && npm run db:seed
+      # The container runs these bundles before the site starts. One that can't load Next.js would keep a release from starting.
+      - name: Migrate & seed as in the container
+        run: node scripts/build-scripts.mjs && node dist-scripts/migrate.mjs && node dist-scripts/seed.mjs
       - name: Build
         run: npm run build
       - name: E2E
@@ -116,12 +120,15 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
       - name: Deploy new revision
+        env:
+          # Only for members: a secret, because the logs of this repository are public.
+          CLUB_MEETING_ROOM: ${{ secrets.CLUB_MEETING_ROOM }}
         run: |
           az config set extension.use_dynamic_install=yes_without_prompt
           az containerapp ingress update -n "$APP_NAME" -g "$RESOURCE_GROUP" --target-port 3000 -o none
           az containerapp update -n "$APP_NAME" -g "$RESOURCE_GROUP" \
             --image "$ACR_NAME.azurecr.io/civic-voices:${{ github.sha }}" \
-            --set-env-vars PORT=3000 \
+            --set-env-vars PORT=3000 ${CLUB_MEETING_ROOM:+"CLUB_MEETING_ROOM=$CLUB_MEETING_ROOM"} \
             --query "properties.latestRevisionName" -o tsv
       - name: Smoke test
         run: |

@@ -28,6 +28,10 @@ const COURSE_QUIZZES = new Map([
   ["how-local-government-works", "local-government-bellevue"],
   ["media-literacy", "media-literacy"],
   ["community-engagement", "community-and-service"],
+  ["debate-and-critical-thinking", "debate-and-logic"],
+  ["interviewing-and-connecting", "interviewing-and-connecting"],
+  ["negotiation-and-diplomacy", "negotiation-and-diplomacy"],
+  ["ai-and-society", "ai-and-society"],
 ]);
 
 export function practiceQuizSlug(course: { seedKey: string | null }): string | null {

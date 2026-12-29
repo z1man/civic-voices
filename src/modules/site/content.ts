@@ -5,10 +5,12 @@
  */
 import { CLUB } from "@/config/club";
 import type { Tone } from "@/lib/tones";
-import { termRangeLabel } from "./schedule";
+import { daysOffLabel, termRangeLabel } from "./schedule";
 
 const { schedule, advisor, studentLeader, grades } = CLUB;
 const city = CLUB.city.split(",")[0];
+/** "February 2, February 16, and April 13" */
+const daysOff = daysOffLabel();
 
 /** Mailto link for the advisor with a prefilled subject. The address itself is never printed. */
 export function advisorMailto(subject = `${CLUB.name} question`): string {
@@ -19,7 +21,7 @@ export function advisorMailto(subject = `${CLUB.name} question`): string {
 export const DESCRIPTION_SENTENCES: string[] = CLUB.description.match(/[^.!?]+[.!?]+/g)?.map((s) => s.trim()) ?? [CLUB.description];
 
 /** Short lede used under the home hero and in metadata. */
-export const CLUB_LEDE = `${CLUB.name} helps students build confidence in writing, public speaking, and community engagement — through workshops, speeches, group discussions, and volunteering in ${city}.`;
+export const CLUB_LEDE = `${CLUB.name} helps students build confidence in ${CLUB.focus} — through debates, simulations, conversations with guests, and volunteering in ${city}.`;
 
 /** The mission statement, from the closing sentence of the club description. */
 export const MISSION_STATEMENT = DESCRIPTION_SENTENCES.at(-1)?.replace(/^The club provides/, `${CLUB.name} is`) ?? CLUB.tagline;
@@ -28,34 +30,44 @@ export type PillarArt = { emoji: string; tone: Tone; detail: string; hub: { labe
 
 /** Art, a fact-based detail line, and related members-hub spaces for each `CLUB.pillars` entry. */
 export const PILLAR_ART: Record<string, PillarArt> = {
-  write: {
-    emoji: "memo",
-    tone: "berry",
-    detail: "Workshops featuring guests from the AWS technical writing team.",
-    hub: [
-      { label: "Writing Lab", emoji: "memo" },
-      { label: "Courses", emoji: "graduation-cap" },
-      { label: "Blog Studio", emoji: "newspaper" },
-    ],
-  },
   speak: {
     emoji: "microphone",
     tone: "coral",
-    detail: "Speeches and group discussions, in a supportive space.",
+    detail: "Speeches, pitches, and quick games, in a supportive space.",
     hub: [
       { label: "Speech Studio", emoji: "microphone" },
-      { label: "Classes", emoji: "school" },
       { label: "Live Quiz", emoji: "high-voltage" },
+      { label: "Classes", emoji: "school" },
     ],
   },
-  engage: {
+  think: {
+    emoji: "light-bulb",
+    tone: "grape",
+    detail: "Debates, simulations, and practical writing, from op-eds to letters.",
+    hub: [
+      { label: "Courses", emoji: "graduation-cap" },
+      { label: "Writing Lab", emoji: "memo" },
+      { label: "Forum", emoji: "speech-balloon" },
+    ],
+  },
+  connect: {
+    emoji: "raising-hands",
+    tone: "sun",
+    detail: "Student-led conversations and workshops, featuring guests from the AWS technical writing team.",
+    hub: [
+      { label: "Meetings", emoji: "raising-hands" },
+      { label: "Events", emoji: "confetti-ball" },
+      { label: "Q&A", emoji: "red-question-mark" },
+    ],
+  },
+  serve: {
     emoji: "handshake",
     tone: "leaf",
     detail: `Volunteering opportunities in ${city} through connections with former ${city} Mayor Conrad Lee.`,
     hub: [
-      { label: "Events", emoji: "confetti-ball" },
       { label: "Volunteer", emoji: "handshake" },
-      { label: "Forum", emoji: "speech-balloon" },
+      { label: "Resources", emoji: "books" },
+      { label: "Blog Studio", emoji: "newspaper" },
     ],
   },
 };
@@ -142,13 +154,14 @@ export const FAQ_GROUPS: FaqGroup[] = [
       {
         id: "what-is",
         question: `What is ${CLUB.name}?`,
-        answer: `${CLUB.name} is a student club at ${CLUB.school} that helps students build confidence in writing, public speaking, and community engagement. ${MISSION_STATEMENT}`,
+        answer: `${CLUB.name} is a student club at ${CLUB.school} that helps students build confidence in ${CLUB.focus}. ${MISSION_STATEMENT}`,
         links: [{ label: "About the club", href: "/about" }],
       },
       {
         id: "activities",
         question: "What does the club do?",
-        answer: `Activities include workshops featuring guests from the AWS technical writing team, speeches, and group discussions. Members also explore volunteering opportunities in ${city} through connections with former ${city} Mayor Conrad Lee.`,
+        answer: `Speaking games, debates, a made-up city with a real budget problem, workshops featuring guests from the AWS technical writing team, and a project for our community. Members also explore volunteering opportunities in ${city} through connections with former ${city} Mayor Conrad Lee.`,
+        links: [{ label: "What happens at each meeting", href: "/schedule#plan" }],
       },
       {
         id: "leaders",
@@ -158,7 +171,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
       },
       {
         id: "experience",
-        question: "Do I need experience with writing or public speaking?",
+        question: "Do I need experience with public speaking or debate?",
         answer:
           "No. The club is about building confidence, step by step, in a supportive space — wherever you're starting from.",
       },
@@ -213,7 +226,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
       {
         id: "holidays",
         question: "What about school holidays?",
-        answer: "School-holiday exceptions will be posted on the schedule page.",
+        answer: `${daysOff ? `There is no meeting on ${daysOff}. ` : ""}If a date changes, the schedule page shows it.`,
         links: [{ label: "Meeting schedule", href: "/schedule" }],
       },
       {

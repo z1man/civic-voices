@@ -1,6 +1,7 @@
 import "server-only";
 import { createEvents, type EventAttributes } from "ics";
 import { CLUB, listMeetingDates } from "@/config/club";
+import { plannedSession } from "@/config/term-plan";
 import { clubDateTime, formatClub } from "@/lib/time";
 import { DEFAULT_MEETING_TITLE } from "./constants";
 import { listCalendarMeetings, type CalendarMeeting } from "./queries";
@@ -9,7 +10,7 @@ import { isDateKey } from "./service";
 /**
  * Public iCalendar feed (`/calendar.ics`) built from the meetings table: titles, special meetings and
  * `STATUS:CANCELLED` for cancellations. It never includes agendas, minutes, cancellation reasons, codes or
- * people, and only shows the club's regular location (other venues stay members-only). UIDs stay
+ * people, and only shows the club's regular location (other venues and the room stay members-only). UIDs stay
  * `civic-voices-meeting-<date>@civicvoices` so calendar apps update existing events.
  */
 
@@ -25,7 +26,7 @@ export function scheduleMeetings(): CalendarMeeting[] {
     date,
     kind: "regular",
     status: "scheduled",
-    title: DEFAULT_MEETING_TITLE,
+    title: plannedSession(date)?.title ?? DEFAULT_MEETING_TITLE,
     startsAt: clubDateTime(date, CLUB.schedule.startTime),
     endsAt: clubDateTime(date, CLUB.schedule.endTime),
     location: CLUB.schedule.location,
@@ -34,7 +35,12 @@ export function scheduleMeetings(): CalendarMeeting[] {
 }
 
 function eventTitle(meeting: CalendarMeeting): string {
-  const base = meeting.title === DEFAULT_MEETING_TITLE ? `${CLUB.name} club meeting` : `${CLUB.name}: ${meeting.title}`;
+  const base =
+    meeting.title === DEFAULT_MEETING_TITLE
+      ? `${CLUB.name} club meeting`
+      : meeting.kind === "special"
+        ? `${CLUB.name}: ${meeting.title}`
+        : `${CLUB.name} club meeting: ${meeting.title}`;
   return meeting.status === "cancelled" ? `Cancelled: ${base}` : base;
 }
 
@@ -49,7 +55,7 @@ export function calendarEvents(meetings: readonly CalendarMeeting[], site: strin
       : [
           meeting.kind === "special"
             ? `A special ${CLUB.name} session (${CLUB.grades.label}).`
-            : `${CLUB.name} weekly meeting (${CLUB.grades.label}) — writing, public speaking, and community engagement.`,
+            : `${CLUB.name} weekly meeting (${CLUB.grades.label}) — ${CLUB.focus}.`,
           defaultPlace ? null : "Location shared with members.",
           details,
         ]

@@ -7,7 +7,7 @@ import { PILLAR_ART } from "../content";
 import { Reveal } from "./reveal";
 
 /**
- * The three pillars as an editorial table of contents: chapter number, a big display word, the summary
+ * The pillars as an editorial table of contents: chapter number, a big display word, the summary
  * from `CLUB.pillars`, a fact line, and the members-hub spaces that go with it.
  */
 export function PillarRows({ headingLevel = 3 }: { headingLevel?: 2 | 3 }) {
@@ -23,7 +23,7 @@ export function PillarRows({ headingLevel = 3 }: { headingLevel?: 2 | 3 }) {
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <ChapterLabel number={i + 1} label={pillar.label} tone={art?.tone} />
-                  <Heading className="mt-3 font-display text-6xl leading-[0.95] font-semibold tracking-[-0.04em] sm:text-7xl">
+                  <Heading className="mt-3 font-display text-5xl leading-[0.95] font-semibold tracking-[-0.04em] min-[360px]:text-6xl sm:text-7xl">
                     {pillar.label}
                     <span aria-hidden className={t.text}>
                       .

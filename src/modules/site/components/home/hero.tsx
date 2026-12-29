@@ -115,7 +115,7 @@ function HeroCollage({ next }: { next: NextMeeting | null }) {
             What is one change that would make our community better?
           </p>
         </div>
-        <ul className="mt-7 grid grid-cols-3 gap-2.5" aria-label="Our three pillars">
+        <ul className="mt-7 grid grid-cols-2 gap-2.5 min-[480px]:grid-cols-4" aria-label="Our four pillars">
           {CLUB.pillars.map((p) => {
             const art = PILLAR_ART[p.id];
             return (
@@ -130,7 +130,7 @@ function HeroCollage({ next }: { next: NextMeeting | null }) {
 
       <NextMeetingTicket
         next={next}
-        className="relative z-20 mt-[-1.75rem] ml-auto w-[94%] rotate-[2deg] sm:mt-[-2.25rem] sm:w-[86%] sm:rotate-[3deg]"
+        className="relative z-20 mt-[-1.25rem] ml-auto w-[94%] rotate-[2deg] sm:mt-[-1.25rem] sm:w-[86%] sm:rotate-[3deg]"
       />
     </div>
   );

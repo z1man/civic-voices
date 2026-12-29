@@ -1,11 +1,11 @@
 # Library content (`content/resources`)
 
-The starter library: links worth keeping, guides and templates written by the club, and four collections. The seed
+The starter library: links worth keeping, guides and templates written by the club, and eleven collections. The seed
 loads it in every environment (`src/modules/resources/seed.ts`), so an edit here reaches the site with the next deploy.
 
 | File | What it holds |
 | --- | --- |
-| `library.json` | 38 resources (32 links, 6 written by the club) and 4 collections |
+| `library.json` | 102 resources (91 links, 11 written by the club) and 11 collections |
 | `pages/*.md` | The text of the club's own guides and templates |
 
 ## Resources
@@ -59,7 +59,9 @@ that part alone. Edits made in this file still reach everything nobody has touch
 
 Links are due for another look six months after `verifiedAt` (`/admin/resources`, "Links to check"). The later check wins:
 **Mark as checked** on the site stays, and a newer month here reaches the site. Last full check:
-December 2026. Pages that change every season: Bellevue council sign-up, Study Zone hours, Youth Link, and the EPA award.
+December 2026. Pages that change every season: Bellevue council sign-up, Study Zone hours, Youth Link, the EPA award, debate formats, and
+everything in the collection **Contests to enter**. Its descriptions name deadlines of the 2026-27 season, so go through all of them each
+September. `national-civics-bee` answers some automated checks with 403 but opens in a browser.
 
 Considered and left out in December 2026, so nobody repeats the work: `congress.gov`, `loc.gov` main site, `census.gov`
 and `learninglab.si.edu` (block automated checks, so we couldn't verify them), The OpEd Project (examples for adults), Civic

@@ -45,7 +45,7 @@ export default async function LearnPage({ searchParams }: PageProps<"/learn">) {
         </div>
       )}
       <Section id="course-library" title="Find your next idea" description="Follow a course in order, or explore the lesson you need today. There’s no race.">
-        <FilterChips label="Filter courses by pillar" className="mb-5" chips={(["all", ...PILLARS] as const).map((value) => ({
+        <FilterChips label="Filter courses by subject" className="mb-5" chips={(["all", ...PILLARS] as const).map((value) => ({
           label: value === "all" ? "All courses" : PILLAR_LABELS[value],
           href: value === "all" ? "/learn" : `/learn?pillar=${value}`,
           active: filter === value,
@@ -55,7 +55,7 @@ export default async function LearnPage({ searchParams }: PageProps<"/learn">) {
           <div className="grid items-stretch gap-5 sm:grid-cols-2 xl:grid-cols-3">{shown.map((course) => <CourseCard key={course.id} course={course} />)}</div>
         ) : (
           <EmptyState emoji="open-book" title={courses.length ? "A new chapter is on its way" : "Your learning library is taking shape"}
-            description={courses.length ? "There aren’t any published courses in this pillar yet. Explore another one while our leaders prepare more." : "Our leaders are preparing short, practical lessons. Published courses will appear here."}
+            description={courses.length ? "There aren’t any published courses in this subject yet. Explore another one while our leaders prepare more." : "Our leaders are preparing short, practical lessons. Published courses will appear here."}
             action={can(viewer, "courses.manage") ? <Button asChild><Link href="/admin/courses">Prepare a course</Link></Button>
               : courses.length ? <Button asChild variant="outline"><Link href="/learn">Browse all courses</Link></Button> : undefined} />
         )}

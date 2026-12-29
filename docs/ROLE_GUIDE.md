@@ -104,7 +104,7 @@ Anyone can read the public pages without an account: club facts, courses, public
 #### Browse the public pages
 **Who:** Anyone, signed in or not · **Where:** `/`, `/about`, `/faq`, `/guidelines`, `/privacy`
 1. Use the top navigation: **Courses**, **Events**, **Schedule**, **News**, **Guide**, **About**, **Join**. On a phone, open the menu button (screen readers: "Open menu"); it also holds the theme switch and **Member sign in**.
-2. Home page (`/`): **Join the club** → `/join`, **Meeting details** → `/schedule`, **See how we keep members safe** → `/privacy`. Further down: "Start learning today" with the courses (**All courses**), "Events and news" when there are any (**All events**, **All news**), **Add to calendar**, **All 21 dates**, "Inside the members hub", the latest blog posts (**All posts**), the safety promise and **All questions**.
+2. Home page (`/`): **Join the club** → `/join`, **Meeting details** → `/schedule`, **See how we keep members safe** → `/privacy`. Further down: "Start learning today" with the courses (**All courses**), "Events and news" when there are any (**All events**, **All news**), **Add to calendar**, **All 18 dates**, "Inside the members hub", the latest blog posts (**All posts**), the safety promise and **All questions**.
 3. The closing band offers one path per audience: Students (**How to join**), Parents & guardians (**Read the privacy notice**) and Members (**Member sign in**, or **Open My Hub** when you're signed in).
 4. `/about`: mission, "At a glance" facts with **Meeting schedule**, "The people behind the club" (**Email Ms. Liu**), connections, values and the safety promise.
 5. `/faq`: questions grouped under About the club, Joining, Meetings, The members hub, Safety & privacy. Click a question to open its answer; "Still have a question?" has **Email Ms. Liu**.
@@ -170,9 +170,9 @@ Anyone can read the public pages without an account: club facts, courses, public
 **Who:** Anyone · **Where:** **Schedule** (`/schedule`) and the home page
 1. The ticket at the top shows "First meeting", "Next meeting", "Meeting now" or "Last meeting", a countdown ("Today", "Tomorrow", "In 12 days", "Happening now"), the date, time and place, and **Add to calendar**.
 2. "Term progress" shows how many of the term's meetings are done.
-3. "All dates" lists every meeting by month ("Meeting 3 · 4:20–5:20 PM") with a **Done**, **Next**, **Now** or **Cancelled** pill. An extra meeting shows its title.
+3. "All dates" lists every meeting by month ("Pitch challenge · 4:20–5:20 PM") with a **Done**, **Next**, **Now** or **Cancelled** pill. An extra meeting shows its title.
 4. "Holidays & changes" lists everything that differs from the weekly schedule: no-meeting dates, cancelled meetings and extra meetings; **Read the FAQ** links to the FAQ.
-5. The home page shows the compact term calendar ("Spring 2027 at a glance"): one column per month, a Done / Next / Upcoming legend, and "N of 21 meetings done".
+5. The home page shows the compact term calendar ("Spring 2027 at a glance"): one column per month, a Done / Next / Upcoming legend, and "N of 18 meetings done".
 
 **What happens:** Read-only. After the last meeting the ticket reads "That's a wrap for Spring 2027" (**See the schedule**).
 
@@ -2016,7 +2016,7 @@ including members waiting for parent consent, can RSVP and check in.
 1. Open **Meetings**. The big card at the top shows **Next meeting** (or **Happening now** during a meeting).
 2. Read the date, the title (for special meetings), the time (Pacific) and the place.
 3. Check the pills: a countdown label ("Tomorrow", "In 5 days", "Today at 4:20 PM" or **Happening now**),
-   **Special meeting**, **Check-in open**, and, for a weekly meeting, its number in the term ("Meeting 3 of 21").
+   **Special meeting**, **Check-in open**, and, for a weekly meeting, its number in the term ("Meeting 3 of 18").
 4. Under the date, a live countdown says "Starts in …" or "Ends in …".
 5. The bottom of the card shows one of these:
    - **Will you be there?** with the RSVP buttons;
@@ -2106,7 +2106,7 @@ and a QR code at the meeting, then scan it or type the code. Classmates only see
 
 **Who:** everyone signed in · **Where:** any meeting row, or `/meetings/<date>` (for example `/meetings/2027-01-05`)
 
-1. The header shows the date, "Weekly club meeting" or the special title, the time, and "Meeting N of M" or
+1. The header shows the date, the title of the meeting ("Weekly club meeting" when it has none), the time, and "Meeting N of M" or
    **Special meeting**. Pills show the meeting's status, **Check-in open**, your RSVP, and **Attended** or
    **Not checked in**.
 2. **Agenda**: posted by leaders before the meeting ("The agenda isn't posted yet" until then).
@@ -3781,7 +3781,7 @@ course manager can edit any course. Only the Advisor decides which courses are a
    - **Course address** (the last part of its link, like `public-speaking-101`; filled in from the title for new courses; not
      `notes` or `progress`);
    - **Library position** (1–10,000; lower comes first);
-   - **Pillar** (Write, Speak or Engage);
+   - **Subject** (Write, Speak or Engage);
    - **Level** (Beginner or Intermediate);
    - **Cover illustration**;
    - **Color tone**;
@@ -3809,7 +3809,7 @@ course manager can edit any course. Only the Advisor decides which courses are a
 
 **Who:** Leader & Admin · **Where:** Admin console → **Courses** → a course (`/admin/courses/<courseId>`)
 1. On **Course studio**, click a course (**Open editor**). Each row shows "Published" or "Draft", "Public" or "Members
-   only", the pillar and position, the summary, and "N published / M lessons · Edited …".
+   only", the subject and position, the summary, and "N published / M lessons · Edited …".
 2. Change the fields under **The course at a glance**, then click **Save course details**.
 
 **What happens:**
@@ -3945,7 +3945,7 @@ the top of the editor, and the form is switched off.
 - If someone changed the course after you opened the page, nothing goes public: "The author changed this after you
   opened it. Read the new version, then decide." Select **Show the new version** at the top of the page and read it
   first. The same goes for publishing.
-- New courses start as "Members only". The six courses that came with the site are public.
+- New courses start as "Members only". The first six courses are public; the four added in December 2026 are "Members only".
 - Certificates stay valid either way.
 
 #### Preview a course or lesson
@@ -3959,7 +3959,7 @@ the top of the editor, and the form is switched off.
 
 #### How members see it
 
-- **Courses** (`/learn`) lists published courses in **Library position** order, with pillar filters. Visitors see the
+- **Courses** (`/learn`) lists published courses in **Library position** order, with subject filters. Visitors see the
   public ones on `/courses`.
 - A course page lists its published lessons in order.
 - Each lesson ends with **Check your understanding**: three questions and **Complete lesson & see feedback**. The

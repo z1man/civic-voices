@@ -12,7 +12,7 @@ that aren't in the config — change the config instead and every page follows.
 
 | Route | File | Notes |
 | --- | --- | --- |
-| `/` | `src/app/(site)/page.tsx` | Hero + next-meeting pass, mission, pillars, courses, upcoming public events + latest news (each hidden when empty), meeting facts + term calendar, members-hub preview (`APP_NAV`, live modules only), latest blog posts (hidden when empty), safety promise, FAQ teaser, join band. Organization JSON-LD. |
+| `/` | `src/app/(site)/page.tsx` | Hero + next-meeting pass, mission, pillars, the units of the term plan, courses, upcoming public events + latest news (each hidden when empty), meeting facts + term calendar, members-hub preview (`APP_NAV`, live modules only), latest blog posts (hidden when empty), safety promise, FAQ teaser, join band. Organization JSON-LD. |
 | `/about` | `src/app/(site)/about/` | Story (from `CLUB.description`), at-a-glance facts, pillars, leadership (advisor + student leader), connections, values, safety. |
 | `/schedule` | `src/app/(site)/schedule/` | Next meeting, term progress, every date grouped by month (done / now / next / upcoming / cancelled), "Holidays & changes" (everything that isn't the weekly schedule), add-to-calendar. |
 | `/join` | `src/app/(site)/join/` | Who can join, three steps, "Have a code?" GET form → `/signup?code=…`, families box, safety promise, joining FAQ. Shows a notice when `registrationOpen` is off. |
@@ -31,11 +31,11 @@ header reads the session.
 | File | What |
 | --- | --- |
 | `meetings.ts` | `listPublicMeetings(now)` (server-only): the meetings from the database, reduced to what everyone may know. Never the reason of a cancellation; a place only when it's the usual one. Falls back to `CLUB.schedule` when the database can't be read. |
-| `schedule.ts` | Pure, client-safe views of such a list in club time: `getMeetingSchedule(now, meetings)` (`past`/`live`/`next`/`upcoming`/`cancelled`, grouped by month), `getNextMeeting(now, meetings)` ("In 12 days", "Tomorrow", "Today", "Happening now"), `termRangeLabel()`, `termName()`, `excludedMeetingDates()`, `meetingMinutes()`, `formatMeetingDate()`. |
+| `schedule.ts` | Pure, client-safe views of such a list in club time: `getMeetingSchedule(now, meetings)` (`past`/`live`/`next`/`upcoming`/`cancelled`, grouped by month), `getNextMeeting(now, meetings)` ("In 12 days", "Tomorrow", "Today", "Happening now"), `termUnits(schedule)` (the term plan matched with the meetings as they are now), `termRangeLabel()`, `termName()`, `excludedMeetingDates()`, `daysOffLabel()`, `meetingMinutes()`, `formatMeetingDate()`. |
 | `content.ts` | Shared copy derived from `CLUB`: FAQ groups, safety promises, values, pillar art, `advisorMailto()`. |
 | `seo.ts` | `pageMetadata()` (canonical + Open Graph incl. the brand card), `PUBLIC_PAGES`, `membersOnlyPaths()`, JSON-LD builders. |
 | `og-image.tsx` | `renderBrandCard()` for the OG/Twitter images (server-only). Fonts are subset from Google Fonts at render time and fall back to the default font when offline; the 3D emoji are WebP, which the renderer can't decode, so the card is vector-only. |
-| `components/` | Section components (`home/*`), `NextMeetingTicket`, `TermCalendar`, `MonthCard`, `PillarRows`, `SafetyPromiseList`, `FaqAccordion`, `JoinBand`, `InviteCodeForm`, `PolicyLayout`/`PolicySection`, `SiteHeading`, `SitePageHeader`, `SitePageSkeleton`, `Reveal`, `JsonLd`. |
+| `components/` | Section components (`home/*`), `NextMeetingTicket`, `TermCalendar`, `TermPlan`/`TermPlanOverview`, `MonthCard`, `PillarRows`, `SafetyPromiseList`, `FaqAccordion`, `JoinBand`, `InviteCodeForm`, `PolicyLayout`/`PolicySection`, `SiteHeading`, `SitePageHeader`, `SitePageSkeleton`, `Reveal`, `JsonLd`. |
 
 ## Decisions
 

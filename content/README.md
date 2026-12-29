@@ -1,7 +1,7 @@
 # Civic Voices content files
 
 Static content for the Civic Voices platform: quizzes, speech tools, writing prompts, arcade games,
-volunteer listings and the resource library. Everything here is plain JSON or text, so editors can update it
+volunteer listings, meeting agendas and the resource library. Everything here is plain JSON or text, so editors can update it
 without touching code.
 (`content/courses/` is maintained separately and is not covered by this guide.)
 
@@ -22,7 +22,8 @@ without touching code.
 
 | File | Count | Purpose |
 | --- | --- | --- |
-| `quizzes/<slug>.json` | 10 quizzes, 12 questions each | Practice quizzes |
+| `meetings/<date>.md` | 18 agendas | What happens at each meeting of the term, minute by minute (members only) |
+| `quizzes/<slug>.json` | 14 quizzes, 12 questions each | Practice quizzes |
 | `speech/speech-types.json` | 10 presets | Speech timer presets (timing lights) |
 | `speech/table-topics.json` | 150 prompts | Impromptu speaking prompts |
 | `speech/evaluation-rubric.json` | 7 criteria | Peer feedback rubric with glow/grow/example starters |
@@ -31,14 +32,26 @@ without touching code.
 | `arcade/civicle-allowed.txt` | 3,129 words | Valid five-letter guesses (includes every answer; on branch `content/m2-data` until M4) |
 | `arcade/typing-passages.json` | 24 passages | Typing practice texts (18 public domain, 6 original; on branch `content/m2-data` until M4) |
 | `volunteer/opportunities.json` | 18 listings | Verified youth-friendly opportunities in Bellevue and the Eastside |
-| `resources/library.json` | 38 resources, 4 collections | The starter library: 32 links and 6 pages written by the club |
-| `resources/pages/<name>.md` | 6 pages | The text of the club's own guides and templates |
+| `resources/library.json` | 102 resources, 11 collections | The starter library: 91 links and 11 pages written by the club |
+| `resources/pages/<name>.md` | 11 pages | The text of the club's own guides and templates |
+
+## Meeting agendas (`meetings/*.md`)
+
+One file per meeting, named after its date. Titles, summaries and units are in `src/config/term-plan.ts`; they are public, the
+agendas are only for members.
+
+- Start with the goal, then a numbered list with the minutes in parentheses: `(10 min)`. They have to add up to 60; a test checks it.
+- Link to courses, quizzes and library collections with a path. The same test finds links that lead nowhere.
+- Never write who is coming before a guest has confirmed, and always say what happens when nobody can come. The files are public
+  on GitHub, so no names of students and no room.
+- The seed copies an agenda into its meeting until somebody edits that meeting on the site. After that, the site is right.
 
 ## Quizzes (`quizzes/*.json`)
 
 Slugs: `us-government-basics`, `bill-of-rights`, `washington-state-civics`, `local-government-bellevue`,
 `grammar-and-punctuation`, `persuasive-techniques`, `public-speaking-skills`, `media-literacy`,
-`technical-writing-clarity`, `community-and-service`. The file name must match `slug`.
+`technical-writing-clarity`, `community-and-service`, `debate-and-logic`, `interviewing-and-connecting`,
+`negotiation-and-diplomacy`, `ai-and-society`. The file name must match `slug`.
 
 ```json
 {

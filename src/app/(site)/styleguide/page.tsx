@@ -243,7 +243,7 @@ export default function StyleguidePage() {
                 <div className="space-y-3">
                   <p className="text-xs text-muted-foreground">Body · text-base / leading-relaxed</p>
                   <p className="leading-relaxed">
-                    Civic Voices helps students build confidence in writing, public speaking, and community engagement.
+                    Civic Voices helps students build confidence in public speaking, critical thinking, and community engagement.
                   </p>
                   <p className="text-xs text-muted-foreground">Small · text-sm muted</p>
                   <p className="text-sm text-muted-foreground">Posted by Maya R. · 3 replies</p>

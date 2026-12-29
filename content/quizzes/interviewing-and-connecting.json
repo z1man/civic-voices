@@ -1,0 +1,156 @@
+{
+  "slug": "interviewing-and-connecting",
+  "title": "Interviewing and Connecting",
+  "description": "Research a guest, ask fair and open questions, listen well, quote accurately and follow up safely.",
+  "category": "speaking",
+  "difficulty": "easy",
+  "emoji": "microphone",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Your club is getting ready for a guest who runs a food bank. Where is the best place to start your research?",
+      "choices": [
+        { "id": "a", "text": "The food bank's official website" },
+        { "id": "b", "text": "A rumor from a group chat" },
+        { "id": "c", "text": "The guest's personal family photos" },
+        { "id": "d", "text": "Comments under an unrelated video" }
+      ],
+      "answer": "a",
+      "explanation": "An organization's own website is a public source for the basics about its work. Personal accounts and family details are off limits."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "What does the timekeeper do on an interview team?",
+      "choices": [
+        { "id": "a", "text": "Writes down every word the guest says" },
+        { "id": "b", "text": "Decides which guests the club will invite" },
+        { "id": "c", "text": "Gives signals so the interview can end on time" },
+        { "id": "d", "text": "Answers questions when the guest is unsure" }
+      ],
+      "answer": "c",
+      "explanation": "Clear signals, such as '5 minutes left', help the interviewers reach their key questions and respect the guest's schedule."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Which of these is an open question?",
+      "choices": [
+        { "id": "a", "text": "Do you work downtown?" },
+        { "id": "b", "text": "What surprised you in your first year on the job?" },
+        { "id": "c", "text": "How many people are on your team?" },
+        { "id": "d", "text": "Did you enjoy school when you were our age?" }
+      ],
+      "answer": "b",
+      "explanation": "It asks for an explanation or a story. The others can be answered with yes, no or a number."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "'Don't you agree that the new park is perfect?' is a leading question. Which version is fair?",
+      "choices": [
+        { "id": "a", "text": "The new park is perfect, right?" },
+        { "id": "b", "text": "Why is the new park so perfect?" },
+        { "id": "c", "text": "Everyone loves the new park. Do you?" },
+        { "id": "d", "text": "How is the new park working out so far?" }
+      ],
+      "answer": "d",
+      "explanation": "This version doesn't hint at an answer, so the guest can mention good points, problems or both."
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "A city official is visiting your club. Which questions are fair and useful? Select all that apply.",
+      "choices": [
+        { "id": "a", "text": "What information do you look at before you vote?" },
+        { "id": "b", "text": "When residents disagree, how do you weigh what you hear?" },
+        { "id": "c", "text": "Why are people who disagree with you always wrong?" },
+        { "id": "d", "text": "What part of your job do residents rarely see?" }
+      ],
+      "answer": ["a", "b", "d"],
+      "explanation": "Three of these ask how the job works. The other one is loaded, because it treats an unfair claim as if it were true."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "What is the problem with asking, 'How did you get started, and what would you change about your field?'",
+      "choices": [
+        { "id": "a", "text": "It asks two things at once, so one may go unanswered." },
+        { "id": "b", "text": "It can be answered with only yes or no." },
+        { "id": "c", "text": "It hints at the answer you want to hear." },
+        { "id": "d", "text": "It is too personal for a guest speaker." }
+      ],
+      "answer": "a",
+      "explanation": "Both halves are good questions. Ask them one at a time so each gets a full answer."
+    },
+    {
+      "id": "q7",
+      "type": "truefalse",
+      "prompt": "If a guest says, 'I'd rather not talk about that,' a good interviewer keeps asking until the guest answers.",
+      "answer": false,
+      "explanation": "A guest can pass on any question. Say 'Of course' and move on to something else."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "Which plan makes the best introduction for a guest speaker?",
+      "choices": [
+        { "id": "a", "text": "Read the guest's whole resume aloud" },
+        { "id": "b", "text": "Say, 'Here's our guest,' and sit down" },
+        { "id": "c", "text": "Briefly say what the guest does and why it matters to the group, then give the name" },
+        { "id": "d", "text": "Open with a joke about the guest's job title, then ask the guest to explain it" }
+      ],
+      "answer": "c",
+      "explanation": "In about 30 seconds, listeners learn who is speaking and why the topic matters to them."
+    },
+    {
+      "id": "q9",
+      "type": "short",
+      "prompt": "A direct quote uses a speaker's exact words. What do we call it when you put the speaker's idea into your own words and still say whose idea it is? (One word that starts with 'p')",
+      "answer": "paraphrase",
+      "acceptable": ["a paraphrase", "paraphrasing", "paraphrased", "to paraphrase"],
+      "explanation": "A paraphrase has no quotation marks, but it keeps the speaker's meaning and gives the speaker credit."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "Your team wants to record an interview at a club meeting in Washington State. What should you do?",
+      "choices": [
+        { "id": "a", "text": "Put a phone face down on the table and start recording" },
+        { "id": "b", "text": "Ask everyone first, and record only if they all agree" },
+        { "id": "c", "text": "Record it, then ask the guest for permission afterward" },
+        { "id": "d", "text": "Record only the guest's answers, so you don't need to ask" }
+      ],
+      "answer": "b",
+      "explanation": "Washington law generally requires everyone in a private conversation to agree before it is recorded. Asking every time is also the respectful choice.",
+      "source": "https://app.leg.wa.gov/rcw/default.aspx?cite=9.73.030"
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "A guest says, 'I was worried at first, but the test went well.' Which sentence reports this fairly?",
+      "choices": [
+        { "id": "a", "text": "The guest said, 'I was worried.'" },
+        { "id": "b", "text": "The guest said the test was a failure." },
+        { "id": "c", "text": "The guest said, 'The test went perfectly.'" },
+        { "id": "d", "text": "The guest said the test went well after some early worries." }
+      ],
+      "answer": "d",
+      "explanation": "It keeps both parts of the meaning. Using only 'I was worried' has exact words but leaves out how the story ended."
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "prompt": "A week after a visit, you think of one more question for the guest. What should you do?",
+      "choices": [
+        { "id": "a", "text": "Give the question to the advisor to pass on" },
+        { "id": "b", "text": "Message the guest from your own account" },
+        { "id": "c", "text": "Text the guest from a friend's phone" },
+        { "id": "d", "text": "Ask the guest to meet with you alone after school" }
+      ],
+      "answer": "a",
+      "explanation": "Contact with guests goes through the advisor, so trusted adults can always see it."
+    }
+  ]
+}

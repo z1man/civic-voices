@@ -18,6 +18,7 @@ import { MeetingStatusControls, ReminderButton } from "@/modules/meetings/compon
 import { MeetingDetailsForm, MeetingNotesForm } from "@/modules/meetings/components/meeting-editors";
 import { CheckInOpenPill, PhasePill, SpecialPill } from "@/modules/meetings/components/meeting-pills";
 import { siteOrigin } from "@/modules/meetings/origin";
+import { placeForMembers } from "@/modules/meetings/place";
 import { getMeetingForStaff } from "@/modules/meetings/queries";
 import { clubTimeOfDay, countdownLabel, formatMeetingDate, formatTimeRange, isDateKey } from "@/modules/meetings/service";
 import { ADMIN_NAV } from "@/modules/registry";
@@ -87,7 +88,7 @@ export default async function AdminMeetingPage({ params }: PageProps<"/admin/mee
         breadcrumb={[{ label: "Meetings", href: "/admin/meetings" }, { label: formatMeetingDate(meeting.startsAt, "short") }]}
         eyebrow={meeting.kind === "special" ? "Special meeting" : detail.number ? `Meeting ${detail.number} of ${detail.total}` : "Club meeting"}
         title={dateLong}
-        description={`${meeting.title} · ${formatTimeRange(meeting.startsAt, meeting.endsAt)} · ${meeting.location}`}
+        description={`${meeting.title} · ${formatTimeRange(meeting.startsAt, meeting.endsAt)} · ${placeForMembers(meeting.location)}`}
         emoji={nav.emoji}
         tone={nav.tone}
         actions={

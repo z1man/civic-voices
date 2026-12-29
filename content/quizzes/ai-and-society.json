@@ -1,0 +1,178 @@
+{
+  "slug": "ai-and-society",
+  "title": "AI and Society",
+  "description": "Test what you know about how AI works, where bias comes from, protecting people's privacy and using AI honestly.",
+  "category": "media",
+  "difficulty": "medium",
+  "emoji": "light-bulb",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "What is an AI system's 'training data'?",
+      "choices": [
+        { "id": "a", "text": "The manual that teaches people how to use it" },
+        { "id": "b", "text": "The battery and speed settings of the computer" },
+        { "id": "c", "text": "The examples it learns patterns from" },
+        { "id": "d", "text": "The list of people who have bought it" }
+      ],
+      "answer": "c",
+      "explanation": "Machine learning finds patterns in data. What is in the examples, and what is missing, shapes what the system can do.",
+      "source": "https://ai4k12.org/big-idea-3-overview/"
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A chatbot writes a smooth paragraph about your town. What is the best description of how it did that?",
+      "choices": [
+        { "id": "a", "text": "It predicted likely text, piece by piece, from patterns it had learned" },
+        { "id": "b", "text": "It visited the town and described what it saw" },
+        { "id": "c", "text": "It checked every sentence with the city before showing it to you" },
+        { "id": "d", "text": "It picked a finished paragraph that a person had written for you" }
+      ],
+      "answer": "a",
+      "explanation": "Language models predict the next piece of text. The result can be accurate, but smooth writing is no proof that it is.",
+      "source": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "prompt": "What one word do many people use when an AI tool makes something up and presents it as fact? (Hint: it starts with H.)",
+      "answer": "hallucination",
+      "acceptable": [
+        "hallucinations",
+        "a hallucination",
+        "AI hallucination",
+        "AI hallucinations",
+        "an AI hallucination",
+        "hallucinate",
+        "hallucinates",
+        "hallucinating",
+        "hallucinated",
+        "halucination",
+        "hallucenation",
+        "confabulation",
+        "confabulations"
+      ],
+      "explanation": "The common word is hallucination. NIST, the U.S. standards agency, uses the term confabulation for the same problem.",
+      "source": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
+    },
+    {
+      "id": "q4",
+      "type": "truefalse",
+      "prompt": "If a chatbot names a source for its answer, you can be sure that the source exists and says the same thing.",
+      "answer": false,
+      "explanation": "AI tools can invent sources or sum them up incorrectly. Open the source yourself, read it, and cite it directly.",
+      "source": "https://style.mla.org/citing-generative-ai-updated-revised/"
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "Which of these should you keep out of a chatbot? Select all that apply.",
+      "choices": [
+        { "id": "a", "text": "A friend's full name and school" },
+        { "id": "b", "text": "A photo of your team" },
+        { "id": "c", "text": "A question about how volcanoes form" },
+        { "id": "d", "text": "Your home address" }
+      ],
+      "answer": ["a", "b", "d"],
+      "explanation": "Names, photos and addresses can identify real people, and the tool may store them. A general question about volcanoes reveals nothing private.",
+      "source": "https://www.commonsensemedia.org/articles/parents-ultimate-guide-to-generative-ai"
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "In 2019, the U.S. standards agency NIST reported on 189 face recognition programs. What did it find?",
+      "choices": [
+        { "id": "a", "text": "Every program had the same error rate" },
+        { "id": "b", "text": "The programs made no mistakes with clear photos" },
+        { "id": "c", "text": "The programs could not match any two photos of the same person" },
+        { "id": "d", "text": "Most programs were more accurate for some groups of people than for others" }
+      ],
+      "answer": "d",
+      "explanation": "Most programs had different error rates for different groups, though programs varied a lot. That is why each system needs its own testing.",
+      "source": "https://www.nist.gov/news-events/news/2019/12/nist-study-evaluates-effects-race-age-sex-face-recognition-software"
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "A made-up app suggests after-school activities. It learned from last year's sign-ups, when almost no sixth graders joined. Which question gets closest to the problem?",
+      "choices": [
+        { "id": "a", "text": "Does the app have a nice logo?" },
+        { "id": "b", "text": "Who is missing from the examples it learned from?" },
+        { "id": "c", "text": "How many colors does the menu use?" },
+        { "id": "d", "text": "Can the app run on an older phone?" }
+      ],
+      "answer": "b",
+      "explanation": "With almost no sixth graders in its examples, the app has little to go on when it makes suggestions for them."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "A friend wants to use AI to make a clip of a classmate 'singing' as a birthday surprise. What should happen first?",
+      "choices": [
+        { "id": "a", "text": "Make the clip, and delete it if the classmate gets upset" },
+        { "id": "b", "text": "Share it only in a small group chat" },
+        { "id": "c", "text": "Ask the classmate, and wait for a clear yes" },
+        { "id": "d", "text": "Add a laughing emoji so people know it is a joke" }
+      ],
+      "answer": "c",
+      "explanation": "A person's voice and face belong to them. Consent has to come before the clip is made, and a surprise takes that choice away."
+    },
+    {
+      "id": "q9",
+      "type": "single",
+      "prompt": "Which choice most needs a person who can explain the decision and change it?",
+      "choices": [
+        { "id": "a", "text": "Whether a student is suspended from school" },
+        { "id": "b", "text": "Which word rhymes with 'vote' on a poster" },
+        { "id": "c", "text": "What order the songs on a playlist go in" },
+        { "id": "d", "text": "Which background color a slide should have" }
+      ],
+      "answer": "a",
+      "explanation": "A suspension can seriously affect a student's life, so a person should look at the facts, decide, and be able to fix a mistake."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "Your teacher allows AI for brainstorming only. Which use fits that rule?",
+      "choices": [
+        { "id": "a", "text": "Having it write the introduction, then changing a few words" },
+        { "id": "b", "text": "Having it write the essay, and saying so at the end" },
+        { "id": "c", "text": "Having it rewrite your finished draft in a fancier style" },
+        { "id": "d", "text": "Asking for topic ideas, then writing the essay yourself with a credit note" }
+      ],
+      "answer": "d",
+      "explanation": "On Washington's sample scale for schools, brainstorming with AI means the final work is written by the student and the AI help is cited.",
+      "source": "https://ospi.k12.wa.us/sites/default/files/2024-08/comprehensive-ai-guidance-accessible-format_0.pdf"
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "prompt": "NIST published its AI Risk Management Framework in 2023. How is it meant to be used?",
+      "choices": [
+        { "id": "a", "text": "As a law that every app user must obey" },
+        { "id": "b", "text": "As voluntary guidance that organizations can choose to follow" },
+        { "id": "c", "text": "As a test that students must pass before they use AI" },
+        { "id": "d", "text": "As a ranking of the best AI companies" }
+      ],
+      "answer": "b",
+      "explanation": "The framework is voluntary. It helps organizations think about risks and build systems that people have good reason to trust.",
+      "source": "https://www.nist.gov/itl/ai-risk-management-framework"
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "prompt": "Washington's school guidance describes a 'human, AI, human' approach. What does that mean?",
+      "choices": [
+        { "id": "a", "text": "Two people must sit at the computer whenever AI is used" },
+        { "id": "b", "text": "AI makes the final decision after two people vote" },
+        { "id": "c", "text": "People begin with their own thinking and end by reviewing what the AI produced" },
+        { "id": "d", "text": "Students may use AI only on every third assignment" }
+      ],
+      "answer": "c",
+      "explanation": "In this approach, people come first and last: they ask the question, and they check, edit and understand the result.",
+      "source": "https://ospi.k12.wa.us/student-success/resources-subject-area/human-centered-artificial-intelligence-schools"
+    }
+  ]
+}

@@ -10,6 +10,7 @@ import { CALENDAR_FEED, NextMeetingTicket } from "@/modules/site/components/next
 import { Reveal } from "@/modules/site/components/reveal";
 import { SiteHeading } from "@/modules/site/components/site-heading";
 import { SitePageHeader } from "@/modules/site/components/site-page-header";
+import { TermPlan } from "@/modules/site/components/term-plan";
 import { listPublicMeetings } from "@/modules/site/meetings";
 import { excludedMeetingDates, formatMeetingDate, getMeetingSchedule, getNextMeeting, termName, termRangeLabel, type MeetingSchedule } from "@/modules/site/schedule";
 import { pageMetadata } from "@/modules/site/seo";
@@ -18,7 +19,7 @@ const { schedule: s } = CLUB;
 
 export const metadata = pageMetadata({
   title: "Meeting schedule",
-  description: `${CLUB.name} meets ${s.weekdayLabel.toLowerCase()}, ${s.timeLabel}, at ${s.location} — ${termName()}, ${termRangeLabel()}. Every meeting date in one place.`,
+  description: `${CLUB.name} meets ${s.weekdayLabel.toLowerCase()}, ${s.timeLabel}, at ${s.location} — ${termName()}, ${termRangeLabel()}. Every date, and what we do at each meeting.`,
   path: "/schedule",
 });
 
@@ -46,7 +47,7 @@ export default async function SchedulePage() {
       <SitePageHeader
         eyebrow={termName()}
         title="Meeting schedule"
-        description={`Every ${s.weekdayLabel.replace(/s$/, "")} from ${termRangeLabel()} · ${s.timeLabel} at ${s.location}.`}
+        description={`${s.weekdayLabel}, ${termRangeLabel()} · ${s.timeLabel} at ${s.location}.`}
         emoji="calendar"
         tone="coral"
         actions={
@@ -100,6 +101,8 @@ export default async function SchedulePage() {
             </dl>
           </section>
         </div>
+
+        <TermPlan schedule={schedule} />
 
         <section aria-labelledby="all-dates-title" className="mt-20 sm:mt-24">
           <SiteHeading

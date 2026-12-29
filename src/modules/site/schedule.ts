@@ -3,6 +3,7 @@
  * meetings from `./meetings` (the database, with cancellations and extra meetings), and `now` makes results deterministic.
  */
 import { CLUB, listMeetingDates } from "@/config/club";
+import { plannedSession, TERM_PLAN, type TermUnit } from "@/config/term-plan";
 import { clubDateTime, clubDayKey, formatClub } from "@/lib/time";
 
 export type ClubSchedule = typeof CLUB.schedule;
@@ -13,7 +14,7 @@ export type PublicMeeting = {
   date: string;
   start: Date;
   end: Date;
-  /** Only when it isn't the usual club meeting. */
+  /** What it is about. Null for a meeting without a title of its own. */
   title: string | null;
   /** An extra meeting, outside the weekly schedule. */
   special: boolean;
@@ -58,11 +59,38 @@ export function plannedMeetings(schedule: ClubSchedule = CLUB.schedule): PublicM
     date,
     start: clubDateTime(date, schedule.startTime),
     end: clubDateTime(date, schedule.endTime),
-    title: null,
+    title: plannedSession(date)?.title ?? null,
     special: false,
     cancelled: false,
     place: schedule.location,
   }));
+}
+
+export type PlannedUnit = Omit<TermUnit, "sessions"> & {
+  /** "January 5 – 26" · "February 9 – March 2" */
+  dates: string;
+  /** `summary` is null when staff gave the meeting another title: the plan's description may no longer fit. */
+  sessions: { meeting: Meeting; title: string; summary: string | null; guest: boolean }[];
+};
+
+/** The term plan, matched with the meetings as they are now. Leaves out meetings that no longer exist. */
+export function termUnits(schedule: MeetingSchedule, plan: readonly TermUnit[] = TERM_PLAN): PlannedUnit[] {
+  const byDate = new Map(schedule.meetings.map((meeting) => [meeting.date, meeting]));
+  return plan.flatMap(({ sessions: planned, ...unit }) => {
+    const sessions = planned.flatMap(({ date, title, summary, guest }) => {
+      const meeting = byDate.get(date);
+      if (!meeting) return [];
+      const changed = meeting.title !== null && meeting.title !== title;
+      return [{ meeting, title: meeting.title ?? title, summary: changed ? null : summary, guest: !!guest && !changed }];
+    });
+    const first = sessions.at(0)?.meeting.start;
+    const last = sessions.at(-1)?.meeting.start;
+    if (!first || !last) return [];
+    const sameMonth = formatClub(first, "yyyy-MM") === formatClub(last, "yyyy-MM");
+    const dates =
+      sessions.length === 1 ? formatClub(first, "MMMM d") : `${formatClub(first, "MMMM d")} – ${formatClub(last, sameMonth ? "d" : "MMMM d")}`;
+    return [{ ...unit, dates, sessions }];
+  });
 }
 
 /** Every meeting (in date order) with its status relative to `now`, plus a by-month grouping. */
@@ -134,6 +162,12 @@ export function getNextMeeting(now: Date = new Date(), list: readonly PublicMeet
     daysAway,
     label,
   };
+}
+
+/** The days off in a sentence, e.g. "February 2, February 16, and April 13". Empty when there are none. */
+export function daysOffLabel(schedule: ClubSchedule = CLUB.schedule): string {
+  const days = [...schedule.excludedDates].sort().map((date) => formatClub(clubDateTime(date, schedule.startTime), "MMMM d"));
+  return new Intl.ListFormat("en-US").format(days);
 }
 
 /** Length of one meeting in minutes (60 for 4:20–5:20 PM). */

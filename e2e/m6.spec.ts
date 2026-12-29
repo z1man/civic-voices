@@ -1,4 +1,5 @@
 import { expect, test, type BrowserContext, type Page } from "@playwright/test";
+import { listMeetingDates } from "../src/config/club";
 import {
   activate, captureLayouts, CHECK_IN_CODE, choose, cleanUp, clock, clubNow, confirm, expectUnavailable, lastSegment, localOrigin,
   newRunId, noBrokenWords, openContexts, signIn, UUID,
@@ -635,7 +636,7 @@ test.describe("M6 learning platform", () => {
       expect(sitemap).toContain("/courses/public-speaking-101</loc>");
       const calendar = await visitor.request.get("/calendar.ics");
       expect(calendar.status()).toBe(200);
-      expect((await calendar.text()).match(/BEGIN:VEVENT/g)?.length ?? 0).toBeGreaterThanOrEqual(21);
+      expect((await calendar.text()).match(/BEGIN:VEVENT/g)?.length ?? 0).toBeGreaterThanOrEqual(listMeetingDates().length);
       expect((await visitor.request.get("/api/health/live")).status()).toBe(200);
       expect((await visitor.request.get("/api/search?q=speech")).status()).toBe(401);
     } finally {

@@ -25,7 +25,7 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
-const description = `${CLUB.tagline} ${CLUB.name} is a student club at ${CLUB.school} (${CLUB.grades.label}) for writing, public speaking, and community engagement.`;
+const description = `${CLUB.tagline} ${CLUB.name} is a student club at ${CLUB.school} (${CLUB.grades.label}) for ${CLUB.focus}.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),

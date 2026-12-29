@@ -1,0 +1,270 @@
+{
+  "slug": "ai-and-society",
+  "title": "AI and Society",
+  "summary": "Find out how AI works, ask fair questions about it, protect people's privacy, and keep your own voice.",
+  "description": "AI tools can help people, and they can also get things wrong. In this course you'll learn how chatbots produce text, where bias comes from, what to keep private, and how to use AI honestly in schoolwork and speeches. You'll finish by drafting AI guidelines with your club. Every activity works on paper, so you don't need an AI account or any AI tool.",
+  "level": "beginner",
+  "emoji": "light-bulb",
+  "tone": "teal",
+  "pillar": "engage",
+  "lessons": [
+    {
+      "slug": "what-ai-is-and-isnt",
+      "title": "What AI Is and Isn't",
+      "summary": "See how AI learns patterns from examples, how a chatbot builds a sentence, and why it can be confidently wrong.",
+      "minutes": 16,
+      "file": "01-what-ai-is-and-isnt.md",
+      "checks": [
+        {
+          "id": "q1",
+          "prompt": "How does a language model produce a reply?",
+          "choices": [
+            "It copies the best answer from a list of approved facts",
+            "It predicts likely chunks of text, one after another",
+            "It sends the question to an expert who types back",
+            "It follows a grammar rule that a person wrote for each question"
+          ],
+          "answerIndex": 1,
+          "explanation": "A language model learned patterns from a lot of text and uses them to choose a likely next chunk, again and again."
+        },
+        {
+          "id": "q2",
+          "prompt": "A chatbot gives you a quote for your speech and sounds completely sure. What should you do?",
+          "choices": [
+            "Use it, because a confident answer is usually a checked answer",
+            "Ask the chatbot whether it is sure, and use the quote if it says yes",
+            "Drop the topic, because chatbots are always wrong",
+            "Look for the quote in the original speech, book, or interview"
+          ],
+          "answerIndex": 3,
+          "explanation": "A chatbot can sound sure and still invent a quote, and it can repeat the mistake when you ask again, so you need the original source."
+        },
+        {
+          "id": "q3",
+          "prompt": "A made-up plant app learned only from photos taken in summer. Why might it struggle in winter?",
+          "choices": [
+            "Its training data left out how plants look in winter",
+            "Computers work more slowly in cold weather",
+            "Somebody forgot to type in a rule for every plant"
+          ],
+          "answerIndex": 0,
+          "explanation": "The app learned patterns from summer photos, so bare branches and brown leaves don't match what it learned."
+        }
+      ]
+    },
+    {
+      "slug": "fair-or-unfair",
+      "title": "Fair or Unfair?",
+      "summary": "Learn where bias in AI comes from, who it can affect, and five questions to ask about any AI system.",
+      "minutes": 16,
+      "file": "02-fair-or-unfair.md",
+      "checks": [
+        {
+          "id": "q1",
+          "prompt": "In a made-up school, an AI tool suggests students for a leadership camp. It learned from ten years of past choices, when quiet students were rarely picked. What is likely to happen?",
+          "choices": [
+            "It will pick mostly quiet students to make up for the past",
+            "It will be fair, because a computer has no opinions",
+            "It will keep passing over quiet students",
+            "It will ignore the past and choose at random"
+          ],
+          "answerIndex": 2,
+          "explanation": "A system that learns from past choices can repeat the pattern in them, even if nobody wants it to."
+        },
+        {
+          "id": "q2",
+          "prompt": "What did the 2019 NIST test of face recognition programs show?",
+          "choices": [
+            "Most programs made mistakes at different rates for different groups",
+            "All programs worked equally well for everyone",
+            "Every program was too inaccurate to study"
+          ],
+          "answerIndex": 0,
+          "explanation": "Most of the 189 programs had different error rates across groups, and the programs also varied a lot from one another."
+        },
+        {
+          "id": "q3",
+          "prompt": "In the four neighborhoods activity, why could a tool trained only on app requests be unfair to South?",
+          "choices": [
+            "South has the fewest broken sidewalks",
+            "South sends few requests even though it has many broken spots",
+            "The tool was built to dislike South",
+            "Walking surveys are always wrong"
+          ],
+          "answerIndex": 1,
+          "explanation": "The number of requests shows who uses the app, which can be very different from where the damage is."
+        }
+      ]
+    },
+    {
+      "slug": "privacy-people-and-trust",
+      "title": "Privacy, People, and Trust",
+      "summary": "Know what to keep out of a chatbot, why consent matters with deepfakes, and when a person should decide.",
+      "minutes": 15,
+      "file": "03-privacy-people-and-trust.md",
+      "checks": [
+        {
+          "id": "q1",
+          "prompt": "Your school allows a chatbot, and you want advice about a friend who feels left out. Which message protects your friend best?",
+          "choices": [
+            "'Leo Park in my grade feels left out. What should I do?'",
+            "'Here is a screenshot of my friend's texts. What do they mean?'",
+            "'My friend Leo, who goes to my school, has been sad since his birthday on May 4.'",
+            "'What are kind ways to include someone who feels left out?'"
+          ],
+          "answerIndex": 3,
+          "explanation": "The last message asks for the same help without names, screenshots, or details that point to a real person."
+        },
+        {
+          "id": "q2",
+          "prompt": "A classmate once agreed to let the club record her voice for a podcast. Can the club use that recording to make an AI copy of her voice?",
+          "choices": [
+            "Yes, because she already said yes to being recorded",
+            "Not unless she clearly agrees to that new use",
+            "Yes, as long as the AI version is funny"
+          ],
+          "answerIndex": 1,
+          "explanation": "Consent covers the use a person agreed to, so a new use needs a new and clear yes."
+        },
+        {
+          "id": "q3",
+          "prompt": "Which plan keeps a person in charge of an important decision?",
+          "choices": [
+            "The AI decides, and a teacher gets a copy of the result",
+            "The AI decides, and nobody can change it, so everyone is treated the same",
+            "The AI flags something, and a teacher checks it, decides, and explains",
+            "A teacher approves every AI result without opening it"
+          ],
+          "answerIndex": 2,
+          "explanation": "A person is really in charge only when they check the facts, make the choice, and can explain or fix it."
+        }
+      ]
+    },
+    {
+      "slug": "ai-and-your-own-voice",
+      "title": "AI and Your Own Voice",
+      "summary": "Follow the rules, give honest credit, and keep the thinking yours when you write and speak.",
+      "minutes": 15,
+      "file": "04-ai-and-your-own-voice.md",
+      "checks": [
+        {
+          "id": "q1",
+          "prompt": "Your essay directions don't mention AI. What is the best next step?",
+          "choices": [
+            "Ask your teacher whether AI is allowed and for which parts",
+            "Use it freely, because no rule says you can't",
+            "Use it, and mention it only if someone asks",
+            "Do whatever another class was allowed to do"
+          ],
+          "answerIndex": 0,
+          "explanation": "Rules differ from class to class and from task to task, so asking first keeps you honest and safe."
+        },
+        {
+          "id": "q2",
+          "prompt": "In the 2025 math study, what happened to students who practiced with an ordinary chatbot?",
+          "choices": [
+            "They did worse in practice and better on the exam",
+            "They did the same as everyone else both times",
+            "They did better in practice, then worse on an exam without AI"
+          ],
+          "answerIndex": 2,
+          "explanation": "The chatbot helped them solve practice problems, but they seem to have learned less, which showed when it was gone."
+        },
+        {
+          "id": "q3",
+          "prompt": "Which credit note is the most helpful?",
+          "choices": [
+            "'Some technology was used.'",
+            "'On May 2, I asked an AI tool (name) for three counterarguments. I answered one in my own words.'",
+            "'AI is the co-author of this speech.'",
+            "'I may have used AI, but everyone does.'"
+          ],
+          "answerIndex": 1,
+          "explanation": "It names the tool, the date, what the student asked for, and what the student did with the result."
+        }
+      ]
+    },
+    {
+      "slug": "write-your-clubs-ai-guidelines",
+      "title": "Write Your Club's AI Guidelines",
+      "summary": "See how communities make rules about technology, weigh several fair views, and draft five guidelines together.",
+      "minutes": 20,
+      "file": "05-write-your-clubs-ai-guidelines.md",
+      "checks": [
+        {
+          "id": "q1",
+          "prompt": "Your school does not allow AI on graded essays. Can a club guideline say it's fine for members?",
+          "choices": [
+            "Yes, if every member votes for it",
+            "No, because a club guideline has to fit inside the school's rules",
+            "Yes, if members promise to give credit",
+            "No, because clubs can't have guidelines"
+          ],
+          "answerIndex": 1,
+          "explanation": "A club can add its own guidelines, but it can't loosen a school rule, even with a vote."
+        },
+        {
+          "id": "q2",
+          "prompt": "Which guideline is the clearest?",
+          "choices": [
+            "Be smart about AI.",
+            "Never do anything wrong with technology.",
+            "AI is the future, so use it well.",
+            "We check every AI fact in a second source before we say it in a speech, because listeners trust us."
+          ],
+          "answerIndex": 3,
+          "explanation": "It says who does what and when, and it gives a reason, so members know how to follow it."
+        },
+        {
+          "id": "q3",
+          "prompt": "Why does the activity ask you to argue for a view you may not agree with?",
+          "choices": [
+            "To understand what that view is trying to protect",
+            "To find out who is the best debater",
+            "To make sure the group never reaches a decision"
+          ],
+          "answerIndex": 0,
+          "explanation": "When you can explain what others care about, you can write guidelines that more people will accept."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "NIST: Artificial Intelligence Risk Management Framework, Generative AI Profile (NIST AI 600-1, 2024), on confabulation, privacy, and bias",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
+    },
+    {
+      "title": "NIST: AI Risks and Trustworthiness (from the AI Risk Management Framework 1.0), on trustworthy AI and types of bias",
+      "url": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/"
+    },
+    {
+      "title": "NIST: Study Evaluates Effects of Race, Age, Sex on Face Recognition Software (2019)",
+      "url": "https://www.nist.gov/news-events/news/2019/12/nist-study-evaluates-effects-race-age-sex-face-recognition-software"
+    },
+    {
+      "title": "NIST: Risk Management Framework overview, including the December 2026 draft update",
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+    },
+    {
+      "title": "OECD AI Principles overview",
+      "url": "https://oecd.ai/en/ai-principles"
+    },
+    {
+      "title": "Washington Office of Superintendent of Public Instruction: Human-Centered AI Guidance for K-12 Public Schools (2024, PDF)",
+      "url": "https://ospi.k12.wa.us/sites/default/files/2024-08/comprehensive-ai-guidance-accessible-format_0.pdf"
+    },
+    {
+      "title": "Bastani and others: Generative AI without guardrails can harm learning (Proceedings of the National Academy of Sciences, 2025)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12232635/"
+    },
+    {
+      "title": "Washington State Legislature: RCW 9A.86.030, Disclosing fabricated intimate images",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=9A.86.030"
+    },
+    {
+      "title": "National Center for Missing & Exploited Children: Take It Down",
+      "url": "https://takeitdown.ncmec.org/"
+    }
+  ]
+}

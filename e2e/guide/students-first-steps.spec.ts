@@ -111,8 +111,7 @@ walk("search", async ({ as, step, shot }) => {
   const result = dialog.getByRole("option", { name: /Practice Smart with a Timer/ });
   await shot(page, "search", { focus: dialog, pad: 40, marks: { 2: input.locator(".."), 3: result } });
   await step(3, async () => {
-    await page.keyboard.press("ArrowDown");
-    await page.keyboard.press("ArrowUp");
+    for (let i = 0; i < 20 && (await result.getAttribute("aria-selected")) !== "true"; i++) await page.keyboard.press("ArrowDown");
     await page.keyboard.press("Enter");
     await expect(page.getByRole("heading", { name: "Practice Smart with a Timer", level: 1 })).toBeVisible();
   });

@@ -34,7 +34,7 @@
 >     2026-12-06).
 
 **Owner:** z1man (GitHub) · **Repo:** https://github.com/z1man/civic-voices · **Local:** `D:\Source\Test\civic-voices`
-**Last updated:** 2026-12-25
+**Last updated:** 2026-12-28
 
 ---
 
@@ -52,6 +52,7 @@ after the owner has tested and given feedback.
 | **M3** | Community & club | Meetings (21 dates, RSVP, code/QR check-in, agenda/minutes, .ics); Forum; Q&A; Blog (public + studio + review); Volunteer hub | ✅ Deployed 2026-12-06 (commit `2b25b56`, CI run 47700739931, revision `0000007`); owner went on to M6 on 2026-12-24 |
 | **M6** | Learning platform | The owner asked for "a mature, professional site for online learning, attending class, publishing information, organizing activities and sharing". Classes (teacher-led, live sessions, assignments, grades); events with sign-up and check-in; announcements and public news; resource library; Writing Lab; course notes, certificates and a public catalog; search, calendar, help center, insights; hub, home page and admin overview redesigned around "what's next" | ✅ Deployed 2026-12-24 (commit `72540b9`, CI run 51674384302, revision `0000010`); **waiting for owner acceptance** |
 | **M6.1** | User guide | The owner asked for a manual on the website that teaches every role how to use it, and for proof that it is right. `/guide`: 4 chapters, 35 topics, 180 tasks with 685 numbered steps and 117 pictures, search, "who can do what", printable chapters, and a link to the matching part at the bottom of every members' page. Everything that was awkward to explain was fixed in the site instead | ✅ Deployed 2026-12-25 (commit `78b9900`, CI run 51768658614, revision `0000013`); **waiting for owner acceptance** |
+| **M6.2** | Spring 2027 plan | The owner's plan for the term, on the site: 18 meetings in five units with titles and agendas, no meeting on 2/2, 2/16 and 4/13, four pillars (Speak, Think, Connect, Serve), four new courses with quizzes, 64 more library items (contests, debate, pitching, negotiation, civics, service, AI), the room for members only | 🔄 Release in progress |
 | **M4** | Play | Farm (growing crops), Kitchen (cooking), Arcade (10 games), opt-in leaderboards, club goals | ⏸️ On hold — owner decision 2026-12-06: don't start farm, kitchen or games until the owner asks |
 | **M5** | More & polish | Yearbook (class pages and alumni), launch prep (domain, alerts, school review). Writing Lab, hub widgets and the accessibility review moved into M6 | ⏳ |
 
@@ -101,6 +102,8 @@ after the owner has tested and given feedback.
 | M6.1 automated checks | ✅ Passed | full lint, typecheck, 1096 unit/DB tests (99 files). All 172 walks of the guide on five fresh copies of the site, 34/34 Playwright on a production build, all 178 routes with real records from 320 to 1920 pixels (nothing wider than the screen, no word broken in two), a crawl of about 120 pages as every role, and axe: 0 violations on the new and changed pages |
 | M6.1 release rehearsal | ✅ Passed | Fresh `civic_ci`: bundled migrate (6 recorded) + production seed ×2, nothing changed the second time |
 | M6.1 deploy | ✅ Live | In three steps: revision `0000011` (`7895219`, the guide), `0000012` (`dd3721e`, narrow phones) and `0000013` (`78b9900`, claims, tablets, addresses to type; CI run 51768658614: verify 9m56s incl. e2e 34/34, deploy 3m05s). Healthy, 100% traffic; logs: 6 migrations recorded, all module seeds OK, existing accounts kept. Checked live: all 40 pages of the guide with every picture and link, its search and its printable chapters, wrong addresses answer 404; public pages, feeds and sitemap 200, members' and staff pages → `/login`, APIs 401; nothing wider than a phone of 320 pixels; a members' page renews the sign-in cookie, a public page never sends it |
+| M6.2 content | ✅ Written | `src/config/term-plan.ts` (public titles) and `content/meetings` (18 agendas of exactly 60 minutes). Courses: Debate and Critical Thinking, Interviewing and Connecting with Professionals, Negotiation and Diplomacy, AI and Society (20 lessons, 60 checks, 4 quizzes with 48 questions). Library: 59 links and 5 pages of our own, 7 new collections. Researched online by agents in parallel; every link was opened, texts are original, and contest dates were compared with the organizers' pages |
+| M6.2 review | ✅ Fixed | One code and content review (7 findings, all fixed; all 108 new answer keys right): people who wanted to come on a day off now get one notification, the room is added when a page is read and never stored, a push that only changes lessons or agendas deploys now. The release rehearsal then found that the bundled seed didn't start (it loaded Next.js); CI runs the bundled scripts from now on |
 
 ### M1 test checklist (for the owner)
 
@@ -126,14 +129,14 @@ Status legend: ⏳ not started · 🔄 in progress · ✅ done · 🧪 needs QA 
 | site | M1 | ✅ | `/`, `/about`, `/schedule`, `/join`, `/faq`, `/guidelines`, `/privacy`, OG, sitemap, robots | the interim `/blog` and config-based `/calendar.ics` were replaced by the blog and meetings modules in M3 |
 | admin | M1 | ✅ | `/admin`, users, invites (+printable QR cards), moderation, reports, settings, audit | leaders can't see reporter identity |
 | hub | M1, M6 | ✅ | `/hub`, achievements, notifications, settings, `/hub/help`, `/u/[username]` | daily visit reward; happening now, your week, `HUB_WIDGETS` per module; help center by role |
-| content-courses | M2 | ✅ | `content/courses/**` | 6 courses × 5 lessons, sources for factual claims |
+| content-courses | M2, M6.2 | ✅ | `content/courses/**` | 10 courses × 5 lessons, sources for factual claims |
 | content-practice-data | M2–M6 | ✅ | `content/{quizzes,speech,writing,resources,volunteer}` | quizzes/speech copied from `content/m2-data` (543dbe9) into `main` with M2, volunteer with M3, writing prompts with M6 (no merge commits); arcade data stays on that branch until M4 |
-| learn | M2 | ✅ | `/learn/**`, `/admin/courses/**` | 6 seeded courses, 30 lessons, 90 checks; private progress; staff course/lesson studio; hub "continue learning" widget. M6: private notes, certificates with a public check (no name), My learning, public catalog (`/courses`) controlled by the advisor |
-| practice | M2 | ✅ | `/practice/**`, `/admin/quizzes/**` | 10 seeded quizzes, 120 questions; four question types; frozen attempts; daily challenge; private history; quiz builder |
+| learn | M2 | ✅ | `/learn/**`, `/admin/courses/**` | 10 seeded courses (6 public), 50 lessons, 150 checks; private progress; staff course/lesson studio; hub "continue learning" widget. M6: private notes, certificates with a public check (no name), My learning, public catalog (`/courses`) controlled by the advisor |
+| practice | M2 | ✅ | `/practice/**`, `/admin/quizzes/**` | 14 seeded quizzes, 168 questions; four question types; frozen attempts; daily challenge; private history; quiz builder |
 | speech | M2 | ✅ | `/speech/**` | timing lights, 150 Table Topics, private logs, invitation-scoped moderated rubric feedback, hub summary |
 | live | M2 | ✅ | `/live/**`, `/api/live/**` | DB-backed rooms, 6-digit PIN, host controls, polling, server-timed scoring, role-specific payloads, opt-in podium |
 | feedback | M2.5 | ✅ | `/feedback/**`, `/admin/feedback/**`, `/api/agent/**` | private threads, AI dev assistant API (token hash, pseudonymous authors, redacted paths), updates feed; see `src/modules/feedback/README.md` |
-| meetings | M3 | ✅ | `/meetings/**`, `/admin/meetings/**`, `/calendar.ics` | 21 seeded dates (staff edits kept), RSVP with anonymous counts, 6-character code + QR projector check-in, staff roster/CSV, agenda/minutes, cancel/restore, reminders, hub next-meeting card + greeting; see `src/modules/meetings/README.md` |
+| meetings | M3 | ✅ | `/meetings/**`, `/admin/meetings/**`, `/calendar.ics` | 18 seeded dates with titles and agendas from the term plan (staff edits kept), RSVP with anonymous counts, 6-character code + QR projector check-in, staff roster/CSV, agenda/minutes, cancel/restore, reminders, hub next-meeting card + greeting; see `src/modules/meetings/README.md` |
 | forum | M3 | ✅ | `/forum/**` | 6 categories (the old staff-only Announcements board retired in M6), moderated threads/replies, 4 reactions, pin/lock/hide, literal search, hub "recent discussions" |
 | qa | M3 | ✅ | `/qa/**` | moderated questions/answers, helpful marks, accepted answers, "Ask the advisor", hub "questions you could help with" |
 | blog | M3 | ✅ | `/blog/**`, `/blog/feed.xml`, `/studio/blog/**`, `/admin/blog/**` | editorial review (leaders never review their own), display name only, no comments, takedown requests, RSS + sitemap |
@@ -141,7 +144,7 @@ Status legend: ⏳ not started · 🔄 in progress · ✅ done · 🧪 needs QA 
 | announcements | M6 | ✅ | `/announcements/**`, `/news/**` + RSS, `/admin/announcements/**` | audiences, schedule and expiry, pin, "I've read this", site banner; public news by the advisor only; notifications for scheduled posts go out on the next page view |
 | classes | M6 | ✅ | `/classes/**`, `/admin/classes/**` | code/QR or open enrollment, weekly series, live sessions with an online room, attendance, materials, assignments with autosave, private grading then return, revisions, gradebook + CSV, archive |
 | events | M6 | ✅ | `/hub/events/**`, `/events/**`, `/admin/events/**` | capacity + waitlist, helper roles, reminder, code/QR check-in, recap, ideas with votes; public pages by the advisor only |
-| resources | M6 | ✅ | `/resources/**`, `/admin/resources/**` | 38 starter items, collections, staff picks, member shares (always approved first), link checks |
+| resources | M6 | ✅ | `/resources/**`, `/admin/resources/**` | 102 starter items, 11 collections, staff picks, member shares (always approved first), link checks |
 | writing | M6 | ✅ | `/writing/**` | prompts, private drafts with autosave and versions, moderated feedback on a frozen version, copy to Blog Studio |
 | guide | M6.1 | ✅ | `/guide/**` | user guide for every role; texts in `src/modules/guide/content`, walks in `e2e/guide`, `npm run guide` |
 | search, calendar, insights | M6 | ✅ | Ctrl+K, `/search`, `/hub/calendar`, `/admin/insights` | per-module sources that apply their own visibility; club trends without names, audited member CSV |
@@ -180,11 +183,24 @@ move to a paid subscription for long-term production use.
 
 ## 2. Next steps
 
-1. **Owner acceptance of M6 and the user guide (current step)**: test with the checklist below and send feedback (the Feedback
+1. **Owner acceptance of M6, the user guide and M6.2 (current step)**: test with the checklist below and send feedback (the Feedback
    button works too).
    **M4 (farm, kitchen, arcade) stays on hold** until the owner asks. Ask the owner what comes next.
 2. Every session (integrator): check member feedback first — AGENTS.md → "Member feedback loop".
 3. Before inviting students widely: the school's review of the privacy notice, consent and moderation plan (backlog P1).
+
+### M6.2 test checklist (for the owner)
+
+1. **Signed out**: the home page shows the four pillars and "What we do this term"; `/schedule` lists 18 meetings in five units and
+   three days off. The room and the names of guests are nowhere.
+2. **As a member**: open a few meetings and read the agendas; the room is under **Details**. Follow the links in the agendas.
+3. **As Ms. Liu**: read lesson 3 of **AI and Society** (deepfakes, when to tell an adult) and the contact rules in lesson 5 of
+   **Interviewing and Connecting with Professionals**. In `/admin/courses`, decide whether the four new courses go on the public
+   website. Change an agenda or a title in `/admin/meetings` whenever the plan changes; the site keeps it.
+4. **Before January 5**: the first contest deadline is January 20 (**Contests to enter** in the library). When a guest confirms, put the
+   name in the title of that meeting.
+5. **Not on the website on purpose**: the budget, targets for the number of members, the email to partners, and Amazon, Microsoft or UW
+   as partners. None of them has agreed yet.
 
 ### M6 test checklist (for the owner)
 
@@ -417,7 +433,9 @@ Also compare `pg_dump -s` of the module tables in `civic_dev` and `civic_ci`; th
 ### Deploy
 
 - Normal: push/merge to `main` → GitHub Actions `CI / Deploy` → image in ACR → new Container Apps revision.
-  Docs-only pushes (`docs/**`, `*.md`) skip CI/deploy (`paths-ignore`).
+  Docs-only pushes (`docs/**`, `*.md` outside `content/`) skip CI/deploy. Lessons, library pages and agendas deploy.
+- The room of the weekly meetings is the GitHub secret `CLUB_MEETING_ROOM` (`gh secret set CLUB_MEETING_ROOM`, then run the
+  workflow again). Only people who are signed in see it. After a Bicep deploy without `meetingRoom`, run the workflow again, too.
 - After a deploy, confirm that the **new** revision is the active, healthy one. Its logs should show the migration
   count and `[seed] Modules: ✓ …`. The CI health smoke test alone can still be answered by the previous revision:
   ```powershell
@@ -489,3 +507,4 @@ Container App URL, not the short link (its 302 turns POSTs into GETs). Local dev
 | 2026-12-06 (guides) | Owner asked for a guide and then for an English-only repo. All Chinese text is now English (`ed52175`), and AGENTS.md rule 9 keeps everything in the repo English. Added `docs/ROLE_GUIDE.md`: 4 parallel agents drafted the parts from the code (225 step-by-step tasks), and the integrator wrote the role overview, guests/consent, rewards and safety appendices and checked labels against the code. Fixes found along the way: the Settings page now names the switch "Show me on club leaderboards" (as members see it), and the guide uses the real invite label "Student member" and the Grade 6–12 range. Backlog P3: approval notice copy for private speech logs. |
 | 2026-12-24 (M6 deployed) | The owner asked for "a mature, professional site for online learning, attending class, publishing information, organizing activities and sharing". Redesigned the hub, the home page and the console, and added classes, events, announcements, the library, the Writing Lab, certificates, search, the calendar, help and insights with module agents in parallel (section 1, M6 rows). One security review and three correctness reviews, all findings fixed. Commit `72540b9`, revision `0000010`. |
 | 2026-12-24 (user guide) | The owner asked for a manual on the website for every role, and for proof that it is right. Built `/guide` with five authors; a browser carries out every task (`npm run guide`), which found the first bugs. Two rounds of five independent readers with nothing but the text (about 135 findings), a code review (13 problems) and a check of every claim against the source (20 of about 2,700 weren't exact), all fixed, most of them in the site instead of explained in the guide. Retaking the pictures also showed broken page titles on upright tablets and a broken code on the big screen; both are fixed and tested. Live as revision `0000013`. See the M6.1 rows in section 1. **Next: owner acceptance (checklist in §2).** |
+| 2026-12-28 (spring plan) | The owner shared a planning chat for spring 2027 and asked to bring its ideas to the site, to add more learning material from the web, and to deploy. Built M6.2 (section 1). Partners and guests aren't named because nobody has confirmed. The club's contest list and four courses were researched by agents in parallel; the integrator checked the dates and the sensitive lesson. **Next: owner acceptance (checklists in §2).** |

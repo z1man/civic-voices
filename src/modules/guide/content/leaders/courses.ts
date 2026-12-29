@@ -17,7 +17,7 @@ export const courses: GuideSection = {
       intro: "A course is a few short lessons that members take on their own, whenever they like. It starts as a draft that only leaders and the advisor see.",
       steps: [
         "Open the **Admin console**, choose **Courses**, and then **New course**.",
-        "Type a **Course title**. Choose the **Pillar**, which decides where members find it: **Write**, **Speak**, or **Engage**. Choose the **Level**, too.",
+        "Type a **Course title**. Choose the **Subject**, which decides where members find it: **Write**, **Speak**, or **Engage**. Choose the **Level**, too.",
         "Write a **Short summary**. Under **What members will learn**, say what they can do afterwards.",
         "Does the course state facts, for example about a law? Choose **Add source**, and give the name and the web address of the page they come from.",
         "Choose **Create course draft**, then **Open your course editor**.",

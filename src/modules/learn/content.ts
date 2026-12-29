@@ -6,6 +6,7 @@ import { courseSeedSchema, lessonInputSchema, slugSchema } from "./validation";
 const SEED_ORDER = [
   "public-speaking-101", "persuasive-writing", "clear-technical-writing",
   "how-local-government-works", "media-literacy", "community-engagement",
+  "debate-and-critical-thinking", "interviewing-and-connecting", "negotiation-and-diplomacy", "ai-and-society",
 ];
 
 async function readLocalFile(directory: string, filename: string) {

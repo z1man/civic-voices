@@ -11,6 +11,7 @@ import { requireUser } from "@/lib/auth/session";
 import { clubDayKey, formatClub } from "@/lib/time";
 import { FilterChips } from "@/modules/admin/components/filter-chips";
 import { NoAccess } from "@/modules/admin/components/no-access";
+import { placeForMembers } from "@/modules/meetings/place";
 import { DEFAULT_MEETING_TITLE, MEETING_LIMITS, type AdminView } from "@/modules/meetings/constants";
 import { DateTile } from "@/modules/meetings/components/date-tile";
 import { CheckInOpenPill, PhasePill, SpecialPill } from "@/modules/meetings/components/meeting-pills";
@@ -111,7 +112,7 @@ export default async function AdminMeetingsPage({ searchParams }: PageProps<"/ad
                   {meeting.title}
                 </h2>
                 <p className="mt-1 text-sm text-paper/80">
-                  {formatTimeRange(meeting.startsAt, meeting.endsAt)} · {meeting.location} · {meeting.counts.going} going ·{" "}
+                  {formatTimeRange(meeting.startsAt, meeting.endsAt)} · {placeForMembers(meeting.location)} · {meeting.counts.going} going ·{" "}
                   {meeting.counts.attended} checked in
                 </p>
               </div>
@@ -184,7 +185,7 @@ export default async function AdminMeetingsPage({ searchParams }: PageProps<"/ad
                       description={
                         cancelled && meeting.cancelReason
                           ? meeting.cancelReason
-                          : `${formatTimeRange(meeting.startsAt, meeting.endsAt)} · ${meeting.location}`
+                          : `${formatTimeRange(meeting.startsAt, meeting.endsAt)} · ${placeForMembers(meeting.location)}`
                       }
                       meta={
                         cancelled || phase === "today" || phase === "live" || meeting.kind === "special" || meeting.reminderSentAt ? (
